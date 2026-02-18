@@ -3,18 +3,16 @@ import { createTheme } from "@mui/material/styles";
 export const devTheme = createTheme({
   palette: {
     mode: "light",
-    primary: {
-      main: "#1565c0",       // 更深的工程蓝
-      light: "#5e92f3",
-      dark: "#003c8f"
-    },
+    primary: { main: "#0D47A1", // 更深的工程蓝 
+                dark: "#002171", 
+                light: "#5472d3" },
     secondary: {
       main: "#7b1fa2",       // 工程紫
       light: "#ae52d4",
       dark: "#4a0072"
     },
     background: {
-      default: "#f3f4f6",    // 更柔和的灰白
+      default: "#f0f2f5",    // 更柔和的灰白
       paper: "#ffffff"
     },
     text: {

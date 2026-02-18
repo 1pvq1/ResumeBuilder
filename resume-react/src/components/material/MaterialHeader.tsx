@@ -17,7 +17,7 @@ export default function MaterialHeader() {
   ];
 
   return (
-    <AppBar position="sticky" color="primary" elevation={3} sx={{background: "primary.dark", color:"white"}} >
+    <AppBar position="sticky" elevation={3} sx={{ background: "primary.dark", color: "white" }} >
       <Toolbar sx={{ display: "flex", justifyContent: "space-between" }}>
         
         {/* 左侧导航 */}

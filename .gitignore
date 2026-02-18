@@ -25,7 +25,7 @@ dist-ssr
 
 # 
 resume-react/src/data/resume.ts
-resume-react/src/data/resumeV1.ts
+# resume-react/src/data/resumeV1.ts
 /resume-react/public/assets/certs
 /resume-react/public/assets/icons
 

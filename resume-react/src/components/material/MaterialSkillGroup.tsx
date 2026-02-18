@@ -1,4 +1,4 @@
-import { Typography, Box } from "@mui/material";
+import { Typography, Box, Grid } from "@mui/material";
 import MaterialSkillCard from "./MaterialSkillCard";
 
 interface SkillGroupProps {
@@ -17,14 +17,13 @@ export default function MaterialSkillGroup({ title, skills }: SkillGroupProps) {
         {title}
       </Typography>
 
-      {skills.map((skill) => (
-        <MaterialSkillCard
-          key={skill.title}
-          title={skill.title}
-          items={skill.list}
-          description={skill.description}
-        />
-      ))}
+      <Grid container spacing={2}>
+        {skills.map((skill) => (
+          <Grid item xs={12} sm={6} key={skill.title}>
+            <MaterialSkillCard title={skill.title} items={skill.list} description={skill.description} />
+          </Grid>
+        ))}
+      </Grid>
     </Box>
   );
 }
