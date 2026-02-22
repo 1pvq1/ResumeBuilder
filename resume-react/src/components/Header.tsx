@@ -18,7 +18,7 @@ export default function Header() {
         <div className="nav-right">
           <button className="theme-btn" onClick={toggleMode}>
             <i className={mode === "dark" ? "fa-solid fa-moon" : "fa-solid fa-sun"}></i>
-            {mode === "dark" ? " 切换到浅色" : " 切换到深色"}
+            {/* {mode === "dark" ? " 切换到浅色" : " 切换到深色"} */}
           </button>
         </div>
       </nav>

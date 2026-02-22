@@ -19,7 +19,7 @@ export function ColorModeProvider({ children }: { children: React.ReactNode }) {
     setMode((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
-  // 同步到 body class
+  // body class sync
   useEffect(() => {
     if (mode === "light") {
       document.body.classList.add("light-theme");

@@ -6,7 +6,7 @@ export default function MaterialSectionEducation() {
   return (
     <Box component="section" id="education" sx={{ mb: 4 }}>
       <Typography variant="h4" color="primary" sx={{ fontWeight: 700, mb: 3 }}>
-        教育经历 Education
+        教育经历
       </Typography>
 
       {resumeData.education.map((edu) => (

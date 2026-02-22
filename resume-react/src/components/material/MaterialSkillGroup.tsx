@@ -13,16 +13,20 @@ interface SkillGroupProps {
 export default function MaterialSkillGroup({ title, skills }: SkillGroupProps) {
   return (
     <Box sx={{ mb: 4 }}>
-      <Typography variant="h5" sx={{ fontWeight: 600, mb: 2 }}>
+      <Typography variant="h5" sx={{ fontWeight: 700, mb: 1 }}>
         {title}
       </Typography>
 
-      <Grid container spacing={2}>
-        {skills.map((skill) => (
-          <Grid item xs={12} sm={6} key={skill.title}>
-            <MaterialSkillCard title={skill.title} items={skill.list} description={skill.description} />
-          </Grid>
-        ))}
+      <Grid container spacing={1}>
+      {skills.map((skill) => (
+                <Grid key={skill.title} size={{ xs: 12, sm: 6 }}>
+        <MaterialSkillCard key={skill.title}
+          title={skill.title}
+          items={skill.list}
+          description={skill.description} />
+      </Grid>
+
+      ))}
       </Grid>
     </Box>
   );

@@ -1,9 +1,10 @@
-/* ================================
-   Material Theme Variables
-   ================================ */
+/* ============================================
+   Light Mode Variables
+   ============================================ */
 .material-theme {
   --bg: #f3f4f6;
   --panel: #ffffff;
+  --card: #ffffff;
   --text: #1f2937;
   --text-muted: #4b5563;
 
@@ -18,33 +19,44 @@
   --shadow-2: 0 4px 12px rgba(0,0,0,0.12);
 }
 
-/* Dark Mode */
+/* ============================================
+   Dark Mode Variables
+   ============================================ */
 .material-theme.dark {
-  --bg: #121212;
-  --panel: #1e1e1e;
-  --text: #e5e7eb;
-  --text-muted: #9ca3af;
+  --bg: #0d1117;          /* Page background */
+  --panel: #161b22;       /* Section background */
+  --card: #1e242c;        /* Card / Paper background */
+  --border: #2a2f36;      /* Border color */
 
-  --primary: #90caf9;
-  --primary-light: #c3fdff;
-  --primary-dark: #5d99c6;
+  --text: #e6edf3;        /* Primary text */
+  --text-muted: #9da5b4;  /* Secondary text */
 
-  --border: #2a2a2a;
+  --primary: #58a6ff;
+  --primary-light: #79c0ff;
+  --primary-dark: #1f6feb;
 }
 
-/* ================================
-   Global Layout
-   ================================ */
-.material-theme body,
-.material-theme .wrap {
-  background: var(--bg);
-  color: var(--text);
-  font-family: "Roboto", "Inter", sans-serif;
+/* ============================================
+   Global Background & Text
+   ============================================ */
+.material-theme.dark body,
+.material-theme.dark .wrap {
+  background: var(--bg) !important;
+  color: var(--text) !important;
 }
 
-/* ================================
+/* ============================================
+   AppBar
+   ============================================ */
+.material-theme.dark .MuiAppBar-root {
+  background: #161b22 !important;
+  color: var(--text) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+/* ============================================
    Section Wrapper
-   ================================ */
+   ============================================ */
 .material-theme section {
   background: var(--panel);
   border-radius: var(--radius);
@@ -55,115 +67,63 @@
   transition: box-shadow 0.2s ease;
 }
 
-.material-theme section:hover {
-  box-shadow: var(--shadow-2);
+.material-theme.dark section {
+  background: var(--panel) !important;
+  border-color: var(--border) !important;
+  color: var(--text) !important;
 }
 
-/* ================================
-   Titles
-   ================================ */
-.material-theme h2,
-.material-theme .section-title {
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--primary);
-  margin-bottom: 16px;
-  border-left: 4px solid var(--primary);
-  padding-left: 12px;
+/* ============================================
+   Card / Paper (MUI v7 uses Paper for Card)
+   ============================================ */
+.material-theme .MuiPaper-root {
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border: 1px solid var(--border) !important;
 }
 
-/* ================================
+.material-theme.dark .MuiPaper-root {
+  background: var(--card) !important;
+  color: var(--text) !important;
+  border-color: var(--border) !important;
+}
+
+/* ============================================
    Typography
-   ================================ */
-.material-theme h3 {
-  font-size: 18px;
-  font-weight: 600;
-  margin-bottom: 8px;
+   ============================================ */
+.material-theme.dark h1,
+.material-theme.dark h2,
+.material-theme.dark h3,
+.material-theme.dark h4,
+.material-theme.dark h5,
+.material-theme.dark h6 {
+  color: var(--text) !important;
 }
 
-.material-theme p {
-  color: var(--text-muted);
-  line-height: 1.6;
+.material-theme.dark p,
+.material-theme.dark li {
+  color: var(--text-muted) !important;
 }
 
-/* ================================
-   Card (Project / Experience / Education)
-   ================================ */
-.material-theme .MuiCard-root {
-  border-radius: var(--radius) !important;
-  box-shadow: var(--shadow-1) !important;
-  border: 1px solid var(--border);
+/* ============================================
+   Chip
+   ============================================ */
+.material-theme.dark .MuiChip-root {
+  background: rgba(88,166,255,0.15) !important;
+  color: #58a6ff !important;
+  border-color: rgba(88,166,255,0.3) !important;
 }
 
-.material-theme .MuiCardContent-root {
-  padding: 14px !important;
+/* ============================================
+   Divider
+   ============================================ */
+.material-theme.dark .MuiDivider-root {
+  border-color: var(--border) !important;
 }
 
-.material-theme .MuiCardContent-root:last-child {
-  padding-bottom: 14px !important;
-}
-
-/* ================================
-   Chip (Skills)
-   ================================ */
-.material-theme .MuiChip-root {
-  height: 24px;
-  font-size: 12px;
-  margin: 2px;
-  border-radius: 6px;
-}
-
-/* ================================
-   Lists (Experience / Projects)
-   ================================ */
-.material-theme ul {
-  padding-left: 20px;
-}
-
-.material-theme li {
-  margin-bottom: 6px;
-  line-height: 1.5;
-  color: var(--text-muted);
-}
-
-/* ================================
-   Avatar (About Section)
-   ================================ */
-.material-theme .MuiAvatar-root {
-  border: 2px solid var(--primary-light);
-}
-
-/* ================================
-   Footer
-   ================================ */
-.material-theme footer,
-.material-theme .footer {
-  background: var(--primary-dark);
-  color: white;
-  padding: 16px;
-  border-radius: var(--radius);
-  text-align: center;
-  margin-top: 24px;
-}
-
-/* 卡片更紧凑 */
-.material-theme .MuiCardContent-root {
-  padding: 12px !important;
-}
-
-.material-theme .MuiCardContent-root:last-child {
-  padding-bottom: 12px !important;
-}
-
-/* Chip 更紧凑 */
-.material-theme .MuiChip-root {
-  height: 22px;
-  font-size: 12px;
-  margin: 2px;
-}
-
-/* 列表更紧凑 */
-.material-theme li {
-  margin-bottom: 4px;
-  line-height: 1.4;
+/* ============================================
+   Avatar
+   ============================================ */
+.material-theme.dark .MuiAvatar-root {
+  border: 2px solid var(--primary-light) !important;
 }

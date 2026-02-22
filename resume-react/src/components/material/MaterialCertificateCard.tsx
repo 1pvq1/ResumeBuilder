@@ -6,9 +6,11 @@ interface CertificateProps {
   time: string;
 }
 
-export default function MaterialCertificateCard({ name, issuer, time }: CertificateProps) {
+export default function MaterialCertificateCard({ name, issuer, time, img }: CertificateProps) {
   return (
     <Card elevation={2} sx={{ borderRadius: 2 }}>
+      <img src={img} alt={name} className="cert-img" />
+
       <CardContent>
         <Typography variant="h6" color="primary">
           {name}

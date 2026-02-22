@@ -17,7 +17,7 @@ export const resumeData = {
 
   skills: [
     {
-      group: "渗透测试（Penetration Testing）",
+      group: "渗透测试",
       items: [
         {
           title: "信息收集",

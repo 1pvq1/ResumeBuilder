@@ -1,4 +1,4 @@
-import { useState } from 'react'
+
 
 import Header from "../../components/Header";
 import SectionAbout from "../../components/SectionAbout";
@@ -24,7 +24,7 @@ function SecResume() {
         <SectionEducation />
         <SectionCertificates />
 
-        {/* 这里未来会逐步加入其他 相关组件 */}
+        {/* Other related components will be gradually added here in the future */}
       </main>
 
       <Footer />

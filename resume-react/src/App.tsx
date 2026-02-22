@@ -1,4 +1,3 @@
-import { useState } from 'react'
 
 import './App.css';
 import "./styles/resumeHome.css";
@@ -17,10 +16,10 @@ export default function App() {
   return (
     <BrowserRouter>
       <Routes>
-        {/* 起始页 */}
+        {/* start page */}
         <Route path="/" element={<ResumeBuilderHome />} />
 
-        {/* 各版本简历 */}
+        {/* resumes */}
         <Route path="/resume/sec" element={<SecurityResume />} />
         <Route path="/resume/dev" element={<DevResume />} />
         <Route path="/resume/general" element={<GeneralResume />} />
@@ -32,9 +31,9 @@ export default function App() {
 export function ResumeBuilderHome() {
   return (
     <>
-
         <div className="resume-home">
-          <h1>选择简历版本</h1>
+          <h1>Project: Resume Builder</h1>
+          <h2>选择简历版本</h2>
           <p>请选择你要查看的求职方向</p>
 
           <div className="resume-card-container">
@@ -56,11 +55,9 @@ export function ResumeBuilderHome() {
               <p>General Template</p>
             </Link>
           </div>
-
         </div>
 
       <Footer />
-
     </>
   );
 }
