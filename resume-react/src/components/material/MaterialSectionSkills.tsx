@@ -1,12 +1,21 @@
 import { Typography, Box, Grid } from "@mui/material";
-import { resumeData } from "../../data/resume";
+// import { resumeData } from "../../data/resume";
+import { resumeDev } from "../../data/resume_dev";
 import MaterialSkillGroup from "./MaterialSkillGroup";
 
 
-const orderedSkills = [...resumeData.skills].sort((a, b) => {
-  const order = ["开发能力", "渗透测试", "逆向分析", "其他"];
-  return order.indexOf(a.group) - order.indexOf(b.group);
-});
+// sec ver data
+// const orderedSkills = [...resumeData.skills].sort((a, b) => {
+//   const order = ["开发能力", "渗透测试", "逆向分析", "其他"];
+//   return order.indexOf(a.group) - order.indexOf(b.group);
+// });
+
+// dev ver data
+// const orderedSkills = [...resumeData.skills].sort((a, b) => {
+//   const order = ["开发能力", "渗透测试", "逆向分析", "其他"];
+//   return order.indexOf(a.group) - order.indexOf(b.group);
+// });
+const orderedSkills = [...resumeDev.skills]
 
 
 export default function MaterialSectionSkills() {

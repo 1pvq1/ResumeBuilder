@@ -43,9 +43,9 @@ export default function MaterialSectionAbout() {
         </Typography>
 
         <Stack spacing={0.5}>
-          <Typography variant="body2">📧 {about.email}</Typography>
-          <Typography variant="body2">🐙 {about.github}</Typography>
-          <Typography variant="body2">📱 {about.phone}</Typography>
+            <Typography><i className="fa-solid fa-envelope"></i> {about.email}</Typography>
+            <Typography><i className="fa-brands fa-github"></i> {about.github}</Typography>
+            <Typography><i className="fa-solid fa-phone"></i> {about.phone}</Typography>
         </Stack>
       </Box>
     </Paper>
