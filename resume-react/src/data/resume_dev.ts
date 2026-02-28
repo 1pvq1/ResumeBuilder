@@ -125,6 +125,50 @@ export const resumeDev = {
           ]
         }
       ]
+    },
+
+    {
+      group: "机器与深度学习工程",
+      items: [
+        {
+          title: "大语言模型（LLM）应用开发",
+          list: ["LangChain", "OpenAI API", "Prompt Engineering", "RAG"],
+          description: [
+            "具备将 LLM 集成到实际项目中的工程能力，能够设计完整的推理链路",
+            "熟悉 Prompt Engineering，能够构建结构化 Prompt 模板提升模型稳定性",
+            "掌握 LangChain 的链式调用、工具调用、文档处理等核心能力",
+            "具备 RAG（检索增强生成）基础能力，能够构建知识库与向量检索流程"
+          ]
+        },
+        {
+          title: "机器学习基础",
+          list: ["scikit-learn", "Pandas", "NumPy"],
+          description: [
+            "掌握常见机器学习流程：数据清洗、特征工程、模型训练与评估",
+            "能够使用 sklearn 构建分类、聚类、回归等基础模型",
+            "熟悉数据处理与分析工具（Pandas / NumPy），能够进行数据预处理与可视化"
+          ]
+        },
+        {
+          title: "深度学习基础",
+          list: ["PyTorch", "TensorFlow（基础）"],
+          description: [
+            "了解深度学习基本概念（CNN、RNN、Transformer）与常见应用场景",
+            "能够使用 PyTorch 构建简单的神经网络模型并进行训练与推理",
+            "具备模型微调（Fine-tuning）基础能力，能够在小规模数据集上进行实验"
+          ]
+        },
+        {
+          title: "AI 工程化",
+          list: ["FastAPI", "模型部署", "推理优化"],
+          description: [
+            "能够使用 FastAPI 部署模型推理服务，具备 API 设计与性能优化能力",
+            "掌握模型序列化、加载、推理流程，能够构建可复用的推理模块",
+            "具备将 AI 能力集成到现有系统中的工程经验（如自动化分析、报告生成）"
+          ]
+        }
+      ]
     }
+
   ]
 };

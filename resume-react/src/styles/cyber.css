@@ -224,32 +224,6 @@ section {
 }
 
 
-/* 打印主题覆盖 */
-@media print {
-  html, body {
-    background: #fff;
-    color: #111;
-  }
-
-  section,
-  .card,
-  .hero {
-    background: #fff;
-    border-color: #ddd;
-  }
-
-  h2 {
-    color: #111;
-    text-shadow: none;
-  }
-
-  a {
-    color: #06c;
-    text-decoration: underline;
-  }
-}
-
-
 .tech-path {
   display: flex;
   flex-wrap: wrap;

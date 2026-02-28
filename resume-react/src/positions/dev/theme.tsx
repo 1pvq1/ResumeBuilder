@@ -24,7 +24,7 @@ export const devTheme = createTheme({
     borderRadius: 10
   },
   typography: {
-    fontFamily: `"Inter", "Roboto", "system-ui", -apple-system, BlinkMacSystemFont, sans-serif`,
+    fontFamily: `"Noto Sans SC", Inter", "Roboto", "system-ui", -apple-system, BlinkMacSystemFont, sans-serif`,
     h4: { fontSize: "1.4rem", fontWeight: 700 },
     h5: { fontSize: "1.15rem", fontWeight: 700 },
     subtitle1: { fontWeight: 600 },
@@ -96,7 +96,7 @@ export const devDarkTheme = createTheme({
     borderRadius: 10
   },
   typography: {
-    fontFamily: `"Inter", "Roboto", "system-ui", -apple-system, BlinkMacSystemFont, sans-serif`,
+    fontFamily: `"Noto Sans SC", Inter", "Roboto", "system-ui", -apple-system, BlinkMacSystemFont, sans-serif`,
     h4: { fontSize: "1.4rem", fontWeight: 700 },
     h5: { fontSize: "1.15rem", fontWeight: 700 },
     subtitle1: { fontWeight: 600 },

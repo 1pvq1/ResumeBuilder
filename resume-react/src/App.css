@@ -132,8 +132,8 @@ section {
   }
 }
 
-/* 打印基础结构 */
-@media print {
+/* 打印基础结构  导航栏无法一并打印*/
+/* @media print {
   header,
   .btn {
     display: none !important;
@@ -144,4 +144,5 @@ section {
   .hero {
     box-shadow: none !important;
   }
-}
+} */
+

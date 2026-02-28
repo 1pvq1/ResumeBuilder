@@ -1,5 +1,3 @@
-
-
 import Header from "../../components/Header";
 import SectionAbout from "../../components/SectionAbout";
 import SectionSkills from "../../components/SectionSkills";
@@ -10,6 +8,7 @@ import SectionCertificates from "../../components/SectionCertificates";
 import Footer from '../../components/Footer';
 
 import '../../App.css'
+import "../../styles/cyber.css";
 
 function SecResume() {
   return (
