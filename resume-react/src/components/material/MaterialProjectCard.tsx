@@ -18,10 +18,10 @@ export default function MaterialProjectCard({
   index
 }: ProjectProps) {
   return (
-    <Card elevation={3} sx={{ mb: 3, borderRadius: 2 }}>
+    <Card elevation={3} sx={{ mb: 1, borderRadius: 2 }}>
       <CardContent>
 
-        <Typography variant="h6" color="primary" gutterBottom>
+        <Typography variant="h3" color="primary" gutterBottom>
           {index ? `${index}. ${title}` : title}
         </Typography>
 

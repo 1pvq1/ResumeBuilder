@@ -11,10 +11,12 @@ export default function MaterialSkillCard({ title, items, description }: SkillCa
     <Card elevation={2} 
     sx={{
       borderRadius: 2, mb: 2, border: "1px solid", borderColor: "divider",
-      backgroundColor: "background.paper"
+      backgroundColor: "background.paper",        display: "flex",
+        flexDirection: "column",
+        height: "85%"   // ★ 关键：让卡片填满 Grid 单元格
     }} >
       <CardContent sx={{ p: 2 }}>
-        <Typography variant="subtitle1" sx={{ fontWeight: 600, mb: 1 }}>
+        <Typography variant="h3" sx={{ fontWeight: 600, mb: 1 }}>
           {title}
         </Typography>
 

@@ -15,13 +15,13 @@ export default function MaterialExperienceCard({
 }: ExperienceProps) {
   return (
     <Stack sx={{ mb: 2 }}>
-      <Typography variant="h6" color="primary">
+      <Typography variant="h3" color="primary">
         {company}
       </Typography>
 
-      <Typography variant="subtitle1">{role}</Typography>
+      <Typography variant="subtitle">{role}</Typography>
 
-      <Typography variant="body2" color="text.secondary" sx={{ mb: 1 }}>
+      <Typography variant="body1" color="text.secondary" sx={{ mb: 1 }}>
         {time}
       </Typography>
 
