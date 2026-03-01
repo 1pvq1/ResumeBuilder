@@ -10,7 +10,7 @@ import DevResume from "./positions/dev";
 import GeneralResume from "./positions/general";
 
 //
-import Footer from './components/Footer';
+import Footer from './components/minimal/Footer';
 
 export default function App() {
   return (

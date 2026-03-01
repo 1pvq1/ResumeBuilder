@@ -1,5 +1,5 @@
 import CertificateCard from "./CertificateCard";
-import { resumeData } from "../data/resume";
+import { resumeData } from "../../data/resume";
 
 export default function SectionCertificates() {
   return (

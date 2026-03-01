@@ -1,5 +1,5 @@
 import EducationCard from "./EducationCard";
-import { resumeData } from "../data/resume";
+import { resumeData } from "../../data/resume";
 
 export default function SectionEducation() {
   return (

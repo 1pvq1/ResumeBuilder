@@ -1,4 +1,4 @@
-import { resumeData } from "../data/resume";
+import { resumeData } from "../../data/resume";
 
 export default function SectionAbout() {
     const about = resumeData.about;

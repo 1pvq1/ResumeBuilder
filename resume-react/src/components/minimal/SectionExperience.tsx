@@ -1,5 +1,5 @@
 import ExperienceCard from "./ExperienceCard";
-import { resumeData } from "../data/resume";
+import { resumeData } from "../../data/resume";
 
 export default function SectionExperience() {
   return (

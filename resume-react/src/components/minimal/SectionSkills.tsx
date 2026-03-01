@@ -1,5 +1,5 @@
 import SkillGroup from "./SkillGroup";
-import { resumeData } from "../data/resume";
+import { resumeData } from "../../data/resume";
 
 export default function SectionSkills() {
   return (

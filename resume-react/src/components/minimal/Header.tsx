@@ -1,5 +1,5 @@
 import { useContext } from "react";
-import { ColorModeContext } from "../context/ColorModeContext";
+import { ColorModeContext } from "../../context/ColorModeContext";
 
 
 export default function Header() {

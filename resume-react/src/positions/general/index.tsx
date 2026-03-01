@@ -1,13 +1,13 @@
 import { useState } from 'react'
 
-import Header from "../../components/Header";
-import SectionAbout from "../../components/SectionAbout";
-import SectionSkills from "../../components/SectionSkills";
-import SectionProjects from "../../components/SectionProjects";
-import SectionExperience from '../../components/SectionExperience';
-import SectionEducation from "../../components/SectionEducation";
-import SectionCertificates from "../../components/SectionCertificates";
-import Footer from '../../components/Footer';
+import Header from "../../components/minimal/Header";
+import SectionAbout from "../../components/minimal/SectionAbout";
+import SectionSkills from "../../components/minimal/SectionSkills";
+import SectionProjects from "../../components/minimal/SectionProjects";
+import SectionExperience from '../../components/minimal/SectionExperience';
+import SectionEducation from "../../components/minimal/SectionEducation";
+import SectionCertificates from "../../components/minimal/SectionCertificates";
+import Footer from '../../components/minimal/Footer';
 
 import '../../App.css'
 
