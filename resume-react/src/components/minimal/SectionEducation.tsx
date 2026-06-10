@@ -1,5 +1,5 @@
 import EducationCard from "./EducationCard";
-import { resumeData } from "../../data/resume";
+import { resumeData } from "../../data";
 
 export default function SectionEducation() {
   return (
@@ -8,7 +8,7 @@ export default function SectionEducation() {
         <i className="fa-solid fa-graduation-cap"></i> 教育经历
       </h2>
 
-      {resumeData.education.map((p) => (
+      {resumeData.education.map((p: any) => (
         <EducationCard key={p.school} {...p} />
       ))}
 

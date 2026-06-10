@@ -14,7 +14,7 @@ export default function MaterialEducationCard({ school, degree, time, details }:
         <Typography variant="h3" color="primary">
           {school}
         </Typography>
-        <Typography variant="subtitle">{degree}</Typography>
+        <Typography variant="subtitle1">{degree}</Typography>
         <Typography variant="body1" color="text.secondary">
           {time}
         </Typography>

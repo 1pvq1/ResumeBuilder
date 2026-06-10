@@ -2,8 +2,9 @@ import { Card, CardContent, Typography } from "@mui/material";
 
 interface CertificateProps {
   name: string;
-  org: string;
-  time: string;
+  org?: string;
+  time?: string;
+  img?: string;
 }
 
 export default function MaterialCertificateCard({ name, org, time, img }: CertificateProps) {

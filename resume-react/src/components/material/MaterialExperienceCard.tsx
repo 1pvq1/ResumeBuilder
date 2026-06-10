@@ -19,7 +19,7 @@ export default function MaterialExperienceCard({
         {company}
       </Typography>
 
-      <Typography variant="subtitle">{role}</Typography>
+      <Typography variant="subtitle1">{role}</Typography>
 
       <Typography variant="body1" color="text.secondary" sx={{ mb: 1 }}>
         {time}

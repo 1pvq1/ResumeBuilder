@@ -1,5 +1,6 @@
 import { Box, Typography, Grid } from "@mui/material";
-import { resumeData } from "../../data/resume";
+// import { resumeData } from "../../data/resume";
+import { resumeData } from "../../data";
 import MaterialCertificateCard from "./MaterialCertificateCard";
 
 export default function MaterialSectionCertificates() {
@@ -11,9 +12,14 @@ export default function MaterialSectionCertificates() {
 
       <Grid container spacing={2}>
         {resumeData.certificates.map((cert) => (
-          <Grid size={{ xs: 12, sm: 6, md: 4 }} key={cert.name}>
-            <MaterialCertificateCard issuer={""} {...cert} />
-          </Grid>
+          <Box key={cert.name} sx={{ width: '100%', p: 1 }}>
+            <MaterialCertificateCard
+              name={cert.name}
+              org={cert.org ?? ""}
+              time={cert.time ?? ""}
+              img={cert.img}
+            />
+          </Box>
         ))}
       </Grid>
     </Box>

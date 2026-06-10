@@ -1,5 +1,5 @@
 import { Paper, Typography, Avatar, Stack, Box } from "@mui/material";
-import { resumeData } from "../../data/resume";
+import { resumeData } from "../../data";
 
 export default function MaterialSectionAbout() {
   const about = resumeData.about;
@@ -40,7 +40,7 @@ export default function MaterialSectionAbout() {
       </Stack>
 
       {/* 下方：简介 */}
-      <Typography variant="subtitle" color="primary" sx={{ fontWeight: 600, mb: 1 }}>
+      <Typography variant="subtitle1" color="primary" sx={{ fontWeight: 600, mb: 1 }}>
         个人简介
       </Typography>
 

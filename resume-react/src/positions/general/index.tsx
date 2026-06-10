@@ -1,5 +1,3 @@
-import { useState } from 'react'
-
 import Header from "../../components/minimal/Header";
 import SectionAbout from "../../components/minimal/SectionAbout";
 import SectionSkills from "../../components/minimal/SectionSkills";

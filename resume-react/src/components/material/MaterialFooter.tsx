@@ -1,5 +1,6 @@
 import { Paper, Typography } from "@mui/material";
-import { resumeData } from "../../data/resume";
+// import { resumeData } from "../../data/resume";
+import { resumeData } from "../../data";
 
 export default function MaterialFooter() {
   const footer = resumeData.footer;

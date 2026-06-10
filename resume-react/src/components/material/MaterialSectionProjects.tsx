@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { resumeData } from "../../data/resume";
+import { resumeData } from "../../data";
 import MaterialProjectCard from "./MaterialProjectCard";
 
 export default function MaterialSectionProjects() {
@@ -11,8 +11,8 @@ export default function MaterialSectionProjects() {
         项目经历
       </Typography>
 
-      {projects.map((project, index) => (
-        <MaterialProjectCard key={project.title} index={index + 1} {...project} />
+      {projects.map((project: any, index: number) => (
+          <MaterialProjectCard key={project.title} index={index + 1} {...project} />
       ))}
     </Box>
   );

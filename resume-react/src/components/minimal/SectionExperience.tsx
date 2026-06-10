@@ -1,5 +1,5 @@
 import ExperienceCard from "./ExperienceCard";
-import { resumeData } from "../../data/resume";
+import { resumeData } from "../../data";
 
 export default function SectionExperience() {
   return (
@@ -8,7 +8,7 @@ export default function SectionExperience() {
         <i className="fa-solid fa-briefcase"></i> 工作 / 实习经历
       </h2>
 
-      {resumeData.experience.map((p) => (
+      {resumeData.experience.map((p: any) => (
         <ExperienceCard key={p.company} {...p} />
       ))}
       

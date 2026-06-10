@@ -1,5 +1,5 @@
 import { Box, Typography } from "@mui/material";
-import { resumeData } from "../../data/resume";
+import { resumeData } from "../../data";
 import MaterialEducationCard from "./MaterialEducationCard";
 
 export default function MaterialSectionEducation() {
@@ -9,7 +9,7 @@ export default function MaterialSectionEducation() {
         教育经历
       </Typography>
 
-      {resumeData.education.map((edu) => (
+      {resumeData.education.map((edu: any) => (
         <MaterialEducationCard key={edu.school} {...edu} />
       ))}
     </Box>

@@ -1,5 +1,6 @@
 import ProjectCard from "./ProjectCard";
-import { resumeData } from "../../data/resume";
+// import { resumeData } from "../../data/resume";
+import { resumeData } from "../../data";
 
 export default function SectionProjects() {
   const projects = resumeData.projects;

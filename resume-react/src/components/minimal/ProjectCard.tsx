@@ -1,3 +1,12 @@
+interface ProjectCardProps {
+  index?: number;
+  title: string;
+  time?: string;
+  tech?: string;
+  summary?: string;
+  contribution?: string[];
+}
+
 export default function ProjectCard({
   index,
   title,
@@ -24,7 +33,7 @@ export default function ProjectCard({
 
       {/* 技术栈 */}
       <div className="tech-path">
-        {tech.split(" + ").map((t, i) => (
+        {tech?.split(" + ").map((t: string, i: number) => (
           <span key={t} className="tech-tag" style={{ "--i": i } as any}>
             {t}
           </span>
@@ -40,7 +49,7 @@ export default function ProjectCard({
 
       {/* Contribution */}
       <ul className="project-contrib">
-        {contribution.map((item, index) => (
+        {contribution?.map((item: string, index: number) => (
           <li key={index}>{item}</li>
         ))}
       </ul>
