@@ -1,9 +1,8 @@
 import { Box, Typography } from "@mui/material";
-import { resumeData } from "../../data";
+import type { IProject } from "../../domain/resume.types";
 import MaterialProjectCard from "./MaterialProjectCard";
 
-export default function MaterialSectionProjects() {
-  const projects = resumeData.projects;
+export default function MaterialSectionProjects({ projects }: { projects: IProject[] }) {
 
   return (
     <Box component="section" id="projects" sx={{ mb: 4 }}>
@@ -11,7 +10,7 @@ export default function MaterialSectionProjects() {
         项目经历
       </Typography>
 
-      {projects.map((project: any, index: number) => (
+      {projects.map((project, index) => (
           <MaterialProjectCard key={project.title} index={index + 1} {...project} />
       ))}
     </Box>

@@ -1,39 +1,115 @@
+# 📄 Interactive Resume & Personal Developer Platform
 
-# plan:
+A modern, developer-friendly platform for building interactive resumes, A4‑optimized printable PDFs, personal geek homepages, and future-ready project showcases.  
+Originally created as a resume builder, the project is now evolving into a modular personal platform for developers.
 
-双形态简历系统：可交互的动态网页简历 + 可打印的专业 PDF 简历
+Built with **React**, **TypeScript**, and **Material UI**, the system is fully component-driven, themeable, and designed for long-term extensibility.
 
-# draft
+---
 
+## ✨ Features Overview
+
+| Module | Description | Status | Next Steps |
+|--------|-------------|--------|------------|
+| Multi-version Resume | Security / Developer / General versions | ✅ Completed | Continuous refinement |
+| A4 Print Optimization | Print styles, fonts, layout tuning | ⚠️ Partial | Improve typography & layout |
+| Theme Switching | Light / Dark mode | ✅ Completed | - |
+| Modular Architecture | Component-driven, scalable structure | ✅ Completed | Add feature modules |
+| Personal Homepage | Geek-style landing page | ⏳ Planned | Design layout |
+| Blog System | Markdown-based blog with routing | ⏳ Planned | Architecture design |
+| Project Showcase | Project cards, tags, filtering | ⏳ Planned | UI & data model |
+| Multi-language Support | i18n for UI & content | ⏳ Planned | Add translation layer |
+
+---
+
+## 🧩 Project Goals
+
+### Initial Goal  
+A clean, interactive online resume with PDF export.
+
+### Current Goal  
+A unified personal developer platform combining:
+
+- Interactive resume
+- Personal homepage
+- Blog system
+- Project showcase
+
+### Long-term Vision  
+A fully extensible personal brand system for developers.
+
+---
+
+## 🛠 Tech Stack
+
+- **React 18**
+- **TypeScript**
+- **Material UI (MUI v5)**
+- **React Router**
+- **CSS print optimization**
+- **Modular architecture (components / modules / features)**
+
+---
+
+## 📁 Project Structure
+
+Reconstructing and adjusting currently... ...
+
+
+---
+
+## 🧭 Routing Structure
+
+Reconstructing and adjusting currently... ...
+
+---
+
+## 🖨 Print Optimization
+
+The project includes:
+
+- A4‑friendly layout  
+- Print-specific typography  
+- Background & color adjustments  
+- Font fallback for multilingual support  
+- Material UI overrides for print mode  
+
+---
+
+## 🚀 Development
+
+### Install
 ```
-resume-proj/
-│
-├── index.html
-│
-├── css/
-│   ├── base.css          ← 全局基础样式（排版、布局、reset）
-│   ├── theme-cyber.css   ← 赛博朋克主题
-│   ├── theme-fluent.css  ← Fluent UI 主题
-│   ├── components.css    ← 卡片、pill、导航栏等组件样式
-│   └── layout.css        ← 布局相关（grid、两栏、响应式）
-│
-├── js/
-│   ├── main.js           ← 页面逻辑（导航、滚动、主题切换）
-│   ├── theme.js          ← 主题管理（注册主题、切换主题）
-│   ├── data.js           ← 简历数据（JSON 格式）
-│   └── render.js         ← 根据 data.js 渲染页面
-│
-├── assets/
-│   ├── icons/
-│   └── certs/
-│
-└── templates/
-    ├── section-about.html
-    ├── section-skills.html
-    ├── section-projects.html
-    ├── section-experience.html
-    ├── section-education.html
-    └── section-certificates.html
+npm install
 ```
 
+### Start Dev Server
+```
+npm run dev
+```
 
+### Build
+```
+npm run build
+```
+
+### Deploy
+Supports GitHub Pages, Vercel, Netlify, or any static hosting.
+
+---
+
+## 🗺 Roadmap
+
+- [ ] Personal homepage layout  
+- [ ] Blog system (Markdown + routing)  
+- [ ] Project showcase grid  
+- [ ] Skill matrix visualization  
+- [ ] Multi-language support  
+- [ ] PDF export enhancements  
+- [ ] Theme customization panel  
+
+---
+
+## 📄 License
+
+MIT License

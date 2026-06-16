@@ -1,21 +1,21 @@
-// src/positions/dev/theme.tsx
+// src/presentation/styles/themeMui.ts
 import { createTheme } from "@mui/material/styles";
 
 export const devTheme = createTheme({
   palette: {
     mode: "light",
     primary: {
-      main: "#1565c0",      // Engineering blue
+      main: "#1565c0",
       light: "#5e92f3",
       dark: "#003c8f",
       contrastText: "#ffffff"
     },
     background: {
-      default: "#f3f4f6",   // Page background
-      paper: "#ffffff"      // Card / surface background
+      default: "#f3f4f6",
+      paper: "#ffffff"
     },
     text: {
-      primary: "#111827",   // Dark gray
+      primary: "#111827",
       secondary: "#4b5563"
     },
     divider: "#e5e7eb"
@@ -24,7 +24,7 @@ export const devTheme = createTheme({
     borderRadius: 10
   },
   typography: {
-    fontFamily: `"Noto Sans SC", Inter", "Roboto", "system-ui", -apple-system, BlinkMacSystemFont, sans-serif`,
+    fontFamily: `"Noto Sans SC", "Inter", "Roboto", "system-ui", -apple-system, BlinkMacSystemFont, sans-serif`,
     h4: { fontSize: "1.4rem", fontWeight: 700 },
     h5: { fontSize: "1.15rem", fontWeight: 700 },
     subtitle1: { fontWeight: 600 },
@@ -32,7 +32,6 @@ export const devTheme = createTheme({
     body2: { fontSize: "0.85rem", lineHeight: 1.5 }
   },
   components: {
-    // AppBar in light mode
     MuiAppBar: {
       styleOverrides: {
         root: {
@@ -40,7 +39,6 @@ export const devTheme = createTheme({
         }
       }
     },
-    // Paper / Card base surface
     MuiPaper: {
       styleOverrides: {
         root: {
@@ -59,7 +57,6 @@ export const devTheme = createTheme({
         }
       }
     },
-    // Chip for skills
     MuiChip: {
       styleOverrides: {
         root: {
@@ -77,14 +74,14 @@ export const devDarkTheme = createTheme({
   palette: {
     mode: "dark",
     primary: {
-      main: "#58a6ff",      // GitHub-like blue
+      main: "#58a6ff",
       light: "#79c0ff",
       dark: "#1f6feb",
       contrastText: "#0a0a0a"
     },
     background: {
-      default: "#0d1117",   // Page background
-      paper: "#1e242c"      // Card / surface background
+      default: "#0d1117",
+      paper: "#1e242c"
     },
     text: {
       primary: "#e6edf3",
@@ -96,7 +93,7 @@ export const devDarkTheme = createTheme({
     borderRadius: 10
   },
   typography: {
-    fontFamily: `"Noto Sans SC", Inter", "Roboto", "system-ui", -apple-system, BlinkMacSystemFont, sans-serif`,
+    fontFamily: `"Noto Sans SC", "Inter", "Roboto", "system-ui", -apple-system, BlinkMacSystemFont, sans-serif`,
     h4: { fontSize: "1.4rem", fontWeight: 700 },
     h5: { fontSize: "1.15rem", fontWeight: 700 },
     subtitle1: { fontWeight: 600 },
@@ -104,7 +101,6 @@ export const devDarkTheme = createTheme({
     body2: { fontSize: "0.85rem", lineHeight: 1.5 }
   },
   components: {
-    // AppBar in dark mode
     MuiAppBar: {
       styleOverrides: {
         root: {
@@ -114,7 +110,6 @@ export const devDarkTheme = createTheme({
         }
       }
     },
-    // Paper / Card surfaces in dark mode
     MuiPaper: {
       styleOverrides: {
         root: {
@@ -133,7 +128,6 @@ export const devDarkTheme = createTheme({
         }
       }
     },
-    // Chip in dark mode: subtle blue pill
     MuiChip: {
       styleOverrides: {
         root: {

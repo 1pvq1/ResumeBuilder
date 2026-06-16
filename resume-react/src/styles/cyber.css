@@ -1,4 +1,4 @@
-/* Cyberpunk 主题变量 */
+/* Cyberpunk theme */
 :root {
   --bg: #0a0a0f;
   --panel: #11121a;
@@ -49,7 +49,6 @@ body.light-theme header {
   border-bottom-color: var(--border);
 }
 
-/* 导航 */
 nav {
   display: flex;
   gap: 16px;
@@ -57,7 +56,7 @@ nav {
   padding: 10px 24px;
 }
 
-/* 让右侧按钮自动推到最右边 */
+/* Let the right-side button automatically push to the far right */
 .nav-right {
   margin-left: auto;
   display: flex;
@@ -75,7 +74,7 @@ nav a:hover {
   box-shadow: 0 0 10px var(--neon1), inset 0 0 6px var(--neon1);
 }
 
-/* 主题按钮 */
+
 .theme-btn {
   display: flex;
   align-items: center;
@@ -142,10 +141,11 @@ section {
 /* .card.wide {} */
 
 /* Pill */
-/* 锐利切角 */
+/* sharp cut corners */
 /* .pill { display: inline-block; padding: 6px 14px; margin: 4px 6px 0 0; font-size: 14px; color: var(--neon1); border: 1px solid var(--neon1); background: rgba(0, 0, 0, 0.25); position: relative; border-radius: 0; } */
 /* .pill::before, .pill::after { content: ""; position: absolute; width: 10px; height: 10px; border: 1px solid var(--neon1); } .pill::before { top: -3px; left: -3px; border-right: none; border-bottom: none; } .pill::after { bottom: -3px; right: -3px; border-left: none; border-top: none; } .pill:hover { border-color: var(--neon2); color: var(--neon2); box-shadow: 0 0 10px var(--neon2); } */
-/* 斜切角 */
+
+/* bevel angle */
 .pill { display: inline-block; padding: 6px 12px; margin: 4px 6px 0 0; font-size: 14px; color: var(--neon1); border: 1px solid var(--neon1); background: rgba(0, 0, 0, 0.2); border-radius: 0; clip-path: polygon( 8% 0, 100% 0, 100% 85%, 92% 100%, 0 100%, 0 15% ); transition: 0.25s ease; } .pill:hover { color: var(--neon2); border-color: var(--neon2); box-shadow: 0 0 8px var(--neon2); }
 
 
@@ -227,7 +227,7 @@ section {
 .tech-path {
   display: flex;
   flex-wrap: wrap;
-  gap: 0; /* 让标签紧密排列 */
+  gap: 0; /* Arrange the tags closely together. */
 }
 
 .tech-tag {
@@ -238,22 +238,22 @@ section {
   font-size: 13px;
   font-weight: 500;
 
-  border: 2px solid var(--neon2); /* 清晰边框 */
-  background: transparent;        /* 内部透明 */
-  color: var(--neon1);            /* 字体颜色独立 */
+  border: 2px solid var(--neon2); /* Clear border */
+  background: transparent;        /* Internal transparency */
+  color: var(--neon1);            /* The font color can be set independently. */
 
-  /* 平行四边形形状 */
+  /* Parallelogram shape */
   transform: skewX(-18deg);
 
-  /* 让文字不被 skew */
+  /* Prevent the text from being… skew */
   position: relative;
 }
 
 .tech-tag span {
-  transform: skewX(18deg); /* 抵消父级 skew，让文字保持正常 */
+  transform: skewX(18deg); /* Offset the parent skew to keep the text normal */
 }
 
-/* 上下错位形成起伏 */
+/* The misalignment of the upper and lower parts creates undulations. */
 .tech-tag:nth-child(odd) {
   transform: skewX(-18deg) translateY(-4px);
 }

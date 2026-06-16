@@ -1,9 +1,6 @@
 import { Paper, Typography } from "@mui/material";
-// import { resumeData } from "../../data/resume";
-import { resumeData } from "../../data";
 
-export default function MaterialFooter() {
-  const footer = resumeData.footer;
+export default function MaterialFooter({ description }: { description: string }) {
 
   return (
     <Paper
@@ -17,7 +14,7 @@ export default function MaterialFooter() {
         color: "white"
       }}
     >
-      <Typography variant="body2">{footer.description}</Typography>
+      <Typography variant="body2">{description}</Typography>
     </Paper>
   );
 }

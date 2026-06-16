@@ -1,11 +1,10 @@
-import { resumeData } from "../../data";
+import type { IAbout } from "../../domain/resume.types";
 
-export default function SectionAbout() {
-    const about = resumeData.about;
+export default function SectionAbout({ about }: { about: IAbout }) {
 
     return (
         <section id="about" className="hero">
-            <img className="avatar" src="/assets/icons/avatar.png" alt="头像" />
+            <img className="avatar" src={about.avatar} alt={about.name} />
 
             <div>
                 <h1>{about.name}</h1>

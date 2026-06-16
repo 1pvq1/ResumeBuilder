@@ -1,8 +1,7 @@
 import { Paper, Typography, Avatar, Stack, Box } from "@mui/material";
-import { resumeData } from "../../data";
+import type { IAbout } from "../../domain/resume.types";
 
-export default function MaterialSectionAbout() {
-  const about = resumeData.about;
+export default function MaterialSectionAbout({ about }: { about: IAbout }) {
 
   return (
     <Paper
@@ -17,8 +16,8 @@ export default function MaterialSectionAbout() {
       {/* 顶部：头像 + 姓名 + Title */}
       <Stack direction="row" spacing={3} alignItems="center" sx={{ mb: 2 }}>
         <Avatar
-          src="/assets/icons/avatar.png"
-          alt="头像"
+          src={about.avatar}
+          alt={about.name}
           sx={{
             width: 96,
             height: 96,

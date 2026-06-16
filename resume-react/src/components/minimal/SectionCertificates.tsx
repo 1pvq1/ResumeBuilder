@@ -1,8 +1,7 @@
 import CertificateCard from "./CertificateCard";
-// import { resumeData } from "../../data/resume";
-import { resumeData } from "../../data";
+import type { ICertificate } from "../../domain/resume.types";
 
-export default function SectionCertificates() {
+export default function SectionCertificates({ certificates }: { certificates: ICertificate[] }) {
   return (
     <section id="certs">
       <h2>
@@ -12,7 +11,7 @@ export default function SectionCertificates() {
 
       <div className="cert-grid">
 
-      {resumeData.certificates.map((p) => (
+      {certificates.map((p) => (
         <CertificateCard
           key={p.name}
           name={p.name}

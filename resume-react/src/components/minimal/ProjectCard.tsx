@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 interface ProjectCardProps {
   index?: number;
   title: string;
@@ -6,6 +8,10 @@ interface ProjectCardProps {
   summary?: string;
   contribution?: string[];
 }
+
+type TechTagStyle = CSSProperties & {
+  "--i": number;
+};
 
 export default function ProjectCard({
   index,
@@ -34,7 +40,7 @@ export default function ProjectCard({
       {/* 技术栈 */}
       <div className="tech-path">
         {tech?.split(" + ").map((t: string, i: number) => (
-          <span key={t} className="tech-tag" style={{ "--i": i } as any}>
+          <span key={t} className="tech-tag" style={{ "--i": i } as TechTagStyle}>
             {t}
           </span>
         ))}

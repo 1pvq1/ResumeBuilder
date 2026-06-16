@@ -1,0 +1,25 @@
+@layer tokens {
+  .theme-scope {
+    --color-bg: #111111;
+    --color-bg-muted: #1a1a1a;
+    --color-surface: #171717;
+    --color-surface-strong: #202020;
+    --color-text: #f7f7f7;
+    --color-text-muted: #b3b3b3;
+    --color-accent: #6ea8fe;
+    --color-accent-strong: #c9ddff;
+    --color-accent-soft: #1c2d47;
+    --color-border: #2f3744;
+    --color-border-strong: #475163;
+    --color-focus: #9bc1ff;
+    --gradient-hero: linear-gradient(135deg, rgba(110, 168, 254, 0.12), rgba(255, 255, 255, 0.04));
+    --shadow-panel: 0 20px 45px rgba(15, 23, 42, 0.12);
+    --shadow-hover: 0 24px 60px rgba(15, 23, 42, 0.18);
+    --radius-small: 10px;
+    --radius-medium: 16px;
+    --radius-large: 24px;
+    --font-body: "Inter", "Noto Sans SC", sans-serif;
+    --font-display: "Inter", "Noto Sans SC", sans-serif;
+    --font-mono: "IBM Plex Mono", monospace;
+  }
+}

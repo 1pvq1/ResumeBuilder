@@ -1,0 +1,28 @@
+@layer print {
+  @media print {
+    body {
+      background: #ffffff;
+    }
+
+    .theme-scope {
+      background: #ffffff !important;
+      color: #111111 !important;
+    }
+
+    .u-hide-print {
+      display: none !important;
+    }
+
+    .print-page {
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .print-card {
+      break-inside: avoid;
+      box-shadow: none !important;
+    }
+  }
+}

@@ -1,16 +1,13 @@
 import { Typography, Stack } from "@mui/material";
+import type { IExperience } from "../../domain/resume.types";
 
-interface ExperienceProps {
-  company: string;
-  role: string;
-  time: string;
-  details: string[];
-}
+type ExperienceProps = IExperience;
 
 export default function MaterialExperienceCard({
   company,
   role,
   time,
+  summary,
   details
 }: ExperienceProps) {
   return (
@@ -23,6 +20,10 @@ export default function MaterialExperienceCard({
 
       <Typography variant="body1" color="text.secondary" sx={{ mb: 1 }}>
         {time}
+      </Typography>
+
+      <Typography variant="body1" sx={{ mb: 1.5 }}>
+        {summary}
       </Typography>
 
       <Stack component="ul" sx={{ pl: 2 }}>

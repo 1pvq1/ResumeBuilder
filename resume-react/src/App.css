@@ -1,33 +1,33 @@
-/* （结构 / 通用 / 不带风格） */
+/* (Structure/General/No Style) */
 
-/* 全局布局 */
+/* global layout */
 #root {
   max-width: 1280px;
   margin: 0 auto;
   padding: 2rem;
 }
 
-/* 全局排版 */
+/* Global Formatting */
 html, body {
   margin: 0;
   font: 14px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, Inter, "PingFang SC", "Microsoft Yahei", sans-serif;
 }
 
-/* 通用容器 */
+/* Universal Container */
 .wrap {
   max-width: 980px;
   margin: 0 auto;
   padding: 24px;
 }
 
-/* 通用 section 结构 */
+/* General section structure */
 section {
   border-radius: 12px;
   padding: 16px;
   margin: 18px 0;
 }
 
-/* 通用卡片结构 */
+/* Universal Card Structure */
 .card {
   border-radius: 10px;
   padding: 12px;
@@ -61,16 +61,12 @@ section {
   margin-bottom: 4px;
 }
 
-
-
-/* 通用 grid 布局 */
 .grid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 12px;
 }
 
-/* 通用 pill 结构 */
 .pill {
   display: inline-block;
   padding: 4px 10px;
@@ -79,12 +75,10 @@ section {
   font-size: 14px;
 }
 
-/* 通用 meta 文本 */
 .meta {
   font-size: 14px;
 }
 
-/* 通用按钮结构 */
 .btn {
   display: inline-block;
   margin-top: 6px;
@@ -99,14 +93,12 @@ section {
   padding: 24px 0
 }
 
-/* 通用头像结构 */
 .avatar {
   width: 120px;
   height: 120px;
   border-radius: 50%;
 }
 
-/* 通用 hero 布局 */
 .hero {
   display: grid;
   grid-template-columns: 140px 1fr;
@@ -116,7 +108,6 @@ section {
   border-radius: 14px;
 }
 
-/* 响应式 */
 @media (max-width: 680px) {
   .grid {
     grid-template-columns: 1fr;
@@ -131,18 +122,3 @@ section {
     height: 96px;
   }
 }
-
-/* 打印基础结构  导航栏无法一并打印*/
-/* @media print {
-  header,
-  .btn {
-    display: none !important;
-  }
-
-  section,
-  .card,
-  .hero {
-    box-shadow: none !important;
-  }
-} */
-

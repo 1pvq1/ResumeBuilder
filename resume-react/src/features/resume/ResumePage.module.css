@@ -1,0 +1,126 @@
+.page {
+  display: grid;
+  gap: 1.5rem;
+}
+
+.hero,
+.card,
+.printLayout {
+  padding: 1.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-panel);
+}
+
+.hero {
+  background: var(--gradient-hero);
+}
+
+.heroHeader {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+}
+
+.avatar {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid var(--color-accent);
+}
+
+.meta {
+  color: var(--color-text-muted);
+  font-size: 0.92rem;
+}
+
+.tabBar,
+.anchorBar,
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.tabLink,
+.anchorLink,
+.printButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-small);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface-strong);
+  color: var(--color-text-muted);
+  font-weight: 700;
+}
+
+.tabLinkActive,
+.tabLink:hover,
+.anchorLink:hover,
+.printButton:hover {
+  color: var(--color-text);
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+}
+
+.anchorWrap {
+  position: sticky;
+  top: 5.2rem;
+  z-index: 10;
+}
+
+.sectionTitle {
+  margin-bottom: 1rem;
+  font-size: 1.25rem;
+}
+
+.gridList {
+  display: grid;
+  gap: 1rem;
+}
+
+.skillGroup {
+  display: grid;
+  gap: 0.9rem;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface-strong);
+}
+
+.nestedList {
+  display: grid;
+  gap: 0.6rem;
+  margin: 0;
+  padding-left: 1.2rem;
+}
+
+.printLayout {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.printLayout h1 {
+  font-size: 2rem;
+}
+
+.printControls {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 720px) {
+  .heroHeader {
+    grid-template-columns: 1fr;
+  }
+
+  .anchorWrap {
+    top: 0.75rem;
+  }
+}

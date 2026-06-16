@@ -3,172 +3,167 @@
 export const resumeDev = {
   skills: [
     {
-      group: "编程语言",
+      group: "Programming Languages",
       items: [
         {
           title: "C# / .NET",
           list: ["C#", ".NET 8/9", "LINQ", "Async/Await", "MAUI"],
           description: [
-            "熟练使用 C# 进行桌面应用、跨平台应用（.NET MAUI）与后端服务开发",
-            "掌握异步编程模型（async/await），能够构建高并发、高性能的服务端逻辑",
-            "熟悉依赖注入、配置管理、日志体系等 .NET 工程化能力",
-            "具备跨平台 UI 构建经验，能够处理平台差异化与多端适配"
+            "Proficient in C# for desktop, cross-platform (.NET MAUI), and back-end service development.",
+            "Mastered async/await programming model to build high-concurrency, high-performance server-side logic.",
+            "Familiar with DI, configuration management, and logging in the .NET ecosystem.",
+            "Experienced building cross-platform UIs, handling platform differences and multi-target adaptation."
           ]
         },
         {
           title: "Kotlin / Compose Multiplatform",
           list: ["Kotlin", "Compose Multiplatform", "Coroutines", "Ktor"],
           description: [
-            "掌握 Compose Multiplatform 的声明式 UI、状态管理与跨平台组件构建",
-            "具备多端统一 UI 体系设计能力，能够抽象业务逻辑并在多端复用",
-            "熟悉 Kotlin 协程模型，能够构建高可读性、高扩展性的异步逻辑",
-            "具备使用 Ktor 构建轻量级服务端或本地工具的经验"
+            "Proficient with Compose Multiplatform declarative UI, state management, and cross-platform component design.",
+            "Capable of designing a unified multi-platform UI system, abstracting business logic for code reuse.",
+            "Familiar with Kotlin coroutines model to build highly readable, scalable async logic.",
+            "Experienced using Ktor to build lightweight server-side or local service communication modules."
           ]
         },
         {
           title: "TypeScript / React",
           list: ["TypeScript", "React", "Hooks", "Context", "MUI"],
           description: [
-            "熟练使用 TypeScript + React 构建前端应用，具备组件化、模块化开发能力",
-            "掌握 Hooks、Context、状态管理等核心机制，能够构建高可维护性 UI",
-            "具备使用 MUI 构建主题化、可复用组件体系的经验",
-            "熟悉前端工程化（Vite/Webpack）、路由、接口封装与性能优化"
+            "Proficient in TypeScript + React for component-based, modular front-end application development.",
+            "Mastered Hooks, Context, and state management to build maintainable UIs.",
+            "Experienced building themed, reusable component systems with MUI.",
+            "Familiar with front-end tooling (Vite/Webpack), routing, API encapsulation, and performance optimization."
           ]
         },
         {
           title: "Python",
           list: ["Python", "FastAPI", "Requests", "AsyncIO"],
           description: [
-            "熟悉 Python 的脚本开发、自动化工具编写与数据处理能力",
-            "能够使用 FastAPI 构建轻量级后端服务，具备 API 设计与文档化能力",
-            "掌握 Requests / aiohttp 进行网络请求、爬虫与自动化任务开发",
-            "具备构建 CLI 工具、扫描器、数据处理脚本的经验"
+            "Experienced in Python scripting, automation tooling, and data processing.",
+            "Able to build lightweight back-end services with FastAPI, with API design and documentation skills.",
+            "Proficient with Requests/aiohttp for network requests, web scraping, and async automation tasks.",
+            "Experienced building CLI tools, scanners, and data processing scripts."
           ]
         }
       ]
     },
-
     {
-      group: "跨平台开发",
+      group: "Cross-Platform Development",
       items: [
         {
-          title: "UI 构建与多端适配",
+          title: "UI Development & Multi-Platform Adaptation",
           list: [".NET MAUI", "Compose Multiplatform", "React"],
           description: [
-            "具备跨平台架构设计能力，能够抽象业务逻辑并在多端复用",
-            "熟悉 MAUI 的控件体系、依赖注入、平台差异化处理与资源管理",
-            "掌握 Compose Multiplatform 的声明式 UI、状态管理与多端适配策略",
-            "能够构建统一的 UI 组件库，提高界面一致性与可维护性"
+            "Capable of cross-platform architecture design, abstracting business logic for reuse across platforms.",
+            "Familiar with MAUI's control system, dependency injection, platform-specific handling, and resource management.",
+            "Proficient with Compose Multiplatform declarative UI, state management, and multi-platform adaptation strategies.",
+            "Able to build a unified UI component library to improve interface consistency and maintainability."
           ]
         },
         {
-          title: "架构与工程化",
-          list: ["模块化设计", "MVVM", "DI", "组件化 UI", "多模块拆分"],
+          title: "Architecture & Engineering",
+          list: ["Modular Design", "MVVM", "DI", "Component-based UI", "Multi-module Split"],
           description: [
-            "具备模块化架构设计能力，能够将业务拆分为可复用、可维护的独立模块",
-            "熟悉依赖注入（DI）与 IOC 容器，提高代码可测试性与扩展性",
-            "掌握 MVVM 模式，能够构建清晰的 UI 与业务逻辑分层",
-            "具备跨平台抽象能力，能够封装平台差异并提供统一接口",
-            "能够设计组件化 UI，提高界面一致性、可维护性与可扩展性"
+            "Experienced in modular architecture design, splitting business logic into reusable, maintainable modules.",
+            "Familiar with dependency injection (DI) and IoC containers to improve testability and extensibility.",
+            "Proficient with MVVM pattern to build clear UI and business logic separation.",
+            "Capable of cross-platform abstraction, encapsulating platform differences behind a unified interface.",
+            "Able to design component-based UIs to improve consistency, maintainability, and scalability."
           ]
         }
       ]
     },
-
     {
-      group: "工程能力",
+      group: "Engineering Skills",
       items: [
         {
-          title: "软件工程",
-          list: ["Clean Architecture", "模块化", "可测试性", "可维护性"],
+          title: "Software Engineering",
+          list: ["Clean Architecture", "Modularization", "Testability", "Maintainability"],
           description: [
-            "具备良好的架构意识，能够根据业务规模选择合适的架构模式",
-            "熟悉 Clean Architecture / 分层架构，能够构建高内聚、低耦合的系统",
-            "具备单元测试、接口隔离、Mock 等工程化能力",
-            "能够通过抽象与封装提升代码可维护性与可扩展性"
+            "Strong architectural awareness, able to choose the appropriate pattern based on business scale.",
+            "Familiar with Clean Architecture and layered design to build high-cohesion, low-coupling systems.",
+            "Experienced with unit testing, interface segregation, and mocking techniques.",
+            "Able to improve code maintainability and extensibility through abstraction and encapsulation."
           ]
         },
         {
-          title: "性能优化",
-          list: ["Profiling", "内存优化", "异步优化", "I/O 优化"],
+          title: "Performance Optimization",
+          list: ["Profiling", "Memory Optimization", "Async Optimization", "I/O Optimization"],
           description: [
-            "能够使用 Profiling 工具分析性能瓶颈（CPU/Memory/I/O）",
-            "掌握异步模型优化策略，提高应用响应速度与吞吐量",
-            "具备大文件处理、流式处理、缓存策略等性能优化经验",
-            "能够根据平台特性进行 UI 性能调优（Compose / MAUI / React）"
+            "Able to use profiling tools to analyze performance bottlenecks (CPU/Memory/I/O).",
+            "Mastered async model optimization strategies to improve application responsiveness and throughput.",
+            "Experienced with large-file processing, streaming, and caching strategies for performance optimization.",
+            "Able to perform UI performance tuning for declarative UI frameworks (Compose / MAUI / React)."
           ]
         },
         {
-          title: "工具链与自动化",
-          list: ["Git", "CI/CD", "Selenium", "脚本自动化"],
+          title: "Toolchain & Automation",
+          list: ["Git", "CI/CD", "Selenium", "Script Automation"],
           description: [
-            "熟悉 Git 分支策略、代码评审流程与团队协作规范",
-            "具备 CI/CD 基础能力，能够构建自动化构建与发布流程",
-            "能够使用 Selenium 进行自动化测试与爬虫开发",
-            "具备构建自动化脚本、工具链与开发辅助工具的经验"
+            "Familiar with Git branching strategies, code review workflows, and team collaboration conventions.",
+            "Experienced with CI/CD fundamentals to build automated build and release pipelines.",
+            "Able to use Selenium for automated testing and web scraping.",
+            "Experienced building automation scripts, toolchains, and developer productivity tools."
           ]
         }
       ]
     },
-
     {
-      group: "安全意识（开发者视角）",
+      group: "Security Awareness (Developer Perspective)",
       items: [
         {
-          title: "安全开发",
-          list: ["SDL", "安全编码", "输入验证", "权限控制"],
+          title: "Secure Development",
+          list: ["SDL", "Secure Coding", "Input Validation", "Access Control"],
           description: [
-            "了解 SDL（安全开发生命周期），能够在开发阶段识别潜在风险",
-            "熟悉常见安全编码规范，避免 SQL 注入、XSS、CSRF 等常见漏洞",
-            "掌握输入验证、权限控制、敏感数据保护等安全设计原则",
-            "具备日志审计与异常监控能力，能够构建安全可追溯系统"
+            "Familiar with SDL (Secure Development Lifecycle), able to identify potential risks during development.",
+            "Familiar with common secure coding standards, preventing SQL injection, XSS, CSRF, and other vulnerabilities.",
+            "Mastered input validation, access control, and sensitive data protection principles.",
+            "Experienced with audit logging and anomaly monitoring to build secure, traceable systems."
           ]
         }
       ]
     },
-
     {
-      group: "机器与深度学习工程",
+      group: "Machine Learning & Deep Learning Engineering",
       items: [
         {
-          title: "大语言模型（LLM）应用开发",
+          title: "LLM Application Development",
           list: ["LangChain", "OpenAI API", "Prompt Engineering", "RAG"],
           description: [
-            "具备将 LLM 集成到实际项目中的工程能力，能够设计完整的推理链路",
-            "熟悉 Prompt Engineering，能够构建结构化 Prompt 模板提升模型稳定性",
-            "掌握 LangChain 的链式调用、工具调用、文档处理等核心能力",
-            "具备 RAG（检索增强生成）基础能力，能够构建知识库与向量检索流程"
+            "Experienced integrating LLMs into real-world projects, designing complete inference pipelines.",
+            "Familiar with Prompt Engineering to build structured prompt templates that improve model consistency.",
+            "Proficient with LangChain's chained calls, tool invocations, and document processing capabilities.",
+            "Experienced with RAG (Retrieval-Augmented Generation) to build knowledge bases and vector search pipelines."
           ]
         },
         {
-          title: "机器学习基础",
+          title: "Machine Learning Fundamentals",
           list: ["scikit-learn", "Pandas", "NumPy"],
           description: [
-            "掌握常见机器学习流程：数据清洗、特征工程、模型训练与评估",
-            "能够使用 sklearn 构建分类、聚类、回归等基础模型",
-            "熟悉数据处理与分析工具（Pandas / NumPy），能够进行数据预处理与可视化"
+            "Familiar with common ML workflows: data cleaning, feature engineering, model training, and evaluation.",
+            "Able to build classification, clustering, and regression models with scikit-learn.",
+            "Experienced with data processing and analysis tools (Pandas/NumPy) for preprocessing and visualization."
           ]
         },
         {
-          title: "深度学习基础",
-          list: ["PyTorch", "TensorFlow（基础）"],
+          title: "Deep Learning Fundamentals",
+          list: ["PyTorch", "TensorFlow (basic)"],
           description: [
-            "了解深度学习基本概念（CNN、RNN、Transformer）与常见应用场景",
-            "能够使用 PyTorch 构建简单的神经网络模型并进行训练与推理",
-            "具备模型微调（Fine-tuning）基础能力，能够在小规模数据集上进行实验"
+            "Familiar with fundamental deep learning concepts (CNN, RNN, Transformer) and common use cases.",
+            "Able to build simple neural network models with PyTorch and perform training and inference.",
+            "Basic model fine-tuning experience on small-scale datasets."
           ]
         },
         {
-          title: "AI 工程化",
-          list: ["FastAPI", "模型部署", "推理优化"],
+          title: "AI Engineering",
+          list: ["FastAPI", "Model Deployment", "Inference Optimization"],
           description: [
-            "能够使用 FastAPI 部署模型推理服务，具备 API 设计与性能优化能力",
-            "掌握模型序列化、加载、推理流程，能够构建可复用的推理模块",
-            "具备将 AI 能力集成到现有系统中的工程经验（如自动化分析、报告生成）"
+            "Able to deploy model inference services using FastAPI, with API design and optimization skills.",
+            "Mastered model serialization, loading, and inference pipelines to build reusable inference modules.",
+            "Experienced integrating AI capabilities into existing systems (e.g., automated analysis, report generation)."
           ]
         }
       ]
     }
-
   ]
 };

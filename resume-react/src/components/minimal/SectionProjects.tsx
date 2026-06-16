@@ -1,9 +1,7 @@
 import ProjectCard from "./ProjectCard";
-// import { resumeData } from "../../data/resume";
-import { resumeData } from "../../data";
+import type { IProject } from "../../domain/resume.types";
 
-export default function SectionProjects() {
-  const projects = resumeData.projects;
+export default function SectionProjects({ projects }: { projects: IProject[] }) {
 
   return (
     <section id="projects">

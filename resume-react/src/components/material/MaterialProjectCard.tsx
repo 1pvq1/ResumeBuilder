@@ -1,11 +1,7 @@
 import { Card, CardContent, Typography, Chip, Stack } from "@mui/material";
+import type { IProject } from "../../domain/resume.types";
 
-interface ProjectProps {
-  title: string;
-  time: string;
-  tech: string;
-  summary: string;
-  contribution: string[];
+interface ProjectProps extends IProject {
   index?: number;
 }
 
@@ -30,7 +26,7 @@ export default function MaterialProjectCard({
         </Typography>
 
         <Stack direction="row" spacing={1} sx={{ mb: 1 }}>
-          {tech.split(",").map((t) => (
+          {tech.split(/\s*\+\s*|\s*,\s*/).map((t) => (
             <Chip key={t} label={t.trim()} size="small" color="primary" variant="outlined" />
           ))}
         </Stack>
