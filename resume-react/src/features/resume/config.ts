@@ -1,6 +1,6 @@
 import type { ResumeProfileId } from "../../content/types";
 
-export const resumeTabs: Array<{ id: ResumeProfileId; label: string }> = [
+export const resumeTemplates: Array<{ id: ResumeProfileId; label: string }> = [
   { id: "general", label: "General" },
   { id: "security", label: "Security" },
   { id: "dev", label: "Developer" },

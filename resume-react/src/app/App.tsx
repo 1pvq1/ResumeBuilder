@@ -1,13 +1,13 @@
 import { BrowserRouter } from "react-router-dom";
 import AppRoutes from "./routes";
-import { ThemePreferenceProvider } from "../shared/theme/ThemeProvider";
+import { AppPreferencesProvider } from "./preferences/AppPreferencesProvider";
 
 export default function App() {
   return (
-    <ThemePreferenceProvider>
+    <AppPreferencesProvider>
       <BrowserRouter>
         <AppRoutes />
       </BrowserRouter>
-    </ThemePreferenceProvider>
+    </AppPreferencesProvider>
   );
 }

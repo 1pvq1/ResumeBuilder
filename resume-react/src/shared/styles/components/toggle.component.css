@@ -1,0 +1,67 @@
+@layer components {
+  .c-toggle-wrap {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .c-toggle {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .c-toggle__track {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    width: 4.6rem;
+    height: 2.35rem;
+    padding: 0.2rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 84%, transparent);
+  }
+
+  .c-toggle__thumb,
+  .c-toggle__signal {
+    position: absolute;
+    top: 0.28rem;
+    transition: transform var(--duration-base) ease, opacity var(--duration-base) ease;
+  }
+
+  .c-toggle__thumb {
+    left: 0.26rem;
+    width: 1.42rem;
+    height: 1.42rem;
+    border-radius: 999px;
+    background: var(--color-text-muted);
+  }
+
+  .c-toggle__signal {
+    right: 0.6rem;
+    width: 0.35rem;
+    height: 0.35rem;
+    border-radius: 999px;
+    background: var(--color-border-strong);
+    opacity: 0.45;
+  }
+
+  .c-toggle[aria-pressed="true"] .c-toggle__thumb {
+    transform: translateX(2.1rem);
+    background: var(--color-accent);
+  }
+
+  .c-toggle[aria-pressed="true"] .c-toggle__signal {
+    opacity: 1;
+    background: var(--color-accent-strong);
+  }
+
+  .c-toggle__label {
+    font-size: 0.82rem;
+    color: var(--color-text-muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+}

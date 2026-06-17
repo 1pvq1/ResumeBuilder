@@ -1,0 +1,103 @@
+@layer pages {
+  .cp-lab {
+    gap: var(--space-6);
+  }
+
+  .cp-lab__hero,
+  .cp-lab__section {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .cp-lab__eyebrow {
+    color: var(--color-accent);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .cp-lab__section-header {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .cp-lab__section-header p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .cp-lab__gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-4);
+  }
+
+  .cp-lab__gallery--wide {
+    grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr));
+  }
+
+  .cp-lab__scope {
+    min-height: 100%;
+    border-radius: var(--radius-large);
+  }
+
+  .cp-lab__sample {
+    display: grid;
+    gap: var(--space-4);
+    height: 100%;
+    padding: var(--space-4);
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: color-mix(in srgb, var(--color-surface) 72%, transparent);
+  }
+
+  .cp-lab__sample h3 {
+    margin: 0;
+    font-size: 0.94rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .cp-lab__nav-strip,
+  .cp-lab__button-row,
+  .cp-lab__control-row,
+  .cp-lab__surface-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .cp-lab__side-rail {
+    display: inline-grid;
+    gap: var(--space-2);
+  }
+
+  .cp-lab__glyph-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(2.5rem, 1fr));
+    gap: var(--space-3);
+  }
+
+  .cp-lab__surface-grid {
+    align-items: stretch;
+  }
+
+  .cp-lab__card-sample {
+    display: grid;
+    gap: var(--space-3);
+    min-width: min(100%, 15rem);
+    flex: 1 1 14rem;
+  }
+
+  .cp-lab__card-sample p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .cp-lab__notice-stack {
+    display: grid;
+    gap: var(--space-3);
+  }
+}

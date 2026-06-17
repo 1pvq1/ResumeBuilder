@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { getResumeProfile, normalizeResumeProfileId, resumeOrder } from "../content/resumes";
-import { resumeSectionNav, resumeTabs } from "../features/resume/config";
+import { resumeSectionNav, resumeTemplates } from "../features/resume/config";
 
 test("resume aliases normalize to canonical profile ids", () => {
   assert.equal(normalizeResumeProfileId(undefined), "general");
@@ -11,10 +11,10 @@ test("resume aliases normalize to canonical profile ids", () => {
   assert.equal(normalizeResumeProfileId("invalid"), null);
 });
 
-test("resume tabs and content cover the three supported variants", () => {
+test("resume templates and content cover the three supported variants", () => {
   assert.deepEqual(resumeOrder, ["general", "security", "dev"]);
   assert.deepEqual(
-    resumeTabs.map((tab) => tab.id),
+    resumeTemplates.map((tab) => tab.id),
     ["general", "security", "dev"],
   );
 });

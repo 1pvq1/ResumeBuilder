@@ -12,6 +12,7 @@ import type { IPortfolioItem } from "../domain/portfolio.types";
 
 export type ThemeId = "minimal" | "cyberpunk" | "fluent" | "material";
 export type ColorMode = "light" | "dark";
+export type AppMode = "view" | "edit";
 export type ResumeProfileId = "general" | "security" | "dev";
 
 export interface SiteLink {

@@ -1,13 +1,59 @@
-import { Link, NavLink, Navigate, useParams } from "react-router-dom";
-import { getResumeProfile, normalizeResumeProfileId } from "../../content/resumes";
-import { resumeSectionNav, resumeTabs } from "./config";
+import { Link, Navigate, useParams } from "react-router-dom";
+import { getResumeProfile, listResumeProfiles, normalizeResumeProfileId } from "../../content/resumes";
+import { resumeSectionNav, resumeTemplates } from "./config";
 import TagList from "../../shared/ui/TagList";
+import CyberpunkAvatarFrame from "../../shared/ui/CyberpunkAvatarFrame";
+import CyberpunkTimeline from "../../shared/ui/CyberpunkTimeline";
 import "./components/resume-tabs.component.css";
 import "./components/resume-anchor.component.css";
 import "./patterns/resume-hero.pattern.css";
 import "./patterns/resume-section.pattern.css";
 import "./pages/resume.page.css";
 import "./pages/resume-print.page.css";
+
+export function ResumeIndexPage() {
+  const profiles = listResumeProfiles();
+
+  return (
+    <div className="o-container pg-resume-index">
+      <section className="c-card c-card--hero pg-resume-index__hero">
+        <div className="o-stack">
+          <span className="pg-resume-index__eyebrow">Resume Templates</span>
+          <h1>Choose a resume view</h1>
+          <p className="p-resume-hero__meta">
+            Select one of the three existing resume templates to open a focused full-screen viewer.
+          </p>
+        </div>
+      </section>
+
+      <section className="o-grid pg-resume-index__grid" data-columns="3" aria-label="Resume templates">
+        {resumeTemplates.map((template) => {
+          const profile = profiles.find((entry) => entry.id === template.id);
+
+          if (!profile) {
+            return null;
+          }
+
+          return (
+            <Link
+              key={profile.id}
+              to={`/resume/${profile.id}`}
+              className="c-card pg-resume-template-card"
+              aria-label={`Open ${profile.label}`}
+            >
+              <div className="pg-resume-template-card__body">
+                <span className="pg-resume-template-card__eyebrow">{profile.shortLabel}</span>
+                <h2>{profile.label}</h2>
+                <p className="p-resume-hero__meta">{profile.professionalFocus}</p>
+              </div>
+              <span className="pg-resume-template-card__action">View resume</span>
+            </Link>
+          );
+        })}
+      </section>
+    </div>
+  );
+}
 
 function ResumeSections({ profileId, printMode = false }: { profileId: string; printMode?: boolean }) {
   const profile = getResumeProfile(profileId);
@@ -21,7 +67,7 @@ function ResumeSections({ profileId, printMode = false }: { profileId: string; p
       {!printMode ? (
         <section className="c-card c-card--hero p-resume-hero">
           <div className="p-resume-hero__header">
-            <img src={profile.about.avatar} alt={profile.about.name} className="p-resume-hero__avatar" />
+            <CyberpunkAvatarFrame src={profile.about.avatar} alt={profile.about.name} size="88px" />
             <div className="o-stack">
               <span className="p-resume-hero__meta">{profile.professionalFocus}</span>
               <h1>{profile.about.name}</h1>
@@ -103,23 +149,35 @@ function ResumeSections({ profileId, printMode = false }: { profileId: string; p
 
       <section id="experience" className={`c-card p-resume-section ${printMode ? "print-card" : ""}`}>
         <h2 className="p-resume-section__title">Experience</h2>
-        <div className="p-resume-grid-list">
-          {profile.experience.map((experience) => (
-            <article key={`${experience.company}-${experience.time}`} className="o-stack">
-              <div className="o-cluster">
-                <h3>{experience.company}</h3>
-                <span className="p-resume-hero__meta">{experience.time}</span>
-              </div>
-              <p className="p-resume-hero__meta">{experience.role}</p>
-              <p className="p-resume-hero__meta">{experience.summary}</p>
-              <ul className="p-resume-list">
-                {experience.details.map((detail) => (
-                  <li key={detail}>{detail}</li>
-                ))}
-              </ul>
-            </article>
-          ))}
-        </div>
+        {printMode ? (
+          <div className="p-resume-grid-list">
+            {profile.experience.map((experience) => (
+              <article key={`${experience.company}-${experience.time}`} className="o-stack">
+                <div className="o-cluster">
+                  <h3>{experience.company}</h3>
+                  <span className="p-resume-hero__meta">{experience.time}</span>
+                </div>
+                <p className="p-resume-hero__meta">{experience.role}</p>
+                <p className="p-resume-hero__meta">{experience.summary}</p>
+                <ul className="p-resume-list">
+                  {experience.details.map((detail) => (
+                    <li key={detail}>{detail}</li>
+                  ))}
+                </ul>
+              </article>
+            ))}
+          </div>
+        ) : (
+          <CyberpunkTimeline
+            items={profile.experience.map((experience) => ({
+              title: experience.company,
+              subtitle: experience.role,
+              meta: experience.time,
+              body: experience.summary,
+              details: experience.details,
+            }))}
+          />
+        )}
       </section>
 
       <section id="education" className={`c-card p-resume-section ${printMode ? "print-card" : ""}`}>
@@ -170,7 +228,7 @@ export default function ResumePage() {
   const normalizedProfileId = normalizeResumeProfileId(profileId);
 
   if (!normalizedProfileId) {
-    return <Navigate to="/resume/general" replace />;
+    return <Navigate to="/resume" replace />;
   }
 
   if (profileId && profileId !== normalizedProfileId) {
@@ -178,32 +236,26 @@ export default function ResumePage() {
   }
 
   return (
-    <div className="o-container pg-resume">
-      <section className="c-card p-resume-section">
-        <div className="c-resume-tabs">
-          {resumeTabs.map((tab) => (
-            <NavLink
-              key={tab.id}
-              to={`/resume/${tab.id}`}
-              className={({ isActive }) => `c-resume-tabs__link ${isActive ? "c-resume-tabs__link--active" : ""}`}
-            >
-              {tab.label}
-            </NavLink>
-          ))}
+    <div className="pg-resume-viewer">
+      <header className="pg-resume-viewer__topbar">
+        <div className="o-container pg-resume-viewer__topbar-inner">
+          <Link to="/resume" className="c-button c-button--secondary pg-resume-viewer__back">
+            All templates
+          </Link>
+
+          <nav className="c-resume-anchor-nav" aria-label="Resume sections">
+            {resumeSectionNav.map((section) => (
+              <a key={section.id} href={`#${section.id}`} className="c-resume-anchor-nav__link">
+                {section.label}
+              </a>
+            ))}
+          </nav>
         </div>
-      </section>
+      </header>
 
-      <div className="c-card p-resume-section pg-resume__anchor-wrap u-hide-print">
-        <nav className="c-resume-anchor-nav" aria-label="Resume sections">
-          {resumeSectionNav.map((section) => (
-            <a key={section.id} href={`#${section.id}`} className="c-resume-anchor-nav__link">
-              {section.label}
-            </a>
-          ))}
-        </nav>
-      </div>
-
-      <ResumeSections profileId={normalizedProfileId} />
+      <main className="o-container pg-resume-viewer__content">
+        <ResumeSections profileId={normalizedProfileId} />
+      </main>
     </div>
   );
 }

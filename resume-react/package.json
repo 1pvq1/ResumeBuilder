@@ -11,11 +11,6 @@
     "test": "tsc -p tsconfig.test.json && node -e \"require('node:fs').writeFileSync('node_modules/.tmp/test-dist/package.json', '{\\\"type\\\":\\\"commonjs\\\"}')\" && node ./scripts/run-compiled-tests.cjs"
   },
   "dependencies": {
-    "@emotion/react": "^11.14.0",
-    "@emotion/styled": "^11.14.1",
-    "@mui/icons-material": "^7.3.7",
-    "@mui/lab": "^7.0.1-beta.22",
-    "@mui/material": "^7.3.7",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-markdown": "^10.1.0",

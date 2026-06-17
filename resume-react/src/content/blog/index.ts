@@ -1,4 +1,4 @@
-import { mockPosts as legacyPosts } from "../../data/blogs/mockPosts";
+import { mockPosts as legacyPosts } from "./posts";
 import type { BlogPostDocument, BlogPostMeta } from "../types";
 
 const posts: BlogPostDocument[] = legacyPosts.map((post) => ({

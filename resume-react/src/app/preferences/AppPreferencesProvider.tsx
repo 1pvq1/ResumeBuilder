@@ -1,0 +1,172 @@
+/* eslint-disable react-refresh/only-export-components */
+import {
+  useCallback,
+  createContext,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
+import type { AppMode, ColorMode, ThemeId } from "../../content/types";
+import {
+  DEFAULT_APP_PREFERENCES,
+  clampDarkness,
+  coerceAppMode,
+  getBrowserPreferencesStorage,
+  getDarknessForModeSwitch,
+  readAppPreferences,
+  writeAppPreferences,
+  type PreferencesStorage,
+} from "./storage";
+import { getThemeScopeProps } from "./themeScope";
+import type { AppPreferences, CyberpunkPreferences, SettingsSectionId } from "./types";
+
+interface AppPreferencesContextValue extends AppPreferences {
+  isEditModeAvailable: boolean;
+  isUtilityRailOpen: boolean;
+  isSettingsPanelOpen: boolean;
+  activeSettingsSection: SettingsSectionId;
+  setThemeId: (themeId: ThemeId) => void;
+  setMode: (mode: ColorMode) => void;
+  setDarkness: (darkness: number) => void;
+  setAppMode: (appMode: AppMode) => void;
+  setCyberpunkPreference: <K extends keyof CyberpunkPreferences>(
+    key: K,
+    value: CyberpunkPreferences[K],
+  ) => void;
+  setActiveSettingsSection: (sectionId: SettingsSectionId) => void;
+  toggleUtilityRail: () => void;
+  closeUtilityRail: () => void;
+  openSettingsPanel: (sectionId?: SettingsSectionId) => void;
+  closeSettingsPanel: () => void;
+}
+
+const AppPreferencesContext = createContext<AppPreferencesContextValue | undefined>(undefined);
+
+export function AppPreferencesProvider({
+  children,
+  storage,
+  allowEditMode = import.meta.env.DEV,
+}: {
+  children: ReactNode;
+  storage?: PreferencesStorage;
+  allowEditMode?: boolean;
+}) {
+  const resolvedStorage = storage ?? getBrowserPreferencesStorage();
+  const [preferences, setPreferences] = useState<AppPreferences>(() =>
+    readAppPreferences(resolvedStorage, allowEditMode),
+  );
+  const [isUtilityRailOpen, setIsUtilityRailOpen] = useState(false);
+  const [isSettingsPanelOpen, setIsSettingsPanelOpen] = useState(false);
+  const [activeSettingsSection, setActiveSettingsSection] = useState<SettingsSectionId>("appearance");
+  const toggleUtilityRail = useCallback(() => setIsUtilityRailOpen((current) => !current), []);
+  const closeUtilityRail = useCallback(() => setIsUtilityRailOpen(false), []);
+  const closeSettingsPanel = useCallback(() => setIsSettingsPanelOpen(false), []);
+  const openSettingsPanel = useCallback((sectionId: SettingsSectionId = "appearance") => {
+    setActiveSettingsSection(sectionId);
+    setIsUtilityRailOpen(false);
+    setIsSettingsPanelOpen(true);
+  }, []);
+
+  useEffect(() => {
+    setPreferences((current) => {
+      const appMode = coerceAppMode(current.appMode, allowEditMode);
+      return appMode === current.appMode ? current : { ...current, appMode };
+    });
+  }, [allowEditMode]);
+
+  useEffect(() => {
+    writeAppPreferences(preferences, resolvedStorage);
+
+    if (typeof document !== "undefined") {
+      const root = document.documentElement;
+      root.dataset.theme = preferences.themeId;
+      root.dataset.mode = preferences.mode;
+      root.dataset.appMode = preferences.appMode;
+      root.dataset.cpAccent = preferences.cyberpunk.accentSchemeId;
+      root.dataset.cpNavigation = preferences.cyberpunk.navigationPresetId;
+      root.dataset.cpButton = preferences.cyberpunk.buttonPresetId;
+      root.dataset.cpField = preferences.cyberpunk.fieldPresetId;
+      root.dataset.cpToggle = preferences.cyberpunk.togglePresetId;
+      root.dataset.cpSlider = preferences.cyberpunk.sliderPresetId;
+      root.dataset.cpAvatar = preferences.cyberpunk.avatarPresetId;
+      root.dataset.cpTag = preferences.cyberpunk.tagPresetId;
+      root.dataset.cpProgress = preferences.cyberpunk.progressPresetId;
+      root.dataset.cpCard = preferences.cyberpunk.cardPresetId;
+      root.dataset.cpTimeline = preferences.cyberpunk.timelinePresetId;
+      root.dataset.cpFeedback = preferences.cyberpunk.feedbackPresetId;
+    }
+  }, [preferences, resolvedStorage]);
+
+  const value = useMemo<AppPreferencesContextValue>(
+    () => ({
+      ...preferences,
+      isEditModeAvailable: allowEditMode,
+      isUtilityRailOpen,
+      isSettingsPanelOpen,
+      activeSettingsSection,
+      setThemeId: (themeId) => setPreferences((current) => ({ ...current, themeId })),
+      setMode: (mode) =>
+        setPreferences((current) => ({
+          ...current,
+          mode,
+          darkness: getDarknessForModeSwitch(current.darkness, mode),
+        })),
+      setDarkness: (darkness) =>
+        setPreferences((current) => ({
+          ...current,
+          darkness: clampDarkness(darkness),
+        })),
+      setAppMode: (appMode) =>
+        setPreferences((current) => ({
+          ...current,
+          appMode: coerceAppMode(appMode, allowEditMode),
+        })),
+      setCyberpunkPreference: (key, value) =>
+        setPreferences((current) => ({
+          ...current,
+          cyberpunk: {
+            ...current.cyberpunk,
+            [key]: value,
+          },
+        })),
+      setActiveSettingsSection,
+      toggleUtilityRail,
+      closeUtilityRail,
+      openSettingsPanel,
+      closeSettingsPanel,
+    }),
+    [
+      activeSettingsSection,
+      allowEditMode,
+      closeSettingsPanel,
+      closeUtilityRail,
+      isSettingsPanelOpen,
+      isUtilityRailOpen,
+      openSettingsPanel,
+      preferences,
+      toggleUtilityRail,
+    ],
+  );
+
+  return (
+    <AppPreferencesContext.Provider value={value}>
+      <div className="theme-scope" {...getThemeScopeProps(preferences)}>
+        {children}
+      </div>
+    </AppPreferencesContext.Provider>
+  );
+}
+
+export function useAppPreferences() {
+  const context = useContext(AppPreferencesContext);
+
+  if (!context) {
+    throw new Error("useAppPreferences must be used within AppPreferencesProvider.");
+  }
+
+  return context;
+}
+
+export { DEFAULT_APP_PREFERENCES };

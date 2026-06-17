@@ -1,0 +1,61 @@
+@layer components {
+  .c-progress {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .c-progress__label,
+  .c-progress__value {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .c-progress__bar {
+    position: relative;
+    overflow: hidden;
+    min-width: 12rem;
+    height: 0.92rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface-strong) 84%, transparent);
+  }
+
+  .c-progress__fill {
+    display: block;
+    width: calc(var(--progress, 0) * 1%);
+    height: 100%;
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-strong));
+  }
+
+  .c-progress__segments {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    gap: 0.2rem;
+    padding: 0.12rem;
+  }
+
+  .c-progress__segments span {
+    background: rgba(255, 255, 255, 0.08);
+  }
+
+  .c-progress--radial {
+    justify-items: center;
+  }
+
+  .c-progress__ring {
+    display: grid;
+    place-items: center;
+    width: 5.5rem;
+    height: 5.5rem;
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at center, var(--color-bg) 48%, transparent 49%),
+      conic-gradient(var(--color-accent) calc(var(--progress, 0) * 1%), color-mix(in srgb, var(--color-border) 60%, transparent) 0);
+    box-shadow: var(--shadow-panel);
+  }
+}

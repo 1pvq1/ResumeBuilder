@@ -1,4 +1,4 @@
-import type { IResume } from "../../domain/resume.types";
+import type { IResume } from "../../../domain/resume.types";
 
 export const securityProfile: IResume = {
   id: "security",

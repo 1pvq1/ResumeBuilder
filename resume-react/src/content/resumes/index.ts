@@ -1,6 +1,6 @@
-import { devProfile as legacyDevProfile } from "../../data/profiles/dev.profile";
-import { generalProfile as legacyGeneralProfile } from "../../data/profiles/general.profile";
-import { securityProfile as legacySecurityProfile } from "../../data/profiles/security.profile";
+import { devProfile as legacyDevProfile } from "./profiles/dev.profile";
+import { generalProfile as legacyGeneralProfile } from "./profiles/general.profile";
+import { securityProfile as legacySecurityProfile } from "./profiles/security.profile";
 import type { ResumeProfile, ResumeProfileId } from "../types";
 
 const resumeProfiles: Record<ResumeProfileId, ResumeProfile> = {

@@ -11,14 +11,6 @@
     align-items: center;
   }
 
-  .p-resume-hero__avatar {
-    width: 88px;
-    height: 88px;
-    border-radius: 50%;
-    object-fit: cover;
-    border: var(--border-width-2) solid var(--color-accent);
-  }
-
   .p-resume-hero__meta {
     color: var(--color-text-muted);
     font-size: 0.92rem;

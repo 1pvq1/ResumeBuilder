@@ -1,0 +1,36 @@
+@layer components {
+  .c-notice {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: start;
+    padding: var(--space-4);
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .c-notice__content {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .c-notice__title,
+  .c-notice__message {
+    margin: 0;
+  }
+
+  .c-notice__message {
+    color: var(--color-text-muted);
+  }
+
+  .c-notice__dismiss {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    cursor: pointer;
+  }
+}

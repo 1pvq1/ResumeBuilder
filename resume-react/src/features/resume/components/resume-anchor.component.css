@@ -1,8 +1,11 @@
 @layer components {
   .c-resume-anchor-nav {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: var(--space-3);
+    align-items: center;
+    overflow-x: auto;
+    scrollbar-width: thin;
   }
 
   .c-resume-anchor-nav__link {
@@ -12,9 +15,11 @@
     padding: var(--space-3) var(--space-4);
     border-radius: var(--radius-small);
     border: var(--border-width-1) solid var(--color-border);
-    background: var(--color-surface-strong);
+    background: color-mix(in srgb, var(--color-surface-strong) 84%, transparent);
     color: var(--color-text-muted);
     font-weight: 700;
+    white-space: nowrap;
+    flex: 0 0 auto;
   }
 
   .c-resume-anchor-nav__link:hover {

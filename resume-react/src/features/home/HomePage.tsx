@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { getHomePageData } from "../../content/site";
 import TagList from "../../shared/ui/TagList";
+import CyberpunkAvatarFrame from "../../shared/ui/CyberpunkAvatarFrame";
 import "./patterns/home-hero.pattern.css";
 import "./patterns/home-summary.pattern.css";
 import "./pages/home.page.css";
@@ -19,9 +20,7 @@ export default function HomePage() {
       <section className="c-card c-card--hero p-home-hero">
         <div className="p-home-hero__grid">
           <aside className="p-home-hero__identity c-card c-card--soft">
-            <div className="p-home-hero__avatar-frame">
-              <img src={siteProfile.avatar} alt={siteProfile.name} className="p-home-hero__avatar" />
-            </div>
+            <CyberpunkAvatarFrame src={siteProfile.avatar} alt={siteProfile.name} />
             <div className="o-stack">
               <span className="p-home-hero__eyebrow">Personal Platform</span>
               <p className="p-home-hero__call-sign">SYS_01 · {siteProfile.location}</p>

@@ -1,0 +1,43 @@
+@layer components {
+  .c-avatar-frame {
+    --avatar-size: 112px;
+    position: relative;
+    display: inline-grid;
+    place-items: center;
+    width: calc(var(--avatar-size) + 1rem);
+    height: calc(var(--avatar-size) + 1rem);
+  }
+
+  .c-avatar-frame__shell,
+  .c-avatar-frame__image {
+    width: var(--avatar-size);
+    height: var(--avatar-size);
+  }
+
+  .c-avatar-frame__shell {
+    position: relative;
+    display: grid;
+    place-items: center;
+    padding: 0.42rem;
+    border: var(--border-width-1) solid var(--color-border-strong);
+    border-radius: calc(var(--radius-medium) + 4px);
+    background: color-mix(in srgb, var(--color-surface-strong) 76%, transparent);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .c-avatar-frame__image {
+    display: block;
+    object-fit: cover;
+    border-radius: calc(var(--radius-medium) - 2px);
+    border: var(--border-width-2) solid var(--color-accent);
+  }
+
+  .c-avatar-frame__scan {
+    position: absolute;
+    inset: 0.3rem;
+    border-radius: inherit;
+    pointer-events: none;
+    background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent);
+    opacity: 0.45;
+  }
+}

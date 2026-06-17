@@ -13,8 +13,13 @@ export const routePatterns = {
   blogIndex: "/blog",
   blogPost: "/blog/:slug",
   portfolioIndex: "/portfolio",
+  cyberpunkLab: "/lab/cyberpunk",
 } as const;
 
 export function isResumePrintPath(pathname: string) {
   return /^\/resume\/[^/]+\/print\/?$/.test(pathname);
+}
+
+export function isResumeViewerPath(pathname: string) {
+  return /^\/resume\/[^/]+\/?$/.test(pathname) && !isResumePrintPath(pathname);
 }

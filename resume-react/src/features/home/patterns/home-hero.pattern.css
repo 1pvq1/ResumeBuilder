@@ -17,24 +17,6 @@
     align-content: start;
   }
 
-  .p-home-hero__avatar-frame {
-    display: inline-flex;
-    width: fit-content;
-    padding: 0.65rem;
-    border-radius: calc(var(--radius-medium) + 2px);
-    border: var(--border-width-1) solid var(--color-border);
-    background: color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
-  }
-
-  .p-home-hero__avatar {
-    width: 112px;
-    height: 112px;
-    border-radius: calc(var(--radius-medium) - 4px);
-    object-fit: cover;
-    border: var(--border-width-2) solid var(--color-accent);
-    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent-soft) 70%, transparent);
-  }
-
   .p-home-hero__eyebrow {
     color: var(--color-accent);
     font-size: 0.82rem;

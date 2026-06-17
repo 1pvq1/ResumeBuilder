@@ -3,6 +3,14 @@
     min-height: 100vh;
   }
 
+  .theme-scope.pg-platform-shell__utility-area,
+  .theme-scope.pg-platform-shell__modal-layer {
+    min-height: auto;
+    background: transparent;
+    color: var(--color-text);
+    font-family: var(--font-body);
+  }
+
   .pg-platform-shell__header {
     position: sticky;
     top: 0;
@@ -14,7 +22,7 @@
 
   .pg-platform-shell__header-inner {
     display: grid;
-    grid-template-columns: minmax(14rem, 18rem) minmax(18rem, 1fr) auto;
+    grid-template-columns: minmax(13rem, 18rem) minmax(18rem, 1fr) minmax(22rem, auto);
     gap: var(--space-4) var(--space-5);
     align-items: center;
     padding: var(--space-3) 0;
@@ -73,8 +81,51 @@
     justify-content: flex-end;
   }
 
+  .pg-platform-shell__appearance-controls {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .pg-platform-shell__appearance-controls--header {
+    flex-wrap: nowrap;
+  }
+
+  .pg-platform-shell__appearance-controls--panel {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+    align-items: start;
+  }
+
+  .pg-platform-shell__preferences-field {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pg-platform-shell__field-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .pg-platform-shell__field-label {
+    color: var(--color-text-muted);
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pg-platform-shell__field-value {
+    color: var(--color-text);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
   .pg-platform-shell__theme-select {
-    min-width: 10rem;
+    min-width: 9rem;
     padding: 0.72rem 0.9rem;
     border: var(--border-width-1) solid var(--color-border);
     border-radius: var(--radius-small);
@@ -132,7 +183,7 @@
   }
 
   .pg-platform-shell__tone-slider {
-    width: 8rem;
+    width: 7.5rem;
     accent-color: var(--color-accent);
     cursor: pointer;
   }
@@ -159,6 +210,269 @@
     justify-content: space-between;
   }
 
+  .pg-platform-shell__utility-area {
+    position: fixed;
+    left: var(--space-4);
+    bottom: var(--space-4);
+    z-index: calc(var(--z-shell) + 4);
+    display: grid;
+    justify-items: flex-start;
+    gap: var(--space-2);
+    max-width: calc(100vw - (var(--space-4) * 2));
+  }
+
+  .pg-platform-shell__mode-status {
+    padding: 0.55rem 0.8rem;
+    border: var(--border-width-1) solid var(--color-accent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    color: var(--color-text);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .pg-platform-shell__utility-rail {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pg-platform-shell__utility-rail--persistent {
+    pointer-events: auto;
+  }
+
+  .pg-platform-shell__utility-button {
+    min-width: 7.25rem;
+    justify-content: center;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .pg-platform-shell__settings-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-shell) + 8);
+    border: 0;
+    background: rgba(7, 10, 18, 0.28);
+    backdrop-filter: blur(14px);
+  }
+
+  .pg-platform-shell__modal-layer {
+    position: fixed;
+    inset: 0;
+    z-index: calc(var(--z-shell) + 8);
+    display: grid;
+    place-items: center;
+    padding: var(--space-4);
+  }
+
+  .pg-platform-shell__settings-panel {
+    position: fixed;
+    z-index: calc(var(--z-shell) + 9);
+    width: min(76rem, calc(100vw - 2rem));
+    max-height: calc(100vh - 2rem);
+  }
+
+  .pg-platform-shell__settings-panel-inner {
+    display: grid;
+    gap: var(--space-5);
+    width: 100%;
+    max-height: calc(100vh - 2rem);
+    padding: var(--space-5);
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    box-shadow: var(--shadow-hover);
+    overflow: auto;
+  }
+
+  .pg-platform-shell__settings-header,
+  .pg-platform-shell__settings-section-header {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pg-platform-shell__settings-header {
+    grid-template-columns: 1fr auto;
+    align-items: start;
+  }
+
+  .pg-platform-shell__settings-eyebrow {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .pg-platform-shell__settings-title,
+  .pg-platform-shell__settings-section-title {
+    margin: 0;
+  }
+
+  .pg-platform-shell__settings-summary,
+  .pg-platform-shell__settings-helper {
+    margin: 0;
+    color: var(--color-text-muted);
+    line-height: 1.6;
+  }
+
+  .pg-platform-shell__settings-layout {
+    display: grid;
+    grid-template-columns: minmax(11rem, 13rem) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .pg-platform-shell__settings-nav {
+    position: sticky;
+    top: 0;
+    display: grid;
+    gap: var(--space-2);
+    align-content: start;
+  }
+
+  .pg-platform-shell__settings-nav-button {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .pg-platform-shell__settings-section {
+    display: grid;
+    gap: var(--space-4);
+    min-width: 0;
+  }
+
+  .pg-platform-shell__settings-subsection,
+  .pg-platform-shell__cyberpunk-groups,
+  .pg-platform-shell__variant-group,
+  .pg-platform-shell__variant-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pg-platform-shell__mode-settings {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .pg-platform-shell__variant-row {
+    display: grid;
+    grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+    align-items: start;
+  }
+
+  .pg-platform-shell__variant-meta {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+
+  .pg-platform-shell__variant-heading,
+  .pg-platform-shell__variant-group-title,
+  .pg-platform-shell__variant-title,
+  .pg-platform-shell__preview-card strong {
+    margin: 0;
+  }
+
+  .pg-platform-shell__variant-description,
+  .pg-platform-shell__preview-eyebrow {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .pg-platform-shell__variant-heading {
+    font-size: 1.02rem;
+  }
+
+  .pg-platform-shell__variant-group-title {
+    font-size: 0.92rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pg-platform-shell__variant-title {
+    font-size: 0.95rem;
+  }
+
+  .pg-platform-shell__cyberpunk-preview {
+    padding: var(--space-3);
+    border-radius: var(--radius-medium);
+    min-height: 100%;
+    align-content: center;
+  }
+
+  .pg-platform-shell__preview-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .pg-platform-shell__preview-row--nav {
+    gap: var(--space-2);
+  }
+
+  .pg-platform-shell__preview-card {
+    display: grid;
+    gap: var(--space-2);
+    min-width: 0;
+  }
+
+  .pg-platform-shell__cyberpunk-groups {
+    grid-column: 1 / -1;
+  }
+
+  .pg-platform-shell__theme-select {
+    width: 100%;
+  }
+
+  .pg-platform-shell__preview-eyebrow {
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pg-platform-shell__settings-placeholder {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--border-width-1) dashed var(--color-border-strong);
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
+  .pg-platform-shell__settings-placeholder-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .pg-platform-shell__settings-placeholder-title {
+    font-weight: 700;
+  }
+
+  .pg-platform-shell__settings-placeholder-pill {
+    padding: 0.3rem 0.65rem;
+    border-radius: 999px;
+    background: var(--color-accent-soft);
+    color: var(--color-accent-strong);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
   @media (max-width: 1150px) {
     .pg-platform-shell__header-inner {
       grid-template-columns: 1fr;
@@ -170,6 +484,23 @@
       flex-wrap: wrap;
       justify-content: flex-start;
     }
+
+    .pg-platform-shell__appearance-controls--header {
+      flex-wrap: wrap;
+    }
+
+    .pg-platform-shell__settings-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-platform-shell__settings-nav {
+      position: static;
+      grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    }
+
+    .pg-platform-shell__variant-row {
+      grid-template-columns: 1fr;
+    }
   }
 
   @media (max-width: 900px) {
@@ -180,6 +511,27 @@
     .pg-platform-shell__footer-inner {
       flex-direction: column;
       align-items: flex-start;
+    }
+
+    .pg-platform-shell__settings-panel-inner {
+      padding: var(--space-4);
+    }
+
+    .pg-platform-shell__settings-header {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-platform-shell__utility-area {
+      left: var(--space-3);
+      bottom: var(--space-3);
+    }
+
+    .pg-platform-shell__appearance-controls--panel {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-platform-shell__variant-meta {
+      grid-template-columns: 1fr;
     }
   }
 }

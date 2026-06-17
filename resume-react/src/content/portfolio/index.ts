@@ -1,4 +1,4 @@
-import { mockProjects as legacyProjects } from "../../data/portfolio/mockProjects";
+import { mockProjects as legacyProjects } from "./projects";
 import type { PortfolioProject } from "../types";
 
 const projects: PortfolioProject[] = legacyProjects.map((project, index) => ({

@@ -6,6 +6,7 @@ import { join, relative } from "node:path";
 const projectRoot = join(process.cwd(), "src");
 const activeCodeRoots = [
   join(projectRoot, "app"),
+  join(projectRoot, "content"),
   join(projectRoot, "features"),
   join(projectRoot, "shared", "ui"),
 ];
@@ -17,6 +18,7 @@ const styleRoots = [
 const forbiddenLegacyRoots = [
   join(projectRoot, "components"),
   join(projectRoot, "context"),
+  join(projectRoot, "data"),
   join(projectRoot, "pages"),
   join(projectRoot, "presentation"),
   join(projectRoot, "styles"),
@@ -64,6 +66,8 @@ test("active app path does not import legacy style directories or CSS modules", 
       source.includes(".module.css") ||
       source.includes("src/styles/") ||
       source.includes("presentation/styles") ||
+      source.includes("../data/") ||
+      source.includes("../../data/") ||
       source.includes("../styles/") ||
       source.includes("./PlatformShell.module.css")
     );
@@ -81,4 +85,9 @@ test("legacy root-level source trees stay outside the active src directory", () 
     .map((directory) => relative(projectRoot, directory));
 
   assert.deepEqual(presentLegacyRoots, []);
+});
+
+test("dead root css entry files have been removed", () => {
+  assert.equal(existsSync(join(projectRoot, "App.css")), false);
+  assert.equal(existsSync(join(projectRoot, "index.css")), false);
 });

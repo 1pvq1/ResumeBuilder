@@ -1,0 +1,58 @@
+@layer components {
+  .c-slider {
+    --slider-value: 50%;
+    position: relative;
+    width: min(18rem, 100%);
+    height: 2rem;
+  }
+
+  .c-slider__track,
+  .c-slider__fill,
+  .c-slider__markers,
+  .c-slider__thumb {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+
+  .c-slider__track,
+  .c-slider__fill {
+    left: 0;
+    right: 0;
+    height: 0.28rem;
+    border-radius: 999px;
+  }
+
+  .c-slider__track {
+    background: color-mix(in srgb, var(--color-border-strong) 52%, transparent);
+  }
+
+  .c-slider__fill {
+    right: auto;
+    width: var(--slider-value);
+    background: linear-gradient(90deg, var(--color-accent), var(--color-accent-strong));
+  }
+
+  .c-slider__thumb {
+    left: calc(var(--slider-value) - 0.72rem);
+    width: 1.45rem;
+    height: 1.45rem;
+    border: var(--border-width-1) solid var(--color-border-strong);
+    border-radius: 999px;
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .c-slider__markers {
+    inset-inline: 0;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .c-slider__markers span {
+    justify-self: center;
+    width: 1px;
+    height: 0.8rem;
+    background: color-mix(in srgb, var(--color-text-muted) 62%, transparent);
+  }
+}
