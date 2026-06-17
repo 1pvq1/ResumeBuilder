@@ -29,3 +29,6 @@ resume-react/src/data/resume.ts
 /resume-react/public/assets/certs
 /resume-react/public/assets/icons
 
+.cache-playwright/
+.playwright-cli/
+deprecated/
