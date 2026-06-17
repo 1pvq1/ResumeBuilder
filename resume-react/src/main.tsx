@@ -1,10 +1,24 @@
 // src/main.tsx
 import { createRoot } from 'react-dom/client';
-import "./shared/styles/tokens.css";
-import "./shared/styles/globals.css";
-import "./shared/styles/objects.css";
-import "./shared/styles/utilities.css";
-import "./shared/styles/print.css";
+import "./shared/styles/tokens/tokens.public.css";
+import "./shared/styles/themes/tokens.minimal.css";
+import "./shared/styles/themes/tokens.cyberpunk.css";
+import "./shared/styles/themes/tokens.fluent.css";
+import "./shared/styles/themes/tokens.material.css";
+import "./shared/styles/themes/overrides.cyberpunk.css";
+import "./shared/styles/foundation/reset.foundation.css";
+import "./shared/styles/foundation/base.foundation.css";
+import "./shared/styles/foundation/typography.foundation.css";
+import "./shared/styles/foundation/animation.foundation.css";
+import "./shared/styles/foundation/print.foundation.css";
+import "./shared/styles/components/button.component.css";
+import "./shared/styles/components/card.component.css";
+import "./shared/styles/components/tag.component.css";
+import "./shared/styles/components/markdown.component.css";
+import "./shared/styles/patterns/layout.pattern.css";
+import "./shared/styles/pages/platform-shell.page.css";
+import "./shared/styles/utilities/accessibility.utility.css";
+import "./shared/styles/utilities/text.utility.css";
 import App from './App.tsx';
 
 createRoot(document.getElementById('root')!).render(

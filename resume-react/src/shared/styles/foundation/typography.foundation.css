@@ -1,0 +1,31 @@
+@layer foundation {
+  .theme-scope a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .theme-scope a:hover {
+    color: var(--color-accent);
+  }
+
+  .theme-scope h1,
+  .theme-scope h2,
+  .theme-scope h3,
+  .theme-scope h4 {
+    margin: 0;
+    font-family: var(--font-display);
+    color: var(--color-text);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+  }
+
+  .theme-scope p,
+  .theme-scope li {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+  }
+
+  .theme-scope section {
+    scroll-margin-top: 7rem;
+  }
+}

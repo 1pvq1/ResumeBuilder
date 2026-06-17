@@ -1,9 +1,8 @@
 import ReactMarkdown from "react-markdown";
-import styles from "./MarkdownContent.module.css";
 
 export default function MarkdownContent({ content }: { content: string }) {
   return (
-    <div className={styles.content}>
+    <div className="c-markdown">
       <ReactMarkdown>{content}</ReactMarkdown>
     </div>
   );

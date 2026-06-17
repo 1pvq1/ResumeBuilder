@@ -1,10 +1,8 @@
-import styles from "./TagList.module.css";
-
 export default function TagList({ items }: { items: string[] }) {
   return (
-    <ul className={styles.list}>
+    <ul className="c-tag-list">
       {items.map((item) => (
-        <li key={item} className={styles.tag}>
+        <li key={item} className="c-tag">
           {item}
         </li>
       ))}

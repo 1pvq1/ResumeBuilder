@@ -1,0 +1,17 @@
+@layer components {
+  .c-card {
+    padding: var(--space-5);
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .c-card--soft {
+    background: var(--color-surface-strong);
+  }
+
+  .c-card--hero {
+    background: var(--gradient-hero);
+  }
+}

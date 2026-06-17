@@ -1,30 +1,32 @@
 import { Link } from "react-router-dom";
 import { listBlogPosts } from "../../content/blog";
 import TagList from "../../shared/ui/TagList";
-import styles from "./BlogPage.module.css";
+import "./patterns/blog-hero.pattern.css";
+import "./patterns/blog-article.pattern.css";
+import "./pages/blog.page.css";
 
 export default function BlogListPage() {
   const posts = listBlogPosts();
 
   return (
-    <div className={`o-container ${styles.page}`}>
-      <section className={styles.hero}>
-        <span className={styles.meta}>Writing</span>
+    <div className="o-container pg-blog">
+      <section className="c-card p-blog-hero">
+        <span className="p-blog-meta">Writing</span>
         <h1>Blog</h1>
-        <p className={styles.meta}>
+        <p className="p-blog-meta">
           Technical notes, architecture reflections, and project write-ups connected to the platform.
         </p>
       </section>
 
       {posts.map((post) => (
-        <article key={post.slug} className={styles.postCard}>
-          <span className={styles.meta}>
+        <article key={post.slug} className="c-card p-blog-list-card">
+          <span className="p-blog-meta">
             {post.date} · {post.readingTime}
           </span>
           <Link to={`/blog/${post.slug}`}>
-            <h2 className={styles.postTitle}>{post.title}</h2>
+            <h2 className="p-blog-title">{post.title}</h2>
           </Link>
-          <p className={styles.meta}>{post.summary}</p>
+          <p className="p-blog-meta">{post.summary}</p>
           <TagList items={post.tags} />
         </article>
       ))}

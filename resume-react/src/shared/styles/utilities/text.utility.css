@@ -1,0 +1,13 @@
+@layer utilities {
+  .u-text-muted {
+    color: var(--color-text-muted);
+  }
+
+  .u-accent {
+    color: var(--color-accent);
+  }
+
+  .u-hide-print {
+    display: initial;
+  }
+}

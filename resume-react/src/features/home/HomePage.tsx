@@ -1,105 +1,198 @@
 import { Link } from "react-router-dom";
 import { getHomePageData } from "../../content/site";
 import TagList from "../../shared/ui/TagList";
-import styles from "./HomePage.module.css";
+import "./patterns/home-hero.pattern.css";
+import "./patterns/home-summary.pattern.css";
+import "./pages/home.page.css";
+import "./pages/home.cyberpunk.css";
 
 export default function HomePage() {
   const { siteProfile, resumeProfiles, featuredPosts, featuredProjects } = getHomePageData();
+  const signalMetrics = [
+    { label: "Resume Profiles", value: String(resumeProfiles.length).padStart(2, "0") },
+    { label: "Featured Projects", value: String(featuredProjects.length).padStart(2, "0") },
+    { label: "Recent Posts", value: String(featuredPosts.length).padStart(2, "0") },
+  ];
 
   return (
-    <div className="o-container o-stack">
-      <section className={styles.hero}>
-        <div className={styles.heroHeader}>
-          <img src={siteProfile.avatar} alt={siteProfile.name} className={styles.avatar} />
-          <div className="o-stack">
-            <span className={styles.eyebrow}>Personal Platform</span>
-            <h1 className={styles.title}>{siteProfile.name}</h1>
-            <p className={styles.lead}>{siteProfile.introduction}</p>
+    <div className="o-container o-stack pg-home">
+      <section className="c-card c-card--hero p-home-hero">
+        <div className="p-home-hero__grid">
+          <aside className="p-home-hero__identity c-card c-card--soft">
+            <div className="p-home-hero__avatar-frame">
+              <img src={siteProfile.avatar} alt={siteProfile.name} className="p-home-hero__avatar" />
+            </div>
+            <div className="o-stack">
+              <span className="p-home-hero__eyebrow">Personal Platform</span>
+              <p className="p-home-hero__call-sign">SYS_01 · {siteProfile.location}</p>
+              <div className="p-home-hero__signal-list">
+                <span>{siteProfile.email}</span>
+                <span>{siteProfile.github.replace(/^https?:\/\//, "")}</span>
+              </div>
+            </div>
+          </aside>
+
+          <div className="p-home-hero__content o-stack">
+            <p className="p-home-hero__kicker">{siteProfile.tagline}</p>
+            <h1 className="p-home-hero__title">{siteProfile.name}</h1>
+            <p className="p-home-hero__lead">{siteProfile.introduction}</p>
+
+            <div className="p-home-actions">
+              <Link to="/resume" className="c-button c-button--primary">
+                Explore Resume
+              </Link>
+              <Link to="/blog" className="c-button c-button--secondary">
+                Read Blog
+              </Link>
+              <Link to="/portfolio" className="c-button c-button--secondary">
+                View Portfolio
+              </Link>
+            </div>
+          </div>
+
+          <div className="p-home-hero__visual" aria-hidden="true">
+            <div className="p-home-hero__visual-panel">
+              <span className="p-home-hero__visual-label">Data Stream</span>
+              <span className="p-home-hero__visual-tag">Live profile matrix</span>
+            </div>
+            <div className="p-home-hero__visual-grid" />
+            <div className="p-home-hero__visual-city" />
           </div>
         </div>
 
-        <div className={styles.actions}>
-          <Link to="/resume" className={styles.primaryButton}>
-            Explore Resume
-          </Link>
-          <Link to="/blog" className={styles.secondaryButton}>
-            Read Blog
-          </Link>
-          <Link to="/portfolio" className={styles.secondaryButton}>
-            View Portfolio
-          </Link>
+        <div className="p-home-hero__telemetry">
+          {signalMetrics.map((metric) => (
+            <div key={metric.label} className="p-home-hero__metric">
+              <span className="p-home-hero__metric-value">{metric.value}</span>
+              <span className="p-home-hero__metric-label">{metric.label}</span>
+            </div>
+          ))}
         </div>
       </section>
 
-      <section className="o-stack">
-        <div className="o-cluster">
-          <h2>Resume Profiles</h2>
-          <span className="u-text-muted">One Resume section, multiple professional variants.</span>
+      <section className="c-card p-home-section">
+        <div className="p-home-section__header">
+          <div className="o-stack p-home-section__heading">
+            <span className="p-home-section__eyebrow">Selected Work</span>
+            <h2>Featured Projects</h2>
+          </div>
+          <Link to="/portfolio" className="p-home-inline-link">
+            View all projects
+          </Link>
         </div>
-        <div className="o-grid" data-columns="3">
-          {resumeProfiles.map((profile) => (
-            <article key={profile.id} className={styles.panel}>
-              <p className={styles.meta}>{profile.professionalFocus}</p>
-              <h3 className={styles.cardTitle}>{profile.label}</h3>
-              <p className={styles.meta}>Recommended theme: {profile.recommendedTheme}</p>
-              <div className={styles.actions}>
-                <Link to={`/resume/${profile.id}`} className={styles.secondaryButton}>
-                  Open Resume
-                </Link>
-                <Link to={`/resume/${profile.id}/print`} className={styles.secondaryButton}>
-                  Print View
-                </Link>
+
+        <div className="o-grid p-home-project-grid" data-columns="2">
+          {featuredProjects.map((project) => (
+            <article key={project.slug} className="c-card c-card--soft p-home-project-card">
+              <div className="p-home-project-card__visual" aria-hidden="true" />
+              <div className="o-stack">
+                <span className="p-home-meta">{project.time}</span>
+                <h3 className="p-home-card__title">{project.title}</h3>
+                <p className="p-home-project-card__subtitle">{project.subtitle}</p>
+                <p className="p-home-meta">{project.summary}</p>
+                <TagList items={project.techStack} />
               </div>
             </article>
           ))}
         </div>
       </section>
 
-      <div className="o-grid" data-columns="2">
-        <section className={styles.panel}>
-          <div className="o-cluster">
-            <h2 className={styles.panelTitle}>Latest Writing</h2>
-            <Link to="/blog" className="u-accent">
-              See all
+      <div className="o-grid pg-home__matrix" data-columns="2">
+        <section className="c-card p-home-section">
+          <div className="p-home-section__header">
+            <div className="o-stack p-home-section__heading">
+              <span className="p-home-section__eyebrow">Systems</span>
+              <h2>Resume Profiles</h2>
+            </div>
+            <span className="u-text-muted">One section, multiple professional variants.</span>
+          </div>
+
+          <div className="o-grid p-home-profile-grid" data-columns="3">
+            {resumeProfiles.map((profile) => (
+              <article key={profile.id} className="c-card c-card--soft p-home-profile-card">
+                <span className="p-home-profile-card__code">{profile.shortLabel}</span>
+                <h3 className="p-home-card__title">{profile.label}</h3>
+                <p className="p-home-meta">{profile.professionalFocus}</p>
+                <p className="p-home-meta">Recommended theme: {profile.recommendedTheme}</p>
+                <div className="p-home-actions">
+                  <Link to={`/resume/${profile.id}`} className="c-button c-button--secondary">
+                    Open Resume
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="c-card p-home-section">
+          <div className="p-home-section__header">
+            <div className="o-stack p-home-section__heading">
+              <span className="p-home-section__eyebrow">Latest Writing</span>
+              <h2>Recent Notes</h2>
+            </div>
+            <Link to="/blog" className="p-home-inline-link">
+              See all posts
             </Link>
           </div>
 
           <div className="o-stack">
             {featuredPosts.map((post) => (
-              <article key={post.slug} className="o-stack">
-                <span className={styles.meta}>
+              <article key={post.slug} className="p-home-article-card">
+                <span className="p-home-meta">
                   {post.date} · {post.readingTime}
                 </span>
                 <Link to={`/blog/${post.slug}`}>
-                  <h3 className={styles.cardTitle}>{post.title}</h3>
+                  <h3 className="p-home-card__title">{post.title}</h3>
                 </Link>
-                <p className={styles.meta}>{post.summary}</p>
+                <p className="p-home-meta">{post.summary}</p>
                 <TagList items={post.tags} />
               </article>
             ))}
           </div>
         </section>
-
-        <section className={styles.panel}>
-          <div className="o-cluster">
-            <h2 className={styles.panelTitle}>Featured Projects</h2>
-            <Link to="/portfolio" className="u-accent">
-              See all
-            </Link>
-          </div>
-
-          <div className="o-stack">
-            {featuredProjects.map((project) => (
-              <article key={project.slug} className="o-stack">
-                <span className={styles.meta}>{project.time}</span>
-                <h3 className={styles.cardTitle}>{project.title}</h3>
-                <p className={styles.meta}>{project.summary}</p>
-                <TagList items={project.techStack} />
-              </article>
-            ))}
-          </div>
-        </section>
       </div>
+
+      <section className="c-card p-home-contact">
+        <div className="p-home-section__header">
+          <div className="o-stack p-home-section__heading">
+            <span className="p-home-section__eyebrow">Contact</span>
+            <h2>Open for collaboration</h2>
+          </div>
+          <a href={`mailto:${siteProfile.email}`} className="p-home-inline-link">
+            Send email
+          </a>
+        </div>
+
+        <div className="p-home-contact__grid">
+          <div className="o-stack">
+            <p className="p-home-contact__lead">
+              Building personal platforms, developer-facing experiences, and product systems with a strong emphasis on polish, clarity, and operational quality.
+            </p>
+            <div className="p-home-contact__links">
+              {siteProfile.links.map((link) => (
+                <a key={link.href} href={link.href} className="c-button c-button--secondary">
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          </div>
+
+          <div className="p-home-contact__details">
+            <div className="p-home-contact__detail">
+              <span className="p-home-contact__detail-label">Email</span>
+              <span>{siteProfile.email}</span>
+            </div>
+            <div className="p-home-contact__detail">
+              <span className="p-home-contact__detail-label">Location</span>
+              <span>{siteProfile.location}</span>
+            </div>
+            <div className="p-home-contact__detail">
+              <span className="p-home-contact__detail-label">Phone</span>
+              <span>{siteProfile.phone}</span>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

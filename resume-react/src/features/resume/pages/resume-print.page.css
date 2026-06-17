@@ -1,0 +1,10 @@
+@layer pages {
+  .pg-resume-print {
+    max-width: var(--print-page-max-width);
+    margin: 0 auto;
+  }
+
+  .pg-resume-print h1 {
+    font-size: 2rem;
+  }
+}

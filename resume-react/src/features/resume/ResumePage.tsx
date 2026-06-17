@@ -2,7 +2,12 @@ import { Link, NavLink, Navigate, useParams } from "react-router-dom";
 import { getResumeProfile, normalizeResumeProfileId } from "../../content/resumes";
 import { resumeSectionNav, resumeTabs } from "./config";
 import TagList from "../../shared/ui/TagList";
-import styles from "./ResumePage.module.css";
+import "./components/resume-tabs.component.css";
+import "./components/resume-anchor.component.css";
+import "./patterns/resume-hero.pattern.css";
+import "./patterns/resume-section.pattern.css";
+import "./pages/resume.page.css";
+import "./pages/resume-print.page.css";
 
 function ResumeSections({ profileId, printMode = false }: { profileId: string; printMode?: boolean }) {
   const profile = getResumeProfile(profileId);
@@ -14,35 +19,35 @@ function ResumeSections({ profileId, printMode = false }: { profileId: string; p
   return (
     <>
       {!printMode ? (
-        <section className={styles.hero}>
-          <div className={styles.heroHeader}>
-            <img src={profile.about.avatar} alt={profile.about.name} className={styles.avatar} />
+        <section className="c-card c-card--hero p-resume-hero">
+          <div className="p-resume-hero__header">
+            <img src={profile.about.avatar} alt={profile.about.name} className="p-resume-hero__avatar" />
             <div className="o-stack">
-              <span className={styles.meta}>{profile.professionalFocus}</span>
+              <span className="p-resume-hero__meta">{profile.professionalFocus}</span>
               <h1>{profile.about.name}</h1>
-              <p className={styles.meta}>{profile.about.title}</p>
-              <p className={styles.meta}>{profile.about.description}</p>
+              <p className="p-resume-hero__meta">{profile.about.title}</p>
+              <p className="p-resume-hero__meta">{profile.about.description}</p>
             </div>
           </div>
 
-          <div className={styles.heroActions}>
-            <a href={`mailto:${profile.about.email}`} className={styles.printButton}>
+          <div className="p-resume-hero__actions">
+            <a href={`mailto:${profile.about.email}`} className="c-button c-button--secondary">
               {profile.about.email}
             </a>
-            <a href={profile.about.github} target="_blank" rel="noreferrer" className={styles.printButton}>
+            <a href={profile.about.github} target="_blank" rel="noreferrer" className="c-button c-button--secondary">
               GitHub
             </a>
-            <Link to={`/resume/${profile.id}/print`} className={`${styles.printButton} u-hide-print`}>
+            <Link to={`/resume/${profile.id}/print`} className="c-button c-button--primary u-hide-print">
               Print Version
             </Link>
           </div>
         </section>
       ) : null}
 
-      <section id="about" className={`${styles.card} ${printMode ? "print-card" : ""}`}>
-        <h2 className={styles.sectionTitle}>About</h2>
+      <section id="about" className={`c-card p-resume-section ${printMode ? "print-card" : ""}`}>
+        <h2 className="p-resume-section__title">About</h2>
         <div className="o-stack">
-          <p className={styles.meta}>{profile.about.description}</p>
+          <p className="p-resume-hero__meta">{profile.about.description}</p>
           <div className="o-cluster">
             <span>{profile.about.email}</span>
             <span>{profile.about.phone}</span>
@@ -51,18 +56,18 @@ function ResumeSections({ profileId, printMode = false }: { profileId: string; p
         </div>
       </section>
 
-      <section id="skills" className={`${styles.card} ${printMode ? "print-card" : ""}`}>
-        <h2 className={styles.sectionTitle}>Skills</h2>
+      <section id="skills" className={`c-card p-resume-section ${printMode ? "print-card" : ""}`}>
+        <h2 className="p-resume-section__title">Skills</h2>
         <div className="o-grid" data-columns="2">
           {profile.skills.map((group) => (
-            <article key={group.group} className={styles.skillGroup}>
+            <article key={group.group} className="c-card c-card--soft p-resume-skill-group">
               <h3>{group.group}</h3>
               {group.items.map((item) => (
                 <div key={item.title} className="o-stack">
                   <strong>{item.title}</strong>
                   <TagList items={item.list} />
                   {item.description?.length ? (
-                    <ul className={styles.nestedList}>
+                    <ul className="p-resume-list">
                       {item.description.map((description) => (
                         <li key={description}>{description}</li>
                       ))}
@@ -75,18 +80,18 @@ function ResumeSections({ profileId, printMode = false }: { profileId: string; p
         </div>
       </section>
 
-      <section id="projects" className={`${styles.card} ${printMode ? "print-card" : ""}`}>
-        <h2 className={styles.sectionTitle}>Projects</h2>
-        <div className={styles.gridList}>
+      <section id="projects" className={`c-card p-resume-section ${printMode ? "print-card" : ""}`}>
+        <h2 className="p-resume-section__title">Projects</h2>
+        <div className="p-resume-grid-list">
           {profile.projects.map((project) => (
             <article key={project.title} className="o-stack">
               <div className="o-cluster">
                 <h3>{project.title}</h3>
-                <span className={styles.meta}>{project.time}</span>
+                <span className="p-resume-hero__meta">{project.time}</span>
               </div>
-              <p className={styles.meta}>{project.summary}</p>
+              <p className="p-resume-hero__meta">{project.summary}</p>
               <TagList items={project.tech.split(/\s*\+\s*|\s*,\s*/).map((item) => item.trim()).filter(Boolean)} />
-              <ul className={styles.nestedList}>
+              <ul className="p-resume-list">
                 {project.contribution.map((contribution) => (
                   <li key={contribution}>{contribution}</li>
                 ))}
@@ -96,18 +101,18 @@ function ResumeSections({ profileId, printMode = false }: { profileId: string; p
         </div>
       </section>
 
-      <section id="experience" className={`${styles.card} ${printMode ? "print-card" : ""}`}>
-        <h2 className={styles.sectionTitle}>Experience</h2>
-        <div className={styles.gridList}>
+      <section id="experience" className={`c-card p-resume-section ${printMode ? "print-card" : ""}`}>
+        <h2 className="p-resume-section__title">Experience</h2>
+        <div className="p-resume-grid-list">
           {profile.experience.map((experience) => (
             <article key={`${experience.company}-${experience.time}`} className="o-stack">
               <div className="o-cluster">
                 <h3>{experience.company}</h3>
-                <span className={styles.meta}>{experience.time}</span>
+                <span className="p-resume-hero__meta">{experience.time}</span>
               </div>
-              <p className={styles.meta}>{experience.role}</p>
-              <p className={styles.meta}>{experience.summary}</p>
-              <ul className={styles.nestedList}>
+              <p className="p-resume-hero__meta">{experience.role}</p>
+              <p className="p-resume-hero__meta">{experience.summary}</p>
+              <ul className="p-resume-list">
                 {experience.details.map((detail) => (
                   <li key={detail}>{detail}</li>
                 ))}
@@ -117,19 +122,19 @@ function ResumeSections({ profileId, printMode = false }: { profileId: string; p
         </div>
       </section>
 
-      <section id="education" className={`${styles.card} ${printMode ? "print-card" : ""}`}>
-        <h2 className={styles.sectionTitle}>Education</h2>
-        <div className={styles.gridList}>
+      <section id="education" className={`c-card p-resume-section ${printMode ? "print-card" : ""}`}>
+        <h2 className="p-resume-section__title">Education</h2>
+        <div className="p-resume-grid-list">
           {profile.education.map((education) => (
             <article key={`${education.school}-${education.time}`} className="o-stack">
               <div className="o-cluster">
                 <h3>{education.school}</h3>
-                <span className={styles.meta}>{education.time}</span>
+                <span className="p-resume-hero__meta">{education.time}</span>
               </div>
-              <p className={styles.meta}>
+              <p className="p-resume-hero__meta">
                 {education.major} · {education.degree}
               </p>
-              <ul className={styles.nestedList}>
+              <ul className="p-resume-list">
                 {education.details.map((detail) => (
                   <li key={detail}>{detail}</li>
                 ))}
@@ -139,21 +144,21 @@ function ResumeSections({ profileId, printMode = false }: { profileId: string; p
         </div>
       </section>
 
-      <section id="certificates" className={`${styles.card} ${printMode ? "print-card" : ""}`}>
-        <h2 className={styles.sectionTitle}>Certificates</h2>
+      <section id="certificates" className={`c-card p-resume-section ${printMode ? "print-card" : ""}`}>
+        <h2 className="p-resume-section__title">Certificates</h2>
         {profile.certificates.length ? (
-          <div className={styles.gridList}>
+          <div className="p-resume-grid-list">
             {profile.certificates.map((certificate) => (
               <article key={certificate.name} className="o-stack">
                 <h3>{certificate.name}</h3>
-                <p className={styles.meta}>
+                <p className="p-resume-hero__meta">
                   {[certificate.org, certificate.time, certificate.id].filter(Boolean).join(" · ")}
                 </p>
               </article>
             ))}
           </div>
         ) : (
-          <p className={styles.meta}>No certificates listed for this profile.</p>
+          <p className="p-resume-hero__meta">No certificates listed for this profile.</p>
         )}
       </section>
     </>
@@ -173,14 +178,14 @@ export default function ResumePage() {
   }
 
   return (
-    <div className={`o-container ${styles.page}`}>
-      <section className={styles.card}>
-        <div className={styles.tabBar}>
+    <div className="o-container pg-resume">
+      <section className="c-card p-resume-section">
+        <div className="c-resume-tabs">
           {resumeTabs.map((tab) => (
             <NavLink
               key={tab.id}
               to={`/resume/${tab.id}`}
-              className={({ isActive }) => `${styles.tabLink} ${isActive ? styles.tabLinkActive : ""}`}
+              className={({ isActive }) => `c-resume-tabs__link ${isActive ? "c-resume-tabs__link--active" : ""}`}
             >
               {tab.label}
             </NavLink>
@@ -188,10 +193,10 @@ export default function ResumePage() {
         </div>
       </section>
 
-      <div className={`${styles.card} ${styles.anchorWrap} u-hide-print`}>
-        <nav className={styles.anchorBar} aria-label="Resume sections">
+      <div className="c-card p-resume-section pg-resume__anchor-wrap u-hide-print">
+        <nav className="c-resume-anchor-nav" aria-label="Resume sections">
           {resumeSectionNav.map((section) => (
-            <a key={section.id} href={`#${section.id}`} className={styles.anchorLink}>
+            <a key={section.id} href={`#${section.id}`} className="c-resume-anchor-nav__link">
               {section.label}
             </a>
           ))}
@@ -223,18 +228,18 @@ export function ResumePrintPage() {
 
   return (
     <div className="o-container">
-      <div className={`${styles.printControls} u-hide-print`}>
-        <Link to={`/resume/${profile.id}`} className={styles.printButton}>
+      <div className="pg-resume__print-controls u-hide-print">
+        <Link to={`/resume/${profile.id}`} className="c-button c-button--secondary">
           Back to interactive view
         </Link>
       </div>
 
-      <article className={`${styles.printLayout} print-page`}>
-        <header className={`${styles.card} print-card`}>
+      <article className="pg-resume-print print-page">
+        <header className="c-card p-resume-section print-card">
           <h1>{profile.printTitle}</h1>
-          <p className={styles.meta}>{profile.about.name}</p>
-          <p className={styles.meta}>{profile.about.title}</p>
-          <p className={styles.meta}>
+          <p className="p-resume-hero__meta">{profile.about.name}</p>
+          <p className="p-resume-hero__meta">{profile.about.title}</p>
+          <p className="p-resume-hero__meta">
             {profile.about.email} · {profile.about.phone} · {profile.about.github}
           </p>
         </header>

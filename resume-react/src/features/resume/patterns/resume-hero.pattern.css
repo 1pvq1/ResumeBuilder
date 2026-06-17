@@ -1,0 +1,38 @@
+@layer patterns {
+  .p-resume-hero {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .p-resume-hero__header {
+    display: grid;
+    gap: var(--space-4);
+    grid-template-columns: auto 1fr;
+    align-items: center;
+  }
+
+  .p-resume-hero__avatar {
+    width: 88px;
+    height: 88px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: var(--border-width-2) solid var(--color-accent);
+  }
+
+  .p-resume-hero__meta {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+  }
+
+  .p-resume-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  @media (max-width: 720px) {
+    .p-resume-hero__header {
+      grid-template-columns: 1fr;
+    }
+  }
+}

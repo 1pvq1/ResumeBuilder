@@ -1,0 +1,137 @@
+@layer patterns {
+  .p-home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .p-home-section,
+  .p-home-contact {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .p-home-section__header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: end;
+    justify-content: space-between;
+  }
+
+  .p-home-section__heading {
+    gap: 0.35rem;
+  }
+
+  .p-home-section__eyebrow {
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .p-home-inline-link {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+
+  .p-home-project-grid,
+  .p-home-profile-grid {
+    gap: var(--space-4);
+  }
+
+  .p-home-project-card,
+  .p-home-profile-card,
+  .p-home-article-card {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .p-home-project-card__visual {
+    min-height: 11rem;
+    border-radius: var(--radius-medium);
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 80%, transparent);
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 20%, transparent), transparent 55%),
+      linear-gradient(135deg, transparent 16%, color-mix(in srgb, var(--color-accent-strong) 26%, transparent), transparent 72%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 84%, transparent), color-mix(in srgb, var(--color-bg) 82%, transparent));
+  }
+
+  .p-home-project-card__subtitle {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .p-home-panel__title,
+  .p-home-card__title {
+    margin: 0;
+  }
+
+  .p-home-card__title {
+    font-size: 1.12rem;
+  }
+
+  .p-home-profile-card__code {
+    color: var(--color-accent);
+    font-family: var(--font-display);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .p-home-meta {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+  }
+
+  .p-home-contact__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: start;
+  }
+
+  .p-home-contact__lead {
+    margin: 0;
+    max-width: 42rem;
+    font-size: 1rem;
+  }
+
+  .p-home-contact__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .p-home-contact__details {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .p-home-contact__detail {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+  }
+
+  .p-home-contact__detail-label {
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 900px) {
+    .p-home-contact__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

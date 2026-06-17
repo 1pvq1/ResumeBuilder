@@ -1,0 +1,34 @@
+@layer components {
+  .c-markdown {
+    color: var(--color-text);
+    line-height: 1.75;
+  }
+
+  .c-markdown h1,
+  .c-markdown h2,
+  .c-markdown h3 {
+    font-family: var(--font-display);
+    color: var(--color-text);
+    line-height: 1.25;
+  }
+
+  .c-markdown pre {
+    overflow-x: auto;
+    padding: var(--space-4);
+    border-radius: var(--radius-small);
+    background: var(--color-bg-muted);
+    border: var(--border-width-1) solid var(--color-border);
+    font-family: var(--font-mono);
+  }
+
+  .c-markdown code {
+    font-family: var(--font-mono);
+  }
+
+  .c-markdown blockquote {
+    margin: var(--space-5) 0;
+    padding: var(--space-3) var(--space-4);
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-accent-soft);
+  }
+}

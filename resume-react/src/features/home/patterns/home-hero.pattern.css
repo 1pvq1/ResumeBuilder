@@ -1,0 +1,177 @@
+@layer patterns {
+  .p-home-hero {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .p-home-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr) minmax(18rem, 24rem);
+    gap: var(--space-5);
+    align-items: stretch;
+  }
+
+  .p-home-hero__identity {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+  }
+
+  .p-home-hero__avatar-frame {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.65rem;
+    border-radius: calc(var(--radius-medium) + 2px);
+    border: var(--border-width-1) solid var(--color-border);
+    background: color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
+  .p-home-hero__avatar {
+    width: 112px;
+    height: 112px;
+    border-radius: calc(var(--radius-medium) - 4px);
+    object-fit: cover;
+    border: var(--border-width-2) solid var(--color-accent);
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--color-accent-soft) 70%, transparent);
+  }
+
+  .p-home-hero__eyebrow {
+    color: var(--color-accent);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .p-home-hero__call-sign,
+  .p-home-hero__kicker {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .p-home-hero__signal-list {
+    display: grid;
+    gap: 0.35rem;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+  .p-home-hero__content {
+    align-content: center;
+  }
+
+  .p-home-hero__title {
+    font-size: clamp(2.4rem, 4.8vw, 4.6rem);
+  }
+
+  .p-home-hero__lead {
+    max-width: 42rem;
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 1.04rem;
+  }
+
+  .p-home-hero__visual {
+    position: relative;
+    min-height: 22rem;
+    overflow: hidden;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-large);
+    background:
+      radial-gradient(circle at bottom center, color-mix(in srgb, var(--color-accent) 36%, transparent), transparent 35%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 96%, transparent), color-mix(in srgb, var(--color-bg) 92%, transparent));
+  }
+
+  .p-home-hero__visual-panel {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    z-index: 2;
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.85rem 1rem;
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border-strong) 70%, transparent);
+    border-radius: var(--radius-small);
+    background: color-mix(in srgb, var(--color-surface) 80%, transparent);
+    backdrop-filter: blur(16px);
+  }
+
+  .p-home-hero__visual-label {
+    color: var(--color-accent);
+    font-size: 0.75rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .p-home-hero__visual-tag {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+  }
+
+  .p-home-hero__visual-grid,
+  .p-home-hero__visual-city {
+    position: absolute;
+    inset: 0;
+  }
+
+  .p-home-hero__visual-grid {
+    background:
+      linear-gradient(color-mix(in srgb, var(--color-accent) 14%, transparent) 1px, transparent 1px),
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 14%, transparent) 1px, transparent 1px);
+    background-size: 2rem 2rem;
+    mask-image: linear-gradient(180deg, transparent 0%, black 25%, black 100%);
+    transform: perspective(900px) rotateX(70deg) translateY(34%);
+    transform-origin: center bottom;
+  }
+
+  .p-home-hero__visual-city {
+    background:
+      linear-gradient(180deg, transparent 24%, color-mix(in srgb, var(--color-accent-strong) 40%, transparent) 24%, transparent 26%) 12% 52% / 4% 34% no-repeat,
+      linear-gradient(180deg, transparent 18%, color-mix(in srgb, var(--color-accent) 60%, transparent) 18%, transparent 20%) 24% 48% / 5% 38% no-repeat,
+      linear-gradient(180deg, transparent 30%, color-mix(in srgb, var(--color-accent-strong) 46%, transparent) 30%, transparent 32%) 38% 54% / 4% 30% no-repeat,
+      linear-gradient(180deg, transparent 10%, color-mix(in srgb, var(--color-accent) 70%, transparent) 10%, transparent 12%) 50% 40% / 6% 46% no-repeat,
+      linear-gradient(180deg, transparent 25%, color-mix(in srgb, var(--color-accent-strong) 52%, transparent) 25%, transparent 27%) 64% 50% / 5% 34% no-repeat,
+      linear-gradient(180deg, transparent 14%, color-mix(in srgb, var(--color-accent) 60%, transparent) 14%, transparent 16%) 76% 46% / 5% 40% no-repeat,
+      linear-gradient(180deg, transparent 20%, color-mix(in srgb, var(--color-accent-strong) 44%, transparent) 20%, transparent 22%) 88% 48% / 4% 36% no-repeat;
+    filter: drop-shadow(0 0 18px color-mix(in srgb, var(--color-accent) 30%, transparent));
+  }
+
+  .p-home-hero__telemetry {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--space-3);
+  }
+
+  .p-home-hero__metric {
+    display: grid;
+    gap: 0.2rem;
+    padding: 0.9rem 1rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  }
+
+  .p-home-hero__metric-value {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.55rem;
+    font-weight: 800;
+  }
+
+  .p-home-hero__metric-label {
+    color: var(--color-text-muted);
+    font-size: 0.85rem;
+  }
+
+  @media (max-width: 1080px) {
+    .p-home-hero__grid {
+      grid-template-columns: 1fr;
+    }
+
+    .p-home-hero__telemetry {
+      grid-template-columns: 1fr;
+    }
+  }
+}

@@ -4,6 +4,7 @@ import type { ColorMode, ThemeId } from "../../content/types";
 export type ThemePreference = {
   themeId: ThemeId;
   mode: ColorMode;
+  darkness: number;
 };
 
 export interface ThemeTokens {

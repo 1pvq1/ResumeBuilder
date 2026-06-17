@@ -1,0 +1,10 @@
+@layer pages {
+  .pg-home {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .pg-home__matrix {
+    align-items: start;
+  }
+}

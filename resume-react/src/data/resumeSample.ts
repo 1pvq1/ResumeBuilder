@@ -128,7 +128,7 @@ Open to hybrid work mode.`,
   ],
   experience: [
     {
-      company: "Shanxi Bochuang Trade Co., Ltd. (Intern)",
+      company: "xxx xxx xxx Co., Ltd. (Intern)",
       role: "Penetration Testing Engineer",
       time: "2024.07 – 2024.09",
       summary: "Participated in development and security testing projects, responsible for vulnerability discovery, risk assessment, and report writing.",
@@ -139,7 +139,7 @@ Open to hybrid work mode.`,
       ]
     },
     {
-      company: "Yunying Technology Team (Campus)",
+      company: "xxx Technology Team (Campus)",
       role: "Security Research Member",
       time: "2023.09 – 2025.06",
       summary: "Member of a campus security research team, responsible for vulnerability analysis, reverse engineering, and red‑team exercises.",

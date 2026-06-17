@@ -1,0 +1,24 @@
+@layer pages {
+  .pg-resume {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .pg-resume__anchor-wrap {
+    position: sticky;
+    top: 5.2rem;
+    z-index: var(--z-sticky);
+  }
+
+  .pg-resume__print-controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: var(--space-4);
+  }
+
+  @media (max-width: 720px) {
+    .pg-resume__anchor-wrap {
+      top: 0.75rem;
+    }
+  }
+}

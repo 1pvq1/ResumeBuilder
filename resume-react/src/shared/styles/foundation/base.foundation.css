@@ -1,0 +1,27 @@
+@layer foundation {
+  body {
+    background: #f6f2e9;
+    color: #1f2421;
+  }
+
+  #root {
+    min-height: 100vh;
+  }
+
+  .theme-scope {
+    min-height: 100vh;
+    background: var(--color-bg);
+    color: var(--color-text);
+    font-family: var(--font-body);
+    filter: brightness(var(--theme-brightness));
+    transition: filter var(--motion-medium) ease;
+  }
+
+  .theme-scope[data-mode="dark"] {
+    color-scheme: dark;
+  }
+
+  .theme-scope[data-mode="light"] {
+    color-scheme: light;
+  }
+}

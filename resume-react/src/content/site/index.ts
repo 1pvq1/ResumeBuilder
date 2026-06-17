@@ -17,7 +17,7 @@ export const siteProfile: SiteProfile = {
   email: generalProfile.about.email,
   github: generalProfile.about.github,
   phone: generalProfile.about.phone,
-  location: "China",
+  location: "Earth",
   links: [
     { label: "GitHub", href: generalProfile.about.github },
     { label: "Email", href: `mailto:${generalProfile.about.email}` },

@@ -1,0 +1,97 @@
+@layer pages {
+  .theme-scope[data-theme="cyberpunk"] .pg-home {
+    gap: var(--space-6);
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero {
+    clip-path: polygon(0 28px, 28px 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%);
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__identity,
+  .theme-scope[data-theme="cyberpunk"] .p-home-project-card,
+  .theme-scope[data-theme="cyberpunk"] .p-home-profile-card,
+  .theme-scope[data-theme="cyberpunk"] .p-home-article-card,
+  .theme-scope[data-theme="cyberpunk"] .p-home-contact__detail {
+    clip-path: polygon(0 14px, 14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%);
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__title,
+  .theme-scope[data-theme="cyberpunk"] .p-home-card__title,
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__metric-value {
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    text-shadow:
+      0 0 12px rgba(0, 220, 255, 0.22),
+      0 0 32px rgba(0, 220, 255, 0.12);
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__kicker,
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__call-sign,
+  .theme-scope[data-theme="cyberpunk"] .p-home-section__eyebrow,
+  .theme-scope[data-theme="cyberpunk"] .p-home-contact__detail-label {
+    color: #ff73bf;
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__visual {
+    box-shadow:
+      inset 0 0 0 1px rgba(0, 220, 255, 0.08),
+      0 0 36px rgba(0, 220, 255, 0.12);
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, transparent, rgba(0, 220, 255, 0.12), transparent),
+      linear-gradient(180deg, transparent 0%, rgba(0, 220, 255, 0.06) 35%, transparent 80%);
+    mix-blend-mode: screen;
+    pointer-events: none;
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__visual-panel {
+    border-color: rgba(255, 74, 173, 0.4);
+    background: rgba(8, 16, 28, 0.78);
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__visual-label {
+    color: #7be8ff;
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__visual-tag {
+    color: #ff73bf;
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-hero__metric,
+  .theme-scope[data-theme="cyberpunk"] .p-home-contact__detail {
+    background: rgba(8, 17, 29, 0.76);
+    border-color: rgba(0, 220, 255, 0.2);
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-project-card__visual {
+    position: relative;
+    overflow: hidden;
+    border-color: rgba(0, 220, 255, 0.24);
+    background:
+      linear-gradient(135deg, rgba(255, 74, 173, 0.18), transparent 38%),
+      linear-gradient(180deg, rgba(15, 28, 49, 0.96), rgba(8, 13, 22, 0.96));
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-project-card__visual::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      repeating-linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 5px),
+      linear-gradient(90deg, transparent 0%, rgba(0, 220, 255, 0.32) 50%, transparent 100%);
+    opacity: 0.62;
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-profile-card__code {
+    color: #7be8ff;
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-contact__lead {
+    max-width: 34rem;
+  }
+}

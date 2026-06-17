@@ -1,0 +1,29 @@
+@layer patterns {
+  .p-resume-section {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .p-resume-section__title {
+    margin-bottom: var(--space-3);
+    font-size: 1.25rem;
+  }
+
+  .p-resume-grid-list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .p-resume-skill-group {
+    display: grid;
+    gap: 0.9rem;
+    padding: var(--space-4);
+  }
+
+  .p-resume-list {
+    display: grid;
+    gap: 0.6rem;
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+}

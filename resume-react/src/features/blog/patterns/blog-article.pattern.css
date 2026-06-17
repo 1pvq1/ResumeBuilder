@@ -1,0 +1,16 @@
+@layer patterns {
+  .p-blog-list-card,
+  .p-blog-article {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .p-blog-title {
+    font-size: 1.25rem;
+  }
+
+  .p-blog-back-link {
+    color: var(--color-accent);
+    font-weight: 700;
+  }
+}
