@@ -28,6 +28,12 @@ import "./shared/styles/patterns/layout.pattern.css";
 import "./shared/styles/pages/platform-shell.page.css";
 import "./shared/styles/utilities/accessibility.utility.css";
 import "./shared/styles/utilities/text.utility.css";
+import "./features/resume/patterns/resume-hero.pattern.css";
+import "./features/resume/patterns/resume-section.pattern.css";
+import "./features/resume/components/resume-anchor.component.css";
+import "./features/resume/components/resume-tabs.component.css";
+import "./features/resume/pages/resume.page.css";
+import "./features/resume/pages/resume-print.page.css";
 import App from "./app/App";
 
 createRoot(document.getElementById('root')!).render(

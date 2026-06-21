@@ -8,7 +8,11 @@ export const appNavItems = [
 export const routePatterns = {
   home: "/",
   resumeIndex: "/resume",
+  resumeCreate: "/resume/new",
   resumeProfile: "/resume/:profileId",
+  resumeDocument: "/resume/my/:resumeId",
+  resumeDocumentEdit: "/resume/my/:resumeId/edit",
+  resumeDocumentPrint: "/resume/my/:resumeId/print",
   resumePrint: "/resume/:profileId/print",
   blogIndex: "/blog",
   blogPost: "/blog/:slug",
@@ -17,9 +21,21 @@ export const routePatterns = {
 } as const;
 
 export function isResumePrintPath(pathname: string) {
-  return /^\/resume\/[^/]+\/print\/?$/.test(pathname);
+  return /^\/resume\/(?:general|security|dev|my\/[^/]+)\/print\/?$/.test(pathname);
 }
 
 export function isResumeViewerPath(pathname: string) {
-  return /^\/resume\/[^/]+\/?$/.test(pathname) && !isResumePrintPath(pathname);
+  return /^\/resume\/(?:general|security|dev)\/?$/.test(pathname);
+}
+
+export function isResumeDocumentViewerPath(pathname: string) {
+  return /^\/resume\/my\/[^/]+\/?$/.test(pathname) && !isResumePrintPath(pathname);
+}
+
+export function isResumeDocumentEditPath(pathname: string) {
+  return /^\/resume\/my\/[^/]+\/edit\/?$/.test(pathname);
+}
+
+export function isResumeShelllessPath(pathname: string) {
+  return isResumePrintPath(pathname) || isResumeViewerPath(pathname) || isResumeDocumentViewerPath(pathname) || isResumeDocumentEditPath(pathname);
 }

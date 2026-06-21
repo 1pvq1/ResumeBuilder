@@ -1,0 +1,18 @@
+import { Navigate, useParams } from "react-router-dom";
+import ResumePrintView from "../views/ResumePrintView";
+import { useResumePrintViewModel } from "../viewmodels/useResumePrintViewModel";
+
+export default function ResumeTemplatePrintRoute() {
+  const { profileId } = useParams();
+  const model = useResumePrintViewModel({ kind: "template", profileId });
+
+  if (model.redirectTo) {
+    return <Navigate to={model.redirectTo} replace />;
+  }
+
+  if (!model.backHref || !model.resume) {
+    return <Navigate to="/resume/general/print" replace />;
+  }
+
+  return <ResumePrintView backHref={model.backHref} resume={model.resume} />;
+}

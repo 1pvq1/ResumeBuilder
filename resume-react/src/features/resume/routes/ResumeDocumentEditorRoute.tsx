@@ -1,0 +1,37 @@
+import { Navigate, useNavigate, useParams } from "react-router-dom";
+import ResumeDocumentEditorView from "../views/ResumeDocumentEditorView";
+import { useResumeDocumentEditorViewModel } from "../viewmodels/useResumeDocumentEditorViewModel";
+
+export default function ResumeDocumentEditorRoute() {
+  const { resumeId } = useParams();
+  const navigate = useNavigate();
+  const model = useResumeDocumentEditorViewModel(resumeId, navigate);
+
+  if (model.redirectTo) {
+    return <Navigate to={model.redirectTo} replace state={model.redirectState ?? undefined} />;
+  }
+
+  if (!model.draft || !model.previewResume) {
+    return (
+      <div className="o-container pg-resume-index">
+        <section className="c-card pg-resume-workspace__empty">
+          <h2>Loading editor...</h2>
+        </section>
+      </div>
+    );
+  }
+
+  return (
+    <ResumeDocumentEditorView
+      draft={model.draft}
+      previewResume={model.previewResume}
+      surfaceMode={model.surfaceMode}
+      saveState={model.saveState}
+      setSurfaceMode={model.setSurfaceMode}
+      onUpdateDraft={model.updateDraft}
+      onToggleSection={model.toggleSection}
+      onDuplicate={model.handleDuplicate}
+      onDelete={model.handleDelete}
+    />
+  );
+}

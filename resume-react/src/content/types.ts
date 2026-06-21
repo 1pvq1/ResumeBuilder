@@ -13,7 +13,11 @@ import type { IPortfolioItem } from "../domain/portfolio.types";
 export type ThemeId = "minimal" | "cyberpunk" | "fluent" | "material";
 export type ColorMode = "light" | "dark";
 export type AppMode = "view" | "edit";
-export type ResumeProfileId = "general" | "security" | "dev";
+export type ResumeTemplateId = "general" | "security" | "dev";
+export type ResumeProfileId = ResumeTemplateId;
+export type ResumeDocumentId = string;
+export type ResumeDocumentStatus = "draft";
+export type ResumeSectionId = "about" | "skills" | "projects" | "experience" | "education" | "certificates";
 
 export interface SiteLink {
   label: string;
@@ -48,6 +52,34 @@ export interface ResumeProfile {
   experience: IExperience[];
   education: IEducation[];
   footer: IFooter;
+}
+
+export type ResumeSectionVisibility = Record<ResumeSectionId, boolean>;
+
+export interface ResumeDocumentMeta {
+  id: ResumeDocumentId;
+  title: string;
+  sourceTemplateId: ResumeTemplateId | null;
+  createdAt: string;
+  updatedAt: string;
+  status: ResumeDocumentStatus;
+}
+
+export interface ResumeDocument extends ResumeDocumentMeta {
+  targetRole: string;
+  sectionVisibility: ResumeSectionVisibility;
+  about: IAbout;
+  skills: ISkillGroup[];
+  certificates: ICertificate[];
+  projects: IProject[];
+  experience: IExperience[];
+  education: IEducation[];
+  footer: IFooter;
+}
+
+export interface ResumeDocumentSummary extends ResumeDocumentMeta {
+  aboutName: string;
+  targetRole: string;
 }
 
 export interface BlogPostMeta

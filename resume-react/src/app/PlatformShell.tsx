@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { appNavItems, isResumePrintPath, isResumeViewerPath } from "./routeManifest";
+import { appNavItems, isResumeShelllessPath } from "./routeManifest";
 import { siteProfile } from "../content/site";
 import { useAppPreferences } from "./preferences/AppPreferencesProvider";
 import { AppearanceControls } from "./preferences/PreferenceControls";
@@ -18,8 +18,6 @@ function isActivePath(currentPath: string, targetPath: string) {
 
 export default function PlatformShell() {
   const location = useLocation();
-  const isPrintRoute = isResumePrintPath(location.pathname);
-  const isResumeViewerRoute = isResumeViewerPath(location.pathname);
   const {
     closeSettingsPanel,
     openSettingsPanel,
@@ -31,7 +29,7 @@ export default function PlatformShell() {
     closeSettingsPanel();
   }, [closeSettingsPanel, location.pathname]);
 
-  if (isPrintRoute || isResumeViewerRoute) {
+  if (isResumeShelllessPath(location.pathname)) {
     return <Outlet />;
   }
 

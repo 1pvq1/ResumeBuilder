@@ -1,0 +1,166 @@
+import { useEffect, useState } from "react";
+import type { ResumeDocument, ResumeSectionId } from "../../../content/types";
+import { deleteResumeDocument, duplicateResumeDocument, loadResumeDocument, saveResumeDocument } from "../application/resumeDocument.service";
+import { getBrowserResumeDocumentsStorage } from "../infrastructure/resumeDocumentsRepository";
+import { toRenderableDocument } from "../mappers/resumeRender.mapper";
+import type { SaveState, SurfaceMode } from "../resume.constants";
+import { defaultResumeEditorSurfaceMode } from "../resume.constants";
+import { missingResumeNotice } from "./useResumeDocumentViewerViewModel";
+
+export type DraftUpdater = (update: (current: ResumeDocument) => ResumeDocument) => void;
+
+export function moveItem<T>(items: T[], index: number, direction: -1 | 1) {
+  const nextIndex = index + direction;
+
+  if (nextIndex < 0 || nextIndex >= items.length) {
+    return items;
+  }
+
+  const nextItems = [...items];
+  const [currentItem] = nextItems.splice(index, 1);
+  nextItems.splice(nextIndex, 0, currentItem);
+  return nextItems;
+}
+
+export function replaceItem<T>(items: T[], index: number, item: T) {
+  return items.map((currentItem, currentIndex) => (currentIndex === index ? item : currentItem));
+}
+
+export function removeItem<T>(items: T[], index: number) {
+  return items.filter((_, currentIndex) => currentIndex !== index);
+}
+
+export function updateStringList(items: string[], index: number, value: string) {
+  return replaceItem(items, index, value);
+}
+
+export function deriveResumeSaveState(currentSnapshot: string, lastSavedSnapshot: string): SaveState {
+  return currentSnapshot === lastSavedSnapshot ? "saved" : "unsaved";
+}
+
+export function useResumeDocumentEditorViewModel(resumeId: string | undefined, navigate: (to: string, options?: { replace?: boolean; state?: { resumeNotice: string } }) => void) {
+  const storage = getBrowserResumeDocumentsStorage();
+  const [draft, setDraft] = useState<ResumeDocument | null>(null);
+  const [missing, setMissing] = useState(false);
+  const [surfaceMode, setSurfaceMode] = useState<SurfaceMode>(defaultResumeEditorSurfaceMode);
+  const [saveState, setSaveState] = useState<SaveState>("saved");
+  const [lastSavedSnapshot, setLastSavedSnapshot] = useState("");
+
+  useEffect(() => {
+    const currentDocument = resumeId ? loadResumeDocument(resumeId, storage) : null;
+
+    if (!currentDocument) {
+      setMissing(true);
+      return;
+    }
+
+    setDraft(currentDocument);
+    setLastSavedSnapshot(JSON.stringify(currentDocument));
+    setSaveState("saved");
+    setMissing(false);
+  }, [resumeId, storage]);
+
+  useEffect(() => {
+    if (!draft || !lastSavedSnapshot) {
+      return;
+    }
+
+    const currentSnapshot = JSON.stringify(draft);
+    const nextSaveState = deriveResumeSaveState(currentSnapshot, lastSavedSnapshot);
+
+    if (nextSaveState === "saved") {
+      setSaveState("saved");
+      return;
+    }
+
+    setSaveState("unsaved");
+
+    const timeoutId = window.setTimeout(() => {
+      setSaveState("saving");
+      const savedDocument = saveResumeDocument(draft.id, draft, storage);
+
+      if (!savedDocument) {
+        setSaveState("unsaved");
+        return;
+      }
+
+      const savedSnapshot = JSON.stringify(savedDocument);
+      setDraft(savedDocument);
+      setLastSavedSnapshot(savedSnapshot);
+      setSaveState("saved");
+    }, 320);
+
+    return () => window.clearTimeout(timeoutId);
+  }, [draft, lastSavedSnapshot, storage]);
+
+  function updateDraft(update: (current: ResumeDocument) => ResumeDocument) {
+    setDraft((current) => (current ? update(current) : current));
+  }
+
+  function toggleSection(sectionId: ResumeSectionId) {
+    updateDraft((current) => ({
+      ...current,
+      sectionVisibility: {
+        ...current.sectionVisibility,
+        [sectionId]: !current.sectionVisibility[sectionId],
+      },
+    }));
+  }
+
+  function handleDuplicate() {
+    if (!draft) {
+      return;
+    }
+
+    const duplicate = duplicateResumeDocument(draft.id, storage);
+
+    if (!duplicate) {
+      return;
+    }
+
+    navigate(`/resume/my/${duplicate.id}/edit`);
+  }
+
+  function handleDelete() {
+    if (!draft) {
+      return;
+    }
+
+    if (typeof window !== "undefined" && !window.confirm("Delete this resume draft?")) {
+      return;
+    }
+
+    deleteResumeDocument(draft.id, storage);
+    navigate("/resume", { replace: true, state: { resumeNotice: "Resume draft deleted." } });
+  }
+
+  if (missing) {
+    return {
+      redirectTo: "/resume",
+      redirectState: { resumeNotice: missingResumeNotice },
+      draft: null,
+      previewResume: null,
+      surfaceMode,
+      setSurfaceMode,
+      saveState,
+      updateDraft,
+      toggleSection,
+      handleDuplicate,
+      handleDelete,
+    } as const;
+  }
+
+  return {
+    redirectTo: null,
+    redirectState: null,
+    draft,
+    previewResume: draft ? toRenderableDocument(draft) : null,
+    surfaceMode,
+    setSurfaceMode,
+    saveState,
+    updateDraft,
+    toggleSection,
+    handleDuplicate,
+    handleDelete,
+  } as const;
+}

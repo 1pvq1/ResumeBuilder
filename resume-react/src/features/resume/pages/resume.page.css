@@ -21,6 +21,55 @@
     align-items: stretch;
   }
 
+  .pg-resume-workspace,
+  .pg-resume-workspace__empty,
+  .pg-resume-workspace__notice {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pg-resume-workspace__header {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pg-resume-workspace__empty {
+    justify-items: start;
+    padding: var(--space-3) 0;
+  }
+
+  .pg-resume-document-grid {
+    align-items: stretch;
+  }
+
+  .pg-resume-document-card {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pg-resume-document-card__body {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .pg-resume-document-card__eyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pg-resume-document-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
   .pg-resume-viewer {
     --resume-viewer-nav-height: 5.5rem;
     min-height: 100vh;
@@ -40,6 +89,7 @@
     display: flex;
     gap: var(--space-4);
     align-items: center;
+    justify-content: space-between;
     min-height: var(--resume-viewer-nav-height);
     padding-block: var(--space-3);
   }
@@ -47,6 +97,13 @@
   .pg-resume-viewer__back {
     flex: 0 0 auto;
     white-space: nowrap;
+  }
+
+  .pg-resume-viewer__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    justify-content: flex-end;
   }
 
   .pg-resume-viewer__content {
@@ -65,6 +122,339 @@
     margin-bottom: var(--space-4);
   }
 
+  .pg-resume-editor {
+    --resume-editor-nav-height: 6.5rem;
+    min-height: 100vh;
+    padding-bottom: var(--space-7);
+  }
+
+  .o-container.pg-resume-editor__frame {
+    width: min(1480px, calc(100% - 2rem));
+  }
+
+  .pg-resume-editor__topbar {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: var(--z-shell);
+    border-bottom: var(--border-width-1) solid var(--color-border);
+    background: color-mix(in srgb, var(--color-bg) 92%, transparent);
+    backdrop-filter: blur(20px);
+  }
+
+  .pg-resume-editor__topbar-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--space-4) var(--space-5);
+    align-items: center;
+    min-height: var(--resume-editor-nav-height);
+    padding-block: var(--space-3);
+  }
+
+  .pg-resume-editor__topbar-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .pg-resume-editor__topbar-group--actions {
+    justify-content: flex-end;
+  }
+
+  .pg-resume-editor__context {
+    min-width: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .pg-resume-editor__context-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: baseline;
+  }
+
+  .pg-resume-editor__title {
+    margin: 0;
+    font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.55rem);
+    line-height: 1.05;
+  }
+
+  .pg-resume-editor__target-role {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+    font-weight: 700;
+  }
+
+  .pg-resume-editor__surface-toggle {
+    display: inline-flex;
+    gap: var(--space-2);
+    flex-wrap: wrap;
+    padding: 0.25rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  }
+
+  .pg-resume-editor__surface-button {
+    min-width: 5rem;
+  }
+
+  .pg-resume-editor__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    font-weight: 700;
+  }
+
+  .pg-resume-editor__status::before {
+    content: "";
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 999px;
+    background: currentColor;
+    opacity: 0.72;
+  }
+
+  .pg-resume-editor__status[data-state="saving"] {
+    color: color-mix(in srgb, var(--color-accent) 70%, var(--color-text-muted));
+  }
+
+  .pg-resume-editor__status[data-state="unsaved"] {
+    color: var(--color-accent);
+  }
+
+  .pg-resume-editor__utility-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: flex-end;
+  }
+
+  .pg-resume-editor__delete-button {
+    color: var(--color-text-muted);
+  }
+
+  .pg-resume-editor__content {
+    display: grid;
+    grid-template-columns: minmax(11.5rem, 13rem) minmax(0, 1.8fr) minmax(19rem, 0.95fr);
+    gap: var(--space-5);
+    align-items: start;
+    padding-top: calc(var(--resume-editor-nav-height) + var(--space-6));
+    padding-bottom: var(--space-6);
+  }
+
+  .pg-resume-editor__content--form {
+    grid-template-columns: minmax(11.5rem, 13rem) minmax(0, 1fr);
+  }
+
+  .pg-resume-editor__content--preview {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pg-resume-editor__rail {
+    align-self: start;
+  }
+
+  .pg-resume-editor__rail .o-stack {
+    gap: var(--space-4);
+  }
+
+  .pg-resume-editor__section-nav {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pg-resume-editor__section-link {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0.75rem 0.9rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-small);
+    color: var(--color-text-muted);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    transition:
+      color var(--motion-fast) ease,
+      border-color var(--motion-fast) ease,
+      background var(--motion-fast) ease,
+      transform var(--motion-fast) ease;
+  }
+
+  .pg-resume-editor__section-link:hover {
+    color: var(--color-text);
+    border-color: var(--color-border-strong);
+    background: var(--color-surface);
+  }
+
+  .pg-resume-editor__section-link--active {
+    color: var(--color-text);
+    border-color: color-mix(in srgb, var(--color-accent) 60%, var(--color-border));
+    background: color-mix(in srgb, var(--color-accent) 16%, var(--color-surface));
+  }
+
+  .pg-resume-editor__form {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  .pg-resume-editor__content--form .pg-resume-editor__form {
+    max-width: 72rem;
+  }
+
+  .pg-resume-editor__panel {
+    display: grid;
+    gap: var(--space-4);
+    scroll-margin-top: calc(var(--resume-editor-nav-height) + var(--space-5));
+  }
+
+  .pg-resume-editor__panel .o-grid[data-columns="2"] {
+    gap: var(--space-4);
+  }
+
+  .pg-resume-editor__section-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pg-resume-editor__section-header h3,
+  .pg-resume-editor__section-header h4 {
+    margin: 0;
+  }
+
+  .pg-resume-editor__field {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .pg-resume-editor__field-label {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .pg-resume-editor__inline-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    padding-top: var(--space-1);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+  .pg-resume-editor__array {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pg-resume-editor__array-item {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4);
+  }
+
+  .pg-resume-editor__array-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: flex-start;
+    padding-top: var(--space-2);
+    border-top: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 72%, transparent);
+  }
+
+  .pg-resume-editor__preview {
+    min-width: 0;
+    align-self: start;
+  }
+
+  .pg-resume-editor__preview-shell {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-4);
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .pg-resume-editor__preview-header {
+    display: grid;
+    gap: var(--space-1);
+    padding-bottom: var(--space-2);
+    border-bottom: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 72%, transparent);
+  }
+
+  .pg-resume-editor__preview-surface {
+    display: grid;
+    gap: var(--space-5);
+    min-width: 0;
+  }
+
+  @media (min-width: 1200px) {
+    .pg-resume-editor__rail {
+      position: sticky;
+      top: calc(var(--resume-editor-nav-height) + var(--space-4));
+    }
+  }
+
+  @media (min-width: 1440px) {
+    .pg-resume-editor__preview {
+      position: sticky;
+      top: calc(var(--resume-editor-nav-height) + var(--space-4));
+    }
+  }
+
+  @media (max-width: 1199px) {
+    .pg-resume-workspace__header,
+    .pg-resume-viewer__topbar-inner,
+    .pg-resume-editor__topbar-inner {
+      align-items: stretch;
+    }
+
+    .pg-resume-editor {
+      --resume-editor-nav-height: 7.75rem;
+    }
+
+    .pg-resume-editor__topbar-inner {
+      grid-template-columns: 1fr;
+      gap: var(--space-3);
+    }
+
+    .pg-resume-editor__topbar-group--actions {
+      justify-content: space-between;
+    }
+
+    .pg-resume-editor__content,
+    .pg-resume-editor__content--form,
+    .pg-resume-editor__content--preview {
+      grid-template-columns: 1fr;
+      gap: var(--space-4);
+    }
+
+    .pg-resume-editor__section-nav {
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      overflow-x: auto;
+      padding-bottom: var(--space-1);
+    }
+
+    .pg-resume-editor__section-link {
+      white-space: nowrap;
+    }
+
+    .pg-resume-editor__content--form .pg-resume-editor__form {
+      max-width: none;
+    }
+  }
+
   @media (max-width: 720px) {
     .pg-resume-viewer {
       --resume-viewer-nav-height: 6.5rem;
@@ -77,6 +467,40 @@
 
     .pg-resume-viewer__back {
       justify-content: center;
+    }
+
+    .pg-resume-viewer__actions {
+      justify-content: stretch;
+    }
+
+    .pg-resume-editor {
+      --resume-editor-nav-height: 11rem;
+    }
+
+    .pg-resume-editor__context-row {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.3rem;
+    }
+
+    .pg-resume-editor__topbar-group--actions,
+    .pg-resume-editor__utility-actions {
+      justify-content: flex-start;
+    }
+
+    .pg-resume-editor__surface-toggle {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .pg-resume-editor__surface-button {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .pg-resume-editor__preview-shell {
+      padding: var(--space-4);
     }
   }
 }

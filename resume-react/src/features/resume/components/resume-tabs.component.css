@@ -38,4 +38,15 @@
     color: var(--color-text);
     font-weight: 700;
   }
+
+  .pg-resume-card-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .pg-resume-card-actions > * {
+    flex: 0 0 auto;
+  }
 }

@@ -69,7 +69,7 @@ function renderSegmentButton<T extends string>({
 }
 
 export function AppearanceControls({ idPrefix, surface }: { idPrefix: string; surface: "header" | "panel" }) {
-  const { darkness, mode, setDarkness, setMode, setThemeId, themeId } = useAppPreferences();
+  const { darkness, mode, setMode, setThemeId, themeId } = useAppPreferences();
   const showFieldLabels = surface === "panel";
 
   return (
