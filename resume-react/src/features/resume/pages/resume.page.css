@@ -124,12 +124,22 @@
 
   .pg-resume-editor {
     --resume-editor-nav-height: 6.5rem;
+    --resume-editor-topbar-padding: var(--space-3);
     min-height: 100vh;
     padding-bottom: var(--space-7);
   }
 
   .o-container.pg-resume-editor__frame {
     width: min(1480px, calc(100% - 2rem));
+  }
+
+  .pg-resume-editor[data-surface="split"] {
+    --resume-editor-nav-height: 6rem;
+    --resume-editor-topbar-padding: var(--space-2);
+  }
+
+  .pg-resume-editor[data-surface="split"] .o-container.pg-resume-editor__frame {
+    width: min(1560px, calc(100% - 2rem));
   }
 
   .pg-resume-editor__topbar {
@@ -147,7 +157,7 @@
     gap: var(--space-4) var(--space-5);
     align-items: center;
     min-height: var(--resume-editor-nav-height);
-    padding-block: var(--space-3);
+    padding-block: var(--resume-editor-topbar-padding);
   }
 
   .pg-resume-editor__topbar-group {
@@ -159,6 +169,10 @@
 
   .pg-resume-editor__topbar-group--actions {
     justify-content: flex-end;
+  }
+
+  .pg-resume-editor__topbar-inner--split {
+    gap: var(--space-3) var(--space-4);
   }
 
   .pg-resume-editor__context {
@@ -254,6 +268,11 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .pg-resume-editor[data-surface="split"] .pg-resume-editor__content {
+    grid-template-columns: minmax(10.5rem, 11.25rem) minmax(34rem, 1.22fr) minmax(28rem, 1fr);
+    gap: var(--space-4);
+  }
+
   .pg-resume-editor__rail {
     align-self: start;
   }
@@ -262,9 +281,23 @@
     gap: var(--space-4);
   }
 
+  .pg-resume-editor__rail--split {
+    padding: var(--space-4) var(--space-3);
+    background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+    box-shadow: none;
+  }
+
+  .pg-resume-editor[data-surface="split"] .pg-resume-editor__rail .o-stack {
+    gap: var(--space-3);
+  }
+
   .pg-resume-editor__section-nav {
     display: grid;
     gap: var(--space-2);
+  }
+
+  .pg-resume-editor__section-nav--split {
+    gap: 0.45rem;
   }
 
   .pg-resume-editor__section-link {
@@ -281,6 +314,12 @@
       border-color var(--motion-fast) ease,
       background var(--motion-fast) ease,
       transform var(--motion-fast) ease;
+  }
+
+  .pg-resume-editor__section-link--split {
+    min-height: 2.4rem;
+    padding: 0.65rem 0.75rem;
+    background: color-mix(in srgb, var(--color-surface) 78%, transparent);
   }
 
   .pg-resume-editor__section-link:hover {
@@ -301,6 +340,10 @@
     min-width: 0;
   }
 
+  .pg-resume-editor[data-surface="split"] .pg-resume-editor__form {
+    gap: var(--space-4);
+  }
+
   .pg-resume-editor__content--form .pg-resume-editor__form {
     max-width: 72rem;
   }
@@ -313,6 +356,14 @@
 
   .pg-resume-editor__panel .o-grid[data-columns="2"] {
     gap: var(--space-4);
+  }
+
+  .pg-resume-editor[data-surface="split"] .pg-resume-editor__panel {
+    gap: var(--space-3);
+  }
+
+  .pg-resume-editor[data-surface="split"] .pg-resume-editor__panel .o-grid[data-columns="2"] {
+    gap: var(--space-3);
   }
 
   .pg-resume-editor__section-header {
@@ -361,6 +412,11 @@
     padding: var(--space-4);
   }
 
+  .pg-resume-editor[data-surface="split"] .pg-resume-editor__array-item {
+    gap: var(--space-3);
+    padding: var(--space-3);
+  }
+
   .pg-resume-editor__array-actions {
     display: flex;
     flex-wrap: wrap;
@@ -373,6 +429,10 @@
   .pg-resume-editor__preview {
     min-width: 0;
     align-self: start;
+  }
+
+  .pg-resume-editor__preview--split {
+    min-width: 0;
   }
 
   .pg-resume-editor__preview-shell {
@@ -392,10 +452,36 @@
     border-bottom: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 72%, transparent);
   }
 
+  .pg-resume-editor__preview-shell--split {
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: color-mix(in srgb, var(--color-surface) 84%, transparent);
+    border-color: color-mix(in srgb, var(--color-border) 72%, transparent);
+    box-shadow: none;
+  }
+
+  .pg-resume-editor__preview-header--split {
+    gap: 0.25rem;
+    padding-bottom: var(--space-1);
+    border-bottom-color: color-mix(in srgb, var(--color-border) 58%, transparent);
+  }
+
   .pg-resume-editor__preview-surface {
     display: grid;
     gap: var(--space-5);
     min-width: 0;
+  }
+
+  .pg-resume-editor__split-preview-affordance {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .pg-resume-editor__split-preview-copy {
+    display: grid;
+    gap: 0.25rem;
   }
 
   @media (min-width: 1200px) {
@@ -405,10 +491,22 @@
     }
   }
 
-  @media (min-width: 1440px) {
-    .pg-resume-editor__preview {
+  @media (min-width: 1360px) {
+    .pg-resume-editor[data-surface="split"] .pg-resume-editor__rail {
       position: sticky;
-      top: calc(var(--resume-editor-nav-height) + var(--space-4));
+      top: calc(var(--resume-editor-nav-height) + var(--space-3));
+    }
+
+    .pg-resume-editor[data-surface="split"] .pg-resume-editor__preview {
+      position: sticky;
+      top: calc(var(--resume-editor-nav-height) + var(--space-3));
+    }
+  }
+
+  @media (min-width: 1200px) and (max-width: 1359px) {
+    .pg-resume-editor[data-surface="split"] .pg-resume-editor__content {
+      grid-template-columns: minmax(10.5rem, 10.75rem) minmax(30rem, 1.18fr) minmax(24rem, 0.96fr);
+      gap: var(--space-3);
     }
   }
 
@@ -452,6 +550,39 @@
 
     .pg-resume-editor__content--form .pg-resume-editor__form {
       max-width: none;
+    }
+  }
+
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .pg-resume-editor[data-surface="split"] .pg-resume-editor__content {
+      grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
+      gap: var(--space-4);
+    }
+
+    .pg-resume-editor[data-surface="split"] .pg-resume-editor__rail {
+      grid-column: 1 / -1;
+    }
+
+    .pg-resume-editor[data-surface="split"] .pg-resume-editor__form {
+      grid-column: 1;
+    }
+
+    .pg-resume-editor[data-surface="split"] .pg-resume-editor__preview {
+      grid-column: 2;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    .pg-resume-editor[data-surface="split"] .pg-resume-editor__content {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-resume-editor[data-surface="split"] .pg-resume-editor__preview {
+      display: none;
+    }
+
+    .pg-resume-editor[data-surface="split"] .pg-resume-editor__split-preview-affordance {
+      display: flex;
     }
   }
 
@@ -501,6 +632,10 @@
 
     .pg-resume-editor__preview-shell {
       padding: var(--space-4);
+    }
+
+    .pg-resume-editor__split-preview-affordance {
+      align-items: stretch;
     }
   }
 }

@@ -29,10 +29,19 @@ export default function ResumeEditorShell({
   formContent: ReactNode;
   previewContent: ReactNode;
 }) {
+  const isSplit = surfaceMode === "split";
+
   return (
-    <div className="pg-resume-editor">
+    <div className="pg-resume-editor" data-surface={surfaceMode}>
       <header className="pg-resume-editor__topbar">
-        <div className="o-container pg-resume-editor__frame pg-resume-editor__topbar-inner">
+        <div
+          className={classNames(
+            "o-container",
+            "pg-resume-editor__frame",
+            "pg-resume-editor__topbar-inner",
+            isSplit ? "pg-resume-editor__topbar-inner--split" : undefined,
+          )}
+        >
           <div className="pg-resume-editor__topbar-group pg-resume-editor__topbar-group--nav">
             <Link to="/resume" className="c-button c-button--secondary">
               Workspace
@@ -94,13 +103,34 @@ export default function ResumeEditorShell({
         )}
       >
         {surfaceMode !== "preview" ? formRail : null}
+        {isSplit ? (
+          <div className="c-card pg-resume-editor__split-preview-affordance">
+            <div className="pg-resume-editor__split-preview-copy">
+              <span className="pg-resume-index__eyebrow">Preview Available</span>
+              <p className="p-resume-hero__meta">Open the full preview on smaller screens.</p>
+            </div>
+            <button type="button" className="c-button c-button--secondary" onClick={() => setSurfaceMode("preview")}>
+              Open Preview
+            </button>
+          </div>
+        ) : null}
         {surfaceMode !== "preview" ? <div className="pg-resume-editor__form">{formContent}</div> : null}
         {surfaceMode !== "form" ? (
-          <aside className="pg-resume-editor__preview">
-            <div className="pg-resume-editor__preview-shell">
-              <div className="pg-resume-editor__preview-header">
+          <aside className={classNames("pg-resume-editor__preview", isSplit ? "pg-resume-editor__preview--split" : undefined)}>
+            <div
+              className={classNames(
+                "pg-resume-editor__preview-shell",
+                isSplit ? "pg-resume-editor__preview-shell--split" : undefined,
+              )}
+            >
+              <div
+                className={classNames(
+                  "pg-resume-editor__preview-header",
+                  isSplit ? "pg-resume-editor__preview-header--split" : undefined,
+                )}
+              >
                 <span className="pg-resume-index__eyebrow">Live Preview</span>
-                <p className="p-resume-hero__meta">Use preview mode for a full-width review.</p>
+                {isSplit ? null : <p className="p-resume-hero__meta">Use preview mode for a full-width review.</p>}
               </div>
               <div className="pg-resume-editor__preview-surface">{previewContent}</div>
             </div>

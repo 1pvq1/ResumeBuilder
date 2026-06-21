@@ -45,7 +45,7 @@ export default function ResumeDocumentEditorView({
       setSurfaceMode={setSurfaceMode}
       onDuplicate={onDuplicate}
       onDelete={onDelete}
-      formRail={<ResumeEditorSectionNav />}
+      formRail={<ResumeEditorSectionNav surfaceMode={surfaceMode} />}
       formContent={
         <>
           <ResumeOverviewSection draft={draft} onUpdateDraft={onUpdateDraft} />
