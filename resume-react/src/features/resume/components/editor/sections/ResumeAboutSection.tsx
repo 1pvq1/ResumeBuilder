@@ -20,7 +20,18 @@ export default function ResumeAboutSection({
       visible={draft.sectionVisibility.about}
       onToggle={onToggle}
     >
+      <p className="p-resume-hero__meta">
+        Skills and expertise tags in About are derived automatically from the Skills section.
+      </p>
+
       <div className="o-grid" data-columns="2">
+        <ResumeField
+          label="Avatar URL"
+          value={draft.about.avatar}
+          onChange={(value) =>
+            onUpdateDraft((current) => ({ ...current, about: { ...current.about, avatar: value } }))
+          }
+        />
         <ResumeField
           label="Name"
           value={draft.about.name}
@@ -35,18 +46,23 @@ export default function ResumeAboutSection({
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, title: value } }))
           }
         />
+      </div>
+
+      <ResumeTextAreaField
+        label="Personal Bio"
+        value={draft.about.description}
+        onChange={(value) =>
+          onUpdateDraft((current) => ({ ...current, about: { ...current.about, description: value } }))
+        }
+        rows={5}
+      />
+
+      <div className="o-grid" data-columns="2">
         <ResumeField
           label="Email"
           value={draft.about.email}
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, email: value } }))
-          }
-        />
-        <ResumeField
-          label="Phone"
-          value={draft.about.phone}
-          onChange={(value) =>
-            onUpdateDraft((current) => ({ ...current, about: { ...current.about, phone: value } }))
           }
         />
         <ResumeField
@@ -57,22 +73,13 @@ export default function ResumeAboutSection({
           }
         />
         <ResumeField
-          label="Avatar URL"
-          value={draft.about.avatar}
+          label="Phone"
+          value={draft.about.phone}
           onChange={(value) =>
-            onUpdateDraft((current) => ({ ...current, about: { ...current.about, avatar: value } }))
+            onUpdateDraft((current) => ({ ...current, about: { ...current.about, phone: value } }))
           }
         />
       </div>
-
-      <ResumeTextAreaField
-        label="Summary"
-        value={draft.about.description}
-        onChange={(value) =>
-          onUpdateDraft((current) => ({ ...current, about: { ...current.about, description: value } }))
-        }
-        rows={5}
-      />
     </ResumeSectionCard>
   );
 }

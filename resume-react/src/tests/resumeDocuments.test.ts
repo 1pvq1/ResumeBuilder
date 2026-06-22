@@ -82,12 +82,23 @@ test("updating, duplicating, and deleting a resume document round-trip correctly
         ...created.about,
         name: "Lin An",
       },
+      projects: [
+        {
+          title: "Resume Builder",
+          time: "2026",
+          tech: "React, TypeScript",
+          repoUrl: "https://github.com/example/resume-builder",
+          summary: "Local-first resume authoring app.",
+          contribution: ["Added split view preview."],
+        },
+      ],
     },
     storage,
   );
 
   assert.equal(updated?.title, "Platform Engineer Resume");
   assert.equal(getResumeDocumentRecord(created.id, storage)?.about.name, "Lin An");
+  assert.equal(getResumeDocumentRecord(created.id, storage)?.projects[0]?.repoUrl, "https://github.com/example/resume-builder");
 
   const duplicate = duplicateResumeDocumentRecord(created.id, storage);
   assert.ok(duplicate);
@@ -98,6 +109,30 @@ test("updating, duplicating, and deleting a resume document round-trip correctly
   assert.equal(deleteResumeDocumentRecord(created.id, storage), true);
   assert.equal(getResumeDocumentRecord(created.id, storage), null);
   assert.equal(listResumeDocumentRecords(storage).length, 1);
+});
+
+test("certificate image paths persist through document updates", () => {
+  const storage = createMemoryStorage();
+  const created = createResumeDocumentRecord(undefined, storage);
+
+  const updated = updateResumeDocumentRecord(
+    created.id,
+    {
+      certificates: [
+        {
+          name: "Secure Coding Certificate",
+          org: "OpenAI Academy",
+          time: "2026",
+          img: "/assets/certificates/secure-coding.png",
+          id: "CERT-42",
+        },
+      ],
+    },
+    storage,
+  );
+
+  assert.equal(updated?.certificates[0]?.img, "/assets/certificates/secure-coding.png");
+  assert.equal(getResumeDocumentRecord(created.id, storage)?.certificates[0]?.img, "/assets/certificates/secure-coding.png");
 });
 
 test("malformed stored documents are ignored without breaking the workspace", () => {

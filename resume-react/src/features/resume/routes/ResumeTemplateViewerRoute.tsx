@@ -21,7 +21,7 @@ export default function ResumeTemplateViewerRoute() {
       backHref="/resume"
       backLabel="Resume workspace"
       resume={resume}
-      heroActions={
+      topbarActions={
         <>
           <Link to={`/resume/new?template=${profile.id}`} className="c-button c-button--primary">
             Use This Template

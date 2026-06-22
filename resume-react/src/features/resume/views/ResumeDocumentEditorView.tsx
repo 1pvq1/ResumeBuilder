@@ -8,7 +8,6 @@ import ResumeExperienceSection from "../components/editor/sections/ResumeExperie
 import ResumeOverviewSection from "../components/editor/sections/ResumeOverviewSection";
 import ResumeProjectsSection from "../components/editor/sections/ResumeProjectsSection";
 import ResumeSkillsSection from "../components/editor/sections/ResumeSkillsSection";
-import ResumeHero from "../components/viewer/ResumeHero";
 import ResumeSections from "../components/viewer/ResumeSections";
 import type { RenderableResume } from "../mappers/resumeRender.mapper";
 import type { SaveState, SurfaceMode } from "../resume.constants";
@@ -59,7 +58,6 @@ export default function ResumeDocumentEditorView({
       }
       previewContent={
         <>
-          <ResumeHero resume={previewResume} />
           <ResumeSections resume={previewResume} />
         </>
       }

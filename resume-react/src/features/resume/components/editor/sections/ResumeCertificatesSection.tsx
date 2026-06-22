@@ -35,6 +35,7 @@ export default function ResumeCertificatesSection({
                   name: "",
                   org: "",
                   time: "",
+                  img: "",
                   id: "",
                 },
               ],
@@ -120,6 +121,19 @@ export default function ResumeCertificatesSection({
                     certificates: replaceItem(current.certificates, certificateIndex, {
                       ...certificate,
                       id: value,
+                    }),
+                  }))
+                }
+              />
+              <ResumeField
+                label="Image Path"
+                value={certificate.img ?? ""}
+                onChange={(value) =>
+                  onUpdateDraft((current) => ({
+                    ...current,
+                    certificates: replaceItem(current.certificates, certificateIndex, {
+                      ...certificate,
+                      img: value,
                     }),
                   }))
                 }

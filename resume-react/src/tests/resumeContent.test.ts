@@ -1,7 +1,8 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { getResumeProfile, normalizeResumeProfileId, resumeOrder } from "../content/resumes";
-import { resumeSectionNav, resumeTemplates } from "../features/resume/config";
+import { resumeRendererGlyphs, resumeSectionNav, resumeTemplates } from "../features/resume/config";
+import { deriveResumeExpertise, toRenderableProfile } from "../features/resume/mappers/resumeRender.mapper";
 
 test("resume aliases normalize to canonical profile ids", () => {
   assert.equal(normalizeResumeProfileId(undefined), "general");
@@ -30,4 +31,23 @@ test("resume content lookup returns profile-specific data", () => {
   assert.match(getResumeProfile("general")?.about.name ?? "", /Lin An/);
   assert.match(getResumeProfile("security")?.about.title ?? "", /Security/i);
   assert.match(getResumeProfile("dev")?.about.title ?? "", /Engineer|Developer/i);
+});
+
+test("resume expertise derives a stable capped set of tags from skills data", () => {
+  const profile = getResumeProfile("dev");
+
+  assert.ok(profile);
+
+  const expertise = deriveResumeExpertise(toRenderableProfile(profile));
+
+  assert.ok(expertise.length > 0);
+  assert.ok(expertise.length <= 8);
+  assert.equal(new Set(expertise.map((item) => item.toLowerCase())).size, expertise.length);
+});
+
+test("resume renderer glyph map covers the section and inline markers used by the viewer", () => {
+  assert.deepEqual(
+    Object.keys(resumeRendererGlyphs).sort(),
+    ["aboutProfile", "certificates", "education", "experience", "projectTech", "projects", "skills", "skillTags"].sort(),
+  );
 });

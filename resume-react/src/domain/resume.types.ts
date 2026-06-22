@@ -33,6 +33,7 @@ export interface IProject {
   title: string;
   time: string;
   tech: string;
+  repoUrl?: string;
   summary: string;
   contribution: string[];
 }

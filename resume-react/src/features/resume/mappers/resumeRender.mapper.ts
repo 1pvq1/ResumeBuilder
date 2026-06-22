@@ -62,3 +62,35 @@ export function toRenderableDocument(document: ResumeDocument): RenderableResume
 export function isSectionVisible(visibility: ResumeSectionVisibility | undefined, sectionId: ResumeSectionId) {
   return visibility ? visibility[sectionId] : true;
 }
+
+export function deriveResumeExpertise(resume: RenderableResume, limit = 8) {
+  const expertise: string[] = [];
+  const seen = new Set<string>();
+
+  for (const group of resume.skills) {
+    for (const item of group.items) {
+      for (const tag of item.list) {
+        const trimmed = tag.trim();
+
+        if (!trimmed) {
+          continue;
+        }
+
+        const key = trimmed.toLowerCase();
+
+        if (seen.has(key)) {
+          continue;
+        }
+
+        seen.add(key);
+        expertise.push(trimmed);
+
+        if (expertise.length >= limit) {
+          return expertise;
+        }
+      }
+    }
+  }
+
+  return expertise;
+}

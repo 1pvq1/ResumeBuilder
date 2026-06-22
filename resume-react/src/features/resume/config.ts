@@ -1,4 +1,5 @@
 import type { ResumeProfileId } from "../../content/types";
+import type { CyberpunkGlyphName } from "../../shared/ui/CyberpunkGlyph";
 
 export const resumeTemplates: Array<{ id: ResumeProfileId; label: string }> = [
   { id: "general", label: "General" },
@@ -14,3 +15,14 @@ export const resumeSectionNav = [
   { id: "education", label: "Education" },
   { id: "certificates", label: "Certificates" },
 ] as const;
+
+export const resumeRendererGlyphs = {
+  aboutProfile: "user",
+  skills: "bolt",
+  skillTags: "target",
+  projects: "inventory",
+  projectTech: "code",
+  experience: "network",
+  education: "map",
+  certificates: "check",
+} satisfies Record<string, CyberpunkGlyphName>;

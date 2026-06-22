@@ -393,6 +393,7 @@ function normalizeProjects(value: unknown): IProject[] {
       title: normalizeOptionalString(candidate.title),
       time: normalizeOptionalString(candidate.time),
       tech: normalizeOptionalString(candidate.tech),
+      repoUrl: normalizeOptionalString(candidate.repoUrl),
       summary: normalizeOptionalString(candidate.summary),
       contribution: normalizeStringArray(candidate.contribution),
     };

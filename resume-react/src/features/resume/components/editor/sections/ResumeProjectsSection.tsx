@@ -37,6 +37,7 @@ export default function ResumeProjectsSection({
                   title: "",
                   time: "",
                   tech: "",
+                  repoUrl: "",
                   summary: "",
                   contribution: [],
                 },
@@ -112,6 +113,19 @@ export default function ResumeProjectsSection({
                   projects: replaceItem(current.projects, projectIndex, {
                     ...project,
                     tech: value,
+                  }),
+                }))
+              }
+            />
+            <ResumeField
+              label="Git Repository URL"
+              value={project.repoUrl ?? ""}
+              onChange={(value) =>
+                onUpdateDraft((current) => ({
+                  ...current,
+                  projects: replaceItem(current.projects, projectIndex, {
+                    ...project,
+                    repoUrl: value,
                   }),
                 }))
               }
