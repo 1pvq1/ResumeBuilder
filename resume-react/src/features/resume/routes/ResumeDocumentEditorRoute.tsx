@@ -26,9 +26,13 @@ export default function ResumeDocumentEditorRoute() {
       draft={model.draft}
       previewResume={model.previewResume}
       surfaceMode={model.surfaceMode}
+      editorMode={model.editorMode}
       saveState={model.saveState}
       setSurfaceMode={model.setSurfaceMode}
+      setEditorMode={model.setEditorMode}
       onUpdateDraft={model.updateDraft}
+      onUpdateDesign={model.updateDesign}
+      onResetDesign={model.resetDesign}
       onToggleSection={model.toggleSection}
       onDuplicate={model.handleDuplicate}
       onDelete={model.handleDelete}

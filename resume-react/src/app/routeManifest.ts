@@ -16,6 +16,9 @@ export const routePatterns = {
   resumePrint: "/resume/:profileId/print",
   blogIndex: "/blog",
   blogPost: "/blog/:slug",
+  blogManage: "/blog/manage",
+  blogCreate: "/blog/manage/new",
+  blogEdit: "/blog/manage/:postId/edit",
   portfolioIndex: "/portfolio",
   cyberpunkLab: "/lab/cyberpunk",
 } as const;

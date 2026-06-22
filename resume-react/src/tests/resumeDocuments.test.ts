@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import {
+  LEGACY_RESUME_DOCUMENTS_STORAGE_KEY,
   RESUME_DOCUMENTS_STORAGE_KEY,
   createBlankResumeDocument,
   createResumeDocumentRecord,
@@ -40,6 +41,8 @@ test("creating a blank resume yields a valid default document shape", () => {
   assert.equal(blankDocument.status, "draft");
   assert.equal(blankDocument.sectionVisibility.about, true);
   assert.equal(blankDocument.sectionVisibility.skills, true);
+  assert.equal(blankDocument.design.contentWidth, "standard");
+  assert.equal(blankDocument.design.avatarShape, "ring");
 });
 
 test("creating and listing resumes persists them in local storage", () => {
@@ -54,7 +57,8 @@ test("creating and listing resumes persists them in local storage", () => {
     documents?: Array<{ id?: string }>;
   };
 
-  assert.equal(payload.version, 1);
+  assert.equal(payload.version, 2);
+  assert.equal(created.design.cardPadding, "normal");
   assert.equal(payload.documents?.[0]?.id, created.id);
 });
 
@@ -67,6 +71,7 @@ test("creating from each built-in template clones built-in profile content", () 
     assert.equal(created.sourceTemplateId, templateId);
     assert.ok(created.title.length > 0);
     assert.ok(created.skills.length > 0);
+    assert.equal(created.design.tagDensity, "normal");
   }
 });
 
@@ -135,10 +140,59 @@ test("certificate image paths persist through document updates", () => {
   assert.equal(getResumeDocumentRecord(created.id, storage)?.certificates[0]?.img, "/assets/certificates/secure-coding.png");
 });
 
+test("legacy v1 resume documents gain default design settings during normalization", () => {
+  const storage = createMemoryStorage({
+    [LEGACY_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
+      version: 1,
+      documents: [
+        {
+          id: "legacy-doc",
+          title: "Legacy Resume",
+          sourceTemplateId: null,
+          createdAt: "2026-06-20T00:00:00.000Z",
+          updatedAt: "2026-06-20T00:00:00.000Z",
+          status: "draft",
+          targetRole: "Engineer",
+          sectionVisibility: {
+            about: true,
+            skills: true,
+            projects: true,
+            experience: true,
+            education: true,
+            certificates: true,
+          },
+          about: {
+            name: "Lin An",
+            title: "Engineer",
+            description: "",
+            email: "",
+            github: "",
+            phone: "",
+            avatar: "/avatar.png",
+          },
+          skills: [],
+          certificates: [],
+          projects: [],
+          experience: [],
+          education: [],
+          footer: {
+            description: "",
+          },
+        },
+      ],
+    }),
+  });
+
+  const legacyDocument = getResumeDocumentRecord("legacy-doc", storage);
+
+  assert.equal(legacyDocument?.design.contentWidth, "standard");
+  assert.equal(legacyDocument?.design.cardRadius, "medium");
+});
+
 test("malformed stored documents are ignored without breaking the workspace", () => {
   const storage = createMemoryStorage({
     [RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
-      version: 1,
+      version: 2,
       documents: [
         {
           id: "valid-doc",
@@ -155,6 +209,16 @@ test("malformed stored documents are ignored without breaking the workspace", ()
             experience: true,
             education: true,
             certificates: true,
+          },
+          design: {
+            contentWidth: "standard",
+            sectionSpacing: "normal",
+            cardPadding: "normal",
+            cardRadius: "medium",
+            tagShape: "pill",
+            tagDensity: "normal",
+            avatarSize: "md",
+            avatarShape: "ring",
           },
           about: {
             name: "Lin An",

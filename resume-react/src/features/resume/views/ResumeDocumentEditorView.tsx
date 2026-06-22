@@ -1,6 +1,8 @@
 import type { ResumeDocument } from "../../../content/types";
+import { useAppPreferences } from "../../../app/preferences/AppPreferencesProvider";
 import ResumeEditorShell from "../components/editor/ResumeEditorShell";
 import ResumeEditorSectionNav from "../components/editor/ResumeEditorSectionNav";
+import ResumeEditorSettingsPanel from "../components/editor/ResumeEditorSettingsPanel";
 import ResumeAboutSection from "../components/editor/sections/ResumeAboutSection";
 import ResumeCertificatesSection from "../components/editor/sections/ResumeCertificatesSection";
 import ResumeEducationSection from "../components/editor/sections/ResumeEducationSection";
@@ -10,16 +12,22 @@ import ResumeProjectsSection from "../components/editor/sections/ResumeProjectsS
 import ResumeSkillsSection from "../components/editor/sections/ResumeSkillsSection";
 import ResumeSections from "../components/viewer/ResumeSections";
 import type { RenderableResume } from "../mappers/resumeRender.mapper";
-import type { SaveState, SurfaceMode } from "../resume.constants";
+import type { EditorMode, SaveState, SurfaceMode } from "../resume.constants";
 import type { DraftUpdater } from "../viewmodels/useResumeDocumentEditorViewModel";
+import { getResumeDesignScopeProps } from "../resumeDesign";
+import type { ResumeDesignSettings } from "../../../content/types";
 
 export default function ResumeDocumentEditorView({
   draft,
   previewResume,
   surfaceMode,
+  editorMode,
   saveState,
   setSurfaceMode,
+  setEditorMode,
   onUpdateDraft,
+  onUpdateDesign,
+  onResetDesign,
   onToggleSection,
   onDuplicate,
   onDelete,
@@ -27,13 +35,40 @@ export default function ResumeDocumentEditorView({
   draft: ResumeDocument;
   previewResume: RenderableResume;
   surfaceMode: SurfaceMode;
+  editorMode: EditorMode;
   saveState: SaveState;
   setSurfaceMode: (mode: SurfaceMode) => void;
+  setEditorMode: (mode: EditorMode) => void;
   onUpdateDraft: DraftUpdater;
+  onUpdateDesign: <K extends keyof ResumeDesignSettings>(key: K, value: ResumeDesignSettings[K]) => void;
+  onResetDesign: () => void;
   onToggleSection: (sectionId: keyof ResumeDocument["sectionVisibility"]) => void;
   onDuplicate: () => void;
   onDelete: () => void;
 }) {
+  const { openSettingsPanel } = useAppPreferences();
+
+  const dataContent = (
+    <>
+      <ResumeOverviewSection draft={draft} onUpdateDraft={onUpdateDraft} />
+      <ResumeAboutSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("about")} />
+      <ResumeSkillsSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("skills")} />
+      <ResumeProjectsSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("projects")} />
+      <ResumeExperienceSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("experience")} />
+      <ResumeEducationSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("education")} />
+      <ResumeCertificatesSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("certificates")} />
+    </>
+  );
+
+  const lookContent = (
+    <ResumeEditorSettingsPanel
+      design={draft.design}
+      onUpdateDesign={onUpdateDesign}
+      onResetDesign={onResetDesign}
+      onOpenAppSettings={() => openSettingsPanel("appearance")}
+    />
+  );
+
   return (
     <ResumeEditorShell
       resumeId={draft.id}
@@ -44,22 +79,21 @@ export default function ResumeDocumentEditorView({
       setSurfaceMode={setSurfaceMode}
       onDuplicate={onDuplicate}
       onDelete={onDelete}
-      formRail={<ResumeEditorSectionNav surfaceMode={surfaceMode} />}
+      formRail={
+        <ResumeEditorSectionNav
+          surfaceMode={surfaceMode}
+          editorMode={editorMode}
+          setEditorMode={setEditorMode}
+          onOpenAppSettings={() => openSettingsPanel("appearance")}
+        />
+      }
       formContent={
-        <>
-          <ResumeOverviewSection draft={draft} onUpdateDraft={onUpdateDraft} />
-          <ResumeAboutSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("about")} />
-          <ResumeSkillsSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("skills")} />
-          <ResumeProjectsSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("projects")} />
-          <ResumeExperienceSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("experience")} />
-          <ResumeEducationSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("education")} />
-          <ResumeCertificatesSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("certificates")} />
-        </>
+        editorMode === "look" ? lookContent : dataContent
       }
       previewContent={
-        <>
+        <div {...getResumeDesignScopeProps(previewResume.design)}>
           <ResumeSections resume={previewResume} />
-        </>
+        </div>
       }
     />
   );

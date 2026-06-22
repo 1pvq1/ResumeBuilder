@@ -2,13 +2,14 @@ import { Link } from "react-router-dom";
 import { getHomePageData } from "../../content/site";
 import TagList from "../../shared/ui/TagList";
 import CyberpunkAvatarFrame from "../../shared/ui/CyberpunkAvatarFrame";
+import type { BlogPost } from "../blog/domain/blogPost";
 import "./patterns/home-hero.pattern.css";
 import "./patterns/home-summary.pattern.css";
 import "./pages/home.page.css";
 import "./pages/home.cyberpunk.css";
 
-export default function HomePage() {
-  const { siteProfile, resumeProfiles, featuredPosts, featuredProjects } = getHomePageData();
+export default function HomePage({ featuredPosts }: { featuredPosts: readonly BlogPost[] }) {
+  const { siteProfile, resumeProfiles, featuredProjects } = getHomePageData();
   const signalMetrics = [
     { label: "Resume Profiles", value: String(resumeProfiles.length).padStart(2, "0") },
     { label: "Featured Projects", value: String(featuredProjects.length).padStart(2, "0") },

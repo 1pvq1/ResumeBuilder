@@ -87,7 +87,11 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
           <div className="p-resume-about__layout">
             <div className="p-resume-about__summary">
               <div className="p-resume-about__identity">
-                <CyberpunkAvatarFrame src={resume.about.avatar} alt={resume.about.name || resume.printTitle} size={printMode ? "80px" : "96px"} />
+                <CyberpunkAvatarFrame
+                  src={resume.about.avatar}
+                  alt={resume.about.name || resume.printTitle}
+                  size={printMode ? "var(--resume-avatar-size-print, 80px)" : "var(--resume-avatar-size, 96px)"}
+                />
                 <div className="o-stack">
                   <IconHeading as="h3" glyph="aboutProfile" className="p-resume-section__subtitle">
                     Personal Profile

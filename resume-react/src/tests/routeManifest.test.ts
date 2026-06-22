@@ -26,6 +26,9 @@ test("route manifest keeps the expected public paths", () => {
   assert.equal(routePatterns.resumeDocumentPrint, "/resume/my/:resumeId/print");
   assert.equal(routePatterns.resumePrint, "/resume/:profileId/print");
   assert.equal(routePatterns.blogPost, "/blog/:slug");
+  assert.equal(routePatterns.blogManage, "/blog/manage");
+  assert.equal(routePatterns.blogCreate, "/blog/manage/new");
+  assert.equal(routePatterns.blogEdit, "/blog/manage/:postId/edit");
   assert.equal(routePatterns.cyberpunkLab, "/lab/cyberpunk");
 });
 

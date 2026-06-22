@@ -1,6 +1,7 @@
 import { getResumeProfile } from "../../../content/resumes";
 import type {
   ResumeDocument,
+  ResumeDesignSettings,
   ResumeDocumentId,
   ResumeDocumentSummary,
   ResumeProfileId,
@@ -17,6 +18,7 @@ import type {
   IProject,
   ISkillGroup,
 } from "../../../domain/resume.types";
+import { defaultResumeDesignSettings, normalizeResumeDesignSettings } from "../resumeDesign";
 
 export interface ResumeDocumentsStorage {
   getItem(key: string): string | null;
@@ -25,11 +27,17 @@ export interface ResumeDocumentsStorage {
 }
 
 interface StoredResumeDocumentsPayload {
-  version: 1;
+  version: 2;
   documents: ResumeDocument[];
 }
 
-export const RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v1";
+interface LegacyStoredResumeDocumentsPayload {
+  version: 1;
+  documents: Array<Omit<ResumeDocument, "design">>;
+}
+
+export const RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v2";
+export const LEGACY_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v1";
 
 const resumeSectionIds: ResumeSectionId[] = [
   "about",
@@ -73,6 +81,7 @@ export function createBlankResumeDocument(title = "Untitled Resume"): ResumeDocu
     status: "draft",
     targetRole: "",
     sectionVisibility: createDefaultSectionVisibility(),
+    design: { ...defaultResumeDesignSettings },
     about: {
       name: "",
       title: "",
@@ -111,6 +120,7 @@ export function createResumeDocumentFromTemplate(templateId: ResumeTemplateId, t
     status: "draft",
     targetRole: profile.professionalFocus,
     sectionVisibility: createDefaultSectionVisibility(),
+    design: { ...defaultResumeDesignSettings },
     about: cloneAbout(profile.about),
     skills: profile.skills.map(cloneSkillGroup),
     certificates: profile.certificates.map(cloneCertificate),
@@ -219,15 +229,19 @@ function readStoredResumeDocuments(storage?: ResumeDocumentsStorage): ResumeDocu
   }
 
   const serialized = storage.getItem(RESUME_DOCUMENTS_STORAGE_KEY);
+  const legacySerialized = serialized ? null : storage.getItem(LEGACY_RESUME_DOCUMENTS_STORAGE_KEY);
 
-  if (!serialized) {
+  if (!serialized && !legacySerialized) {
     return [];
   }
 
   try {
-    const parsed = JSON.parse(serialized) as Partial<StoredResumeDocumentsPayload> | null;
+    const parsed = JSON.parse(serialized ?? legacySerialized ?? "null") as
+      | Partial<StoredResumeDocumentsPayload>
+      | Partial<LegacyStoredResumeDocumentsPayload>
+      | null;
 
-    if (!parsed || parsed.version !== 1 || !Array.isArray(parsed.documents)) {
+    if (!parsed || (parsed.version !== 2 && parsed.version !== 1) || !Array.isArray(parsed.documents)) {
       return [];
     }
 
@@ -245,11 +259,12 @@ function writeStoredResumeDocuments(documents: ResumeDocument[], storage?: Resum
   }
 
   const payload: StoredResumeDocumentsPayload = {
-    version: 1,
+    version: 2,
     documents,
   };
 
   storage.setItem(RESUME_DOCUMENTS_STORAGE_KEY, JSON.stringify(payload));
+  storage.removeItem?.(LEGACY_RESUME_DOCUMENTS_STORAGE_KEY);
 }
 
 function createResumeDocumentId() {
@@ -290,6 +305,7 @@ function normalizeResumeDocument(candidate: unknown): ResumeDocument | null {
     status: "draft",
     targetRole: normalizeOptionalString(document.targetRole),
     sectionVisibility: normalizeSectionVisibility(document.sectionVisibility),
+    design: normalizeDesign(document.design),
     about: normalizeAbout(document.about),
     skills: normalizeSkillGroups(document.skills),
     certificates: normalizeCertificates(document.certificates),
@@ -298,6 +314,10 @@ function normalizeResumeDocument(candidate: unknown): ResumeDocument | null {
     education: normalizeEducation(document.education),
     footer: normalizeFooter(document.footer),
   };
+}
+
+function normalizeDesign(value: unknown): ResumeDesignSettings {
+  return normalizeResumeDesignSettings(value);
 }
 
 function normalizeTemplateId(value: unknown): ResumeTemplateId | null {

@@ -7,7 +7,6 @@ import type {
   IProject,
   ISkillGroup,
 } from "../domain/resume.types";
-import type { IBlogPost } from "../domain/blog.types";
 import type { IPortfolioItem } from "../domain/portfolio.types";
 
 export type ThemeId = "minimal" | "cyberpunk" | "fluent" | "material";
@@ -18,6 +17,14 @@ export type ResumeProfileId = ResumeTemplateId;
 export type ResumeDocumentId = string;
 export type ResumeDocumentStatus = "draft";
 export type ResumeSectionId = "about" | "skills" | "projects" | "experience" | "education" | "certificates";
+export type ResumeContentWidth = "standard" | "wide";
+export type ResumeSectionSpacing = "tight" | "normal" | "relaxed";
+export type ResumeCardPadding = "tight" | "normal" | "roomy";
+export type ResumeCardRadius = "sharp" | "medium" | "soft";
+export type ResumeTagShape = "pill" | "rounded" | "angular";
+export type ResumeTagDensity = "compact" | "normal";
+export type ResumeAvatarSize = "sm" | "md" | "lg";
+export type ResumeAvatarShape = "ring" | "hex" | "clipped";
 
 export interface SiteLink {
   label: string;
@@ -56,6 +63,17 @@ export interface ResumeProfile {
 
 export type ResumeSectionVisibility = Record<ResumeSectionId, boolean>;
 
+export interface ResumeDesignSettings {
+  contentWidth: ResumeContentWidth;
+  sectionSpacing: ResumeSectionSpacing;
+  cardPadding: ResumeCardPadding;
+  cardRadius: ResumeCardRadius;
+  tagShape: ResumeTagShape;
+  tagDensity: ResumeTagDensity;
+  avatarSize: ResumeAvatarSize;
+  avatarShape: ResumeAvatarShape;
+}
+
 export interface ResumeDocumentMeta {
   id: ResumeDocumentId;
   title: string;
@@ -68,6 +86,7 @@ export interface ResumeDocumentMeta {
 export interface ResumeDocument extends ResumeDocumentMeta {
   targetRole: string;
   sectionVisibility: ResumeSectionVisibility;
+  design: ResumeDesignSettings;
   about: IAbout;
   skills: ISkillGroup[];
   certificates: ICertificate[];
@@ -80,15 +99,6 @@ export interface ResumeDocument extends ResumeDocumentMeta {
 export interface ResumeDocumentSummary extends ResumeDocumentMeta {
   aboutName: string;
   targetRole: string;
-}
-
-export interface BlogPostMeta
-  extends Pick<IBlogPost, "id" | "title" | "summary" | "date" | "tags" | "readingTime" | "coverImage"> {
-  slug: string;
-}
-
-export interface BlogPostDocument extends IBlogPost {
-  slug: string;
 }
 
 export interface PortfolioProject extends IPortfolioItem {

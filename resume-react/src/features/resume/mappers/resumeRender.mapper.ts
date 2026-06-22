@@ -1,5 +1,6 @@
 import type {
   ResumeDocument,
+  ResumeDesignSettings,
   ResumeProfile,
   ResumeSectionId,
   ResumeSectionVisibility,
@@ -13,12 +14,14 @@ import type {
   IProject,
   ISkillGroup,
 } from "../../../domain/resume.types";
+import { defaultResumeDesignSettings } from "../resumeDesign";
 
 export interface RenderableResume {
   id: string;
   printTitle: string;
   viewerEyebrow: string;
   sectionVisibility?: ResumeSectionVisibility;
+  design: ResumeDesignSettings;
   about: IAbout;
   skills: ISkillGroup[];
   certificates: ICertificate[];
@@ -33,6 +36,7 @@ export function toRenderableProfile(profile: ResumeProfile): RenderableResume {
     id: profile.id,
     printTitle: profile.printTitle,
     viewerEyebrow: profile.professionalFocus,
+    design: defaultResumeDesignSettings,
     about: profile.about,
     skills: profile.skills,
     certificates: profile.certificates,
@@ -49,6 +53,7 @@ export function toRenderableDocument(document: ResumeDocument): RenderableResume
     printTitle: document.title,
     viewerEyebrow: document.targetRole || document.title,
     sectionVisibility: document.sectionVisibility,
+    design: document.design,
     about: document.about,
     skills: document.skills,
     certificates: document.certificates,

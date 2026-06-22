@@ -1,7 +1,14 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
-import { defaultResumeEditorSurfaceMode } from "../features/resume/resume.constants";
-import { deriveResumeSaveState, moveItem, removeItem, updateStringList } from "../features/resume/viewmodels/useResumeDocumentEditorViewModel";
+import { defaultResumeEditorMode, defaultResumeEditorSurfaceMode } from "../features/resume/resume.constants";
+import {
+  deriveResumeSaveState,
+  moveItem,
+  removeItem,
+  updateResumeDesignSetting,
+  updateStringList,
+} from "../features/resume/viewmodels/useResumeDocumentEditorViewModel";
+import { defaultResumeDesignSettings } from "../features/resume/resumeDesign";
 import { resolveRequestedTemplateId } from "../features/resume/viewmodels/useResumeCreateViewModel";
 import { useResumeDocumentViewerViewModel } from "../features/resume/viewmodels/useResumeDocumentViewerViewModel";
 import { useResumeTemplateViewerViewModel } from "../features/resume/viewmodels/useResumeTemplateViewerViewModel";
@@ -35,9 +42,14 @@ test("document viewer view-model returns a missing-draft redirect when no stored
 
 test("editor helper functions preserve reorder and autosave semantics", () => {
   assert.equal(defaultResumeEditorSurfaceMode, "form");
+  assert.equal(defaultResumeEditorMode, "data");
   assert.equal(deriveResumeSaveState("same", "same"), "saved");
   assert.equal(deriveResumeSaveState("before", "after"), "unsaved");
   assert.deepEqual(moveItem(["a", "b", "c"], 1, -1), ["b", "a", "c"]);
   assert.deepEqual(removeItem(["a", "b", "c"], 1), ["a", "c"]);
   assert.deepEqual(updateStringList(["a", "b"], 1, "beta"), ["a", "beta"]);
+  assert.deepEqual(
+    updateResumeDesignSetting(defaultResumeDesignSettings, "contentWidth", "wide"),
+    { ...defaultResumeDesignSettings, contentWidth: "wide" },
+  );
 });

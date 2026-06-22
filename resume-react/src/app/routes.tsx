@@ -1,6 +1,6 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import PlatformShell from "./PlatformShell";
-import HomePage from "../features/home/HomePage";
+import HomeRoute from "../features/home/HomeRoute";
 import {
   ResumeCreateRoute,
   ResumeDocumentEditorRoute,
@@ -10,16 +10,19 @@ import {
   ResumeTemplateViewerRoute,
   ResumeWorkspaceRoute,
 } from "../features/resume";
-import BlogListPage from "../features/blog/BlogListPage";
-import BlogPostPage from "../features/blog/BlogPostPage";
+import type { BlogModule } from "../features/blog/application/BlogModule";
+import BlogIndexRoute from "../features/blog/presentation/routes/BlogIndexRoute";
+import BlogPostRoute from "../features/blog/presentation/routes/BlogPostRoute";
+import BlogManagementRoute from "../features/blog/presentation/routes/BlogManagementRoute";
+import BlogEditorRoute from "../features/blog/presentation/routes/BlogEditorRoute";
 import PortfolioPage from "../features/portfolio/PortfolioPage";
 import CyberpunkLabPage from "../features/lab/CyberpunkLabPage";
 
-export default function AppRoutes() {
+export default function AppRoutes({ blogModule }: { blogModule: BlogModule }) {
   return (
     <Routes>
       <Route element={<PlatformShell />}>
-        <Route path="/" element={<HomePage />} />
+        <Route path="/" element={<HomeRoute blogQueries={blogModule.queries} />} />
         <Route path="/resume" element={<ResumeWorkspaceRoute />} />
         <Route path="/resume/new" element={<ResumeCreateRoute />} />
         <Route path="/resume/my/:resumeId" element={<ResumeDocumentViewerRoute />} />
@@ -27,8 +30,11 @@ export default function AppRoutes() {
         <Route path="/resume/my/:resumeId/print" element={<ResumeDocumentPrintRoute />} />
         <Route path="/resume/:profileId" element={<ResumeTemplateViewerRoute />} />
         <Route path="/resume/:profileId/print" element={<ResumeTemplatePrintRoute />} />
-        <Route path="/blog" element={<BlogListPage />} />
-        <Route path="/blog/:slug" element={<BlogPostPage />} />
+        <Route path="/blog" element={<BlogIndexRoute module={blogModule} />} />
+        <Route path="/blog/manage" element={<BlogManagementRoute module={blogModule} />} />
+        <Route path="/blog/manage/new" element={<BlogEditorRoute module={blogModule} isNew />} />
+        <Route path="/blog/manage/:postId/edit" element={<BlogEditorRoute module={blogModule} isNew={false} />} />
+        <Route path="/blog/:slug" element={<BlogPostRoute module={blogModule} />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
         <Route path="/lab/cyberpunk" element={<CyberpunkLabPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />

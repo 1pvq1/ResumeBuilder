@@ -1,14 +1,13 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
-import { getBlogPost, listBlogPosts } from "../content/blog";
+import { blogCategories, seedBlogPosts } from "../content/blog";
 import { listPortfolioProjects, listFeaturedProjects } from "../content/portfolio";
 import { getHomePageData, siteProfile } from "../content/site";
 
-test("blog adapter exposes slugs and supports lookup", () => {
-  const posts = listBlogPosts();
-  assert.ok(posts.length >= 3);
-  assert.equal(posts[0]?.slug, posts[0]?.id);
-  assert.equal(getBlogPost(posts[1]?.slug)?.slug, posts[1]?.slug);
+test("blog seed content has stable slugs and configured categories", () => {
+  assert.ok(seedBlogPosts.length >= 3);
+  assert.equal(seedBlogPosts[0]?.slug, seedBlogPosts[0]?.id);
+  assert.equal(seedBlogPosts.every((post) => blogCategories.some((category) => category.id === post.categoryId)), true);
 });
 
 test("portfolio adapter exposes featured projects for the home page", () => {
@@ -22,6 +21,5 @@ test("site adapter aggregates content for the homepage", () => {
   const homePageData = getHomePageData();
   assert.equal(homePageData.siteProfile.name, siteProfile.name);
   assert.equal(homePageData.resumeProfiles.length, 3);
-  assert.equal(homePageData.featuredPosts.length, 2);
   assert.equal(homePageData.featuredProjects.length >= 1, true);
 });

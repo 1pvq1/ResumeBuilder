@@ -1,8 +1,10 @@
-import type { IBlogPost } from "../../domain/blog.types";
+import type { BlogSeedPost } from "../../features/blog/domain/blogPost";
 
-export const mockPosts: IBlogPost[] = [
+export const seedBlogPosts: readonly BlogSeedPost[] = [
   {
     id: "compose-multiplatform-practices",
+    slug: "compose-multiplatform-practices",
+    categoryId: "architecture",
     title: "Building High-Cohesion Cross-Platform Apps: Compose Multiplatform Architecture in Practice",
     summary: "Sharing hands-on experience applying MVVM, dependency injection (DI), and multi-module decomposition in a Compose Multiplatform project, achieving up to 70% code reuse across platforms.",
     date: "2025-11-20",
@@ -90,6 +92,8 @@ Through this design, we shared 70% of the code across platforms while achieving 
   },
   {
     id: "rag-ai-engineering",
+    slug: "rag-ai-engineering",
+    categoryId: "ai-engineering",
     title: "LLM Application Engineering: From Prompt Engineering to RAG Architecture in Production",
     summary: "A detailed walkthrough of deploying a local code audit RAG assistant using LangChain and FastAPI, exploring word embeddings, vector retrieval, and prompt confidence tuning.",
     date: "2025-10-05",
@@ -143,6 +147,8 @@ Through this RAG solution, we improved audit accuracy for weak passwords and unf
   },
   {
     id: "pentest-lateral-movement",
+    slug: "pentest-lateral-movement",
+    categoryId: "security",
     title: "Penetration Testing in Practice: Intranet Lateral Movement & Automated Exploit Analysis",
     summary: "An overview of common attack techniques in internal network penetration testing, including credential harvesting, lateral movement methods, and how to build custom batch scanning tools integrated with MSF RPC.",
     date: "2024-08-15",

@@ -1,4 +1,3 @@
-import { listBlogPosts } from "../blog";
 import { listFeaturedProjects } from "../portfolio";
 import { getResumeProfile, listResumeProfiles } from "../resumes";
 import type { SiteProfile } from "../types";
@@ -28,7 +27,6 @@ export function getHomePageData() {
   return {
     siteProfile,
     resumeProfiles: listResumeProfiles(),
-    featuredPosts: listBlogPosts().slice(0, 2),
     featuredProjects: listFeaturedProjects(),
   };
 }

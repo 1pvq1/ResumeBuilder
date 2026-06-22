@@ -3,6 +3,7 @@ import { strict as assert } from "node:assert";
 import { getResumeProfile, normalizeResumeProfileId, resumeOrder } from "../content/resumes";
 import { resumeRendererGlyphs, resumeSectionNav, resumeTemplates } from "../features/resume/config";
 import { deriveResumeExpertise, toRenderableProfile } from "../features/resume/mappers/resumeRender.mapper";
+import { defaultResumeDesignSettings } from "../features/resume/resumeDesign";
 
 test("resume aliases normalize to canonical profile ids", () => {
   assert.equal(normalizeResumeProfileId(undefined), "general");
@@ -50,4 +51,11 @@ test("resume renderer glyph map covers the section and inline markers used by th
     Object.keys(resumeRendererGlyphs).sort(),
     ["aboutProfile", "certificates", "education", "experience", "projectTech", "projects", "skills", "skillTags"].sort(),
   );
+});
+
+test("built-in resume render model carries the default design settings", () => {
+  const profile = getResumeProfile("general");
+
+  assert.ok(profile);
+  assert.deepEqual(toRenderableProfile(profile).design, defaultResumeDesignSettings);
 });

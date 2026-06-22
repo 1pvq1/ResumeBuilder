@@ -3,9 +3,11 @@ import type { ResumeDocument, ResumeSectionId } from "../../../content/types";
 import { deleteResumeDocument, duplicateResumeDocument, loadResumeDocument, saveResumeDocument } from "../application/resumeDocument.service";
 import { getBrowserResumeDocumentsStorage } from "../infrastructure/resumeDocumentsRepository";
 import { toRenderableDocument } from "../mappers/resumeRender.mapper";
-import type { SaveState, SurfaceMode } from "../resume.constants";
-import { defaultResumeEditorSurfaceMode } from "../resume.constants";
+import type { EditorMode, SaveState, SurfaceMode } from "../resume.constants";
+import { defaultResumeDesignSettings } from "../resumeDesign";
+import { defaultResumeEditorMode, defaultResumeEditorSurfaceMode } from "../resume.constants";
 import { missingResumeNotice } from "./useResumeDocumentViewerViewModel";
+import type { ResumeDesignSettings } from "../../../content/types";
 
 export type DraftUpdater = (update: (current: ResumeDocument) => ResumeDocument) => void;
 
@@ -38,11 +40,23 @@ export function deriveResumeSaveState(currentSnapshot: string, lastSavedSnapshot
   return currentSnapshot === lastSavedSnapshot ? "saved" : "unsaved";
 }
 
+export function updateResumeDesignSetting<K extends keyof ResumeDesignSettings>(
+  current: ResumeDesignSettings,
+  key: K,
+  value: ResumeDesignSettings[K],
+) {
+  return {
+    ...current,
+    [key]: value,
+  };
+}
+
 export function useResumeDocumentEditorViewModel(resumeId: string | undefined, navigate: (to: string, options?: { replace?: boolean; state?: { resumeNotice: string } }) => void) {
   const storage = getBrowserResumeDocumentsStorage();
   const [draft, setDraft] = useState<ResumeDocument | null>(null);
   const [missing, setMissing] = useState(false);
   const [surfaceMode, setSurfaceMode] = useState<SurfaceMode>(defaultResumeEditorSurfaceMode);
+  const [editorMode, setEditorMode] = useState<EditorMode>(defaultResumeEditorMode);
   const [saveState, setSaveState] = useState<SaveState>("saved");
   const [lastSavedSnapshot, setLastSavedSnapshot] = useState("");
 
@@ -107,6 +121,20 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
     }));
   }
 
+  function updateDesign<K extends keyof ResumeDesignSettings>(key: K, value: ResumeDesignSettings[K]) {
+    updateDraft((current) => ({
+      ...current,
+      design: updateResumeDesignSetting(current.design, key, value),
+    }));
+  }
+
+  function resetDesign() {
+    updateDraft((current) => ({
+      ...current,
+      design: { ...defaultResumeDesignSettings },
+    }));
+  }
+
   function handleDuplicate() {
     if (!draft) {
       return;
@@ -142,9 +170,13 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
       previewResume: null,
       surfaceMode,
       setSurfaceMode,
+      editorMode,
+      setEditorMode,
       saveState,
       updateDraft,
       toggleSection,
+      updateDesign,
+      resetDesign,
       handleDuplicate,
       handleDelete,
     } as const;
@@ -157,9 +189,13 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
     previewResume: draft ? toRenderableDocument(draft) : null,
     surfaceMode,
     setSurfaceMode,
+    editorMode,
+    setEditorMode,
     saveState,
     updateDraft,
     toggleSection,
+    updateDesign,
+    resetDesign,
     handleDuplicate,
     handleDelete,
   } as const;
