@@ -3,6 +3,13 @@ import { strict as assert } from "node:assert";
 import {
   cyberpunkAccentOptions,
   cyberpunkButtonOptions,
+  cyberpunkTimelineConnectorOptions,
+  cyberpunkTimelineDensityOptions,
+  cyberpunkTimelineDetailsOptions,
+  cyberpunkTimelineLayoutOptions,
+  cyberpunkTimelineMarkerOptions,
+  cyberpunkTimelineMotionOptions,
+  cyberpunkTimelineOptions,
   settingsSections,
   themeOptions,
 } from "../app/preferences/config";
@@ -10,7 +17,7 @@ import {
 test("settings registry exposes the expected stable section ids", () => {
   assert.deepEqual(
     settingsSections.map((section) => section.id),
-    ["mode", "appearance", "motion"],
+    ["mode", "appearance", "content", "motion"],
   );
 });
 
@@ -22,4 +29,14 @@ test("theme options keep minimal as the default shared theme", () => {
 test("cyberpunk preference registries keep the baseline preset first", () => {
   assert.equal(cyberpunkAccentOptions[0]?.id, "cyan-magenta");
   assert.equal(cyberpunkButtonOptions[0]?.id, "baseline");
+});
+
+test("timeline registry exposes its presets and independent configuration controls", () => {
+  assert.deepEqual(cyberpunkTimelineOptions.map((option) => option.id), ["node-link", "checkpoint", "arrow-strip", "signal-rail"]);
+  assert.deepEqual(cyberpunkTimelineLayoutOptions.map((option) => option.id), ["rail", "alternating"]);
+  assert.deepEqual(cyberpunkTimelineDensityOptions.map((option) => option.id), ["compact", "comfortable", "spacious"]);
+  assert.deepEqual(cyberpunkTimelineMarkerOptions.map((option) => option.id), ["node", "hex", "diamond"]);
+  assert.deepEqual(cyberpunkTimelineConnectorOptions.map((option) => option.id), ["solid", "segmented", "beam"]);
+  assert.deepEqual(cyberpunkTimelineMotionOptions.map((option) => option.id), ["still", "signal-sweep"]);
+  assert.deepEqual(cyberpunkTimelineDetailsOptions.map((option) => option.id), ["expanded", "collapsible"]);
 });

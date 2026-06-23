@@ -4,6 +4,8 @@ import CyberpunkGlyph, { type CyberpunkGlyphName } from "../../../../shared/ui/C
 import { classNames } from "../../../../shared/lib/classNames";
 import TagList from "../../../../shared/ui/TagList";
 import CyberpunkTimeline from "../../../../shared/ui/CyberpunkTimeline";
+import { useAppPreferences } from "../../../../app/preferences/AppPreferencesProvider";
+import { resolveTimelineAppearance } from "../../../../app/preferences/timelineAppearance";
 import { resumeRendererGlyphs } from "../../config";
 import { deriveResumeExpertise, isSectionVisible, type RenderableResume } from "../../mappers/resumeRender.mapper";
 
@@ -77,6 +79,8 @@ function AboutContactItem({
 
 export default function ResumeSections({ resume, printMode = false }: { resume: RenderableResume; printMode?: boolean }) {
   const expertise = deriveResumeExpertise(resume);
+  const { cyberpunk } = useAppPreferences();
+  const timelineAppearance = resolveTimelineAppearance(cyberpunk, "resume");
 
   return (
     <>
@@ -242,12 +246,15 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
           ) : (
             <CyberpunkTimeline
               items={resume.experience.map((experience) => ({
+                id: `${experience.company}-${experience.time}`,
                 title: experience.company,
                 subtitle: experience.role,
                 meta: experience.time,
                 body: experience.summary,
                 details: experience.details,
               }))}
+              detailsMode={timelineAppearance.detailsMode}
+              appearance={timelineAppearance}
             />
           )}
         </section>

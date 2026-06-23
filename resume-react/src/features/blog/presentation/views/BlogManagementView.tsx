@@ -22,7 +22,7 @@ export default function BlogManagementView({
           const category = categories.find((current) => current.id === post.categoryId);
           return <article key={post.id} className="c-card p-blog-management-row">
             <div><span className="p-blog-meta">{post.date} · {category?.label ?? post.categoryId}</span><h2>{post.title}</h2><p className="p-blog-meta">{post.summary}</p></div>
-            <div className="p-blog-detail-actions"><Link className="c-button c-button--secondary" to={`/blog/${post.slug}`}>View</Link><Link className="c-button c-button--primary" to={`/blog/manage/${post.id}/edit`}>Edit</Link><button type="button" className="c-button c-button--ghost" onClick={() => onDelete(post.id)}>Delete</button></div>
+            <div className="p-blog-detail-actions"><Link className="c-button c-button--secondary" to={`/blog/${post.slug}`}>View</Link>{post.origin === "local" ? <><Link className="c-button c-button--primary" to={`/blog/manage/${post.id}/edit`}>Edit</Link><button type="button" className="c-button c-button--ghost" onClick={() => onDelete(post.id)}>Delete</button></> : <span className="p-blog-meta">Official source</span>}</div>
           </article>;
         })}
       </div>

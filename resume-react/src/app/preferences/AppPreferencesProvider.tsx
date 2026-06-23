@@ -21,6 +21,8 @@ import {
 } from "./storage";
 import { getThemeScopeProps } from "./themeScope";
 import type { AppPreferences, CyberpunkPreferences, SettingsSectionId } from "./types";
+import type { TimelineAppearance, TimelineModuleId } from "./types";
+import { resetTimelineAppearanceOverride, setTimelineAppearanceValue } from "./timelineAppearance";
 
 interface AppPreferencesContextValue extends AppPreferences {
   isEditModeAvailable: boolean;
@@ -31,6 +33,9 @@ interface AppPreferencesContextValue extends AppPreferences {
   setMode: (mode: ColorMode) => void;
   setDarkness: (darkness: number) => void;
   setAppMode: (appMode: AppMode) => void;
+  setBlogContentManifestPath: (path: string) => void;
+  setTimelineAppearance: <K extends keyof TimelineAppearance>(target: "global" | TimelineModuleId, key: K, value: TimelineAppearance[K]) => void;
+  resetTimelineAppearance: (moduleId: TimelineModuleId) => void;
   setCyberpunkPreference: <K extends keyof CyberpunkPreferences>(
     key: K,
     value: CyberpunkPreferences[K],
@@ -95,6 +100,12 @@ export function AppPreferencesProvider({
       root.dataset.cpProgress = preferences.cyberpunk.progressPresetId;
       root.dataset.cpCard = preferences.cyberpunk.cardPresetId;
       root.dataset.cpTimeline = preferences.cyberpunk.timelinePresetId;
+      root.dataset.cpTimelineLayout = preferences.cyberpunk.timelineLayoutId;
+      root.dataset.cpTimelineDensity = preferences.cyberpunk.timelineDensityId;
+      root.dataset.cpTimelineMarker = preferences.cyberpunk.timelineMarkerId;
+      root.dataset.cpTimelineConnector = preferences.cyberpunk.timelineConnectorId;
+      root.dataset.cpTimelineMotion = preferences.cyberpunk.timelineMotionId;
+      root.dataset.cpTimelineDetails = preferences.cyberpunk.timelineDetailsMode;
       root.dataset.cpFeedback = preferences.cyberpunk.feedbackPresetId;
     }
   }, [preferences, resolvedStorage]);
@@ -123,6 +134,15 @@ export function AppPreferencesProvider({
           ...current,
           appMode: coerceAppMode(appMode, allowEditMode),
         })),
+      setBlogContentManifestPath: (blogContentManifestPath) => setPreferences((current) => ({ ...current, blogContentManifestPath })),
+      setTimelineAppearance: (target, key, value) => setPreferences((current) => ({
+        ...current,
+        cyberpunk: setTimelineAppearanceValue(current.cyberpunk, target, key, value),
+      })),
+      resetTimelineAppearance: (moduleId) => setPreferences((current) => ({
+        ...current,
+        cyberpunk: resetTimelineAppearanceOverride(current.cyberpunk, moduleId),
+      })),
       setCyberpunkPreference: (key, value) =>
         setPreferences((current) => ({
           ...current,

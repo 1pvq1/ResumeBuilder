@@ -11,6 +11,12 @@ import type {
   CyberpunkSliderPresetId,
   CyberpunkTagPresetId,
   CyberpunkTimelinePresetId,
+  CyberpunkTimelineLayoutId,
+  CyberpunkTimelineDensityId,
+  CyberpunkTimelineMarkerId,
+  CyberpunkTimelineConnectorId,
+  CyberpunkTimelineMotionId,
+  CyberpunkTimelineDetailsMode,
   CyberpunkTogglePresetId,
   PreferenceOption,
   SettingsSectionDefinition,
@@ -33,6 +39,11 @@ export const settingsSections: SettingsSectionDefinition[] = [
     id: "appearance",
     title: "Appearance",
     summary: "Adjust theme, color mode, and darkness across the entire app.",
+  },
+  {
+    id: "content",
+    title: "Content",
+    summary: "Configure author-managed Blog content sources.",
   },
   {
     id: "motion",
@@ -105,6 +116,40 @@ export const cyberpunkTimelineOptions: PreferenceOption<CyberpunkTimelinePresetI
   { id: "node-link", label: "Node Link" },
   { id: "checkpoint", label: "Checkpoint" },
   { id: "arrow-strip", label: "Arrow Strip" },
+  { id: "signal-rail", label: "Signal Rail" },
+];
+
+export const cyberpunkTimelineLayoutOptions: PreferenceOption<CyberpunkTimelineLayoutId>[] = [
+  { id: "rail", label: "Rail" },
+  { id: "alternating", label: "Alternating" },
+];
+
+export const cyberpunkTimelineDensityOptions: PreferenceOption<CyberpunkTimelineDensityId>[] = [
+  { id: "compact", label: "Compact" },
+  { id: "comfortable", label: "Comfortable" },
+  { id: "spacious", label: "Spacious" },
+];
+
+export const cyberpunkTimelineMarkerOptions: PreferenceOption<CyberpunkTimelineMarkerId>[] = [
+  { id: "node", label: "Node" },
+  { id: "hex", label: "Hex" },
+  { id: "diamond", label: "Diamond" },
+];
+
+export const cyberpunkTimelineConnectorOptions: PreferenceOption<CyberpunkTimelineConnectorId>[] = [
+  { id: "solid", label: "Solid" },
+  { id: "segmented", label: "Segmented" },
+  { id: "beam", label: "Beam" },
+];
+
+export const cyberpunkTimelineMotionOptions: PreferenceOption<CyberpunkTimelineMotionId>[] = [
+  { id: "still", label: "Still" },
+  { id: "signal-sweep", label: "Signal Sweep" },
+];
+
+export const cyberpunkTimelineDetailsOptions: PreferenceOption<CyberpunkTimelineDetailsMode>[] = [
+  { id: "expanded", label: "Expanded" },
+  { id: "collapsible", label: "Collapsible" },
 ];
 
 export const cyberpunkFeedbackOptions: PreferenceOption<CyberpunkFeedbackPresetId>[] = [

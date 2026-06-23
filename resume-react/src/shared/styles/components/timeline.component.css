@@ -1,7 +1,7 @@
 @layer components {
   .c-timeline {
     display: grid;
-    gap: var(--space-4);
+    gap: var(--space-5);
     padding: 0;
     margin: 0;
     list-style: none;
@@ -9,29 +9,41 @@
 
   .c-timeline__item {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-columns: 2rem minmax(0, 1fr);
     gap: var(--space-4);
-    align-items: start;
+    align-items: stretch;
   }
 
   .c-timeline__marker {
     display: grid;
+    grid-template-rows: auto 1fr;
     justify-items: center;
-    gap: 0;
-    min-width: 1.6rem;
+    min-width: 2rem;
+  }
+
+  .c-timeline__marker-ring {
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-accent) 50%, var(--color-border));
+    border-radius: 999px;
+    background: var(--color-surface);
+    box-shadow: 0 0 0 0.28rem color-mix(in srgb, var(--color-accent-soft) 55%, transparent);
   }
 
   .c-timeline__dot {
-    width: 1rem;
-    height: 1rem;
-    border: var(--border-width-2) solid var(--color-accent);
+    width: 0.48rem;
+    height: 0.48rem;
     border-radius: 999px;
-    background: var(--color-surface);
+    background: var(--color-accent);
+    box-shadow: 0 0 14px color-mix(in srgb, var(--color-accent) 58%, transparent);
   }
 
   .c-timeline__line {
     width: 1px;
-    min-height: 100%;
+    min-height: calc(100% + var(--space-5));
+    margin-top: var(--space-2);
     background: color-mix(in srgb, var(--color-border-strong) 72%, transparent);
   }
 
@@ -41,18 +53,34 @@
 
   .c-timeline__panel {
     display: grid;
-    gap: var(--space-2);
+    gap: var(--space-3);
+    min-width: 0;
     padding: var(--space-4);
     border: var(--border-width-1) solid var(--color-border);
     border-radius: var(--radius-medium);
-    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 90%, transparent);
+    box-shadow: 0 0 0 1px color-mix(in srgb, var(--color-surface-strong) 35%, transparent);
+  }
+
+  .c-timeline__header,
+  .c-timeline__heading {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
   }
 
   .c-timeline__header {
-    display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-3);
+  }
+
+  .c-timeline__index {
+    flex: 0 0 auto;
+    padding-top: 0.12rem;
+    color: var(--color-accent);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
   .c-timeline__title,
@@ -63,13 +91,78 @@
     margin: 0;
   }
 
+  .c-timeline__title {
+    font-size: 1rem;
+  }
+
   .c-timeline__subtitle,
   .c-timeline__body,
   .c-timeline__meta {
     color: var(--color-text-muted);
   }
 
+  .c-timeline__meta {
+    flex: 0 0 auto;
+    padding: 0.22rem 0.5rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    white-space: nowrap;
+  }
+
+  .c-timeline__details {
+    display: grid;
+    gap: var(--space-3);
+  }
+
   .c-timeline__list {
-    padding-left: 1rem;
+    display: grid;
+    gap: var(--space-2);
+    padding-left: 1.1rem;
+  }
+
+  .c-timeline__toggle {
+    justify-self: start;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-accent);
+    font: inherit;
+    font-size: 0.84rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .c-timeline__toggle:focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 3px;
+  }
+
+  .c-timeline__footer,
+  .c-timeline__blog-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .c-timeline__blog-footer .c-tag {
+    cursor: pointer;
+    font: inherit;
+  }
+
+  .c-timeline__article-link {
+    color: var(--color-accent);
+    font-size: 0.86rem;
+    font-weight: 700;
+  }
+
+  @media (max-width: 42rem) {
+    .c-timeline__header {
+      flex-direction: column;
+      gap: var(--space-2);
+    }
   }
 }

@@ -1,4 +1,4 @@
-import type { BlogCategory, BlogPostInput, BlogPostInputValidation } from "./blogPost";
+import type { BlogCategory, BlogPostMetadata, BlogPostMetadataValidation } from "./blogPost";
 
 export class BlogPostPolicy {
   private readonly categoryIds: Set<string>;
@@ -7,21 +7,19 @@ export class BlogPostPolicy {
     this.categoryIds = new Set(categories.map((category) => category.id));
   }
 
-  validate(input: BlogPostInput): BlogPostInputValidation {
-    const value: BlogPostInput = {
+  validateMetadata(input: BlogPostMetadata): BlogPostMetadataValidation {
+    const value: BlogPostMetadata = {
       title: input.title.trim(),
       summary: input.summary.trim(),
-      content: input.content.trim(),
       date: input.date.trim(),
-      categoryId: input.categoryId,
+      categoryId: input.categoryId.trim(),
       tags: this.normalizeTags(input.tags),
       ...(input.coverImage?.trim() ? { coverImage: input.coverImage.trim() } : {}),
     };
-    const errors: BlogPostInputValidation["errors"] = {};
+    const errors: BlogPostMetadataValidation["errors"] = {};
 
     if (!value.title) errors.title = "Title is required.";
     if (!value.summary) errors.summary = "Summary is required.";
-    if (!value.content) errors.content = "Markdown content is required.";
     if (!this.isDate(value.date)) errors.date = "Use a valid YYYY-MM-DD date.";
     if (!this.categoryIds.has(value.categoryId)) errors.categoryId = "Select a valid category.";
 

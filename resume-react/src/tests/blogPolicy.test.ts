@@ -1,31 +1,43 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
-import { blogCategories } from "../content/blog";
+import { BlogMarkdownDocumentParser } from "../features/blog/domain/blogMarkdownDocumentParser";
 import { BlogPostPolicy } from "../features/blog/domain/blogPostPolicy";
 
-test("blog policy validates required fields and normalizes tags", () => {
-  const policy = new BlogPostPolicy(blogCategories);
-  const result = policy.validate({
-    title: "  Architecture note  ",
-    summary: "  A short summary. ",
-    content: "  Content words.  ",
-    date: "2026-06-22",
-    categoryId: "architecture",
-    tags: [" React", "react", "Architecture", "  "],
-  });
+const categories = [{ id: "architecture", label: "Architecture", description: "Architecture notes." }] as const;
+const parser = new BlogMarkdownDocumentParser(new BlogPostPolicy(categories));
 
-  assert.deepEqual(result.errors, {});
-  assert.equal(result.value?.title, "Architecture note");
-  assert.deepEqual(result.value?.tags, ["React", "Architecture"]);
-  assert.equal(policy.readingTime("one two three"), "1 min read");
+const validMarkdown = `---
+title: "Architecture note"
+summary: "A short summary."
+date: "2026-06-23"
+category: architecture
+tags:
+  - React
+  - react
+  - Architecture
+---
+
+Markdown body words.`;
+
+test("Markdown parser extracts frontmatter, normalizes tags, and isolates the body", () => {
+  const result = parser.parse(validMarkdown);
+
+  assert.equal(result.error, null);
+  assert.equal(result.document?.metadata.title, "Architecture note");
+  assert.deepEqual(result.document?.metadata.tags, ["React", "Architecture"]);
+  assert.equal(result.document?.content, "Markdown body words.");
 });
 
-test("blog policy rejects invalid date and category input", () => {
-  const policy = new BlogPostPolicy(blogCategories);
-  const result = policy.validate({ title: "", summary: "", content: "", date: "2026-02-31", categoryId: "unknown", tags: [] });
+test("Markdown parser rejects malformed frontmatter, invalid tag shapes, and empty bodies", () => {
+  assert.match(parser.parse("# Missing frontmatter").error ?? "", /Start the document/);
+  assert.match(parser.parse(`---\ntitle: Test\nsummary: Test\ndate: "2026-06-23"\ncategory: architecture\ntags: React\n---\n\nBody`).error ?? "", /tags must/);
+  assert.match(parser.parse(`---\ntitle: Test\nsummary: Test\ndate: "2026-06-23"\ncategory: architecture\ntags: []\n---\n`).error ?? "", /body is required/);
+});
 
-  assert.equal(result.value, null);
-  assert.equal(result.errors.title, "Title is required.");
-  assert.equal(result.errors.date, "Use a valid YYYY-MM-DD date.");
-  assert.equal(result.errors.categoryId, "Select a valid category.");
+test("Markdown serializer round-trips valid metadata and Markdown bodies", () => {
+  const markdown = parser.serialize({ title: "Round trip", summary: "Summary", date: "2026-06-23", categoryId: "architecture", tags: ["TypeScript"] }, "## Body");
+  const result = parser.parse(markdown);
+
+  assert.equal(result.document?.metadata.categoryId, "architecture");
+  assert.equal(result.document?.content, "## Body");
 });

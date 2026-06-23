@@ -59,9 +59,10 @@ function LabScope({
       {...getThemeScopeProps({
         themeId: "cyberpunk",
         mode,
-        darkness,
-        appMode: "view",
-        cyberpunk: preferences,
+      darkness,
+      appMode: "view",
+      blogContentManifestPath: "",
+      cyberpunk: preferences,
       })}
     >
       {children}

@@ -8,38 +8,63 @@ export interface BlogCategory {
   description: string;
 }
 
-export interface BlogPost {
+export interface BlogPostMetadata {
+  title: string;
+  summary: string;
+  date: string;
+  categoryId: BlogCategoryId;
+  tags: string[];
+  coverImage?: string;
+}
+
+export interface BlogPostRecord {
   id: BlogPostId;
   slug: string;
-  title: string;
-  summary: string;
-  content: string;
-  date: string;
-  categoryId: BlogCategoryId;
-  tags: string[];
-  readingTime: string;
+  markdown: string;
   createdAt: string;
   updatedAt: string;
-  coverImage?: string;
+  origin: "local" | "official";
 }
 
-export type BlogSeedPost = Omit<BlogPost, "createdAt" | "updatedAt">;
+export interface BlogPost extends BlogPostRecord, BlogPostMetadata {
+  content: string;
+  readingTime: string;
+}
+
+export interface BlogSeedPost {
+  id: BlogPostId;
+  slug: string;
+  markdown: string;
+}
+
+export interface BlogTemplate {
+  id: string;
+  label: string;
+  description: string;
+  markdown: string;
+}
+
+export interface BlogMarkdownDocument {
+  markdown: string;
+  metadata: BlogPostMetadata;
+  content: string;
+}
+
+export interface BlogMarkdownParseResult {
+  document: BlogMarkdownDocument | null;
+  error: string | null;
+}
 
 export interface BlogPostInput {
-  title: string;
-  summary: string;
-  content: string;
-  date: string;
-  categoryId: BlogCategoryId;
-  tags: string[];
-  coverImage?: string;
+  markdown: string;
 }
 
-export type BlogPostValidationErrors = Partial<Record<keyof BlogPostInput, string>>;
+export type BlogPostValidationErrors = { markdown?: string };
+export type BlogPostMetadataValidationErrors = Partial<Record<keyof BlogPostMetadata, string>>;
 
-export interface BlogPostInputValidation {
-  value: BlogPostInput | null;
-  errors: BlogPostValidationErrors;
+export interface BlogPostMetadataValidation {
+  value: BlogPostMetadata | null;
+  errors: BlogPostMetadataValidationErrors;
 }
 
 export interface BlogPostFilter {

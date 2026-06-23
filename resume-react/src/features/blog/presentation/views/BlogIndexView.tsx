@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import type { BlogIndexState } from "../viewmodels/BlogIndexViewModel";
 import type { BlogViewMode } from "../../domain/blogPost";
+import type { BlogContentSourceState } from "../../../../app/BlogContentSourceProvider";
 import BlogFilterBar from "../components/BlogFilterBar";
 import BlogPostCard from "../components/BlogPostCard";
 import BlogTimeline from "../components/BlogTimeline";
@@ -12,12 +13,16 @@ import "../../pages/blog.page.css";
 export default function BlogIndexView({
   state,
   canEdit,
+  contentState,
+  contentError,
   onFilterChange,
   onClearFilters,
   onViewModeChange,
 }: {
   state: BlogIndexState;
   canEdit: boolean;
+  contentState: BlogContentSourceState;
+  contentError: string | null;
   onFilterChange: (patch: Record<string, string | undefined>) => void;
   onClearFilters: () => void;
   onViewModeChange: (mode: BlogViewMode) => void;
@@ -47,7 +52,11 @@ export default function BlogIndexView({
       </div>
 
       {state.posts.length === 0 ? (
-        <section className="c-card p-blog-empty"><h2>No entries match these filters.</h2><button type="button" className="c-button c-button--secondary" onClick={onClearFilters}>Show all entries</button></section>
+        <section className="c-card p-blog-empty">
+          <h2>{contentState === "loading" ? "Loading official Blog content…" : "No Blog entries are available."}</h2>
+          <p className="p-blog-meta">{contentError ?? "Reference templates are available in Edit Mode; configure an official Markdown manifest to publish Blog content."}</p>
+          <button type="button" className="c-button c-button--secondary" onClick={onClearFilters}>Clear filters</button>
+        </section>
       ) : state.viewMode === "timeline" ? (
         <BlogTimeline posts={state.posts} categories={state.categories} onCategorySelect={selectCategory} onTagSelect={selectTag} />
       ) : (

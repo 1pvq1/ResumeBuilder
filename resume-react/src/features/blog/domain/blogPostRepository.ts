@@ -1,10 +1,10 @@
-import type { BlogPost, BlogPostId } from "./blogPost";
+import type { BlogPostId, BlogPostRecord } from "./blogPost";
 
 export interface BlogPostRepository {
-  list(): BlogPost[];
-  findById(id: BlogPostId): BlogPost | null;
-  findBySlug(slug: string): BlogPost | null;
-  save(post: BlogPost): BlogPost;
+  list(): BlogPostRecord[];
+  findById(id: BlogPostId): BlogPostRecord | null;
+  findBySlug(slug: string): BlogPostRecord | null;
+  save(post: BlogPostRecord): BlogPostRecord;
   delete(id: BlogPostId): boolean;
 }
 

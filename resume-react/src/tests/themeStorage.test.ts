@@ -11,6 +11,7 @@ import {
   writeAppPreferences,
   type PreferencesStorage,
 } from "../app/preferences/storage";
+import { getCyberpunkScopeAttributes } from "../app/preferences/themeScope";
 
 function createMemoryStorage(seed: Record<string, string> = {}): PreferencesStorage & { snapshot: () => Record<string, string> } {
   const store = new Map(Object.entries(seed));
@@ -43,6 +44,7 @@ test("preferences storage persists and restores the consolidated object", () => 
       mode: "dark",
       darkness: 82,
       appMode: "view",
+      blogContentManifestPath: "/blog-content/manifest.json",
       cyberpunk: {
         accentSchemeId: "violet-cyan",
         navigationPresetId: "segmented",
@@ -55,6 +57,15 @@ test("preferences storage persists and restores the consolidated object", () => 
         progressPresetId: "radial",
         cardPresetId: "profile",
         timelinePresetId: "checkpoint",
+        timelineLayoutId: "alternating",
+        timelineDensityId: "spacious",
+        timelineMarkerId: "hex",
+        timelineConnectorId: "beam",
+        timelineMotionId: "signal-sweep",
+        timelineDetailsMode: "collapsible",
+        timelineOverrides: {
+          blog: { layoutId: "rail", detailsMode: "expanded" },
+        },
         feedbackPresetId: "toast",
       },
     },
@@ -65,6 +76,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     mode: "dark",
     darkness: 82,
     appMode: "view",
+    blogContentManifestPath: "/blog-content/manifest.json",
     cyberpunk: {
       accentSchemeId: "violet-cyan",
       navigationPresetId: "segmented",
@@ -77,6 +89,15 @@ test("preferences storage persists and restores the consolidated object", () => 
       progressPresetId: "radial",
       cardPresetId: "profile",
       timelinePresetId: "checkpoint",
+      timelineLayoutId: "alternating",
+      timelineDensityId: "spacious",
+      timelineMarkerId: "hex",
+      timelineConnectorId: "beam",
+      timelineMotionId: "signal-sweep",
+      timelineDetailsMode: "collapsible",
+      timelineOverrides: {
+        blog: { layoutId: "rail", detailsMode: "expanded" },
+      },
       feedbackPresetId: "toast",
     },
   });
@@ -85,6 +106,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     mode: "dark",
     darkness: 82,
     appMode: "view",
+    blogContentManifestPath: "/blog-content/manifest.json",
     cyberpunk: {
       accentSchemeId: "violet-cyan",
       navigationPresetId: "segmented",
@@ -97,6 +119,15 @@ test("preferences storage persists and restores the consolidated object", () => 
       progressPresetId: "radial",
       cardPresetId: "profile",
       timelinePresetId: "checkpoint",
+      timelineLayoutId: "alternating",
+      timelineDensityId: "spacious",
+      timelineMarkerId: "hex",
+      timelineConnectorId: "beam",
+      timelineMotionId: "signal-sweep",
+      timelineDetailsMode: "collapsible",
+      timelineOverrides: {
+        blog: { layoutId: "rail", detailsMode: "expanded" },
+      },
       feedbackPresetId: "toast",
     },
   });
@@ -117,8 +148,45 @@ test("preferences storage migrates the v1 consolidated object into v2 with defau
     mode: "dark",
     darkness: 70,
     appMode: "view",
+    blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
+});
+
+test("legacy Cyberpunk preferences receive the new timeline defaults", () => {
+  const storage = createMemoryStorage({
+    [APP_PREFERENCES_STORAGE_KEY]: JSON.stringify({
+      themeId: "cyberpunk",
+      mode: "dark",
+      darkness: 70,
+      appMode: "view",
+      cyberpunk: { timelinePresetId: "signal-rail", timelineLayoutId: "invalid" },
+    }),
+  });
+
+  const preferences = readAppPreferences(storage);
+  assert.equal(preferences.cyberpunk.timelinePresetId, "signal-rail");
+  assert.equal(preferences.cyberpunk.timelineLayoutId, "rail");
+  assert.equal(preferences.cyberpunk.timelineDetailsMode, "expanded");
+});
+
+test("theme scope exposes each timeline preference", () => {
+  const attributes = getCyberpunkScopeAttributes({
+    ...DEFAULT_APP_PREFERENCES.cyberpunk,
+    timelineLayoutId: "alternating",
+    timelineDensityId: "spacious",
+    timelineMarkerId: "diamond",
+    timelineConnectorId: "beam",
+    timelineMotionId: "signal-sweep",
+    timelineDetailsMode: "collapsible",
+  });
+
+  assert.equal(attributes["data-cp-timeline-layout"], "alternating");
+  assert.equal(attributes["data-cp-timeline-density"], "spacious");
+  assert.equal(attributes["data-cp-timeline-marker"], "diamond");
+  assert.equal(attributes["data-cp-timeline-connector"], "beam");
+  assert.equal(attributes["data-cp-timeline-motion"], "signal-sweep");
+  assert.equal(attributes["data-cp-timeline-details"], "collapsible");
 });
 
 test("preferences storage migrates legacy theme keys into the new shape", () => {
@@ -128,6 +196,7 @@ test("preferences storage migrates legacy theme keys into the new shape", () => 
     mode: "dark",
     darkness: 72,
     appMode: "view",
+    blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
 });
@@ -143,6 +212,7 @@ test("stored mode stays authoritative when darkness is low", () => {
     mode: "dark",
     darkness: 12,
     appMode: "view",
+    blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
 });

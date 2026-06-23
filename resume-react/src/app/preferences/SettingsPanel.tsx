@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppearanceControls, AppModeControls } from "./PreferenceControls";
+import { BlogContentControls } from "./BlogContentControls";
 import { settingsSections } from "./config";
 import { getThemeScopeProps } from "./themeScope";
 
@@ -114,6 +115,7 @@ export function SettingsPanel() {
 
               {activeSection.id === "mode" ? <AppModeControls idPrefix="settings" /> : null}
               {activeSection.id === "appearance" ? <AppearanceControls idPrefix="settings" surface="panel" /> : null}
+              {activeSection.id === "content" ? <BlogContentControls /> : null}
               {activeSection.id === "motion" ? <MotionPlaceholder /> : null}
             </section>
           </div>

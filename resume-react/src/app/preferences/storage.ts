@@ -1,5 +1,6 @@
 import type { AppMode, ColorMode, ThemeId } from "../../content/types";
 import type { AppPreferences, CyberpunkPreferences } from "./types";
+import type { TimelineAppearance, TimelineModuleId } from "./types";
 
 export interface PreferencesStorage {
   getItem(key: string): string | null;
@@ -28,6 +29,13 @@ export const DEFAULT_CYBERPUNK_PREFERENCES: CyberpunkPreferences = {
   progressPresetId: "linear",
   cardPresetId: "glass",
   timelinePresetId: "node-link",
+  timelineLayoutId: "rail",
+  timelineDensityId: "comfortable",
+  timelineMarkerId: "node",
+  timelineConnectorId: "solid",
+  timelineMotionId: "still",
+  timelineDetailsMode: "expanded",
+  timelineOverrides: {},
   feedbackPresetId: "banner",
 };
 
@@ -36,6 +44,7 @@ export const DEFAULT_APP_PREFERENCES: AppPreferences = {
   mode: "light",
   darkness: 0,
   appMode: "view",
+  blogContentManifestPath: "",
   cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
 };
 
@@ -124,6 +133,7 @@ export function writeAppPreferences(preferences: AppPreferences, storage?: Prefe
       mode: normalizeColorMode(preferences.mode),
       darkness: clampDarkness(preferences.darkness),
       appMode: preferences.appMode,
+      blogContentManifestPath: normalizeBlogContentManifestPath(preferences.blogContentManifestPath),
       cyberpunk: normalizeCyberpunkPreferences(preferences.cyberpunk),
     }),
   );
@@ -147,6 +157,7 @@ function parseStoredPreferences(serialized: string, allowEditMode: boolean): App
       mode: normalizeColorMode(parsed.mode),
       darkness: clampDarkness(typeof parsed.darkness === "number" ? parsed.darkness : DEFAULT_APP_PREFERENCES.darkness),
       appMode: coerceAppMode(normalizeAppMode(parsed.appMode), allowEditMode),
+      blogContentManifestPath: normalizeBlogContentManifestPath(parsed.blogContentManifestPath),
       cyberpunk: normalizeCyberpunkPreferences(parsed.cyberpunk),
     };
   } catch {
@@ -167,6 +178,7 @@ function readLegacyPreferences(storage: PreferencesStorage, allowEditMode: boole
     mode: storedMode === "dark" || storedMode === "light" ? storedMode : getModeForDarkness(darkness),
     darkness,
     appMode: coerceAppMode(DEFAULT_APP_PREFERENCES.appMode, allowEditMode),
+    blogContentManifestPath: DEFAULT_APP_PREFERENCES.blogContentManifestPath,
     cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
   };
 }
@@ -185,6 +197,10 @@ function normalizeColorMode(mode: unknown): ColorMode {
 
 function normalizeAppMode(mode: unknown): AppMode {
   return mode === "edit" ? "edit" : "view";
+}
+
+function normalizeBlogContentManifestPath(value: unknown) {
+  return typeof value === "string" ? value.trim() : DEFAULT_APP_PREFERENCES.blogContentManifestPath;
 }
 
 function normalizeCyberpunkPreferences(preferences: unknown): CyberpunkPreferences {
@@ -232,12 +248,62 @@ function normalizeCyberpunkPreferences(preferences: unknown): CyberpunkPreferenc
         ? candidate.cardPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.cardPresetId,
     timelinePresetId:
-      candidate.timelinePresetId === "checkpoint" || candidate.timelinePresetId === "arrow-strip"
+      candidate.timelinePresetId === "checkpoint" || candidate.timelinePresetId === "arrow-strip" || candidate.timelinePresetId === "signal-rail"
         ? candidate.timelinePresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.timelinePresetId,
+    timelineLayoutId:
+      candidate.timelineLayoutId === "alternating"
+        ? candidate.timelineLayoutId
+        : DEFAULT_CYBERPUNK_PREFERENCES.timelineLayoutId,
+    timelineDensityId:
+      candidate.timelineDensityId === "compact" || candidate.timelineDensityId === "spacious"
+        ? candidate.timelineDensityId
+        : DEFAULT_CYBERPUNK_PREFERENCES.timelineDensityId,
+    timelineMarkerId:
+      candidate.timelineMarkerId === "hex" || candidate.timelineMarkerId === "diamond"
+        ? candidate.timelineMarkerId
+        : DEFAULT_CYBERPUNK_PREFERENCES.timelineMarkerId,
+    timelineConnectorId:
+      candidate.timelineConnectorId === "segmented" || candidate.timelineConnectorId === "beam"
+        ? candidate.timelineConnectorId
+        : DEFAULT_CYBERPUNK_PREFERENCES.timelineConnectorId,
+    timelineMotionId:
+      candidate.timelineMotionId === "signal-sweep"
+        ? candidate.timelineMotionId
+        : DEFAULT_CYBERPUNK_PREFERENCES.timelineMotionId,
+    timelineDetailsMode:
+      candidate.timelineDetailsMode === "collapsible"
+        ? candidate.timelineDetailsMode
+        : DEFAULT_CYBERPUNK_PREFERENCES.timelineDetailsMode,
+    timelineOverrides: normalizeTimelineOverrides(candidate.timelineOverrides),
     feedbackPresetId:
       candidate.feedbackPresetId === "toast" || candidate.feedbackPresetId === "alert"
         ? candidate.feedbackPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.feedbackPresetId,
   };
+}
+
+function normalizeTimelineOverrides(value: unknown): CyberpunkPreferences["timelineOverrides"] {
+  if (!value || typeof value !== "object") return {};
+  const candidate = value as Partial<Record<TimelineModuleId, unknown>>;
+  const overrides: CyberpunkPreferences["timelineOverrides"] = {};
+  (['resume', 'blog'] as const).forEach((moduleId) => {
+    const normalized = normalizeTimelineAppearanceOverride(candidate[moduleId]);
+    if (Object.keys(normalized).length > 0) overrides[moduleId] = normalized;
+  });
+  return overrides;
+}
+
+function normalizeTimelineAppearanceOverride(value: unknown): Partial<TimelineAppearance> {
+  if (!value || typeof value !== "object") return {};
+  const candidate = value as Partial<TimelineAppearance>;
+  const appearance: Partial<TimelineAppearance> = {};
+  if (candidate.presetId === "node-link" || candidate.presetId === "checkpoint" || candidate.presetId === "arrow-strip" || candidate.presetId === "signal-rail") appearance.presetId = candidate.presetId;
+  if (candidate.layoutId === "rail" || candidate.layoutId === "alternating") appearance.layoutId = candidate.layoutId;
+  if (candidate.densityId === "compact" || candidate.densityId === "comfortable" || candidate.densityId === "spacious") appearance.densityId = candidate.densityId;
+  if (candidate.markerId === "node" || candidate.markerId === "hex" || candidate.markerId === "diamond") appearance.markerId = candidate.markerId;
+  if (candidate.connectorId === "solid" || candidate.connectorId === "segmented" || candidate.connectorId === "beam") appearance.connectorId = candidate.connectorId;
+  if (candidate.motionId === "still" || candidate.motionId === "signal-sweep") appearance.motionId = candidate.motionId;
+  if (candidate.detailsMode === "expanded" || candidate.detailsMode === "collapsible") appearance.detailsMode = candidate.detailsMode;
+  return appearance;
 }

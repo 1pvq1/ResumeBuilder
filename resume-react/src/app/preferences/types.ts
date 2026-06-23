@@ -1,6 +1,17 @@
 import type { AppMode, ColorMode, ThemeId } from "../../content/types";
+import type {
+  TimelineAppearance,
+  TimelineConnectorId,
+  TimelineDensityId,
+  TimelineDetailsMode,
+  TimelineLayoutId,
+  TimelineMarkerId,
+  TimelineModuleId,
+  TimelineMotionId,
+  TimelinePresetId,
+} from "../../shared/ui/timeline.types";
 
-export type SettingsSectionId = "mode" | "appearance" | "motion";
+export type SettingsSectionId = "mode" | "appearance" | "content" | "motion";
 export type CyberpunkAccentSchemeId = "cyan-magenta" | "violet-cyan" | "signal-yellow";
 export type CyberpunkNavigationPresetId = "baseline" | "segmented" | "rail";
 export type CyberpunkButtonPresetId = "baseline" | "pulse" | "signal";
@@ -11,7 +22,14 @@ export type CyberpunkAvatarPresetId = "ring" | "hex" | "clipped";
 export type CyberpunkTagPresetId = "pill" | "angular" | "alert";
 export type CyberpunkProgressPresetId = "linear" | "segmented" | "radial";
 export type CyberpunkCardPresetId = "glass" | "info" | "profile";
-export type CyberpunkTimelinePresetId = "node-link" | "checkpoint" | "arrow-strip";
+export type CyberpunkTimelinePresetId = TimelinePresetId;
+export type CyberpunkTimelineLayoutId = TimelineLayoutId;
+export type CyberpunkTimelineDensityId = TimelineDensityId;
+export type CyberpunkTimelineMarkerId = TimelineMarkerId;
+export type CyberpunkTimelineConnectorId = TimelineConnectorId;
+export type CyberpunkTimelineMotionId = TimelineMotionId;
+export type CyberpunkTimelineDetailsMode = TimelineDetailsMode;
+export type { TimelineAppearance, TimelineModuleId };
 export type CyberpunkFeedbackPresetId = "banner" | "toast" | "alert";
 
 export interface CyberpunkPreferences {
@@ -26,6 +44,13 @@ export interface CyberpunkPreferences {
   progressPresetId: CyberpunkProgressPresetId;
   cardPresetId: CyberpunkCardPresetId;
   timelinePresetId: CyberpunkTimelinePresetId;
+  timelineLayoutId: CyberpunkTimelineLayoutId;
+  timelineDensityId: CyberpunkTimelineDensityId;
+  timelineMarkerId: CyberpunkTimelineMarkerId;
+  timelineConnectorId: CyberpunkTimelineConnectorId;
+  timelineMotionId: CyberpunkTimelineMotionId;
+  timelineDetailsMode: CyberpunkTimelineDetailsMode;
+  timelineOverrides: Partial<Record<TimelineModuleId, Partial<TimelineAppearance>>>;
   feedbackPresetId: CyberpunkFeedbackPresetId;
 }
 
@@ -34,6 +59,7 @@ export interface AppPreferences {
   mode: ColorMode;
   darkness: number;
   appMode: AppMode;
+  blogContentManifestPath: string;
   cyberpunk: CyberpunkPreferences;
 }
 

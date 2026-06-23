@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
+import { useBlogContentSource } from "../../../../app/BlogContentSourceProvider";
 import { useAppPreferences } from "../../../../app/preferences/AppPreferencesProvider";
 import type { BlogModule } from "../../application/BlogModule";
 import BlogManagementView from "../views/BlogManagementView";
@@ -7,6 +8,7 @@ import { canAccessBlogAuthoring } from "../viewmodels/blogAuthoringAccess";
 
 export default function BlogManagementRoute({ module }: { module: BlogModule }) {
   const navigate = useNavigate();
+  useBlogContentSource();
   const { appMode, isEditModeAvailable } = useAppPreferences();
   const canEdit = canAccessBlogAuthoring(appMode, isEditModeAvailable);
   const [, setRevision] = useState(0);

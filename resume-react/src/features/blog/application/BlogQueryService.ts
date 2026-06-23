@@ -1,24 +1,29 @@
 import type { BlogCategory, BlogPost, BlogPostFilter } from "../domain/blogPost";
 import type { BlogPostRepository } from "../domain/blogPostRepository";
+import { BlogMarkdownDocumentParser } from "../domain/blogMarkdownDocumentParser";
 
 export class BlogQueryService {
   private readonly repository: BlogPostRepository;
   private readonly categories: readonly BlogCategory[];
+  private readonly parser: BlogMarkdownDocumentParser;
 
   constructor(
     repository: BlogPostRepository,
     categories: readonly BlogCategory[],
+    parser: BlogMarkdownDocumentParser,
   ) {
     this.repository = repository;
     this.categories = categories;
+    this.parser = parser;
   }
 
   list(filter: BlogPostFilter = {}) {
     const query = filter.query?.trim().toLocaleLowerCase();
     const tag = filter.tag?.trim().toLocaleLowerCase();
 
-    return this.repository
-      .list()
+    return this.repository.list()
+      .map((record) => this.parser.toPost(record))
+      .filter((post): post is BlogPost => post !== null)
       .filter((post) => !filter.categoryId || post.categoryId === filter.categoryId)
       .filter((post) => !tag || post.tags.some((currentTag) => currentTag.toLocaleLowerCase() === tag))
       .filter((post) => !query || this.matchesQuery(post, query))
@@ -26,11 +31,13 @@ export class BlogQueryService {
   }
 
   findBySlug(slug: string | undefined) {
-    return slug ? this.repository.findBySlug(slug) : null;
+    const record = slug ? this.repository.findBySlug(slug) : null;
+    return record ? this.parser.toPost(record) : null;
   }
 
   findById(id: string | undefined) {
-    return id ? this.repository.findById(id) : null;
+    const record = id ? this.repository.findById(id) : null;
+    return record ? this.parser.toPost(record) : null;
   }
 
   listFeatured(limit = 2) {
@@ -43,7 +50,7 @@ export class BlogQueryService {
 
   listTags() {
     const tags = new Map<string, string>();
-    this.repository.list().forEach((post) => post.tags.forEach((tag) => tags.set(tag.toLocaleLowerCase(), tag)));
+    this.list().forEach((post) => post.tags.forEach((tag) => tags.set(tag.toLocaleLowerCase(), tag)));
     return [...tags.values()].sort((left, right) => left.localeCompare(right));
   }
 

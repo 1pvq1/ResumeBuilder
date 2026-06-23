@@ -17,6 +17,12 @@ type ThemeScopeDataKey =
   | "data-cp-progress"
   | "data-cp-card"
   | "data-cp-timeline"
+  | "data-cp-timeline-layout"
+  | "data-cp-timeline-density"
+  | "data-cp-timeline-marker"
+  | "data-cp-timeline-connector"
+  | "data-cp-timeline-motion"
+  | "data-cp-timeline-details"
   | "data-cp-feedback";
 
 export type ThemeScopeProps = { style: CSSProperties } & Record<ThemeScopeDataKey, string>;
@@ -36,6 +42,12 @@ export function getCyberpunkScopeAttributes(
     "data-cp-progress": preferences.progressPresetId,
     "data-cp-card": preferences.cardPresetId,
     "data-cp-timeline": preferences.timelinePresetId,
+    "data-cp-timeline-layout": preferences.timelineLayoutId,
+    "data-cp-timeline-density": preferences.timelineDensityId,
+    "data-cp-timeline-marker": preferences.timelineMarkerId,
+    "data-cp-timeline-connector": preferences.timelineConnectorId,
+    "data-cp-timeline-motion": preferences.timelineMotionId,
+    "data-cp-timeline-details": preferences.timelineDetailsMode,
     "data-cp-feedback": preferences.feedbackPresetId,
   };
 }
