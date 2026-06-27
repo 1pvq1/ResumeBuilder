@@ -70,6 +70,30 @@ test("blog commands accept Markdown only, preserve slugs, and derive reading tim
   assert.equal(updated.post?.slug, "seed-post-2");
 });
 
+test("blog taxonomy includes configured defaults plus categories and tags discovered from saved Markdown", () => {
+  const module = createBlogModule({
+    seedPosts: [],
+    categories,
+    templates,
+    storage: new MemoryBlogStorage(),
+    clock: { now: () => "2026-06-23T00:00:00.000Z" },
+    idGenerator: { create: () => "dynamic-post" },
+    slugGenerator: { create: () => "dynamic-post" },
+  });
+
+  assert.deepEqual(module.queries.listCategories().map((category) => category.id), ["architecture"]);
+  assert.deepEqual(module.queries.listTags(), []);
+
+  const created = module.commands.create({
+    markdown: `---\ntitle: "Dynamic post"\nsummary: "Dynamic summary."\ndate: "2026-06-23"\ncategory: ai-research\ntags:\n  - LLM\n  - Research\n---\n\nDynamic body.`,
+  });
+
+  assert.equal(created.post?.categoryId, "ai-research");
+  assert.deepEqual(module.queries.listCategories().map((category) => category.id), ["architecture", "ai-research"]);
+  assert.equal(module.queries.listCategories().find((category) => category.id === "ai-research")?.label, "AI Research");
+  assert.deepEqual(module.queries.listTags(), ["LLM", "Research"]);
+});
+
 test("malformed storage payload does not break the seed catalog", () => {
   const storage = new MemoryBlogStorage();
   storage.setItem("blog-posts:v2", "not-json");

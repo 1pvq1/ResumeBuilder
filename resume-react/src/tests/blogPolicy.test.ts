@@ -28,6 +28,15 @@ test("Markdown parser extracts frontmatter, normalizes tags, and isolates the bo
   assert.equal(result.document?.content, "Markdown body words.");
 });
 
+test("Markdown parser accepts dynamic slug categories and rejects malformed category ids", () => {
+  const dynamic = parser.parse(validMarkdown.replace("category: architecture", "category: ai-research"));
+
+  assert.equal(dynamic.error, null);
+  assert.equal(dynamic.document?.metadata.categoryId, "ai-research");
+  assert.match(parser.parse(validMarkdown.replace("category: architecture", "category: AI Research")).error ?? "", /category id/);
+  assert.match(parser.parse(validMarkdown.replace("category: architecture", "category: ''")).error ?? "", /category id/);
+});
+
 test("Markdown parser rejects malformed frontmatter, invalid tag shapes, and empty bodies", () => {
   assert.match(parser.parse("# Missing frontmatter").error ?? "", /Start the document/);
   assert.match(parser.parse(`---\ntitle: Test\nsummary: Test\ndate: "2026-06-23"\ncategory: architecture\ntags: React\n---\n\nBody`).error ?? "", /tags must/);

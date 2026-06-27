@@ -1,7 +1,9 @@
 import type { ReactNode } from "react";
 import type { AppMode, ThemeId } from "../../content/types";
+import CyberpunkGlyph from "../../shared/ui/CyberpunkGlyph";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { themeOptions } from "./config";
+import type { UtilityButtonDisplay } from "./types";
 import CyberpunkControls from "./CyberpunkControls";
 
 function SunIcon() {
@@ -179,6 +181,35 @@ export function AppModeControls({ idPrefix }: { idPrefix: string }) {
           ? "Edit mode is scaffolded globally for development and future live content editing."
           : "Edit mode is reserved for development builds and is not available in public deployments yet."}
       </p>
+      <ShellUtilityControls />
+    </div>
+  );
+}
+
+export function ShellUtilityControls() {
+  const { setUtilityButtonDisplay, utilityButtonDisplay } = useAppPreferences();
+
+  return (
+    <div className="pg-platform-shell__preferences-field">
+      <span className="pg-platform-shell__field-label">Utility Buttons</span>
+      <div className="pg-platform-shell__mode-segment" role="group" aria-label="Utility button display">
+        {renderSegmentButton<UtilityButtonDisplay>({
+          value: "icons",
+          activeValue: utilityButtonDisplay,
+          label: "Icons",
+          activeLabel: "Show icon buttons in the lower-left utility rail",
+          onClick: setUtilityButtonDisplay,
+          icon: <CyberpunkGlyph name="target" className="pg-platform-shell__segment-glyph" />,
+        })}
+        {renderSegmentButton<UtilityButtonDisplay>({
+          value: "labels",
+          activeValue: utilityButtonDisplay,
+          label: "Labels",
+          activeLabel: "Show icon and text labels in the lower-left utility rail",
+          onClick: setUtilityButtonDisplay,
+          icon: <CyberpunkGlyph name="info" className="pg-platform-shell__segment-glyph" />,
+        })}
+      </div>
     </div>
   );
 }

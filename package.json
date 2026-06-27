@@ -1,0 +1,14 @@
+{
+  "name": "resume-builder-visual-tests",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "visual:test": "playwright test",
+    "visual:test:headed": "playwright test --headed",
+    "visual:test:ui": "playwright test --ui",
+    "visual:install": "playwright install chromium"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.57.0"
+  }
+}

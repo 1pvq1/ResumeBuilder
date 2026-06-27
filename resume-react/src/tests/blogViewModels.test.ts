@@ -11,6 +11,10 @@ import { BlogEditorViewModel } from "../features/blog/presentation/viewmodels/Bl
 
 const categories = [{ id: "architecture", label: "Architecture", description: "Architecture notes." }] as const;
 const seeds = [{ id: "seed-post", slug: "seed-post", markdown: `---\ntitle: "Seed post"\nsummary: "Seed summary"\ndate: "2025-01-01"\ncategory: architecture\ntags:\n  - Compose\n---\n\nSeed body.` }] as const;
+const dynamicSeeds = [
+  ...seeds,
+  { id: "dynamic-post", slug: "dynamic-post", markdown: `---\ntitle: "Dynamic post"\nsummary: "Dynamic summary"\ndate: "2025-02-01"\ncategory: ai-research\ntags:\n  - LLM\n---\n\nDynamic body.` },
+] as const;
 
 test("index view model applies URL filters and defaults unsupported view modes", () => {
   const parser = new BlogMarkdownDocumentParser(new BlogPostPolicy(categories));
@@ -26,6 +30,20 @@ test("index view model applies URL filters and defaults unsupported view modes",
   assert.deepEqual(filteredIds[0], filteredIds[1]);
   assert.deepEqual(filteredIds[1], filteredIds[2]);
   assert.equal(viewModel.updateSearchParams(new URLSearchParams("view=list&tag=KMP"), { tag: undefined }).toString(), "view=list");
+});
+
+test("index view model normalizes filters against dynamic taxonomy from post metadata", () => {
+  const parser = new BlogMarkdownDocumentParser(new BlogPostPolicy(categories));
+  const queries = new BlogQueryService(new LocalStorageBlogPostRepository(dynamicSeeds, parser), categories, parser);
+  const viewModel = new BlogIndexViewModel(queries);
+  const state = viewModel.getState(new URLSearchParams("category=ai-research&tag=llm"));
+
+  assert.deepEqual(state.categories.map((category) => category.id), ["architecture", "ai-research"]);
+  assert.equal(state.categories.find((category) => category.id === "ai-research")?.label, "AI Research");
+  assert.deepEqual(state.tags, ["Compose", "LLM"]);
+  assert.deepEqual(state.filter, { categoryId: "ai-research", tag: "LLM", query: undefined });
+  assert.equal(state.posts.length, 1);
+  assert.deepEqual(viewModel.getState(new URLSearchParams("category=unknown&tag=missing")).filter, { categoryId: undefined, tag: undefined, query: undefined });
 });
 
 test("authoring is available only while development Edit Mode is active", () => {

@@ -1,4 +1,3 @@
-import { useState, type ReactNode } from "react";
 import { siteProfile } from "../../content/site";
 import TagList from "../../shared/ui/TagList";
 import CyberpunkAvatarFrame from "../../shared/ui/CyberpunkAvatarFrame";
@@ -6,9 +5,10 @@ import CyberpunkField from "../../shared/ui/CyberpunkField";
 import CyberpunkNotice from "../../shared/ui/CyberpunkNotice";
 import CyberpunkProgress from "../../shared/ui/CyberpunkProgress";
 import CyberpunkSlider from "../../shared/ui/CyberpunkSlider";
-import CyberpunkTimeline from "../../shared/ui/CyberpunkTimeline";
 import CyberpunkToggle from "../../shared/ui/CyberpunkToggle";
 import { useAppPreferences } from "./AppPreferencesProvider";
+import { CyberpunkPreviewScope } from "./CyberpunkPreviewScope";
+import { TimelineAppearanceControls } from "./TimelinePreferenceControls";
 import {
   cyberpunkAccentOptions,
   cyberpunkAvatarOptions,
@@ -20,20 +20,21 @@ import {
   cyberpunkProgressOptions,
   cyberpunkSliderOptions,
   cyberpunkTagOptions,
-  cyberpunkTimelineConnectorOptions,
-  cyberpunkTimelineDensityOptions,
-  cyberpunkTimelineDetailsOptions,
-  cyberpunkTimelineLayoutOptions,
-  cyberpunkTimelineMarkerOptions,
-  cyberpunkTimelineMotionOptions,
-  cyberpunkTimelineOptions,
   cyberpunkToggleOptions,
 } from "./config";
-import { getThemeScopeProps } from "./themeScope";
-import { getGlobalTimelineAppearance, resolveTimelineAppearance } from "./timelineAppearance";
-import type { CyberpunkPreferences, PreferenceOption, TimelineAppearance, TimelineModuleId } from "./types";
+import type { CyberpunkPreferences, PreferenceOption } from "./types";
 
-type CyberpunkControlKey = Exclude<keyof CyberpunkPreferences, "timelineOverrides">;
+type CyberpunkControlKey = Exclude<
+  keyof CyberpunkPreferences,
+  | "timelineOverrides"
+  | "timelinePresetId"
+  | "timelineLayoutId"
+  | "timelineDensityId"
+  | "timelineMarkerId"
+  | "timelineConnectorId"
+  | "timelineMotionId"
+  | "timelineDetailsMode"
+>;
 
 interface CyberpunkControlDefinition<K extends CyberpunkControlKey> {
   key: K;
@@ -139,43 +140,6 @@ const controlGroups: Array<{
   },
 ];
 
-const timelineControls: Array<{ key: keyof TimelineAppearance; label: string; description: string; options: Array<PreferenceOption<TimelineAppearance[keyof TimelineAppearance]>> }> = [
-  { key: "presetId", label: "Timeline preset", description: "Curated visual shell for experience and history blocks.", options: cyberpunkTimelineOptions },
-  { key: "layoutId", label: "Layout", description: "Use a single rail or alternate panels around a centered desktop rail.", options: cyberpunkTimelineLayoutOptions },
-  { key: "densityId", label: "Density", description: "Adjust vertical rhythm and panel padding.", options: cyberpunkTimelineDensityOptions },
-  { key: "markerId", label: "Marker", description: "Choose the node geometry along the timeline rail.", options: cyberpunkTimelineMarkerOptions },
-  { key: "connectorId", label: "Connector", description: "Choose a solid, segmented, or illuminated rail.", options: cyberpunkTimelineConnectorOptions },
-  { key: "motionId", label: "Motion", description: "Enable an optional signal sweep that respects reduced-motion preferences.", options: cyberpunkTimelineMotionOptions },
-  { key: "detailsMode", label: "Details", description: "Show details directly or let readers expand each entry.", options: cyberpunkTimelineDetailsOptions },
-];
-
-function PreviewScope({
-  cyberpunk,
-  children,
-  mode,
-  darkness,
-}: {
-  cyberpunk: CyberpunkPreferences;
-  children: ReactNode;
-  mode: "light" | "dark";
-  darkness: number;
-}) {
-  const props = getThemeScopeProps({
-    themeId: "cyberpunk",
-    mode,
-    darkness,
-    appMode: "view",
-    blogContentManifestPath: "",
-    cyberpunk,
-  });
-
-  return (
-    <div className="theme-scope cp-scope pg-platform-shell__cyberpunk-preview" {...props}>
-      {children}
-    </div>
-  );
-}
-
 function renderPreview(key: keyof CyberpunkPreferences, cyberpunk: CyberpunkPreferences) {
   switch (key) {
     case "accentSchemeId":
@@ -244,94 +208,11 @@ function renderPreview(key: keyof CyberpunkPreferences, cyberpunk: CyberpunkPref
           <strong>Profile matrix</strong>
         </article>
       );
-    case "timelinePresetId":
-    case "timelineLayoutId":
-    case "timelineDensityId":
-    case "timelineMarkerId":
-    case "timelineConnectorId":
-    case "timelineMotionId":
-    case "timelineDetailsMode":
-      return (
-        <CyberpunkTimeline
-          items={[
-            {
-              id: "platform-refactor",
-              title: "Platform Refactor",
-              subtitle: "Resume system",
-              meta: "Now",
-              body: "Shared atlas primitives wired into the public experience.",
-              details: ["Token-driven variants", "Responsive reader controls"],
-            },
-            {
-              id: "system-foundation",
-              title: "System Foundation",
-              subtitle: "Design primitives",
-              meta: "Earlier",
-              body: "Reusable visual language established for every experience surface.",
-            },
-          ]}
-          detailsMode={cyberpunk.timelineDetailsMode}
-          appearance={getGlobalTimelineAppearance(cyberpunk)}
-        />
-      );
     case "feedbackPresetId":
       return <CyberpunkNotice kind="info" title="Variant Sync" message="Preset changes apply to live surfaces immediately." />;
     default:
       return null;
   }
-}
-
-function TimelineControls() {
-  const [target, setTarget] = useState<"global" | TimelineModuleId>("global");
-  const { cyberpunk, darkness, mode, resetTimelineAppearance, setTimelineAppearance } = useAppPreferences();
-  const appearance = target === "global" ? getGlobalTimelineAppearance(cyberpunk) : resolveTimelineAppearance(cyberpunk, target);
-  const hasOverride = target !== "global" && Boolean(cyberpunk.timelineOverrides[target]);
-
-  return (
-    <section className="pg-platform-shell__variant-group">
-      <header className="pg-platform-shell__settings-subsection">
-        <h5 className="pg-platform-shell__variant-group-title">Timeline System</h5>
-        <p className="pg-platform-shell__settings-helper">Apply global defaults or create an independent Resume or Blog timeline appearance.</p>
-      </header>
-      <div className="pg-platform-shell__variant-meta">
-        <label className="pg-platform-shell__preferences-field">
-          <span className="pg-platform-shell__field-label">Apply to</span>
-          <select className="pg-platform-shell__theme-select" value={target} onChange={(event) => setTarget(event.target.value as "global" | TimelineModuleId)}>
-            <option value="global">Global defaults</option>
-            <option value="resume">Resume experience</option>
-            <option value="blog">Blog chronology</option>
-          </select>
-        </label>
-        {target !== "global" && hasOverride ? <button type="button" className="c-button c-button--ghost" onClick={() => resetTimelineAppearance(target)}>Reset to global</button> : null}
-      </div>
-      <div className="pg-platform-shell__variant-grid">
-        {timelineControls.map((control) => (
-          <article key={control.key} className="pg-platform-shell__variant-row">
-            <div className="pg-platform-shell__variant-meta">
-              <div><h4 className="pg-platform-shell__variant-title">{control.label}</h4><p className="pg-platform-shell__variant-description">{control.description}</p></div>
-              <select
-                className="pg-platform-shell__theme-select"
-                value={appearance[control.key]}
-                onChange={(event) => setTimelineAppearance(target, control.key, event.target.value as TimelineAppearance[typeof control.key])}
-              >
-                {control.options.map((option) => <option key={option.id} value={option.id}>{option.label}</option>)}
-              </select>
-            </div>
-          </article>
-        ))}
-      </div>
-      <PreviewScope cyberpunk={cyberpunk} mode={mode} darkness={darkness}>
-        <CyberpunkTimeline
-          appearance={appearance}
-          detailsMode={appearance.detailsMode}
-          items={[
-            { id: "timeline-now", title: "Platform Refactor", subtitle: "Shared component system", meta: "Now", body: "Timeline preferences resolve for each module.", details: ["Scoped appearance", "Accessible disclosure"] },
-            { id: "timeline-earlier", title: "Foundation", subtitle: "Visual primitives", meta: "Earlier", body: "The same timeline can be shaped independently in Blog and Resume." },
-          ]}
-        />
-      </PreviewScope>
-    </section>
-  );
 }
 
 function CyberpunkControlRow<K extends CyberpunkControlKey>({
@@ -370,9 +251,9 @@ function CyberpunkControlRow<K extends CyberpunkControlKey>({
         </label>
       </div>
 
-      <PreviewScope cyberpunk={previewPreferences} mode={mode} darkness={darkness}>
+      <CyberpunkPreviewScope cyberpunk={previewPreferences} mode={mode} darkness={darkness}>
         {renderPreview(control.key, previewPreferences)}
-      </PreviewScope>
+      </CyberpunkPreviewScope>
     </article>
   );
 }
@@ -406,7 +287,7 @@ export default function CyberpunkControls() {
           </div>
         </section>
       ))}
-      <TimelineControls />
+      <TimelineAppearanceControls />
     </div>
   );
 }

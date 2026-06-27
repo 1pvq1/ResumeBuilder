@@ -44,6 +44,7 @@ test("preferences storage persists and restores the consolidated object", () => 
       mode: "dark",
       darkness: 82,
       appMode: "view",
+      utilityButtonDisplay: "labels",
       blogContentManifestPath: "/blog-content/manifest.json",
       cyberpunk: {
         accentSchemeId: "violet-cyan",
@@ -76,6 +77,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     mode: "dark",
     darkness: 82,
     appMode: "view",
+    utilityButtonDisplay: "labels",
     blogContentManifestPath: "/blog-content/manifest.json",
     cyberpunk: {
       accentSchemeId: "violet-cyan",
@@ -106,6 +108,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     mode: "dark",
     darkness: 82,
     appMode: "view",
+    utilityButtonDisplay: "labels",
     blogContentManifestPath: "/blog-content/manifest.json",
     cyberpunk: {
       accentSchemeId: "violet-cyan",
@@ -148,6 +151,7 @@ test("preferences storage migrates the v1 consolidated object into v2 with defau
     mode: "dark",
     darkness: 70,
     appMode: "view",
+    utilityButtonDisplay: "icons",
     blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
@@ -196,6 +200,7 @@ test("preferences storage migrates legacy theme keys into the new shape", () => 
     mode: "dark",
     darkness: 72,
     appMode: "view",
+    utilityButtonDisplay: "icons",
     blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
@@ -212,6 +217,7 @@ test("stored mode stays authoritative when darkness is low", () => {
     mode: "dark",
     darkness: 12,
     appMode: "view",
+    utilityButtonDisplay: "icons",
     blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });

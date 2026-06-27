@@ -61,6 +61,7 @@ function LabScope({
         mode,
       darkness,
       appMode: "view",
+      utilityButtonDisplay: "icons",
       blogContentManifestPath: "",
       cyberpunk: preferences,
       })}

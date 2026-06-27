@@ -31,4 +31,7 @@ resume-react/src/data/resume.ts
 
 .cache-playwright/
 .playwright-cli/
+.playwright/
+playwright-report/
+test-results/
 deprecated/

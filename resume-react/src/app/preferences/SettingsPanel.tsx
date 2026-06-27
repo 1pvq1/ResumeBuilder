@@ -5,21 +5,7 @@ import { AppearanceControls, AppModeControls } from "./PreferenceControls";
 import { BlogContentControls } from "./BlogContentControls";
 import { settingsSections } from "./config";
 import { getThemeScopeProps } from "./themeScope";
-
-function MotionPlaceholder() {
-  return (
-    <div className="pg-platform-shell__settings-placeholder" aria-disabled="true">
-      <div className="pg-platform-shell__settings-placeholder-row">
-        <span className="pg-platform-shell__settings-placeholder-title">Animation presets</span>
-        <span className="pg-platform-shell__settings-placeholder-pill">Coming soon</span>
-      </div>
-      <p className="pg-platform-shell__settings-helper">
-        Motion preferences are reserved here so future animation controls can be added without
-        rewiring the shell.
-      </p>
-    </div>
-  );
-}
+import { TimelineMotionControls } from "./TimelinePreferenceControls";
 
 export function SettingsPanel() {
   const {
@@ -116,7 +102,7 @@ export function SettingsPanel() {
               {activeSection.id === "mode" ? <AppModeControls idPrefix="settings" /> : null}
               {activeSection.id === "appearance" ? <AppearanceControls idPrefix="settings" surface="panel" /> : null}
               {activeSection.id === "content" ? <BlogContentControls /> : null}
-              {activeSection.id === "motion" ? <MotionPlaceholder /> : null}
+              {activeSection.id === "motion" ? <TimelineMotionControls /> : null}
             </section>
           </div>
         </div>

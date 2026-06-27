@@ -6,6 +6,7 @@ import type { BlogFetchClient, BlogFetchResponse } from "../features/blog/infras
 const categories = [{ id: "architecture", label: "Architecture", description: "Architecture notes." }] as const;
 const templateMarkdown = `---\ntitle: "Template post"\nsummary: "Template summary"\ndate: "2026-01-01"\ncategory: architecture\ntags:\n  - Template\n---\n\nTemplate body.`;
 const officialMarkdown = `---\ntitle: "Official post"\nsummary: "Official summary"\ndate: "2026-02-01"\ncategory: architecture\ntags:\n  - Official\n---\n\nOfficial body.`;
+const officialDynamicMarkdown = `---\ntitle: "Official dynamic post"\nsummary: "Official dynamic summary"\ndate: "2026-03-01"\ncategory: ai-research\ntags:\n  - LLM\n---\n\nOfficial dynamic body.`;
 
 class FakeFetchClient implements BlogFetchClient {
   private readonly sources: Record<string, string>;
@@ -66,4 +67,17 @@ test("failed official reload retains the previously loaded catalog", async () =>
 
   assert.match(failed.error ?? "", /Manifest request failed/);
   assert.equal(module.queries.list()[0]?.title, "Official post");
+});
+
+test("official Markdown metadata contributes dynamic category and tag filters after loading", async () => {
+  const module = createModule(new FakeFetchClient({
+    "https://example.test/content/manifest.json": JSON.stringify({ version: 1, posts: [{ path: "posts/official-dynamic.md" }] }),
+    "https://example.test/content/posts/official-dynamic.md": officialDynamicMarkdown,
+  }));
+
+  await module.loadOfficialContent("https://example.test/content/manifest.json");
+
+  assert.deepEqual(module.queries.listCategories().map((category) => category.id), ["architecture", "ai-research"]);
+  assert.equal(module.queries.listCategories().find((category) => category.id === "ai-research")?.label, "AI Research");
+  assert.deepEqual(module.queries.listTags(), ["LLM"]);
 });

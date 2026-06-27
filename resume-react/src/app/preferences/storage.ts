@@ -44,6 +44,7 @@ export const DEFAULT_APP_PREFERENCES: AppPreferences = {
   mode: "light",
   darkness: 0,
   appMode: "view",
+  utilityButtonDisplay: "icons",
   blogContentManifestPath: "",
   cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
 };
@@ -133,6 +134,7 @@ export function writeAppPreferences(preferences: AppPreferences, storage?: Prefe
       mode: normalizeColorMode(preferences.mode),
       darkness: clampDarkness(preferences.darkness),
       appMode: preferences.appMode,
+      utilityButtonDisplay: normalizeUtilityButtonDisplay(preferences.utilityButtonDisplay),
       blogContentManifestPath: normalizeBlogContentManifestPath(preferences.blogContentManifestPath),
       cyberpunk: normalizeCyberpunkPreferences(preferences.cyberpunk),
     }),
@@ -157,6 +159,7 @@ function parseStoredPreferences(serialized: string, allowEditMode: boolean): App
       mode: normalizeColorMode(parsed.mode),
       darkness: clampDarkness(typeof parsed.darkness === "number" ? parsed.darkness : DEFAULT_APP_PREFERENCES.darkness),
       appMode: coerceAppMode(normalizeAppMode(parsed.appMode), allowEditMode),
+      utilityButtonDisplay: normalizeUtilityButtonDisplay(parsed.utilityButtonDisplay),
       blogContentManifestPath: normalizeBlogContentManifestPath(parsed.blogContentManifestPath),
       cyberpunk: normalizeCyberpunkPreferences(parsed.cyberpunk),
     };
@@ -178,6 +181,7 @@ function readLegacyPreferences(storage: PreferencesStorage, allowEditMode: boole
     mode: storedMode === "dark" || storedMode === "light" ? storedMode : getModeForDarkness(darkness),
     darkness,
     appMode: coerceAppMode(DEFAULT_APP_PREFERENCES.appMode, allowEditMode),
+    utilityButtonDisplay: DEFAULT_APP_PREFERENCES.utilityButtonDisplay,
     blogContentManifestPath: DEFAULT_APP_PREFERENCES.blogContentManifestPath,
     cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
   };
@@ -197,6 +201,10 @@ function normalizeColorMode(mode: unknown): ColorMode {
 
 function normalizeAppMode(mode: unknown): AppMode {
   return mode === "edit" ? "edit" : "view";
+}
+
+function normalizeUtilityButtonDisplay(value: unknown) {
+  return value === "labels" ? value : DEFAULT_APP_PREFERENCES.utilityButtonDisplay;
 }
 
 function normalizeBlogContentManifestPath(value: unknown) {

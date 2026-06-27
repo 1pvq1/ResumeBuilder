@@ -48,7 +48,7 @@ export const settingsSections: SettingsSectionDefinition[] = [
   {
     id: "motion",
     title: "Motion",
-    summary: "Reserved for future animation and transition preferences.",
+    summary: "Configure timeline animation behavior independently from visual appearance.",
   },
 ];
 

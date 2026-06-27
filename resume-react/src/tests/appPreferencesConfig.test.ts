@@ -13,6 +13,7 @@ import {
   settingsSections,
   themeOptions,
 } from "../app/preferences/config";
+import { timelineAppearanceControls, timelineMotionControls } from "../app/preferences/timelineSettingsConfig";
 
 test("settings registry exposes the expected stable section ids", () => {
   assert.deepEqual(
@@ -39,4 +40,12 @@ test("timeline registry exposes its presets and independent configuration contro
   assert.deepEqual(cyberpunkTimelineConnectorOptions.map((option) => option.id), ["solid", "segmented", "beam"]);
   assert.deepEqual(cyberpunkTimelineMotionOptions.map((option) => option.id), ["still", "signal-sweep"]);
   assert.deepEqual(cyberpunkTimelineDetailsOptions.map((option) => option.id), ["expanded", "collapsible"]);
+});
+
+test("timeline settings split appearance controls from motion controls", () => {
+  assert.deepEqual(
+    timelineAppearanceControls.map((control) => control.key),
+    ["presetId", "layoutId", "densityId", "markerId", "connectorId", "detailsMode"],
+  );
+  assert.deepEqual(timelineMotionControls.map((control) => control.key), ["motionId"]);
 });

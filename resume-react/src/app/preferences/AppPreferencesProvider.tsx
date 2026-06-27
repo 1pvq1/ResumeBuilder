@@ -20,7 +20,7 @@ import {
   type PreferencesStorage,
 } from "./storage";
 import { getThemeScopeProps } from "./themeScope";
-import type { AppPreferences, CyberpunkPreferences, SettingsSectionId } from "./types";
+import type { AppPreferences, CyberpunkPreferences, SettingsSectionId, UtilityButtonDisplay } from "./types";
 import type { TimelineAppearance, TimelineModuleId } from "./types";
 import { resetTimelineAppearanceOverride, setTimelineAppearanceValue } from "./timelineAppearance";
 
@@ -33,6 +33,7 @@ interface AppPreferencesContextValue extends AppPreferences {
   setMode: (mode: ColorMode) => void;
   setDarkness: (darkness: number) => void;
   setAppMode: (appMode: AppMode) => void;
+  setUtilityButtonDisplay: (display: UtilityButtonDisplay) => void;
   setBlogContentManifestPath: (path: string) => void;
   setTimelineAppearance: <K extends keyof TimelineAppearance>(target: "global" | TimelineModuleId, key: K, value: TimelineAppearance[K]) => void;
   resetTimelineAppearance: (moduleId: TimelineModuleId) => void;
@@ -134,6 +135,7 @@ export function AppPreferencesProvider({
           ...current,
           appMode: coerceAppMode(appMode, allowEditMode),
         })),
+      setUtilityButtonDisplay: (utilityButtonDisplay) => setPreferences((current) => ({ ...current, utilityButtonDisplay })),
       setBlogContentManifestPath: (blogContentManifestPath) => setPreferences((current) => ({ ...current, blogContentManifestPath })),
       setTimelineAppearance: (target, key, value) => setPreferences((current) => ({
         ...current,

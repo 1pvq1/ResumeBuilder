@@ -12,6 +12,7 @@ import type {
 } from "../../shared/ui/timeline.types";
 
 export type SettingsSectionId = "mode" | "appearance" | "content" | "motion";
+export type UtilityButtonDisplay = "icons" | "labels";
 export type CyberpunkAccentSchemeId = "cyan-magenta" | "violet-cyan" | "signal-yellow";
 export type CyberpunkNavigationPresetId = "baseline" | "segmented" | "rail";
 export type CyberpunkButtonPresetId = "baseline" | "pulse" | "signal";
@@ -59,6 +60,7 @@ export interface AppPreferences {
   mode: ColorMode;
   darkness: number;
   appMode: AppMode;
+  utilityButtonDisplay: UtilityButtonDisplay;
   blogContentManifestPath: string;
   cyberpunk: CyberpunkPreferences;
 }

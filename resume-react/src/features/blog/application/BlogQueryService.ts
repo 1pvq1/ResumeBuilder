@@ -45,7 +45,23 @@ export class BlogQueryService {
   }
 
   listCategories() {
-    return [...this.categories];
+    const configuredIds = new Set(this.categories.map((category) => category.id));
+    const discovered = new Map<string, BlogCategory>();
+
+    this.list().forEach((post) => {
+      if (!configuredIds.has(post.categoryId) && !discovered.has(post.categoryId)) {
+        discovered.set(post.categoryId, {
+          id: post.categoryId,
+          label: labelFromCategoryId(post.categoryId),
+          description: `Posts categorized as ${labelFromCategoryId(post.categoryId)}.`,
+        });
+      }
+    });
+
+    return [
+      ...this.categories,
+      ...[...discovered.values()].sort((left, right) => left.label.localeCompare(right.label) || left.id.localeCompare(right.id)),
+    ];
   }
 
   listTags() {
@@ -59,3 +75,13 @@ export class BlogQueryService {
       .some((value) => value.toLocaleLowerCase().includes(query));
   }
 }
+
+function labelFromCategoryId(categoryId: string) {
+  return categoryId
+    .split("-")
+    .filter(Boolean)
+    .map((part) => BLOG_CATEGORY_LABEL_ACRONYMS.has(part) ? part.toLocaleUpperCase() : `${part.charAt(0).toLocaleUpperCase()}${part.slice(1)}`)
+    .join(" ");
+}
+
+const BLOG_CATEGORY_LABEL_ACRONYMS = new Set(["ai", "api", "llm", "ml", "rag", "ui", "ux"]);

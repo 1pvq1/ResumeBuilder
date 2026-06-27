@@ -21,7 +21,7 @@ export class BlogPostPolicy {
     if (!value.title) errors.title = "Title is required.";
     if (!value.summary) errors.summary = "Summary is required.";
     if (!this.isDate(value.date)) errors.date = "Use a valid YYYY-MM-DD date.";
-    if (!this.categoryIds.has(value.categoryId)) errors.categoryId = "Select a valid category.";
+    if (!this.isValidCategoryId(value.categoryId)) errors.categoryId = "Use a valid lowercase category id.";
 
     return {
       value: Object.keys(errors).length === 0 ? value : null,
@@ -50,5 +50,9 @@ export class BlogPostPolicy {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return false;
     const parsed = new Date(`${value}T00:00:00.000Z`);
     return !Number.isNaN(parsed.valueOf()) && parsed.toISOString().slice(0, 10) === value;
+  }
+
+  private isValidCategoryId(value: string) {
+    return this.categoryIds.has(value) || /^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value);
   }
 }

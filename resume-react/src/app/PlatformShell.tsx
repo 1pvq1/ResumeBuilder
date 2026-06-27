@@ -7,6 +7,7 @@ import { useAppPreferences } from "./preferences/AppPreferencesProvider";
 import { AppearanceControls } from "./preferences/PreferenceControls";
 import { SettingsPanel } from "./preferences/SettingsPanel";
 import { getThemeScopeProps } from "./preferences/themeScope";
+import CyberpunkGlyph, { type CyberpunkGlyphName } from "../shared/ui/CyberpunkGlyph";
 
 function isActivePath(currentPath: string, targetPath: string) {
   if (targetPath === "/") {
@@ -16,12 +17,45 @@ function isActivePath(currentPath: string, targetPath: string) {
   return currentPath === targetPath || currentPath.startsWith(`${targetPath}/`);
 }
 
+function UtilityButton({
+  description,
+  disabled,
+  icon,
+  label,
+  onClick,
+  tone = "secondary",
+}: {
+  description: string;
+  disabled?: boolean;
+  icon: CyberpunkGlyphName;
+  label: string;
+  onClick: () => void;
+  tone?: "primary" | "secondary";
+}) {
+  return (
+    <button
+      type="button"
+      aria-label={description}
+      className={`c-button c-button--${tone} pg-platform-shell__utility-button`}
+      data-tooltip={description}
+      disabled={disabled}
+      onClick={onClick}
+    >
+      <CyberpunkGlyph name={icon} className="pg-platform-shell__utility-icon" />
+      <span className="pg-platform-shell__utility-label">{label}</span>
+    </button>
+  );
+}
+
 export default function PlatformShell() {
   const location = useLocation();
   const {
     closeSettingsPanel,
+    isEditModeAvailable,
     openSettingsPanel,
     appMode,
+    setAppMode,
+    utilityButtonDisplay,
     ...preferences
   } = useAppPreferences();
 
@@ -30,15 +64,18 @@ export default function PlatformShell() {
   }, [closeSettingsPanel, location.pathname]);
 
   if (isResumeShelllessPath(location.pathname)) {
-    return <Outlet />;
+      return <Outlet />;
   }
+
+  const modeDescription = appMode === "edit" ? "Switch to view mode" : "Switch to edit mode";
 
   const utilityDock = typeof document === "undefined"
     ? null
     : createPortal(
         <div
           className="theme-scope pg-platform-shell__utility-area u-hide-print"
-          {...getThemeScopeProps({ ...preferences, appMode })}
+          data-utility-display={utilityButtonDisplay}
+          {...getThemeScopeProps({ ...preferences, appMode, utilityButtonDisplay })}
         >
           {appMode === "edit" ? (
             <div className="pg-platform-shell__mode-status" role="status">
@@ -47,27 +84,26 @@ export default function PlatformShell() {
           ) : null}
 
           <div className="pg-platform-shell__utility-rail pg-platform-shell__utility-rail--persistent">
-            <button
-              type="button"
-              className="c-button c-button--primary pg-platform-shell__utility-button"
+            <UtilityButton
+              description="Open appearance settings"
+              icon="target"
+              label="More"
               onClick={() => openSettingsPanel("appearance")}
-            >
-              more
-            </button>
-            <button
-              type="button"
-              className="c-button c-button--secondary pg-platform-shell__utility-button"
+              tone="primary"
+            />
+            <UtilityButton
+              description="Open settings"
+              icon="settings"
+              label="Settings"
               onClick={() => openSettingsPanel("appearance")}
-            >
-              Settings
-            </button>
-            <button
-              type="button"
-              className="c-button c-button--secondary pg-platform-shell__utility-button"
-              onClick={() => openSettingsPanel("mode")}
-            >
-              Mode
-            </button>
+            />
+            <UtilityButton
+              description={isEditModeAvailable ? modeDescription : "Edit mode unavailable"}
+              disabled={!isEditModeAvailable}
+              icon={appMode === "edit" ? "user" : "code"}
+              label={appMode === "edit" ? "View" : "Edit"}
+              onClick={() => setAppMode(appMode === "edit" ? "view" : "edit")}
+            />
           </div>
         </div>,
         document.body,
