@@ -20,7 +20,21 @@ import {
   type PreferencesStorage,
 } from "./storage";
 import { getThemeScopeProps } from "./themeScope";
-import type { AppPreferences, CyberpunkPreferences, SettingsSectionId, UtilityButtonDisplay } from "./types";
+import type {
+  AppPreferences,
+  AppearanceDensityId,
+  CornerStyleId,
+  CyberpunkPreferences,
+  ElevationStyleId,
+  FeedbackMotionId,
+  HomePreferences,
+  InteractionStyleId,
+  MotionProfileId,
+  SettingsSectionId,
+  SurfaceStyleId,
+  TransitionStyleId,
+  UtilityButtonDisplay,
+} from "./types";
 import type { TimelineAppearance, TimelineModuleId } from "./types";
 import { resetTimelineAppearanceOverride, setTimelineAppearanceValue } from "./timelineAppearance";
 
@@ -34,6 +48,23 @@ interface AppPreferencesContextValue extends AppPreferences {
   setDarkness: (darkness: number) => void;
   setAppMode: (appMode: AppMode) => void;
   setUtilityButtonDisplay: (display: UtilityButtonDisplay) => void;
+  setAppearanceDensity: (density: AppearanceDensityId) => void;
+  setSurfaceStyle: (style: SurfaceStyleId) => void;
+  setCornerStyle: (style: CornerStyleId) => void;
+  setElevationStyle: (style: ElevationStyleId) => void;
+  setInteractionStyle: (style: InteractionStyleId) => void;
+  setMotionProfile: (profile: MotionProfileId) => void;
+  setTransitionStyle: (style: TransitionStyleId) => void;
+  setFeedbackMotion: (motion: FeedbackMotionId) => void;
+  setHomePreference: <K extends keyof Omit<HomePreferences, "content">>(
+    key: K,
+    value: HomePreferences[K],
+  ) => void;
+  setHomeContentPreference: <K extends keyof HomePreferences["content"]>(
+    key: K,
+    value: HomePreferences["content"][K],
+  ) => void;
+  resetHomeContentPreferences: () => void;
   setBlogContentManifestPath: (path: string) => void;
   setTimelineAppearance: <K extends keyof TimelineAppearance>(target: "global" | TimelineModuleId, key: K, value: TimelineAppearance[K]) => void;
   resetTimelineAppearance: (moduleId: TimelineModuleId) => void;
@@ -90,6 +121,18 @@ export function AppPreferencesProvider({
       root.dataset.theme = preferences.themeId;
       root.dataset.mode = preferences.mode;
       root.dataset.appMode = preferences.appMode;
+      root.dataset.uiDensity = preferences.appearanceDensity;
+      root.dataset.uiSurface = preferences.surfaceStyle;
+      root.dataset.uiCorners = preferences.cornerStyle;
+      root.dataset.uiElevation = preferences.elevationStyle;
+      root.dataset.uiInteraction = preferences.interactionStyle;
+      root.dataset.uiMotion = preferences.motionProfile;
+      root.dataset.uiTransition = preferences.transitionStyle;
+      root.dataset.uiFeedbackMotion = preferences.feedbackMotion;
+      root.dataset.homeLayout = preferences.home.layoutPresetId;
+      root.dataset.homeHero = preferences.home.heroPresetId;
+      root.dataset.homeProjects = preferences.home.projectDisplayId;
+      root.dataset.homeWriting = preferences.home.writingDisplayId;
       root.dataset.cpAccent = preferences.cyberpunk.accentSchemeId;
       root.dataset.cpNavigation = preferences.cyberpunk.navigationPresetId;
       root.dataset.cpButton = preferences.cyberpunk.buttonPresetId;
@@ -136,6 +179,38 @@ export function AppPreferencesProvider({
           appMode: coerceAppMode(appMode, allowEditMode),
         })),
       setUtilityButtonDisplay: (utilityButtonDisplay) => setPreferences((current) => ({ ...current, utilityButtonDisplay })),
+      setAppearanceDensity: (appearanceDensity) => setPreferences((current) => ({ ...current, appearanceDensity })),
+      setSurfaceStyle: (surfaceStyle) => setPreferences((current) => ({ ...current, surfaceStyle })),
+      setCornerStyle: (cornerStyle) => setPreferences((current) => ({ ...current, cornerStyle })),
+      setElevationStyle: (elevationStyle) => setPreferences((current) => ({ ...current, elevationStyle })),
+      setInteractionStyle: (interactionStyle) => setPreferences((current) => ({ ...current, interactionStyle })),
+      setMotionProfile: (motionProfile) => setPreferences((current) => ({ ...current, motionProfile })),
+      setTransitionStyle: (transitionStyle) => setPreferences((current) => ({ ...current, transitionStyle })),
+      setFeedbackMotion: (feedbackMotion) => setPreferences((current) => ({ ...current, feedbackMotion })),
+      setHomePreference: (key, value) => setPreferences((current) => ({
+        ...current,
+        home: {
+          ...current.home,
+          [key]: value,
+        },
+      })),
+      setHomeContentPreference: (key, value) => setPreferences((current) => ({
+        ...current,
+        home: {
+          ...current.home,
+          content: {
+            ...current.home.content,
+            [key]: value,
+          },
+        },
+      })),
+      resetHomeContentPreferences: () => setPreferences((current) => ({
+        ...current,
+        home: {
+          ...current.home,
+          content: DEFAULT_APP_PREFERENCES.home.content,
+        },
+      })),
       setBlogContentManifestPath: (blogContentManifestPath) => setPreferences((current) => ({ ...current, blogContentManifestPath })),
       setTimelineAppearance: (target, key, value) => setPreferences((current) => ({
         ...current,

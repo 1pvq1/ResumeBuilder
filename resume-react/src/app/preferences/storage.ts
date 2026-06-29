@@ -1,5 +1,5 @@
 import type { AppMode, ColorMode, ThemeId } from "../../content/types";
-import type { AppPreferences, CyberpunkPreferences } from "./types";
+import type { AppPreferences, CyberpunkPreferences, HomePreferences } from "./types";
 import type { TimelineAppearance, TimelineModuleId } from "./types";
 
 export interface PreferencesStorage {
@@ -39,12 +39,33 @@ export const DEFAULT_CYBERPUNK_PREFERENCES: CyberpunkPreferences = {
   feedbackPresetId: "banner",
 };
 
+export const DEFAULT_HOME_PREFERENCES: HomePreferences = {
+  layoutPresetId: "showcase",
+  heroPresetId: "profile-led",
+  projectDisplayId: "feature-cards",
+  writingDisplayId: "compact",
+  content: {
+    tagline: "",
+    introduction: "",
+    contactLead: "",
+  },
+};
+
 export const DEFAULT_APP_PREFERENCES: AppPreferences = {
   themeId: "minimal",
   mode: "light",
   darkness: 0,
   appMode: "view",
   utilityButtonDisplay: "icons",
+  appearanceDensity: "balanced",
+  surfaceStyle: "clean",
+  cornerStyle: "soft",
+  elevationStyle: "raised",
+  interactionStyle: "responsive",
+  motionProfile: "subtle",
+  transitionStyle: "fade",
+  feedbackMotion: "pulse",
+  home: DEFAULT_HOME_PREFERENCES,
   blogContentManifestPath: "",
   cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
 };
@@ -135,6 +156,15 @@ export function writeAppPreferences(preferences: AppPreferences, storage?: Prefe
       darkness: clampDarkness(preferences.darkness),
       appMode: preferences.appMode,
       utilityButtonDisplay: normalizeUtilityButtonDisplay(preferences.utilityButtonDisplay),
+      appearanceDensity: normalizeAppearanceDensity(preferences.appearanceDensity),
+      surfaceStyle: normalizeSurfaceStyle(preferences.surfaceStyle),
+      cornerStyle: normalizeCornerStyle(preferences.cornerStyle),
+      elevationStyle: normalizeElevationStyle(preferences.elevationStyle),
+      interactionStyle: normalizeInteractionStyle(preferences.interactionStyle),
+      motionProfile: normalizeMotionProfile(preferences.motionProfile),
+      transitionStyle: normalizeTransitionStyle(preferences.transitionStyle),
+      feedbackMotion: normalizeFeedbackMotion(preferences.feedbackMotion),
+      home: normalizeHomePreferences(preferences.home),
       blogContentManifestPath: normalizeBlogContentManifestPath(preferences.blogContentManifestPath),
       cyberpunk: normalizeCyberpunkPreferences(preferences.cyberpunk),
     }),
@@ -160,6 +190,15 @@ function parseStoredPreferences(serialized: string, allowEditMode: boolean): App
       darkness: clampDarkness(typeof parsed.darkness === "number" ? parsed.darkness : DEFAULT_APP_PREFERENCES.darkness),
       appMode: coerceAppMode(normalizeAppMode(parsed.appMode), allowEditMode),
       utilityButtonDisplay: normalizeUtilityButtonDisplay(parsed.utilityButtonDisplay),
+      appearanceDensity: normalizeAppearanceDensity(parsed.appearanceDensity),
+      surfaceStyle: normalizeSurfaceStyle(parsed.surfaceStyle),
+      cornerStyle: normalizeCornerStyle(parsed.cornerStyle),
+      elevationStyle: normalizeElevationStyle(parsed.elevationStyle),
+      interactionStyle: normalizeInteractionStyle(parsed.interactionStyle),
+      motionProfile: normalizeMotionProfile(parsed.motionProfile),
+      transitionStyle: normalizeTransitionStyle(parsed.transitionStyle),
+      feedbackMotion: normalizeFeedbackMotion(parsed.feedbackMotion),
+      home: normalizeHomePreferences(parsed.home),
       blogContentManifestPath: normalizeBlogContentManifestPath(parsed.blogContentManifestPath),
       cyberpunk: normalizeCyberpunkPreferences(parsed.cyberpunk),
     };
@@ -182,9 +221,22 @@ function readLegacyPreferences(storage: PreferencesStorage, allowEditMode: boole
     darkness,
     appMode: coerceAppMode(DEFAULT_APP_PREFERENCES.appMode, allowEditMode),
     utilityButtonDisplay: DEFAULT_APP_PREFERENCES.utilityButtonDisplay,
+    appearanceDensity: DEFAULT_APP_PREFERENCES.appearanceDensity,
+    surfaceStyle: DEFAULT_APP_PREFERENCES.surfaceStyle,
+    cornerStyle: DEFAULT_APP_PREFERENCES.cornerStyle,
+    elevationStyle: DEFAULT_APP_PREFERENCES.elevationStyle,
+    interactionStyle: DEFAULT_APP_PREFERENCES.interactionStyle,
+    motionProfile: DEFAULT_APP_PREFERENCES.motionProfile,
+    transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
+    feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
+    home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: DEFAULT_APP_PREFERENCES.blogContentManifestPath,
     cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
   };
+}
+
+function isOneOf<T extends string>(value: unknown, options: readonly T[]): value is T {
+  return typeof value === "string" && (options as readonly string[]).includes(value);
 }
 
 function normalizeThemeId(themeId: unknown): ThemeId {
@@ -207,8 +259,87 @@ function normalizeUtilityButtonDisplay(value: unknown) {
   return value === "labels" ? value : DEFAULT_APP_PREFERENCES.utilityButtonDisplay;
 }
 
+function normalizeAppearanceDensity(value: unknown): AppPreferences["appearanceDensity"] {
+  return isOneOf(value, ["compact", "balanced", "spacious", "presentation"] as const)
+    ? value
+    : DEFAULT_APP_PREFERENCES.appearanceDensity;
+}
+
+function normalizeSurfaceStyle(value: unknown): AppPreferences["surfaceStyle"] {
+  return isOneOf(value, ["clean", "layered", "glass", "editorial"] as const)
+    ? value
+    : DEFAULT_APP_PREFERENCES.surfaceStyle;
+}
+
+function normalizeCornerStyle(value: unknown): AppPreferences["cornerStyle"] {
+  return isOneOf(value, ["sharp", "soft", "rounded", "geometric"] as const)
+    ? value
+    : DEFAULT_APP_PREFERENCES.cornerStyle;
+}
+
+function normalizeElevationStyle(value: unknown): AppPreferences["elevationStyle"] {
+  return isOneOf(value, ["flat", "raised", "floating", "ambient"] as const)
+    ? value
+    : DEFAULT_APP_PREFERENCES.elevationStyle;
+}
+
+function normalizeInteractionStyle(value: unknown): AppPreferences["interactionStyle"] {
+  return isOneOf(value, ["quiet", "responsive", "expressive"] as const)
+    ? value
+    : DEFAULT_APP_PREFERENCES.interactionStyle;
+}
+
+function normalizeMotionProfile(value: unknown): AppPreferences["motionProfile"] {
+  return isOneOf(value, ["none", "subtle", "smooth", "expressive"] as const)
+    ? value
+    : DEFAULT_APP_PREFERENCES.motionProfile;
+}
+
+function normalizeTransitionStyle(value: unknown): AppPreferences["transitionStyle"] {
+  return isOneOf(value, ["fade", "slide", "scale", "reveal"] as const)
+    ? value
+    : DEFAULT_APP_PREFERENCES.transitionStyle;
+}
+
+function normalizeFeedbackMotion(value: unknown): AppPreferences["feedbackMotion"] {
+  return isOneOf(value, ["none", "pulse", "slide", "emphasis"] as const)
+    ? value
+    : DEFAULT_APP_PREFERENCES.feedbackMotion;
+}
+
 function normalizeBlogContentManifestPath(value: unknown) {
   return typeof value === "string" ? value.trim() : DEFAULT_APP_PREFERENCES.blogContentManifestPath;
+}
+
+function normalizeHomePreferences(preferences: unknown): HomePreferences {
+  const candidate = preferences && typeof preferences === "object" ? (preferences as Partial<HomePreferences>) : {};
+  const content = candidate.content && typeof candidate.content === "object"
+    ? candidate.content as Partial<HomePreferences["content"]>
+    : {};
+
+  return {
+    layoutPresetId: isOneOf(candidate.layoutPresetId, ["showcase", "editorial", "dashboard", "compact"] as const)
+      ? candidate.layoutPresetId
+      : DEFAULT_HOME_PREFERENCES.layoutPresetId,
+    heroPresetId: isOneOf(candidate.heroPresetId, ["profile-led", "statement-led", "visual-led"] as const)
+      ? candidate.heroPresetId
+      : DEFAULT_HOME_PREFERENCES.heroPresetId,
+    projectDisplayId: isOneOf(candidate.projectDisplayId, ["feature-cards", "dense-list", "spotlight"] as const)
+      ? candidate.projectDisplayId
+      : DEFAULT_HOME_PREFERENCES.projectDisplayId,
+    writingDisplayId: isOneOf(candidate.writingDisplayId, ["compact", "stacked", "hidden"] as const)
+      ? candidate.writingDisplayId
+      : DEFAULT_HOME_PREFERENCES.writingDisplayId,
+    content: {
+      tagline: normalizeHomeContentText(content.tagline),
+      introduction: normalizeHomeContentText(content.introduction),
+      contactLead: normalizeHomeContentText(content.contactLead),
+    },
+  };
+}
+
+function normalizeHomeContentText(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
 }
 
 function normalizeCyberpunkPreferences(preferences: unknown): CyberpunkPreferences {
@@ -216,76 +347,76 @@ function normalizeCyberpunkPreferences(preferences: unknown): CyberpunkPreferenc
 
   return {
     accentSchemeId:
-      candidate.accentSchemeId === "violet-cyan" || candidate.accentSchemeId === "signal-yellow"
+      isOneOf(candidate.accentSchemeId, ["cyan-magenta", "violet-cyan", "signal-yellow", "ice-red", "green-amber", "mono-blue"] as const)
         ? candidate.accentSchemeId
         : DEFAULT_CYBERPUNK_PREFERENCES.accentSchemeId,
     navigationPresetId:
-      candidate.navigationPresetId === "segmented" || candidate.navigationPresetId === "rail"
+      isOneOf(candidate.navigationPresetId, ["baseline", "segmented", "rail", "command-bar", "glass-tabs"] as const)
         ? candidate.navigationPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.navigationPresetId,
     buttonPresetId:
-      candidate.buttonPresetId === "pulse" || candidate.buttonPresetId === "signal"
+      isOneOf(candidate.buttonPresetId, ["baseline", "pulse", "signal", "outline-scan", "filled-terminal"] as const)
         ? candidate.buttonPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.buttonPresetId,
     fieldPresetId:
-      candidate.fieldPresetId === "scanner" || candidate.fieldPresetId === "socket"
+      isOneOf(candidate.fieldPresetId, ["frame", "scanner", "socket", "terminal", "underline"] as const)
         ? candidate.fieldPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.fieldPresetId,
     togglePresetId:
-      candidate.togglePresetId === "halo" || candidate.togglePresetId === "signal"
+      isOneOf(candidate.togglePresetId, ["ring", "halo", "signal"] as const)
         ? candidate.togglePresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.togglePresetId,
     sliderPresetId:
-      candidate.sliderPresetId === "segmented" || candidate.sliderPresetId === "bracket"
+      isOneOf(candidate.sliderPresetId, ["line", "segmented", "bracket"] as const)
         ? candidate.sliderPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.sliderPresetId,
     avatarPresetId:
-      candidate.avatarPresetId === "hex" || candidate.avatarPresetId === "clipped"
+      isOneOf(candidate.avatarPresetId, ["ring", "hex", "clipped"] as const)
         ? candidate.avatarPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.avatarPresetId,
     tagPresetId:
-      candidate.tagPresetId === "angular" || candidate.tagPresetId === "alert"
+      isOneOf(candidate.tagPresetId, ["pill", "angular", "alert"] as const)
         ? candidate.tagPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.tagPresetId,
     progressPresetId:
-      candidate.progressPresetId === "segmented" || candidate.progressPresetId === "radial"
+      isOneOf(candidate.progressPresetId, ["linear", "segmented", "radial"] as const)
         ? candidate.progressPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.progressPresetId,
     cardPresetId:
-      candidate.cardPresetId === "info" || candidate.cardPresetId === "profile"
+      isOneOf(candidate.cardPresetId, ["glass", "info", "profile", "dense-panel", "hologram"] as const)
         ? candidate.cardPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.cardPresetId,
     timelinePresetId:
-      candidate.timelinePresetId === "checkpoint" || candidate.timelinePresetId === "arrow-strip" || candidate.timelinePresetId === "signal-rail"
+      isOneOf(candidate.timelinePresetId, ["node-link", "checkpoint", "arrow-strip", "signal-rail", "milestone-cards", "terminal-log", "process-map"] as const)
         ? candidate.timelinePresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.timelinePresetId,
     timelineLayoutId:
-      candidate.timelineLayoutId === "alternating"
+      isOneOf(candidate.timelineLayoutId, ["rail", "alternating", "stacked", "compact-thread"] as const)
         ? candidate.timelineLayoutId
         : DEFAULT_CYBERPUNK_PREFERENCES.timelineLayoutId,
     timelineDensityId:
-      candidate.timelineDensityId === "compact" || candidate.timelineDensityId === "spacious"
+      isOneOf(candidate.timelineDensityId, ["compact", "comfortable", "spacious"] as const)
         ? candidate.timelineDensityId
         : DEFAULT_CYBERPUNK_PREFERENCES.timelineDensityId,
     timelineMarkerId:
-      candidate.timelineMarkerId === "hex" || candidate.timelineMarkerId === "diamond"
+      isOneOf(candidate.timelineMarkerId, ["node", "hex", "diamond", "ring", "bracket", "index"] as const)
         ? candidate.timelineMarkerId
         : DEFAULT_CYBERPUNK_PREFERENCES.timelineMarkerId,
     timelineConnectorId:
-      candidate.timelineConnectorId === "segmented" || candidate.timelineConnectorId === "beam"
+      isOneOf(candidate.timelineConnectorId, ["solid", "segmented", "beam", "dotted", "gradient", "circuit"] as const)
         ? candidate.timelineConnectorId
         : DEFAULT_CYBERPUNK_PREFERENCES.timelineConnectorId,
     timelineMotionId:
-      candidate.timelineMotionId === "signal-sweep"
+      isOneOf(candidate.timelineMotionId, ["still", "signal-sweep", "node-pulse", "panel-reveal", "scan-cascade", "data-flow"] as const)
         ? candidate.timelineMotionId
         : DEFAULT_CYBERPUNK_PREFERENCES.timelineMotionId,
     timelineDetailsMode:
-      candidate.timelineDetailsMode === "collapsible"
+      isOneOf(candidate.timelineDetailsMode, ["expanded", "collapsible"] as const)
         ? candidate.timelineDetailsMode
         : DEFAULT_CYBERPUNK_PREFERENCES.timelineDetailsMode,
     timelineOverrides: normalizeTimelineOverrides(candidate.timelineOverrides),
     feedbackPresetId:
-      candidate.feedbackPresetId === "toast" || candidate.feedbackPresetId === "alert"
+      isOneOf(candidate.feedbackPresetId, ["banner", "toast", "alert"] as const)
         ? candidate.feedbackPresetId
         : DEFAULT_CYBERPUNK_PREFERENCES.feedbackPresetId,
   };
@@ -306,12 +437,12 @@ function normalizeTimelineAppearanceOverride(value: unknown): Partial<TimelineAp
   if (!value || typeof value !== "object") return {};
   const candidate = value as Partial<TimelineAppearance>;
   const appearance: Partial<TimelineAppearance> = {};
-  if (candidate.presetId === "node-link" || candidate.presetId === "checkpoint" || candidate.presetId === "arrow-strip" || candidate.presetId === "signal-rail") appearance.presetId = candidate.presetId;
-  if (candidate.layoutId === "rail" || candidate.layoutId === "alternating") appearance.layoutId = candidate.layoutId;
-  if (candidate.densityId === "compact" || candidate.densityId === "comfortable" || candidate.densityId === "spacious") appearance.densityId = candidate.densityId;
-  if (candidate.markerId === "node" || candidate.markerId === "hex" || candidate.markerId === "diamond") appearance.markerId = candidate.markerId;
-  if (candidate.connectorId === "solid" || candidate.connectorId === "segmented" || candidate.connectorId === "beam") appearance.connectorId = candidate.connectorId;
-  if (candidate.motionId === "still" || candidate.motionId === "signal-sweep") appearance.motionId = candidate.motionId;
-  if (candidate.detailsMode === "expanded" || candidate.detailsMode === "collapsible") appearance.detailsMode = candidate.detailsMode;
+  if (isOneOf(candidate.presetId, ["node-link", "checkpoint", "arrow-strip", "signal-rail", "milestone-cards", "terminal-log", "process-map"] as const)) appearance.presetId = candidate.presetId;
+  if (isOneOf(candidate.layoutId, ["rail", "alternating", "stacked", "compact-thread"] as const)) appearance.layoutId = candidate.layoutId;
+  if (isOneOf(candidate.densityId, ["compact", "comfortable", "spacious"] as const)) appearance.densityId = candidate.densityId;
+  if (isOneOf(candidate.markerId, ["node", "hex", "diamond", "ring", "bracket", "index"] as const)) appearance.markerId = candidate.markerId;
+  if (isOneOf(candidate.connectorId, ["solid", "segmented", "beam", "dotted", "gradient", "circuit"] as const)) appearance.connectorId = candidate.connectorId;
+  if (isOneOf(candidate.motionId, ["still", "signal-sweep", "node-pulse", "panel-reveal", "scan-cascade", "data-flow"] as const)) appearance.motionId = candidate.motionId;
+  if (isOneOf(candidate.detailsMode, ["expanded", "collapsible"] as const)) appearance.detailsMode = candidate.detailsMode;
   return appearance;
 }

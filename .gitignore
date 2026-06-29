@@ -35,3 +35,4 @@ resume-react/src/data/resume.ts
 playwright-report/
 test-results/
 deprecated/
+/output

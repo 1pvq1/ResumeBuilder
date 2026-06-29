@@ -5,6 +5,7 @@ import { useAppPreferences } from "./AppPreferencesProvider";
 import { themeOptions } from "./config";
 import type { UtilityButtonDisplay } from "./types";
 import CyberpunkControls from "./CyberpunkControls";
+import { AppearancePresetControls } from "./SystemPreferenceControls";
 
 function SunIcon() {
   return (
@@ -145,6 +146,7 @@ export function AppearanceControls({ idPrefix, surface }: { idPrefix: string; su
         </div> */}
       </div>
 
+      {surface === "panel" ? <AppearancePresetControls idPrefix={idPrefix} /> : null}
       {surface === "panel" && themeId === "cyberpunk" ? <CyberpunkControls /> : null}
     </div>
   );

@@ -3,8 +3,10 @@ import { createPortal } from "react-dom";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppearanceControls, AppModeControls } from "./PreferenceControls";
 import { BlogContentControls } from "./BlogContentControls";
+import { HomeSettingsControls } from "./HomeSettingsControls";
 import { settingsSections } from "./config";
 import { getThemeScopeProps } from "./themeScope";
+import { MotionPresetControls } from "./SystemPreferenceControls";
 import { TimelineMotionControls } from "./TimelinePreferenceControls";
 
 export function SettingsPanel() {
@@ -101,8 +103,14 @@ export function SettingsPanel() {
 
               {activeSection.id === "mode" ? <AppModeControls idPrefix="settings" /> : null}
               {activeSection.id === "appearance" ? <AppearanceControls idPrefix="settings" surface="panel" /> : null}
+              {activeSection.id === "home" ? <HomeSettingsControls /> : null}
               {activeSection.id === "content" ? <BlogContentControls /> : null}
-              {activeSection.id === "motion" ? <TimelineMotionControls /> : null}
+              {activeSection.id === "motion" ? (
+                <>
+                  <MotionPresetControls idPrefix="settings" />
+                  <TimelineMotionControls />
+                </>
+              ) : null}
             </section>
           </div>
         </div>

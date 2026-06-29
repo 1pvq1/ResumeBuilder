@@ -1,6 +1,8 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import {
+  appearanceDensityOptions,
+  cornerStyleOptions,
   cyberpunkAccentOptions,
   cyberpunkButtonOptions,
   cyberpunkTimelineConnectorOptions,
@@ -10,15 +12,25 @@ import {
   cyberpunkTimelineMarkerOptions,
   cyberpunkTimelineMotionOptions,
   cyberpunkTimelineOptions,
+  elevationStyleOptions,
+  feedbackMotionOptions,
+  homeHeroPresetOptions,
+  homeLayoutPresetOptions,
+  homeProjectDisplayOptions,
+  homeWritingDisplayOptions,
+  interactionStyleOptions,
+  motionProfileOptions,
   settingsSections,
+  surfaceStyleOptions,
   themeOptions,
+  transitionStyleOptions,
 } from "../app/preferences/config";
 import { timelineAppearanceControls, timelineMotionControls } from "../app/preferences/timelineSettingsConfig";
 
 test("settings registry exposes the expected stable section ids", () => {
   assert.deepEqual(
     settingsSections.map((section) => section.id),
-    ["mode", "appearance", "content", "motion"],
+    ["mode", "appearance", "home", "content", "motion"],
   );
 });
 
@@ -32,13 +44,31 @@ test("cyberpunk preference registries keep the baseline preset first", () => {
   assert.equal(cyberpunkButtonOptions[0]?.id, "baseline");
 });
 
+test("shared appearance and motion registries expose bounded presets", () => {
+  assert.deepEqual(appearanceDensityOptions.map((option) => option.id), ["compact", "balanced", "spacious", "presentation"]);
+  assert.deepEqual(surfaceStyleOptions.map((option) => option.id), ["clean", "layered", "glass", "editorial"]);
+  assert.deepEqual(cornerStyleOptions.map((option) => option.id), ["sharp", "soft", "rounded", "geometric"]);
+  assert.deepEqual(elevationStyleOptions.map((option) => option.id), ["flat", "raised", "floating", "ambient"]);
+  assert.deepEqual(interactionStyleOptions.map((option) => option.id), ["quiet", "responsive", "expressive"]);
+  assert.deepEqual(motionProfileOptions.map((option) => option.id), ["none", "subtle", "smooth", "expressive"]);
+  assert.deepEqual(transitionStyleOptions.map((option) => option.id), ["fade", "slide", "scale", "reveal"]);
+  assert.deepEqual(feedbackMotionOptions.map((option) => option.id), ["none", "pulse", "slide", "emphasis"]);
+});
+
+test("home registries expose stable layout and display presets", () => {
+  assert.deepEqual(homeLayoutPresetOptions.map((option) => option.id), ["showcase", "editorial", "dashboard", "compact"]);
+  assert.deepEqual(homeHeroPresetOptions.map((option) => option.id), ["profile-led", "statement-led", "visual-led"]);
+  assert.deepEqual(homeProjectDisplayOptions.map((option) => option.id), ["feature-cards", "dense-list", "spotlight"]);
+  assert.deepEqual(homeWritingDisplayOptions.map((option) => option.id), ["compact", "stacked", "hidden"]);
+});
+
 test("timeline registry exposes its presets and independent configuration controls", () => {
-  assert.deepEqual(cyberpunkTimelineOptions.map((option) => option.id), ["node-link", "checkpoint", "arrow-strip", "signal-rail"]);
-  assert.deepEqual(cyberpunkTimelineLayoutOptions.map((option) => option.id), ["rail", "alternating"]);
+  assert.deepEqual(cyberpunkTimelineOptions.map((option) => option.id), ["node-link", "checkpoint", "arrow-strip", "signal-rail", "milestone-cards", "terminal-log", "process-map"]);
+  assert.deepEqual(cyberpunkTimelineLayoutOptions.map((option) => option.id), ["rail", "alternating", "stacked", "compact-thread"]);
   assert.deepEqual(cyberpunkTimelineDensityOptions.map((option) => option.id), ["compact", "comfortable", "spacious"]);
-  assert.deepEqual(cyberpunkTimelineMarkerOptions.map((option) => option.id), ["node", "hex", "diamond"]);
-  assert.deepEqual(cyberpunkTimelineConnectorOptions.map((option) => option.id), ["solid", "segmented", "beam"]);
-  assert.deepEqual(cyberpunkTimelineMotionOptions.map((option) => option.id), ["still", "signal-sweep"]);
+  assert.deepEqual(cyberpunkTimelineMarkerOptions.map((option) => option.id), ["node", "hex", "diamond", "ring", "bracket", "index"]);
+  assert.deepEqual(cyberpunkTimelineConnectorOptions.map((option) => option.id), ["solid", "segmented", "beam", "dotted", "gradient", "circuit"]);
+  assert.deepEqual(cyberpunkTimelineMotionOptions.map((option) => option.id), ["still", "signal-sweep", "node-pulse", "panel-reveal", "scan-cascade", "data-flow"]);
   assert.deepEqual(cyberpunkTimelineDetailsOptions.map((option) => option.id), ["expanded", "collapsible"]);
 });
 

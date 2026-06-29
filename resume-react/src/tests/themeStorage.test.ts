@@ -11,7 +11,7 @@ import {
   writeAppPreferences,
   type PreferencesStorage,
 } from "../app/preferences/storage";
-import { getCyberpunkScopeAttributes } from "../app/preferences/themeScope";
+import { getCyberpunkScopeAttributes, getThemeScopeProps } from "../app/preferences/themeScope";
 
 function createMemoryStorage(seed: Record<string, string> = {}): PreferencesStorage & { snapshot: () => Record<string, string> } {
   const store = new Map(Object.entries(seed));
@@ -45,27 +45,46 @@ test("preferences storage persists and restores the consolidated object", () => 
       darkness: 82,
       appMode: "view",
       utilityButtonDisplay: "labels",
+      appearanceDensity: "presentation",
+      surfaceStyle: "glass",
+      cornerStyle: "geometric",
+      elevationStyle: "ambient",
+      interactionStyle: "expressive",
+      motionProfile: "smooth",
+      transitionStyle: "reveal",
+      feedbackMotion: "emphasis",
+      home: {
+        layoutPresetId: "dashboard",
+        heroPresetId: "visual-led",
+        projectDisplayId: "spotlight",
+        writingDisplayId: "stacked",
+        content: {
+          tagline: "Systems for technical storytelling",
+          introduction: "A focused homepage introduction override.",
+          contactLead: "Available for platform and product systems.",
+        },
+      },
       blogContentManifestPath: "/blog-content/manifest.json",
       cyberpunk: {
-        accentSchemeId: "violet-cyan",
-        navigationPresetId: "segmented",
-        buttonPresetId: "pulse",
-        fieldPresetId: "scanner",
+        accentSchemeId: "ice-red",
+        navigationPresetId: "glass-tabs",
+        buttonPresetId: "outline-scan",
+        fieldPresetId: "terminal",
         togglePresetId: "halo",
         sliderPresetId: "segmented",
         avatarPresetId: "hex",
         tagPresetId: "angular",
         progressPresetId: "radial",
-        cardPresetId: "profile",
-        timelinePresetId: "checkpoint",
-        timelineLayoutId: "alternating",
+        cardPresetId: "hologram",
+        timelinePresetId: "terminal-log",
+        timelineLayoutId: "compact-thread",
         timelineDensityId: "spacious",
-        timelineMarkerId: "hex",
-        timelineConnectorId: "beam",
-        timelineMotionId: "signal-sweep",
+        timelineMarkerId: "index",
+        timelineConnectorId: "circuit",
+        timelineMotionId: "data-flow",
         timelineDetailsMode: "collapsible",
         timelineOverrides: {
-          blog: { layoutId: "rail", detailsMode: "expanded" },
+          blog: { layoutId: "stacked", markerId: "ring", motionId: "scan-cascade", detailsMode: "expanded" },
         },
         feedbackPresetId: "toast",
       },
@@ -78,27 +97,46 @@ test("preferences storage persists and restores the consolidated object", () => 
     darkness: 82,
     appMode: "view",
     utilityButtonDisplay: "labels",
+    appearanceDensity: "presentation",
+    surfaceStyle: "glass",
+    cornerStyle: "geometric",
+    elevationStyle: "ambient",
+    interactionStyle: "expressive",
+    motionProfile: "smooth",
+    transitionStyle: "reveal",
+    feedbackMotion: "emphasis",
+    home: {
+      layoutPresetId: "dashboard",
+      heroPresetId: "visual-led",
+      projectDisplayId: "spotlight",
+      writingDisplayId: "stacked",
+      content: {
+        tagline: "Systems for technical storytelling",
+        introduction: "A focused homepage introduction override.",
+        contactLead: "Available for platform and product systems.",
+      },
+    },
     blogContentManifestPath: "/blog-content/manifest.json",
     cyberpunk: {
-      accentSchemeId: "violet-cyan",
-      navigationPresetId: "segmented",
-      buttonPresetId: "pulse",
-      fieldPresetId: "scanner",
+      accentSchemeId: "ice-red",
+      navigationPresetId: "glass-tabs",
+      buttonPresetId: "outline-scan",
+      fieldPresetId: "terminal",
       togglePresetId: "halo",
       sliderPresetId: "segmented",
       avatarPresetId: "hex",
       tagPresetId: "angular",
       progressPresetId: "radial",
-      cardPresetId: "profile",
-      timelinePresetId: "checkpoint",
-      timelineLayoutId: "alternating",
+      cardPresetId: "hologram",
+      timelinePresetId: "terminal-log",
+      timelineLayoutId: "compact-thread",
       timelineDensityId: "spacious",
-      timelineMarkerId: "hex",
-      timelineConnectorId: "beam",
-      timelineMotionId: "signal-sweep",
+      timelineMarkerId: "index",
+      timelineConnectorId: "circuit",
+      timelineMotionId: "data-flow",
       timelineDetailsMode: "collapsible",
       timelineOverrides: {
-        blog: { layoutId: "rail", detailsMode: "expanded" },
+        blog: { layoutId: "stacked", markerId: "ring", motionId: "scan-cascade", detailsMode: "expanded" },
       },
       feedbackPresetId: "toast",
     },
@@ -109,27 +147,46 @@ test("preferences storage persists and restores the consolidated object", () => 
     darkness: 82,
     appMode: "view",
     utilityButtonDisplay: "labels",
+    appearanceDensity: "presentation",
+    surfaceStyle: "glass",
+    cornerStyle: "geometric",
+    elevationStyle: "ambient",
+    interactionStyle: "expressive",
+    motionProfile: "smooth",
+    transitionStyle: "reveal",
+    feedbackMotion: "emphasis",
+    home: {
+      layoutPresetId: "dashboard",
+      heroPresetId: "visual-led",
+      projectDisplayId: "spotlight",
+      writingDisplayId: "stacked",
+      content: {
+        tagline: "Systems for technical storytelling",
+        introduction: "A focused homepage introduction override.",
+        contactLead: "Available for platform and product systems.",
+      },
+    },
     blogContentManifestPath: "/blog-content/manifest.json",
     cyberpunk: {
-      accentSchemeId: "violet-cyan",
-      navigationPresetId: "segmented",
-      buttonPresetId: "pulse",
-      fieldPresetId: "scanner",
+      accentSchemeId: "ice-red",
+      navigationPresetId: "glass-tabs",
+      buttonPresetId: "outline-scan",
+      fieldPresetId: "terminal",
       togglePresetId: "halo",
       sliderPresetId: "segmented",
       avatarPresetId: "hex",
       tagPresetId: "angular",
       progressPresetId: "radial",
-      cardPresetId: "profile",
-      timelinePresetId: "checkpoint",
-      timelineLayoutId: "alternating",
+      cardPresetId: "hologram",
+      timelinePresetId: "terminal-log",
+      timelineLayoutId: "compact-thread",
       timelineDensityId: "spacious",
-      timelineMarkerId: "hex",
-      timelineConnectorId: "beam",
-      timelineMotionId: "signal-sweep",
+      timelineMarkerId: "index",
+      timelineConnectorId: "circuit",
+      timelineMotionId: "data-flow",
       timelineDetailsMode: "collapsible",
       timelineOverrides: {
-        blog: { layoutId: "rail", detailsMode: "expanded" },
+        blog: { layoutId: "stacked", markerId: "ring", motionId: "scan-cascade", detailsMode: "expanded" },
       },
       feedbackPresetId: "toast",
     },
@@ -152,6 +209,15 @@ test("preferences storage migrates the v1 consolidated object into v2 with defau
     darkness: 70,
     appMode: "view",
     utilityButtonDisplay: "icons",
+    appearanceDensity: DEFAULT_APP_PREFERENCES.appearanceDensity,
+    surfaceStyle: DEFAULT_APP_PREFERENCES.surfaceStyle,
+    cornerStyle: DEFAULT_APP_PREFERENCES.cornerStyle,
+    elevationStyle: DEFAULT_APP_PREFERENCES.elevationStyle,
+    interactionStyle: DEFAULT_APP_PREFERENCES.interactionStyle,
+    motionProfile: DEFAULT_APP_PREFERENCES.motionProfile,
+    transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
+    feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
+    home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
@@ -174,6 +240,51 @@ test("legacy Cyberpunk preferences receive the new timeline defaults", () => {
   assert.equal(preferences.cyberpunk.timelineDetailsMode, "expanded");
 });
 
+test("invalid shared preferences normalize back to defaults", () => {
+  const storage = createMemoryStorage({
+    [APP_PREFERENCES_STORAGE_KEY]: JSON.stringify({
+      themeId: "fluent",
+      appearanceDensity: "crowded",
+      surfaceStyle: "custom-css",
+      cornerStyle: "pill",
+      elevationStyle: "deep",
+      interactionStyle: "noisy",
+      motionProfile: "extreme",
+      transitionStyle: "spin",
+      feedbackMotion: "shake",
+      home: {
+        layoutPresetId: "freeform",
+        heroPresetId: "immersive",
+        projectDisplayId: "carousel",
+        writingDisplayId: "marquee",
+        content: {
+          tagline: 42,
+          introduction: "  Custom intro  ",
+          contactLead: null,
+        },
+      },
+    }),
+  });
+
+  const preferences = readAppPreferences(storage);
+  assert.equal(preferences.appearanceDensity, DEFAULT_APP_PREFERENCES.appearanceDensity);
+  assert.equal(preferences.surfaceStyle, DEFAULT_APP_PREFERENCES.surfaceStyle);
+  assert.equal(preferences.cornerStyle, DEFAULT_APP_PREFERENCES.cornerStyle);
+  assert.equal(preferences.elevationStyle, DEFAULT_APP_PREFERENCES.elevationStyle);
+  assert.equal(preferences.interactionStyle, DEFAULT_APP_PREFERENCES.interactionStyle);
+  assert.equal(preferences.motionProfile, DEFAULT_APP_PREFERENCES.motionProfile);
+  assert.equal(preferences.transitionStyle, DEFAULT_APP_PREFERENCES.transitionStyle);
+  assert.equal(preferences.feedbackMotion, DEFAULT_APP_PREFERENCES.feedbackMotion);
+  assert.deepEqual(preferences.home, {
+    ...DEFAULT_APP_PREFERENCES.home,
+    content: {
+      tagline: "",
+      introduction: "Custom intro",
+      contactLead: "",
+    },
+  });
+});
+
 test("theme scope exposes each timeline preference", () => {
   const attributes = getCyberpunkScopeAttributes({
     ...DEFAULT_APP_PREFERENCES.cyberpunk,
@@ -193,6 +304,40 @@ test("theme scope exposes each timeline preference", () => {
   assert.equal(attributes["data-cp-timeline-details"], "collapsible");
 });
 
+test("theme scope exposes shared ui preference attributes", () => {
+  const props = getThemeScopeProps({
+    ...DEFAULT_APP_PREFERENCES,
+    appearanceDensity: "compact",
+    surfaceStyle: "layered",
+    cornerStyle: "sharp",
+    elevationStyle: "flat",
+    interactionStyle: "quiet",
+    motionProfile: "none",
+    transitionStyle: "slide",
+    feedbackMotion: "slide",
+    home: {
+      ...DEFAULT_APP_PREFERENCES.home,
+      layoutPresetId: "editorial",
+      heroPresetId: "statement-led",
+      projectDisplayId: "dense-list",
+      writingDisplayId: "hidden",
+    },
+  });
+
+  assert.equal(props["data-ui-density"], "compact");
+  assert.equal(props["data-ui-surface"], "layered");
+  assert.equal(props["data-ui-corners"], "sharp");
+  assert.equal(props["data-ui-elevation"], "flat");
+  assert.equal(props["data-ui-interaction"], "quiet");
+  assert.equal(props["data-ui-motion"], "none");
+  assert.equal(props["data-ui-transition"], "slide");
+  assert.equal(props["data-ui-feedback-motion"], "slide");
+  assert.equal(props["data-home-layout"], "editorial");
+  assert.equal(props["data-home-hero"], "statement-led");
+  assert.equal(props["data-home-projects"], "dense-list");
+  assert.equal(props["data-home-writing"], "hidden");
+});
+
 test("preferences storage migrates legacy theme keys into the new shape", () => {
   const storage = createMemoryStorage({ "platform-theme": "material", "platform-color-mode": "dark" });
   assert.deepEqual(readAppPreferences(storage), {
@@ -201,6 +346,15 @@ test("preferences storage migrates legacy theme keys into the new shape", () => 
     darkness: 72,
     appMode: "view",
     utilityButtonDisplay: "icons",
+    appearanceDensity: DEFAULT_APP_PREFERENCES.appearanceDensity,
+    surfaceStyle: DEFAULT_APP_PREFERENCES.surfaceStyle,
+    cornerStyle: DEFAULT_APP_PREFERENCES.cornerStyle,
+    elevationStyle: DEFAULT_APP_PREFERENCES.elevationStyle,
+    interactionStyle: DEFAULT_APP_PREFERENCES.interactionStyle,
+    motionProfile: DEFAULT_APP_PREFERENCES.motionProfile,
+    transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
+    feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
+    home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
@@ -218,6 +372,15 @@ test("stored mode stays authoritative when darkness is low", () => {
     darkness: 12,
     appMode: "view",
     utilityButtonDisplay: "icons",
+    appearanceDensity: DEFAULT_APP_PREFERENCES.appearanceDensity,
+    surfaceStyle: DEFAULT_APP_PREFERENCES.surfaceStyle,
+    cornerStyle: DEFAULT_APP_PREFERENCES.cornerStyle,
+    elevationStyle: DEFAULT_APP_PREFERENCES.elevationStyle,
+    interactionStyle: DEFAULT_APP_PREFERENCES.interactionStyle,
+    motionProfile: DEFAULT_APP_PREFERENCES.motionProfile,
+    transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
+    feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
+    home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });

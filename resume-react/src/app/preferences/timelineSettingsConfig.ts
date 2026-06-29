@@ -26,5 +26,5 @@ export const timelineAppearanceControls: TimelineControlDefinition[] = [
 ];
 
 export const timelineMotionControls: TimelineControlDefinition<"motionId">[] = [
-  { key: "motionId", label: "Timeline motion", description: "Enable an optional signal sweep that respects reduced-motion preferences.", options: cyberpunkTimelineMotionOptions },
+  { key: "motionId", label: "Timeline motion", description: "Choose still, sweep, pulse, reveal, cascade, or data-flow choreography for timeline rails.", options: cyberpunkTimelineMotionOptions },
 ];

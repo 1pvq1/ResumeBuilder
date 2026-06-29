@@ -11,18 +11,30 @@ import type {
   TimelinePresetId,
 } from "../../shared/ui/timeline.types";
 
-export type SettingsSectionId = "mode" | "appearance" | "content" | "motion";
+export type SettingsSectionId = "mode" | "appearance" | "home" | "content" | "motion";
 export type UtilityButtonDisplay = "icons" | "labels";
-export type CyberpunkAccentSchemeId = "cyan-magenta" | "violet-cyan" | "signal-yellow";
-export type CyberpunkNavigationPresetId = "baseline" | "segmented" | "rail";
-export type CyberpunkButtonPresetId = "baseline" | "pulse" | "signal";
-export type CyberpunkFieldPresetId = "frame" | "scanner" | "socket";
+export type AppearanceDensityId = "compact" | "balanced" | "spacious" | "presentation";
+export type SurfaceStyleId = "clean" | "layered" | "glass" | "editorial";
+export type CornerStyleId = "sharp" | "soft" | "rounded" | "geometric";
+export type ElevationStyleId = "flat" | "raised" | "floating" | "ambient";
+export type InteractionStyleId = "quiet" | "responsive" | "expressive";
+export type MotionProfileId = "none" | "subtle" | "smooth" | "expressive";
+export type TransitionStyleId = "fade" | "slide" | "scale" | "reveal";
+export type FeedbackMotionId = "none" | "pulse" | "slide" | "emphasis";
+export type HomeLayoutPresetId = "showcase" | "editorial" | "dashboard" | "compact";
+export type HomeHeroPresetId = "profile-led" | "statement-led" | "visual-led";
+export type HomeProjectDisplayId = "feature-cards" | "dense-list" | "spotlight";
+export type HomeWritingDisplayId = "compact" | "stacked" | "hidden";
+export type CyberpunkAccentSchemeId = "cyan-magenta" | "violet-cyan" | "signal-yellow" | "ice-red" | "green-amber" | "mono-blue";
+export type CyberpunkNavigationPresetId = "baseline" | "segmented" | "rail" | "command-bar" | "glass-tabs";
+export type CyberpunkButtonPresetId = "baseline" | "pulse" | "signal" | "outline-scan" | "filled-terminal";
+export type CyberpunkFieldPresetId = "frame" | "scanner" | "socket" | "terminal" | "underline";
 export type CyberpunkTogglePresetId = "ring" | "halo" | "signal";
 export type CyberpunkSliderPresetId = "line" | "segmented" | "bracket";
 export type CyberpunkAvatarPresetId = "ring" | "hex" | "clipped";
 export type CyberpunkTagPresetId = "pill" | "angular" | "alert";
 export type CyberpunkProgressPresetId = "linear" | "segmented" | "radial";
-export type CyberpunkCardPresetId = "glass" | "info" | "profile";
+export type CyberpunkCardPresetId = "glass" | "info" | "profile" | "dense-panel" | "hologram";
 export type CyberpunkTimelinePresetId = TimelinePresetId;
 export type CyberpunkTimelineLayoutId = TimelineLayoutId;
 export type CyberpunkTimelineDensityId = TimelineDensityId;
@@ -55,12 +67,35 @@ export interface CyberpunkPreferences {
   feedbackPresetId: CyberpunkFeedbackPresetId;
 }
 
+export interface HomeContentPreferences {
+  tagline: string;
+  introduction: string;
+  contactLead: string;
+}
+
+export interface HomePreferences {
+  layoutPresetId: HomeLayoutPresetId;
+  heroPresetId: HomeHeroPresetId;
+  projectDisplayId: HomeProjectDisplayId;
+  writingDisplayId: HomeWritingDisplayId;
+  content: HomeContentPreferences;
+}
+
 export interface AppPreferences {
   themeId: ThemeId;
   mode: ColorMode;
   darkness: number;
   appMode: AppMode;
   utilityButtonDisplay: UtilityButtonDisplay;
+  appearanceDensity: AppearanceDensityId;
+  surfaceStyle: SurfaceStyleId;
+  cornerStyle: CornerStyleId;
+  elevationStyle: ElevationStyleId;
+  interactionStyle: InteractionStyleId;
+  motionProfile: MotionProfileId;
+  transitionStyle: TransitionStyleId;
+  feedbackMotion: FeedbackMotionId;
+  home: HomePreferences;
   blogContentManifestPath: string;
   cyberpunk: CyberpunkPreferences;
 }

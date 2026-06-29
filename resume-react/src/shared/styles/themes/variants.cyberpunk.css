@@ -34,6 +34,39 @@
     --cp-highlight-strong: #ffefad;
   }
 
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-accent="ice-red"] {
+    --color-accent: #9be7ff;
+    --color-accent-strong: #ff5368;
+    --color-accent-soft: #142634;
+    --color-focus: #ff9aa8;
+    --cp-shell-edge: rgba(155, 231, 255, 0.3);
+    --cp-shell-edge-strong: rgba(255, 83, 104, 0.68);
+    --cp-highlight: #e5fbff;
+    --cp-highlight-strong: #ffb3bd;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-accent="green-amber"] {
+    --color-accent: #58ffc2;
+    --color-accent-strong: #ffbf47;
+    --color-accent-soft: #10261d;
+    --color-focus: #ffe08a;
+    --cp-shell-edge: rgba(88, 255, 194, 0.3);
+    --cp-shell-edge-strong: rgba(255, 191, 71, 0.68);
+    --cp-highlight: #cdfbe9;
+    --cp-highlight-strong: #ffd991;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-accent="mono-blue"] {
+    --color-accent: #73b7ff;
+    --color-accent-strong: #c7e3ff;
+    --color-accent-soft: #142238;
+    --color-focus: #a7d3ff;
+    --cp-shell-edge: rgba(115, 183, 255, 0.28);
+    --cp-shell-edge-strong: rgba(199, 227, 255, 0.62);
+    --cp-highlight: #d9ecff;
+    --cp-highlight-strong: #f4f9ff;
+  }
+
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-glyph,
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-field-shell,
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-toggle__track,
@@ -71,6 +104,23 @@
     background: rgba(4, 10, 18, 0.92);
   }
 
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="command-bar"] .pg-platform-shell__nav-link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="command-bar"] .c-resume-anchor-nav__link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="command-bar"] .cp-nav-sample__link {
+    border-radius: var(--radius-small);
+    background: rgba(6, 12, 22, 0.94);
+    box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-accent) 32%, transparent);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="glass-tabs"] .pg-platform-shell__nav-link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="glass-tabs"] .c-resume-anchor-nav__link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="glass-tabs"] .cp-nav-sample__link {
+    border-color: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 52%, transparent);
+    backdrop-filter: blur(16px);
+  }
+
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-button="pulse"] .c-button {
     position: relative;
     overflow: hidden;
@@ -96,6 +146,34 @@
     box-shadow: 0 0 28px rgba(255, 216, 61, 0.16);
   }
 
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-button="outline-scan"] .c-button {
+    position: relative;
+    overflow: hidden;
+    border-color: color-mix(in srgb, var(--color-accent) 58%, transparent);
+    background: transparent;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-button="outline-scan"] .c-button::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid color-mix(in srgb, var(--color-accent-strong) 54%, transparent);
+    transform: translateX(-105%);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-button="outline-scan"] .c-button:hover::before {
+    transform: translateX(0);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-button="filled-terminal"] .c-button {
+    border-color: color-mix(in srgb, var(--color-accent) 46%, transparent);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-accent-soft) 92%, #030712), #030712),
+      var(--color-surface);
+    font-family: var(--font-mono);
+    text-transform: uppercase;
+  }
+
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-field="scanner"] .c-field-shell,
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-field="scanner"] .pg-platform-shell__theme-select {
     border-style: dashed;
@@ -106,6 +184,21 @@
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-field="socket"] .pg-platform-shell__theme-select {
     border-radius: 0;
     clip-path: polygon(0 10px, 10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-field="terminal"] .c-field-shell,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-field="terminal"] .pg-platform-shell__theme-select {
+    border-color: color-mix(in srgb, var(--cp-success) 42%, transparent);
+    background: linear-gradient(180deg, rgba(3, 12, 9, 0.95), rgba(3, 8, 13, 0.96));
+    font-family: var(--font-mono);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-field="underline"] .c-field-shell,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-field="underline"] .pg-platform-shell__theme-select {
+    border-width: 0 0 2px;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
   }
 
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-toggle="halo"] .c-toggle__track {
@@ -183,6 +276,23 @@
       linear-gradient(135deg, rgba(255, 74, 173, 0.12), transparent 28%);
   }
 
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-card="dense-panel"] .c-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-medium);
+    background:
+      linear-gradient(180deg, rgba(7, 13, 24, 0.98), rgba(4, 8, 14, 0.98)),
+      repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 1px, transparent 1px 18px);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-card="hologram"] .c-card {
+    border-color: color-mix(in srgb, var(--color-accent) 48%, transparent);
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 42%),
+      color-mix(in srgb, var(--color-surface) 62%, transparent);
+    backdrop-filter: blur(20px);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.035), 0 0 42px color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline__panel {
     position: relative;
     overflow: hidden;
@@ -246,6 +356,29 @@
     color: var(--cp-warning);
   }
 
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline="milestone-cards"] .c-timeline__panel {
+    border-radius: var(--radius-large);
+    border-block-start-width: 3px;
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-accent) 12%, transparent), transparent 34%),
+      var(--cp-panel-bg);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline="terminal-log"] .c-timeline__panel {
+    border-color: color-mix(in srgb, var(--cp-success) 46%, transparent);
+    background: linear-gradient(180deg, rgba(2, 11, 9, 0.96), rgba(3, 8, 13, 0.96));
+    font-family: var(--font-mono);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline="terminal-log"] .c-timeline__index {
+    color: var(--cp-success);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline="process-map"] .c-timeline__panel {
+    clip-path: polygon(0 0, calc(100% - 18px) 0, 100% 50%, calc(100% - 18px) 100%, 0 100%, 12px 50%);
+    border-radius: 0;
+  }
+
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-layout="alternating"] {
     position: relative;
   }
@@ -271,6 +404,18 @@
 
     :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-layout="alternating"] .c-timeline__item:nth-child(even) .c-timeline__panel::before {
       inset-inline: auto 0;
+    }
+
+    :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-layout="stacked"] .c-timeline__item {
+      grid-template-columns: 2.5rem minmax(0, 1fr);
+    }
+
+    :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-layout="compact-thread"] {
+      gap: var(--space-3);
+    }
+
+    :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-layout="compact-thread"] .c-timeline__item {
+      grid-template-columns: 2rem minmax(0, 1fr);
     }
   }
 
@@ -304,6 +449,30 @@
     transform: rotate(-45deg);
   }
 
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-marker="ring"] .c-timeline__dot {
+    background: transparent;
+    border: 2px solid var(--color-accent-strong);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-marker="bracket"] .c-timeline__marker-ring {
+    border-radius: 0;
+    border-inline-width: 4px;
+    border-block-width: 1px;
+    background: transparent;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-marker="index"] .c-timeline__dot {
+    display: none;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-marker="index"] .c-timeline__marker-ring::after {
+    content: "";
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 999px;
+    background: var(--color-accent);
+  }
+
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-connector="segmented"] .c-timeline__line {
     background: repeating-linear-gradient(to bottom, var(--color-accent) 0 0.45rem, transparent 0.45rem 0.8rem);
   }
@@ -312,6 +481,22 @@
     width: 3px;
     background: linear-gradient(180deg, var(--color-accent), var(--cp-highlight-strong), transparent);
     box-shadow: 0 0 14px rgba(0, 220, 255, 0.46);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-connector="dotted"] .c-timeline__line {
+    background: repeating-linear-gradient(to bottom, var(--color-accent) 0 0.18rem, transparent 0.18rem 0.62rem);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-connector="gradient"] .c-timeline__line {
+    width: 3px;
+    background: linear-gradient(180deg, var(--color-accent), var(--color-accent-strong), var(--cp-success));
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-connector="circuit"] .c-timeline__line {
+    width: 4px;
+    background:
+      repeating-linear-gradient(to bottom, var(--color-accent) 0 0.35rem, transparent 0.35rem 0.72rem),
+      linear-gradient(180deg, transparent, color-mix(in srgb, var(--color-accent) 34%, transparent), transparent);
   }
 
   :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="signal-sweep"] .c-timeline__line {
@@ -329,9 +514,64 @@
     animation: cp-timeline-sweep 2.6s linear infinite;
   }
 
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="node-pulse"] .c-timeline__marker-ring {
+    animation: cp-timeline-node-pulse 1.8s ease-in-out infinite;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="panel-reveal"] .c-timeline__panel {
+    animation: cp-timeline-panel-reveal 3.2s ease-in-out infinite;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="scan-cascade"] .c-timeline__item {
+    animation: cp-timeline-cascade 3s ease-in-out infinite;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="scan-cascade"] .c-timeline__item:nth-child(2) {
+    animation-delay: 180ms;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="scan-cascade"] .c-timeline__item:nth-child(3) {
+    animation-delay: 360ms;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="data-flow"] .c-timeline__line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="data-flow"] .c-timeline__line::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -1px auto;
+    height: 0.5rem;
+    background: var(--color-accent);
+    box-shadow: 0 0 12px var(--color-accent);
+    animation: cp-timeline-flow 1.15s linear infinite;
+  }
+
   @keyframes cp-timeline-sweep {
     from { transform: translateY(0); }
     to { transform: translateY(calc(100% + 1.8rem)); }
+  }
+
+  @keyframes cp-timeline-flow {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(100% + 0.5rem)); }
+  }
+
+  @keyframes cp-timeline-node-pulse {
+    0%, 100% { box-shadow: 0 0 0 0.3rem rgba(0, 220, 255, 0.06), 0 0 22px rgba(0, 220, 255, 0.15); }
+    50% { box-shadow: 0 0 0 0.6rem color-mix(in srgb, var(--color-accent) 16%, transparent), 0 0 30px color-mix(in srgb, var(--color-accent) 34%, transparent); }
+  }
+
+  @keyframes cp-timeline-panel-reveal {
+    0%, 100% { clip-path: inset(0); }
+    50% { clip-path: inset(0 0 0 14%); }
+  }
+
+  @keyframes cp-timeline-cascade {
+    0%, 100% { transform: translateY(0); filter: brightness(1); }
+    45%, 65% { transform: translateY(-0.25rem); filter: brightness(1.2); }
   }
 
   @media (prefers-reduced-motion: reduce) {

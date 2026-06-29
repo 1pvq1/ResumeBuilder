@@ -4,6 +4,7 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { appNavItems, isResumeShelllessPath } from "./routeManifest";
 import { siteProfile } from "../content/site";
 import { useAppPreferences } from "./preferences/AppPreferencesProvider";
+import { PageHelpGuide } from "./PageHelpGuide";
 import { AppearanceControls } from "./preferences/PreferenceControls";
 import { SettingsPanel } from "./preferences/SettingsPanel";
 import { getThemeScopeProps } from "./preferences/themeScope";
@@ -136,6 +137,7 @@ export default function PlatformShell() {
 
           <div className="pg-platform-shell__controls">
             <AppearanceControls idPrefix="header" surface="header" />
+            <PageHelpGuide />
           </div>
         </div>
       </header>

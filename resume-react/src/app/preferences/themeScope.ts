@@ -6,6 +6,18 @@ type ThemeScopeDataKey =
   | "data-theme"
   | "data-mode"
   | "data-app-mode"
+  | "data-ui-density"
+  | "data-ui-surface"
+  | "data-ui-corners"
+  | "data-ui-elevation"
+  | "data-ui-interaction"
+  | "data-ui-motion"
+  | "data-ui-transition"
+  | "data-ui-feedback-motion"
+  | "data-home-layout"
+  | "data-home-hero"
+  | "data-home-projects"
+  | "data-home-writing"
   | "data-cp-accent"
   | "data-cp-navigation"
   | "data-cp-button"
@@ -25,11 +37,13 @@ type ThemeScopeDataKey =
   | "data-cp-timeline-details"
   | "data-cp-feedback";
 
+type CyberpunkScopeDataKey = Extract<ThemeScopeDataKey, `data-cp-${string}`>;
+
 export type ThemeScopeProps = { style: CSSProperties } & Record<ThemeScopeDataKey, string>;
 
 export function getCyberpunkScopeAttributes(
   preferences: CyberpunkPreferences,
-): Record<Exclude<ThemeScopeDataKey, "data-theme" | "data-mode" | "data-app-mode">, string> {
+): Record<CyberpunkScopeDataKey, string> {
   return {
     "data-cp-accent": preferences.accentSchemeId,
     "data-cp-navigation": preferences.navigationPresetId,
@@ -57,6 +71,18 @@ export function getThemeScopeProps(preferences: AppPreferences): ThemeScopeProps
     "data-theme": preferences.themeId,
     "data-mode": preferences.mode,
     "data-app-mode": preferences.appMode,
+    "data-ui-density": preferences.appearanceDensity,
+    "data-ui-surface": preferences.surfaceStyle,
+    "data-ui-corners": preferences.cornerStyle,
+    "data-ui-elevation": preferences.elevationStyle,
+    "data-ui-interaction": preferences.interactionStyle,
+    "data-ui-motion": preferences.motionProfile,
+    "data-ui-transition": preferences.transitionStyle,
+    "data-ui-feedback-motion": preferences.feedbackMotion,
+    "data-home-layout": preferences.home.layoutPresetId,
+    "data-home-hero": preferences.home.heroPresetId,
+    "data-home-projects": preferences.home.projectDisplayId,
+    "data-home-writing": preferences.home.writingDisplayId,
     ...getCyberpunkScopeAttributes(preferences.cyberpunk),
     style: {
       "--theme-darkness": String(preferences.darkness),

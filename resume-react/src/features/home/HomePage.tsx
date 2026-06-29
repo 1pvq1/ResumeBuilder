@@ -1,8 +1,11 @@
 import { Link } from "react-router-dom";
+import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
 import { getHomePageData } from "../../content/site";
 import TagList from "../../shared/ui/TagList";
 import CyberpunkAvatarFrame from "../../shared/ui/CyberpunkAvatarFrame";
 import type { BlogPost } from "../blog/domain/blogPost";
+import { HomeEditControls } from "./HomeEditControls";
+import { resolveHomeContent } from "./homeContent";
 import "./patterns/home-hero.pattern.css";
 import "./patterns/home-summary.pattern.css";
 import "./pages/home.page.css";
@@ -10,6 +13,9 @@ import "./pages/home.cyberpunk.css";
 
 export default function HomePage({ featuredPosts }: { featuredPosts: readonly BlogPost[] }) {
   const { siteProfile, resumeProfiles, featuredProjects } = getHomePageData();
+  const { appMode, home, isEditModeAvailable } = useAppPreferences();
+  const content = resolveHomeContent(siteProfile, home.content);
+  const canEditHome = isEditModeAvailable && appMode === "edit";
   const signalMetrics = [
     { label: "Resume Profiles", value: String(resumeProfiles.length).padStart(2, "0") },
     { label: "Featured Projects", value: String(featuredProjects.length).padStart(2, "0") },
@@ -17,7 +23,19 @@ export default function HomePage({ featuredPosts }: { featuredPosts: readonly Bl
   ];
 
   return (
-    <div className="o-container o-stack pg-home">
+    <div
+      className="o-container o-stack pg-home"
+      data-home-layout={home.layoutPresetId}
+      data-home-hero={home.heroPresetId}
+      data-home-projects={home.projectDisplayId}
+      data-home-writing={home.writingDisplayId}
+    >
+      {canEditHome ? (
+        <HomeEditControls
+          defaultIntroduction={siteProfile.introduction}
+          defaultTagline={siteProfile.tagline}
+        />
+      ) : null}
       <section className="c-card c-card--hero p-home-hero">
         <div className="p-home-hero__grid">
           <aside className="p-home-hero__identity c-card c-card--soft">
@@ -33,9 +51,9 @@ export default function HomePage({ featuredPosts }: { featuredPosts: readonly Bl
           </aside>
 
           <div className="p-home-hero__content o-stack">
-            <p className="p-home-hero__kicker">{siteProfile.tagline}</p>
+            <p className="p-home-hero__kicker">{content.tagline}</p>
             <h1 className="p-home-hero__title">{siteProfile.name}</h1>
-            <p className="p-home-hero__lead">{siteProfile.introduction}</p>
+            <p className="p-home-hero__lead">{content.introduction}</p>
 
             <div className="p-home-actions">
               <Link to="/resume" className="c-button c-button--primary">
@@ -135,7 +153,7 @@ export default function HomePage({ featuredPosts }: { featuredPosts: readonly Bl
             </Link>
           </div>
 
-          <div className="o-stack">
+          <div className="o-stack p-home-writing-list">
             {featuredPosts.map((post) => (
               <article key={post.slug} className="p-home-article-card">
                 <span className="p-home-meta">
@@ -165,9 +183,7 @@ export default function HomePage({ featuredPosts }: { featuredPosts: readonly Bl
 
         <div className="p-home-contact__grid">
           <div className="o-stack">
-            <p className="p-home-contact__lead">
-              Building personal platforms, developer-facing experiences, and product systems with a strong emphasis on polish, clarity, and operational quality.
-            </p>
+            <p className="p-home-contact__lead">{content.contactLead}</p>
             <div className="p-home-contact__links">
               {siteProfile.links.map((link) => (
                 <a key={link.href} href={link.href} className="c-button c-button--secondary">

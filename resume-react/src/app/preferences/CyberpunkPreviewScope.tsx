@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { DEFAULT_APP_PREFERENCES } from "./storage";
 import { getThemeScopeProps } from "./themeScope";
 import type { CyberpunkPreferences } from "./types";
 
@@ -16,12 +17,11 @@ export function CyberpunkPreviewScope({
   className?: string;
 }) {
   const props = getThemeScopeProps({
+    ...DEFAULT_APP_PREFERENCES,
     themeId: "cyberpunk",
     mode,
     darkness,
     appMode: "view",
-    utilityButtonDisplay: "icons",
-    blogContentManifestPath: "",
     cyberpunk,
   });
 

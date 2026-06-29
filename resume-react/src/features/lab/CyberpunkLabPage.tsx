@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { siteProfile } from "../../content/site";
 import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
+import { DEFAULT_APP_PREFERENCES } from "../../app/preferences/storage";
 import {
   cyberpunkAccentOptions,
   cyberpunkAvatarOptions,
@@ -57,13 +58,12 @@ function LabScope({
     <div
       className="theme-scope cp-scope cp-lab__scope"
       {...getThemeScopeProps({
+        ...DEFAULT_APP_PREFERENCES,
         themeId: "cyberpunk",
         mode,
-      darkness,
-      appMode: "view",
-      utilityButtonDisplay: "icons",
-      blogContentManifestPath: "",
-      cyberpunk: preferences,
+        darkness,
+        appMode: "view",
+        cyberpunk: preferences,
       })}
     >
       {children}
