@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { appNavItems, isResumeShelllessPath } from "./routeManifest";
+import { appNavItems, featuredWorkNavItems, isResumeShelllessPath } from "./routeManifest";
 import { siteProfile } from "../content/site";
 import { useAppPreferences } from "./preferences/AppPreferencesProvider";
 import { PageHelpGuide } from "./PageHelpGuide";
@@ -133,6 +133,23 @@ export default function PlatformShell() {
                 {item.label}
               </NavLink>
             ))}
+            <div
+              className={`pg-platform-shell__nav-pair ${featuredWorkNavItems.some((item) => isActivePath(location.pathname, item.to)) ? "pg-platform-shell__nav-pair--active" : ""}`}
+              role="group"
+              aria-label="Featured work"
+            >
+              {featuredWorkNavItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  className={({ isActive }) =>
+                    `pg-platform-shell__nav-link pg-platform-shell__nav-link--paired ${isActive || isActivePath(location.pathname, item.to) ? "pg-platform-shell__nav-link--active" : ""}`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </div>
           </nav>
 
           <div className="pg-platform-shell__controls">

@@ -1,8 +1,14 @@
+import { builtInResumeTemplateIds } from "../content/resumes";
+
 export const appNavItems = [
   { to: "/", label: "Home" },
   { to: "/resume", label: "Resume" },
   { to: "/blog", label: "Blog" },
+] as const;
+
+export const featuredWorkNavItems = [
   { to: "/portfolio", label: "Portfolio" },
+  { to: "/showcase", label: "Showcase" },
 ] as const;
 
 export const routePatterns = {
@@ -20,15 +26,20 @@ export const routePatterns = {
   blogCreate: "/blog/manage/new",
   blogEdit: "/blog/manage/:postId/edit",
   portfolioIndex: "/portfolio",
+  portfolioProject: "/portfolio/:slug",
+  showcaseIndex: "/showcase",
+  showcaseCollection: "/showcase/:collectionSlug",
   cyberpunkLab: "/lab/cyberpunk",
 } as const;
 
+const builtInResumePattern = builtInResumeTemplateIds.join("|");
+
 export function isResumePrintPath(pathname: string) {
-  return /^\/resume\/(?:general|security|dev|my\/[^/]+)\/print\/?$/.test(pathname);
+  return new RegExp(`^/resume/(?:${builtInResumePattern}|my/[^/]+)/print/?$`).test(pathname);
 }
 
 export function isResumeViewerPath(pathname: string) {
-  return /^\/resume\/(?:general|security|dev)\/?$/.test(pathname);
+  return new RegExp(`^/resume/(?:${builtInResumePattern})/?$`).test(pathname);
 }
 
 export function isResumeDocumentViewerPath(pathname: string) {

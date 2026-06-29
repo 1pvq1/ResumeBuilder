@@ -53,9 +53,11 @@ test("preferences storage persists and restores the consolidated object", () => 
       motionProfile: "smooth",
       transitionStyle: "reveal",
       feedbackMotion: "emphasis",
+      featuredNavPairStyle: "split-frame",
       home: {
         layoutPresetId: "dashboard",
         heroPresetId: "visual-led",
+        visualPresetId: "competency-radar",
         projectDisplayId: "spotlight",
         writingDisplayId: "stacked",
         content: {
@@ -105,9 +107,11 @@ test("preferences storage persists and restores the consolidated object", () => 
     motionProfile: "smooth",
     transitionStyle: "reveal",
     feedbackMotion: "emphasis",
+    featuredNavPairStyle: "split-frame",
     home: {
       layoutPresetId: "dashboard",
       heroPresetId: "visual-led",
+      visualPresetId: "competency-radar",
       projectDisplayId: "spotlight",
       writingDisplayId: "stacked",
       content: {
@@ -155,9 +159,11 @@ test("preferences storage persists and restores the consolidated object", () => 
     motionProfile: "smooth",
     transitionStyle: "reveal",
     feedbackMotion: "emphasis",
+    featuredNavPairStyle: "split-frame",
     home: {
       layoutPresetId: "dashboard",
       heroPresetId: "visual-led",
+      visualPresetId: "competency-radar",
       projectDisplayId: "spotlight",
       writingDisplayId: "stacked",
       content: {
@@ -217,6 +223,7 @@ test("preferences storage migrates the v1 consolidated object into v2 with defau
     motionProfile: DEFAULT_APP_PREFERENCES.motionProfile,
     transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
     feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
+    featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
@@ -252,9 +259,11 @@ test("invalid shared preferences normalize back to defaults", () => {
       motionProfile: "extreme",
       transitionStyle: "spin",
       feedbackMotion: "shake",
+      featuredNavPairStyle: "braided",
       home: {
         layoutPresetId: "freeform",
         heroPresetId: "immersive",
+        visualPresetId: "unbounded",
         projectDisplayId: "carousel",
         writingDisplayId: "marquee",
         content: {
@@ -275,6 +284,7 @@ test("invalid shared preferences normalize back to defaults", () => {
   assert.equal(preferences.motionProfile, DEFAULT_APP_PREFERENCES.motionProfile);
   assert.equal(preferences.transitionStyle, DEFAULT_APP_PREFERENCES.transitionStyle);
   assert.equal(preferences.feedbackMotion, DEFAULT_APP_PREFERENCES.feedbackMotion);
+  assert.equal(preferences.featuredNavPairStyle, DEFAULT_APP_PREFERENCES.featuredNavPairStyle);
   assert.deepEqual(preferences.home, {
     ...DEFAULT_APP_PREFERENCES.home,
     content: {
@@ -315,10 +325,12 @@ test("theme scope exposes shared ui preference attributes", () => {
     motionProfile: "none",
     transitionStyle: "slide",
     feedbackMotion: "slide",
+    featuredNavPairStyle: "capsule",
     home: {
       ...DEFAULT_APP_PREFERENCES.home,
       layoutPresetId: "editorial",
       heroPresetId: "statement-led",
+      visualPresetId: "capability-map",
       projectDisplayId: "dense-list",
       writingDisplayId: "hidden",
     },
@@ -332,8 +344,10 @@ test("theme scope exposes shared ui preference attributes", () => {
   assert.equal(props["data-ui-motion"], "none");
   assert.equal(props["data-ui-transition"], "slide");
   assert.equal(props["data-ui-feedback-motion"], "slide");
+  assert.equal(props["data-ui-featured-nav-pair"], "capsule");
   assert.equal(props["data-home-layout"], "editorial");
   assert.equal(props["data-home-hero"], "statement-led");
+  assert.equal(props["data-home-visual"], "capability-map");
   assert.equal(props["data-home-projects"], "dense-list");
   assert.equal(props["data-home-writing"], "hidden");
 });
@@ -354,6 +368,7 @@ test("preferences storage migrates legacy theme keys into the new shape", () => 
     motionProfile: DEFAULT_APP_PREFERENCES.motionProfile,
     transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
     feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
+    featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
@@ -380,6 +395,7 @@ test("stored mode stays authoritative when darkness is low", () => {
     motionProfile: DEFAULT_APP_PREFERENCES.motionProfile,
     transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
     feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
+    featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,

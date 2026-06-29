@@ -5,6 +5,11 @@ export const generalProfile: IResume = {
   name: "General Edition",
   about: {
     name: "Lin An",
+    englishGivenName: "Lin",
+    englishMiddleName: "",
+    englishFamilyName: "An",
+    englishPreferredName: "",
+    englishNameStyle: "international",
     title: "Software Developer | IT Systems Analyst",
     description: "Solid computer science foundation with cross-platform development experience and collaborative project skills. Eager to explore new technologies, detail-oriented and reliable, with strong communication skills. Open to hybrid and remote-friendly work arrangements.",
     email: "linan@example.com",

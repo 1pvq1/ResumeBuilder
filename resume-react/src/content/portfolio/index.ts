@@ -1,10 +1,13 @@
 import { mockProjects as legacyProjects } from "./projects";
 import type { PortfolioProject } from "../types";
 
-const projects: PortfolioProject[] = legacyProjects.map((project, index) => ({
+const projects: PortfolioProject[] = legacyProjects.map<PortfolioProject>((project, index) => ({
   ...project,
   slug: project.id,
   featured: index < 2,
+  heroImage: project.heroImage ?? project.images[0],
+  gallery: project.gallery ?? project.images,
+  recommendedResumeProfileIds: project.recommendedResumeProfileIds as PortfolioProject["recommendedResumeProfileIds"],
 }));
 
 export function listPortfolioProjects(): PortfolioProject[] {

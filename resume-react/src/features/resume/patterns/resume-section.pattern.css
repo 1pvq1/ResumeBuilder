@@ -63,6 +63,15 @@
     line-height: 1.05;
   }
 
+  .p-resume-about__name-style {
+    margin: 0;
+    color: var(--color-accent);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
   .p-resume-about__role {
     margin: 0;
     color: var(--color-text-muted);

@@ -21,8 +21,10 @@ export type InteractionStyleId = "quiet" | "responsive" | "expressive";
 export type MotionProfileId = "none" | "subtle" | "smooth" | "expressive";
 export type TransitionStyleId = "fade" | "slide" | "scale" | "reveal";
 export type FeedbackMotionId = "none" | "pulse" | "slide" | "emphasis";
+export type FeaturedNavPairStyleId = "bridge" | "capsule" | "split-frame";
 export type HomeLayoutPresetId = "showcase" | "editorial" | "dashboard" | "compact";
 export type HomeHeroPresetId = "profile-led" | "statement-led" | "visual-led";
+export type HomeVisualPresetId = "profile-matrix" | "competency-radar" | "capability-map" | "impact-grid";
 export type HomeProjectDisplayId = "feature-cards" | "dense-list" | "spotlight";
 export type HomeWritingDisplayId = "compact" | "stacked" | "hidden";
 export type CyberpunkAccentSchemeId = "cyan-magenta" | "violet-cyan" | "signal-yellow" | "ice-red" | "green-amber" | "mono-blue";
@@ -76,6 +78,7 @@ export interface HomeContentPreferences {
 export interface HomePreferences {
   layoutPresetId: HomeLayoutPresetId;
   heroPresetId: HomeHeroPresetId;
+  visualPresetId: HomeVisualPresetId;
   projectDisplayId: HomeProjectDisplayId;
   writingDisplayId: HomeWritingDisplayId;
   content: HomeContentPreferences;
@@ -95,6 +98,7 @@ export interface AppPreferences {
   motionProfile: MotionProfileId;
   transitionStyle: TransitionStyleId;
   feedbackMotion: FeedbackMotionId;
+  featuredNavPairStyle: FeaturedNavPairStyleId;
   home: HomePreferences;
   blogContentManifestPath: string;
   cyberpunk: CyberpunkPreferences;

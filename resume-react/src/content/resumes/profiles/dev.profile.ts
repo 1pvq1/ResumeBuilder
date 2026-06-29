@@ -5,6 +5,11 @@ export const devProfile: IResume = {
   name: "Developer Edition",
   about: {
     name: "Lin An (Developer Role)",
+    englishGivenName: "Lin",
+    englishMiddleName: "",
+    englishFamilyName: "An",
+    englishPreferredName: "",
+    englishNameStyle: "north-america",
     title: "Cross-Platform Software Engineer | AI Application Developer",
     description: "Solid software engineering foundation focused on cross-platform development (Compose Multiplatform / .NET MAUI) and LLM application chain engineering. Proficient in architecture design and performance optimization, with a strong emphasis on code quality and system security. Open to hybrid work mode.",
     email: "developer@example.com",

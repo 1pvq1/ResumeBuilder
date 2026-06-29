@@ -42,6 +42,7 @@ export const DEFAULT_CYBERPUNK_PREFERENCES: CyberpunkPreferences = {
 export const DEFAULT_HOME_PREFERENCES: HomePreferences = {
   layoutPresetId: "showcase",
   heroPresetId: "profile-led",
+  visualPresetId: "profile-matrix",
   projectDisplayId: "feature-cards",
   writingDisplayId: "compact",
   content: {
@@ -65,6 +66,7 @@ export const DEFAULT_APP_PREFERENCES: AppPreferences = {
   motionProfile: "subtle",
   transitionStyle: "fade",
   feedbackMotion: "pulse",
+  featuredNavPairStyle: "bridge",
   home: DEFAULT_HOME_PREFERENCES,
   blogContentManifestPath: "",
   cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
@@ -164,6 +166,7 @@ export function writeAppPreferences(preferences: AppPreferences, storage?: Prefe
       motionProfile: normalizeMotionProfile(preferences.motionProfile),
       transitionStyle: normalizeTransitionStyle(preferences.transitionStyle),
       feedbackMotion: normalizeFeedbackMotion(preferences.feedbackMotion),
+      featuredNavPairStyle: normalizeFeaturedNavPairStyle(preferences.featuredNavPairStyle),
       home: normalizeHomePreferences(preferences.home),
       blogContentManifestPath: normalizeBlogContentManifestPath(preferences.blogContentManifestPath),
       cyberpunk: normalizeCyberpunkPreferences(preferences.cyberpunk),
@@ -198,6 +201,7 @@ function parseStoredPreferences(serialized: string, allowEditMode: boolean): App
       motionProfile: normalizeMotionProfile(parsed.motionProfile),
       transitionStyle: normalizeTransitionStyle(parsed.transitionStyle),
       feedbackMotion: normalizeFeedbackMotion(parsed.feedbackMotion),
+      featuredNavPairStyle: normalizeFeaturedNavPairStyle(parsed.featuredNavPairStyle),
       home: normalizeHomePreferences(parsed.home),
       blogContentManifestPath: normalizeBlogContentManifestPath(parsed.blogContentManifestPath),
       cyberpunk: normalizeCyberpunkPreferences(parsed.cyberpunk),
@@ -229,6 +233,7 @@ function readLegacyPreferences(storage: PreferencesStorage, allowEditMode: boole
     motionProfile: DEFAULT_APP_PREFERENCES.motionProfile,
     transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
     feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
+    featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: DEFAULT_APP_PREFERENCES.blogContentManifestPath,
     cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
@@ -307,6 +312,12 @@ function normalizeFeedbackMotion(value: unknown): AppPreferences["feedbackMotion
     : DEFAULT_APP_PREFERENCES.feedbackMotion;
 }
 
+function normalizeFeaturedNavPairStyle(value: unknown): AppPreferences["featuredNavPairStyle"] {
+  return isOneOf(value, ["bridge", "capsule", "split-frame"] as const)
+    ? value
+    : DEFAULT_APP_PREFERENCES.featuredNavPairStyle;
+}
+
 function normalizeBlogContentManifestPath(value: unknown) {
   return typeof value === "string" ? value.trim() : DEFAULT_APP_PREFERENCES.blogContentManifestPath;
 }
@@ -324,6 +335,9 @@ function normalizeHomePreferences(preferences: unknown): HomePreferences {
     heroPresetId: isOneOf(candidate.heroPresetId, ["profile-led", "statement-led", "visual-led"] as const)
       ? candidate.heroPresetId
       : DEFAULT_HOME_PREFERENCES.heroPresetId,
+    visualPresetId: isOneOf(candidate.visualPresetId, ["profile-matrix", "competency-radar", "capability-map", "impact-grid"] as const)
+      ? candidate.visualPresetId
+      : DEFAULT_HOME_PREFERENCES.visualPresetId,
     projectDisplayId: isOneOf(candidate.projectDisplayId, ["feature-cards", "dense-list", "spotlight"] as const)
       ? candidate.projectDisplayId
       : DEFAULT_HOME_PREFERENCES.projectDisplayId,

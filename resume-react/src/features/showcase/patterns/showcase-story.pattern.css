@@ -1,0 +1,96 @@
+@layer patterns {
+  .p-showcase-hero,
+  .p-showcase-story,
+  .p-showcase-collection-card,
+  .p-showcase-empty {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .p-showcase-meta {
+    color: var(--color-text-muted);
+    font-size: 0.92rem;
+  }
+
+  .p-showcase-hero__lead,
+  .p-showcase-story__hook {
+    max-width: 64ch;
+  }
+
+  .p-showcase-section {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .p-showcase-section__header,
+  .p-showcase-section__heading {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .p-showcase-story__grid,
+  .p-showcase-collection-grid {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .p-showcase-story__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.9fr);
+    align-items: start;
+  }
+
+  .p-showcase-visual {
+    overflow: hidden;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: calc(var(--radius-medium) + 2px);
+    background:
+      radial-gradient(circle at top left, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 52%),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-surface-strong) 86%, transparent), var(--color-surface));
+    min-height: 14rem;
+  }
+
+  .p-showcase-visual--story {
+    min-height: 18rem;
+  }
+
+  .p-showcase-visual img,
+  .p-showcase-gallery__item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .p-showcase-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+  }
+
+  .p-showcase-list {
+    display: grid;
+    gap: var(--space-3);
+    margin: 0;
+    padding-left: 1.2rem;
+  }
+
+  .p-showcase-gallery {
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  }
+
+  .p-showcase-gallery__item {
+    overflow: hidden;
+    min-height: 9rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+  }
+
+  @media (max-width: 900px) {
+    .p-showcase-story__grid {
+      grid-template-columns: 1fr;
+    }
+  }
+}

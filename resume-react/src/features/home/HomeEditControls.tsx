@@ -2,6 +2,7 @@ import {
   homeHeroPresetOptions,
   homeLayoutPresetOptions,
   homeProjectDisplayOptions,
+  homeVisualPresetOptions,
   homeWritingDisplayOptions,
 } from "../../app/preferences/config";
 import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
@@ -9,6 +10,7 @@ import type {
   HomeHeroPresetId,
   HomeLayoutPresetId,
   HomeProjectDisplayId,
+  HomeVisualPresetId,
   HomeWritingDisplayId,
   PreferenceOption,
 } from "../../app/preferences/types";
@@ -28,7 +30,7 @@ function EditSelect<T extends string>({
   return (
     <label className="p-home-editor__field">
       <span>{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value as T)}>
+      <select aria-label={label} value={value} onChange={(event) => onChange(event.target.value as T)}>
         {options.map((option) => (
           <option key={option.id} value={option.id}>
             {option.label}
@@ -102,6 +104,12 @@ export function HomeEditControls({
           options={homeHeroPresetOptions}
           value={home.heroPresetId}
           onChange={(value) => setHomePreference("heroPresetId", value)}
+        />
+        <EditSelect<HomeVisualPresetId>
+          label="Visual"
+          options={homeVisualPresetOptions}
+          value={home.visualPresetId}
+          onChange={(value) => setHomePreference("visualPresetId", value)}
         />
         <EditSelect<HomeProjectDisplayId>
           label="Projects"

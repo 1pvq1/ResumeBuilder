@@ -36,7 +36,10 @@ export function toRenderableProfile(profile: ResumeProfile): RenderableResume {
     id: profile.id,
     printTitle: profile.printTitle,
     viewerEyebrow: profile.professionalFocus,
-    design: defaultResumeDesignSettings,
+    design: {
+      ...defaultResumeDesignSettings,
+      themeId: profile.recommendedTheme,
+    },
     about: profile.about,
     skills: profile.skills,
     certificates: profile.certificates,

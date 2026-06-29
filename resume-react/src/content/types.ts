@@ -12,11 +12,22 @@ import type { IPortfolioItem } from "../domain/portfolio.types";
 export type ThemeId = "minimal" | "cyberpunk" | "fluent" | "material";
 export type ColorMode = "light" | "dark";
 export type AppMode = "view" | "edit";
-export type ResumeTemplateId = "general" | "security" | "dev";
+export type ResumeTemplateId =
+  | "general"
+  | "security"
+  | "dev"
+  | "android"
+  | "ios"
+  | "applications"
+  | "systems"
+  | "pentest";
 export type ResumeProfileId = ResumeTemplateId;
+export type ResumeTemplateCategoryId = "broad" | "mobile" | "applications" | "systems" | "security";
 export type ResumeDocumentId = string;
 export type ResumeDocumentStatus = "draft";
 export type ResumeSectionId = "about" | "skills" | "projects" | "experience" | "education" | "certificates";
+export type ResumeTemplateViewMode = "grid" | "list";
+export type ResumeThemeChoice = ThemeId | "app";
 export type ResumeContentWidth = "standard" | "wide";
 export type ResumeSectionSpacing = "tight" | "normal" | "relaxed";
 export type ResumeCardPadding = "tight" | "normal" | "roomy";
@@ -29,6 +40,17 @@ export type ResumeAvatarShape = "ring" | "hex" | "clipped";
 export interface SiteLink {
   label: string;
   href: string;
+}
+
+export interface ResumeTemplateCategory {
+  id: ResumeTemplateCategoryId;
+  label: string;
+}
+
+export interface ResumeTemplateFilter {
+  categoryId?: ResumeTemplateCategoryId;
+  tag?: string;
+  query?: string;
 }
 
 export interface SiteProfile {
@@ -50,6 +72,11 @@ export interface ResumeProfile {
   label: string;
   shortLabel: string;
   professionalFocus: string;
+  categoryId: ResumeTemplateCategoryId;
+  categoryLabel: string;
+  tags: string[];
+  featured: boolean;
+  sortOrder: number;
   recommendedTheme: ThemeId;
   printTitle: string;
   about: IAbout;
@@ -64,6 +91,7 @@ export interface ResumeProfile {
 export type ResumeSectionVisibility = Record<ResumeSectionId, boolean>;
 
 export interface ResumeDesignSettings {
+  themeId: ResumeThemeChoice;
   contentWidth: ResumeContentWidth;
   sectionSpacing: ResumeSectionSpacing;
   cardPadding: ResumeCardPadding;
@@ -104,4 +132,33 @@ export interface ResumeDocumentSummary extends ResumeDocumentMeta {
 export interface PortfolioProject extends IPortfolioItem {
   slug: string;
   featured?: boolean;
+  heroImage?: string;
+  gallery?: string[];
+  relatedPostSlugs?: string[];
+  recommendedResumeProfileIds?: ResumeProfileId[];
+}
+
+export interface ShowcaseStory {
+  id: string;
+  collectionId: string;
+  projectSlug: string;
+  title: string;
+  eyebrow: string;
+  hook: string;
+  coverImage: string;
+  gallery: string[];
+  angle: string;
+  highlightPoints: string[];
+  ctaLabel: string;
+  sortOrder: number;
+}
+
+export interface ShowcaseCollection {
+  id: string;
+  slug: string;
+  title: string;
+  summary: string;
+  coverImage: string;
+  storyIds: string[];
+  featured: boolean;
 }

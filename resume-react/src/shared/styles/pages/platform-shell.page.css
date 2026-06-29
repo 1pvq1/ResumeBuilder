@@ -197,7 +197,7 @@
 
   .pg-platform-shell__nav {
     display: flex;
-    flex-wrap: nowrap;
+    flex-wrap: wrap;
     gap: var(--space-2);
     align-items: center;
     justify-content: center;
@@ -218,6 +218,64 @@
     border-color: var(--color-border);
     background: var(--color-surface);
     color: var(--color-text);
+  }
+
+  .pg-platform-shell__nav-pair {
+    display: inline-flex;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 82%, transparent);
+    border-radius: calc(var(--radius-small) + 6px);
+    background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .pg-platform-shell__nav-pair--active {
+    border-color: color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
+  }
+
+  .pg-platform-shell__nav-link--paired {
+    position: relative;
+  }
+
+  .pg-platform-shell__nav-link--paired + .pg-platform-shell__nav-link--paired::before {
+    content: "";
+    position: absolute;
+    left: calc(-0.125rem - var(--border-width-1));
+    top: 0.55rem;
+    bottom: 0.55rem;
+    width: 1px;
+    background: color-mix(in srgb, var(--color-border) 78%, transparent);
+  }
+
+  .theme-scope[data-ui-featured-nav-pair="capsule"] .pg-platform-shell__nav-pair {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface-strong) 88%, transparent);
+  }
+
+  .theme-scope[data-ui-featured-nav-pair="capsule"] .pg-platform-shell__nav-link--paired {
+    border-radius: 999px;
+  }
+
+  .theme-scope[data-ui-featured-nav-pair="split-frame"] .pg-platform-shell__nav-pair {
+    gap: 0.4rem;
+    padding: 0.28rem;
+    border-style: solid;
+    border-width: var(--border-width-1);
+    border-radius: calc(var(--radius-small) + 2px);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 44%),
+      color-mix(in srgb, var(--color-surface) 86%, transparent);
+  }
+
+  .theme-scope[data-ui-featured-nav-pair="split-frame"] .pg-platform-shell__nav-link--paired {
+    border-radius: max(6px, var(--radius-small));
+  }
+
+  .theme-scope[data-ui-featured-nav-pair="split-frame"] .pg-platform-shell__nav-link--paired + .pg-platform-shell__nav-link--paired::before {
+    top: 0.25rem;
+    bottom: 0.25rem;
   }
 
   .pg-platform-shell__controls {
@@ -924,6 +982,35 @@
       color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
   }
 
+  .pg-platform-shell__home-layout-preview[data-home-visual="competency-radar"] .pg-platform-shell__home-preview-visual {
+    background:
+      radial-gradient(circle, transparent 28%, color-mix(in srgb, var(--color-accent) 36%, transparent) 29% 30%, transparent 31%),
+      radial-gradient(circle, transparent 50%, color-mix(in srgb, var(--color-accent) 28%, transparent) 51% 52%, transparent 53%),
+      conic-gradient(from 12deg, transparent 0 12%, color-mix(in srgb, var(--color-accent) 42%, transparent) 12% 15%, transparent 15% 28%, color-mix(in srgb, var(--color-accent-strong) 42%, transparent) 28% 32%, transparent 32% 100%),
+      color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-visual="capability-map"] .pg-platform-shell__home-preview-visual {
+    background:
+      radial-gradient(circle at 50% 52%, var(--color-accent-strong) 0 7%, transparent 8%),
+      radial-gradient(circle at 24% 24%, var(--color-accent) 0 5%, transparent 6%),
+      radial-gradient(circle at 78% 24%, var(--color-accent) 0 5%, transparent 6%),
+      radial-gradient(circle at 24% 78%, var(--color-accent) 0 5%, transparent 6%),
+      radial-gradient(circle at 78% 78%, var(--color-accent) 0 5%, transparent 6%),
+      linear-gradient(35deg, transparent 47%, color-mix(in srgb, var(--color-accent) 32%, transparent) 48% 50%, transparent 51%),
+      linear-gradient(145deg, transparent 47%, color-mix(in srgb, var(--color-accent) 32%, transparent) 48% 50%, transparent 51%),
+      color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-visual="impact-grid"] .pg-platform-shell__home-preview-visual {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 58%, transparent) 0 68%, transparent 68%) 18% 72% / 68% 8% no-repeat,
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent-strong) 52%, transparent) 0 52%, transparent 52%) 18% 84% / 68% 8% no-repeat,
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 42%, transparent) 0 82%, transparent 82%) 18% 60% / 68% 8% no-repeat,
+      linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 54%),
+      color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
   .pg-platform-shell__home-preview-projects {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     min-height: 6rem;
@@ -1389,6 +1476,37 @@
     .pg-platform-shell__home-layout-preview,
     .pg-platform-shell__timeline-preview {
       position: static;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .pg-platform-shell__nav {
+      justify-content: flex-start;
+    }
+
+    .pg-platform-shell__nav-pair {
+      width: 100%;
+      justify-content: stretch;
+    }
+
+    .pg-platform-shell__nav-link--paired {
+      flex: 1 1 0;
+      text-align: center;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pg-platform-shell__nav-pair {
+      display: grid;
+      gap: var(--space-2);
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .pg-platform-shell__nav-link--paired + .pg-platform-shell__nav-link--paired::before {
+      content: none;
     }
   }
 

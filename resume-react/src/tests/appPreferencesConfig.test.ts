@@ -14,9 +14,11 @@ import {
   cyberpunkTimelineOptions,
   elevationStyleOptions,
   feedbackMotionOptions,
+  featuredNavPairStyleOptions,
   homeHeroPresetOptions,
   homeLayoutPresetOptions,
   homeProjectDisplayOptions,
+  homeVisualPresetOptions,
   homeWritingDisplayOptions,
   interactionStyleOptions,
   motionProfileOptions,
@@ -53,11 +55,13 @@ test("shared appearance and motion registries expose bounded presets", () => {
   assert.deepEqual(motionProfileOptions.map((option) => option.id), ["none", "subtle", "smooth", "expressive"]);
   assert.deepEqual(transitionStyleOptions.map((option) => option.id), ["fade", "slide", "scale", "reveal"]);
   assert.deepEqual(feedbackMotionOptions.map((option) => option.id), ["none", "pulse", "slide", "emphasis"]);
+  assert.deepEqual(featuredNavPairStyleOptions.map((option) => option.id), ["bridge", "capsule", "split-frame"]);
 });
 
 test("home registries expose stable layout and display presets", () => {
   assert.deepEqual(homeLayoutPresetOptions.map((option) => option.id), ["showcase", "editorial", "dashboard", "compact"]);
   assert.deepEqual(homeHeroPresetOptions.map((option) => option.id), ["profile-led", "statement-led", "visual-led"]);
+  assert.deepEqual(homeVisualPresetOptions.map((option) => option.id), ["profile-matrix", "competency-radar", "capability-map", "impact-grid"]);
   assert.deepEqual(homeProjectDisplayOptions.map((option) => option.id), ["feature-cards", "dense-list", "spotlight"]);
   assert.deepEqual(homeWritingDisplayOptions.map((option) => option.id), ["compact", "stacked", "hidden"]);
 });

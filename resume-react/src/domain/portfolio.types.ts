@@ -12,4 +12,8 @@ export interface IPortfolioItem {
   liveUrl?: string;
   images: string[];
   challengesSolved: string[];
+  heroImage?: string;
+  gallery?: string[];
+  relatedPostSlugs?: string[];
+  recommendedResumeProfileIds?: string[];
 }

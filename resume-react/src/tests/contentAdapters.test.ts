@@ -5,6 +5,7 @@ import { blogCategories } from "../content/blog/categories";
 import { BlogMarkdownDocumentParser } from "../features/blog/domain/blogMarkdownDocumentParser";
 import { BlogPostPolicy } from "../features/blog/domain/blogPostPolicy";
 import { listPortfolioProjects, listFeaturedProjects } from "../content/portfolio";
+import { getShowcaseCollection, listFeaturedShowcaseCollections, listShowcaseStoriesForCollection } from "../content/showcase";
 import { getHomePageData, siteProfile } from "../content/site";
 
 test("blog Markdown templates parse with configured categories", () => {
@@ -27,9 +28,25 @@ test("portfolio adapter exposes featured projects for the home page", () => {
   assert.equal(listPortfolioProjects().length >= featuredProjects.length, true);
 });
 
+test("showcase adapters expose featured collections backed by valid portfolio projects", () => {
+  const featuredCollections = listFeaturedShowcaseCollections();
+  assert.equal(featuredCollections.length >= 1, true);
+
+  const firstCollection = getShowcaseCollection(featuredCollections[0]?.slug);
+  assert.equal(firstCollection?.featured, true);
+
+  const stories = listShowcaseStoriesForCollection(featuredCollections[0]?.slug ?? "");
+  assert.equal(stories.length >= 1, true);
+  assert.equal(
+    stories.every((story) => listPortfolioProjects().some((project) => project.slug === story.projectSlug)),
+    true,
+  );
+});
+
 test("site adapter aggregates content for the homepage", () => {
   const homePageData = getHomePageData();
   assert.equal(homePageData.siteProfile.name, siteProfile.name);
   assert.equal(homePageData.resumeProfiles.length, 3);
+  assert.deepEqual(homePageData.resumeProfiles.map((profile) => profile.id), ["general", "security", "dev"]);
   assert.equal(homePageData.featuredProjects.length >= 1, true);
 });

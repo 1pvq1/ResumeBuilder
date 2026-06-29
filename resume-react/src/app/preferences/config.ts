@@ -22,9 +22,11 @@ import type {
   CornerStyleId,
   ElevationStyleId,
   FeedbackMotionId,
+  FeaturedNavPairStyleId,
   HomeHeroPresetId,
   HomeLayoutPresetId,
   HomeProjectDisplayId,
+  HomeVisualPresetId,
   HomeWritingDisplayId,
   InteractionStyleId,
   MotionProfileId,
@@ -96,6 +98,12 @@ export const feedbackMotionOptions: PreferenceOption<FeedbackMotionId>[] = [
   { id: "emphasis", label: "Emphasis" },
 ];
 
+export const featuredNavPairStyleOptions: PreferenceOption<FeaturedNavPairStyleId>[] = [
+  { id: "bridge", label: "Bridge" },
+  { id: "capsule", label: "Capsule" },
+  { id: "split-frame", label: "Split Frame" },
+];
+
 export const homeLayoutPresetOptions: PreferenceOption<HomeLayoutPresetId>[] = [
   { id: "showcase", label: "Showcase" },
   { id: "editorial", label: "Editorial" },
@@ -107,6 +115,13 @@ export const homeHeroPresetOptions: PreferenceOption<HomeHeroPresetId>[] = [
   { id: "profile-led", label: "Profile Led" },
   { id: "statement-led", label: "Statement Led" },
   { id: "visual-led", label: "Visual Led" },
+];
+
+export const homeVisualPresetOptions: PreferenceOption<HomeVisualPresetId>[] = [
+  { id: "profile-matrix", label: "Profile Matrix" },
+  { id: "competency-radar", label: "Competency Radar" },
+  { id: "capability-map", label: "Capability Map" },
+  { id: "impact-grid", label: "Impact Grid" },
 ];
 
 export const homeProjectDisplayOptions: PreferenceOption<HomeProjectDisplayId>[] = [

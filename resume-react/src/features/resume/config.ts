@@ -1,10 +1,9 @@
-import type { ResumeProfileId } from "../../content/types";
+import type { ResumeTemplateViewMode } from "../../content/types";
 import type { CyberpunkGlyphName } from "../../shared/ui/CyberpunkGlyph";
 
-export const resumeTemplates: Array<{ id: ResumeProfileId; label: string }> = [
-  { id: "general", label: "General" },
-  { id: "security", label: "Security" },
-  { id: "dev", label: "Developer" },
+export const resumeTemplateViewModes: Array<{ id: ResumeTemplateViewMode; label: string }> = [
+  { id: "grid", label: "Grid" },
+  { id: "list", label: "List" },
 ];
 
 export const resumeSectionNav = [

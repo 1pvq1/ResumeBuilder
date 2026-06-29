@@ -98,6 +98,13 @@
     inset: 0;
   }
 
+  .p-home-hero__radar,
+  .p-home-hero__capability-map,
+  .p-home-hero__impact-grid {
+    position: absolute;
+    inset: 5.5rem var(--space-4) var(--space-4);
+  }
+
   .p-home-hero__visual-grid {
     background:
       linear-gradient(color-mix(in srgb, var(--color-accent) 14%, transparent) 1px, transparent 1px),
@@ -118,6 +125,149 @@
       linear-gradient(180deg, transparent 14%, color-mix(in srgb, var(--color-accent) 60%, transparent) 14%, transparent 16%) 76% 46% / 5% 40% no-repeat,
       linear-gradient(180deg, transparent 20%, color-mix(in srgb, var(--color-accent-strong) 44%, transparent) 20%, transparent 22%) 88% 48% / 4% 36% no-repeat;
     filter: drop-shadow(0 0 18px color-mix(in srgb, var(--color-accent) 30%, transparent));
+  }
+
+  .p-home-hero__radar {
+    width: min(82%, 17rem);
+    height: auto;
+    margin: auto;
+    color: var(--color-accent);
+    overflow: visible;
+  }
+
+  .p-home-hero__radar line,
+  .p-home-hero__radar-ring {
+    fill: none;
+    stroke: color-mix(in srgb, var(--color-accent) 34%, transparent);
+    stroke-width: 1.4;
+  }
+
+  .p-home-hero__radar-shape {
+    fill: color-mix(in srgb, var(--color-accent) 24%, transparent);
+    stroke: var(--color-accent);
+    stroke-width: 2;
+  }
+
+  .p-home-hero__radar circle {
+    fill: var(--color-accent-strong);
+    stroke: color-mix(in srgb, var(--color-surface) 84%, transparent);
+    stroke-width: 2;
+  }
+
+  .p-home-hero__capability-map {
+    display: block;
+  }
+
+  .p-home-hero__capability-node,
+  .p-home-hero__capability-link {
+    position: absolute;
+    display: block;
+  }
+
+  .p-home-hero__capability-node {
+    width: 3.2rem;
+    height: 3.2rem;
+    border: var(--border-width-2) solid color-mix(in srgb, var(--color-accent) 66%, transparent);
+    border-radius: 999px;
+    background:
+      radial-gradient(circle, color-mix(in srgb, var(--color-accent) 26%, transparent), transparent 60%),
+      color-mix(in srgb, var(--color-surface) 78%, transparent);
+    box-shadow: 0 0 24px color-mix(in srgb, var(--color-accent) 22%, transparent);
+  }
+
+  .p-home-hero__capability-node--core {
+    inset: 42% auto auto 42%;
+    width: 4rem;
+    height: 4rem;
+    border-color: var(--color-accent-strong);
+  }
+
+  .p-home-hero__capability-node--one {
+    inset: 6% auto auto 14%;
+  }
+
+  .p-home-hero__capability-node--two {
+    inset: 10% 12% auto auto;
+  }
+
+  .p-home-hero__capability-node--three {
+    inset: auto auto 8% 18%;
+  }
+
+  .p-home-hero__capability-node--four {
+    inset: auto 16% 12% auto;
+  }
+
+  .p-home-hero__capability-link {
+    width: 34%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--color-accent), transparent);
+    transform-origin: left center;
+  }
+
+  .p-home-hero__capability-link--one {
+    inset: 34% auto auto 28%;
+    transform: rotate(34deg);
+  }
+
+  .p-home-hero__capability-link--two {
+    inset: 32% auto auto 49%;
+    transform: rotate(145deg);
+  }
+
+  .p-home-hero__capability-link--three {
+    inset: 63% auto auto 29%;
+    transform: rotate(-30deg);
+  }
+
+  .p-home-hero__capability-link--four {
+    inset: 62% auto auto 48%;
+    transform: rotate(28deg);
+  }
+
+  .p-home-hero__impact-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(3.5rem, 1fr);
+    gap: var(--space-3);
+    align-content: end;
+  }
+
+  .p-home-hero__impact-cell,
+  .p-home-hero__impact-bar {
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-accent) 42%, transparent);
+    border-radius: var(--radius-small);
+    background: color-mix(in srgb, var(--color-surface) 68%, transparent);
+  }
+
+  .p-home-hero__impact-cell--primary {
+    background:
+      linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 30%, transparent), transparent 66%),
+      color-mix(in srgb, var(--color-surface) 68%, transparent);
+  }
+
+  .p-home-hero__impact-cell--wide {
+    grid-column: 1 / -1;
+  }
+
+  .p-home-hero__impact-bar {
+    height: 0.55rem;
+    min-height: 0;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--color-accent), color-mix(in srgb, var(--color-accent-strong) 76%, transparent));
+  }
+
+  .p-home-hero__impact-bar--one {
+    grid-column: 1 / -1;
+    width: 86%;
+  }
+
+  .p-home-hero__impact-bar--two {
+    width: 64%;
+  }
+
+  .p-home-hero__impact-bar--three {
+    width: 76%;
   }
 
   .p-home-hero__telemetry {

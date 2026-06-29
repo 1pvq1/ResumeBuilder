@@ -18,7 +18,7 @@ const guideBySection: Array<{ match: (pathname: string) => boolean; content: Pag
     content: {
       title: "Home tips",
       tips: [
-        "Scan featured work first, then jump into Resume, Blog, or Portfolio for detail.",
+        "Scan featured work first, then jump into Resume, Blog, Portfolio, or Showcase for detail.",
         "Use Settings to tune density, surfaces, and motion without changing content.",
       ],
     },
@@ -50,6 +50,16 @@ const guideBySection: Array<{ match: (pathname: string) => boolean; content: Pag
       tips: [
         "Review project summaries first, then follow links for deeper technical context.",
         "Use the theme controls to compare how work cards read across presentation styles.",
+      ],
+    },
+  },
+  {
+    match: (pathname) => pathname.startsWith("/showcase"),
+    content: {
+      title: "Showcase tips",
+      tips: [
+        "Use Showcase for curated case-study narratives, then jump to Portfolio for the full project record.",
+        "Follow the related Blog and Resume links inside each story to gather deeper technical and role-specific context.",
       ],
     },
   },

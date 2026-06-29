@@ -41,8 +41,10 @@ test("creating a blank resume yields a valid default document shape", () => {
   assert.equal(blankDocument.status, "draft");
   assert.equal(blankDocument.sectionVisibility.about, true);
   assert.equal(blankDocument.sectionVisibility.skills, true);
+  assert.equal(blankDocument.design.themeId, "app");
   assert.equal(blankDocument.design.contentWidth, "standard");
   assert.equal(blankDocument.design.avatarShape, "ring");
+  assert.equal(blankDocument.about.englishNameStyle, "international");
 });
 
 test("creating and listing resumes persists them in local storage", () => {
@@ -65,12 +67,13 @@ test("creating and listing resumes persists them in local storage", () => {
 test("creating from each built-in template clones built-in profile content", () => {
   const storage = createMemoryStorage();
 
-  for (const templateId of ["general", "security", "dev"] as const) {
+  for (const templateId of ["general", "security", "dev", "android", "ios", "applications", "systems", "pentest"] as const) {
     const created = createResumeDocumentRecord({ templateId }, storage);
 
     assert.equal(created.sourceTemplateId, templateId);
     assert.ok(created.title.length > 0);
     assert.ok(created.skills.length > 0);
+    assert.notEqual(created.design.themeId, "app");
     assert.equal(created.design.tagDensity, "normal");
   }
 });
@@ -163,6 +166,11 @@ test("legacy v1 resume documents gain default design settings during normalizati
           },
           about: {
             name: "Lin An",
+            englishGivenName: "",
+            englishMiddleName: "",
+            englishFamilyName: "",
+            englishPreferredName: "",
+            englishNameStyle: "international",
             title: "Engineer",
             description: "",
             email: "",
@@ -187,6 +195,7 @@ test("legacy v1 resume documents gain default design settings during normalizati
 
   assert.equal(legacyDocument?.design.contentWidth, "standard");
   assert.equal(legacyDocument?.design.cardRadius, "medium");
+  assert.equal(legacyDocument?.design.themeId, "app");
 });
 
 test("malformed stored documents are ignored without breaking the workspace", () => {
@@ -211,6 +220,7 @@ test("malformed stored documents are ignored without breaking the workspace", ()
             certificates: true,
           },
           design: {
+            themeId: "app",
             contentWidth: "standard",
             sectionSpacing: "normal",
             cardPadding: "normal",
@@ -222,6 +232,11 @@ test("malformed stored documents are ignored without breaking the workspace", ()
           },
           about: {
             name: "Lin An",
+            englishGivenName: "",
+            englishMiddleName: "",
+            englishFamilyName: "",
+            englishPreferredName: "",
+            englishNameStyle: "international",
             title: "Engineer",
             description: "",
             email: "",

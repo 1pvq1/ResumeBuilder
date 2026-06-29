@@ -5,6 +5,7 @@ import TagList from "../../shared/ui/TagList";
 import CyberpunkAvatarFrame from "../../shared/ui/CyberpunkAvatarFrame";
 import type { BlogPost } from "../blog/domain/blogPost";
 import { HomeEditControls } from "./HomeEditControls";
+import { HomeHeroVisual } from "./HomeHeroVisual";
 import { resolveHomeContent } from "./homeContent";
 import "./patterns/home-hero.pattern.css";
 import "./patterns/home-summary.pattern.css";
@@ -27,6 +28,7 @@ export default function HomePage({ featuredPosts }: { featuredPosts: readonly Bl
       className="o-container o-stack pg-home"
       data-home-layout={home.layoutPresetId}
       data-home-hero={home.heroPresetId}
+      data-home-visual={home.visualPresetId}
       data-home-projects={home.projectDisplayId}
       data-home-writing={home.writingDisplayId}
     >
@@ -68,14 +70,7 @@ export default function HomePage({ featuredPosts }: { featuredPosts: readonly Bl
             </div>
           </div>
 
-          <div className="p-home-hero__visual" aria-hidden="true">
-            <div className="p-home-hero__visual-panel">
-              <span className="p-home-hero__visual-label">Data Stream</span>
-              <span className="p-home-hero__visual-tag">Live profile matrix</span>
-            </div>
-            <div className="p-home-hero__visual-grid" />
-            <div className="p-home-hero__visual-city" />
-          </div>
+          <HomeHeroVisual visualPresetId={home.visualPresetId} />
         </div>
 
         <div className="p-home-hero__telemetry">

@@ -3,6 +3,7 @@ import {
   homeHeroPresetOptions,
   homeLayoutPresetOptions,
   homeProjectDisplayOptions,
+  homeVisualPresetOptions,
   homeWritingDisplayOptions,
 } from "./config";
 import { DEFAULT_HOME_CONTACT_LEAD } from "../../features/home/homeContent";
@@ -11,6 +12,7 @@ import type {
   HomeHeroPresetId,
   HomeLayoutPresetId,
   HomeProjectDisplayId,
+  HomeVisualPresetId,
   HomeWritingDisplayId,
   PreferenceOption,
 } from "./types";
@@ -90,11 +92,13 @@ function HomeLayoutPreview({
   heroPresetId,
   layoutPresetId,
   projectDisplayId,
+  visualPresetId,
   writingDisplayId,
 }: {
   heroPresetId: HomeHeroPresetId;
   layoutPresetId: HomeLayoutPresetId;
   projectDisplayId: HomeProjectDisplayId;
+  visualPresetId: HomeVisualPresetId;
   writingDisplayId: HomeWritingDisplayId;
 }) {
   return (
@@ -102,6 +106,7 @@ function HomeLayoutPreview({
       className="pg-platform-shell__home-layout-preview"
       data-home-layout={layoutPresetId}
       data-home-hero={heroPresetId}
+      data-home-visual={visualPresetId}
       data-home-projects={projectDisplayId}
       data-home-writing={writingDisplayId}
       aria-label="Homepage layout preview"
@@ -155,6 +160,12 @@ export function HomeSettingsControls() {
               value={home.heroPresetId}
               onChange={(value) => setHomePreference("heroPresetId", value)}
             />
+            <HomeSelect<HomeVisualPresetId>
+              label="Hero visual"
+              options={homeVisualPresetOptions}
+              value={home.visualPresetId}
+              onChange={(value) => setHomePreference("visualPresetId", value)}
+            />
             <HomeSelect<HomeProjectDisplayId>
               label="Project display"
               options={homeProjectDisplayOptions}
@@ -172,6 +183,7 @@ export function HomeSettingsControls() {
             heroPresetId={home.heroPresetId}
             layoutPresetId={home.layoutPresetId}
             projectDisplayId={home.projectDisplayId}
+            visualPresetId={home.visualPresetId}
             writingDisplayId={home.writingDisplayId}
           />
         </div>

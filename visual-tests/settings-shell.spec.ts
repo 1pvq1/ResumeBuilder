@@ -56,17 +56,22 @@ test("edit mode exposes homepage content and layout controls", async ({ page }) 
   await expect(page.getByRole("complementary", { name: "Homepage editing controls" })).toBeVisible();
 
   await page.getByLabel("Tagline").fill("Custom homepage signal");
-  await page.getByLabel("Layout").selectOption("dashboard");
-  await page.getByLabel("Hero").selectOption("visual-led");
+  await page.getByRole("combobox", { name: "Layout" }).selectOption("dashboard");
+  await page.getByRole("combobox", { name: "Hero" }).selectOption("visual-led");
+  await page.getByRole("combobox", { name: "Visual" }).selectOption("competency-radar");
   await expect(page.locator(".pg-home")).toHaveAttribute("data-home-layout", "dashboard");
   await expect(page.locator(".pg-home")).toHaveAttribute("data-home-hero", "visual-led");
+  await expect(page.locator(".pg-home")).toHaveAttribute("data-home-visual", "competency-radar");
+  await expect(page.locator(".p-home-hero__visual")).toHaveAttribute("data-home-visual", "competency-radar");
   await expect(page.getByText("Custom homepage signal")).toBeVisible();
 
   await page.getByRole("button", { name: "Open settings" }).click();
   await page.locator(".pg-platform-shell__settings-nav").getByRole("button", { name: "Home" }).click();
   await expect(page.getByRole("heading", { name: "Homepage Layout" })).toBeVisible();
+  await page.getByRole("combobox", { name: "Hero visual" }).selectOption("capability-map");
   await page.getByRole("combobox", { name: "Project display" }).selectOption("dense-list");
   await page.getByRole("combobox", { name: "Writing display" }).selectOption("hidden");
+  await expect(page.locator(".pg-platform-shell__home-layout-preview")).toHaveAttribute("data-home-visual", "capability-map");
   await expect(page.locator(".pg-platform-shell__home-layout-preview")).toHaveAttribute("data-home-projects", "dense-list");
   await expect(page.locator(".pg-platform-shell__home-layout-preview")).toHaveAttribute("data-home-writing", "hidden");
 });

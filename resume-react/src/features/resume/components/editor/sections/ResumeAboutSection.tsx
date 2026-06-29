@@ -1,8 +1,10 @@
 import type { ResumeDocument } from "../../../../../content/types";
 import ResumeSectionCard from "../shared/ResumeSectionCard";
 import ResumeField from "../fields/ResumeField";
+import ResumeSelectField from "../fields/ResumeSelectField";
 import ResumeTextAreaField from "../fields/ResumeTextAreaField";
 import type { DraftUpdater } from "../../../viewmodels/useResumeDocumentEditorViewModel";
+import { describeResumeNameStyle, formatResumeDisplayName, resumeEnglishNameStyleOptions } from "../../../resumeIdentity";
 
 export default function ResumeAboutSection({
   draft,
@@ -33,11 +35,12 @@ export default function ResumeAboutSection({
           }
         />
         <ResumeField
-          label="Name"
+          label="Fallback Display Name"
           value={draft.about.name}
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, name: value } }))
           }
+          placeholder="Used when structured English name fields are incomplete"
         />
         <ResumeField
           label="Displayed Title"
@@ -47,6 +50,50 @@ export default function ResumeAboutSection({
           }
         />
       </div>
+
+      <div className="o-grid" data-columns="2">
+        <ResumeSelectField
+          label="English Name Style"
+          value={draft.about.englishNameStyle}
+          options={resumeEnglishNameStyleOptions}
+          onChange={(value) =>
+            onUpdateDraft((current) => ({ ...current, about: { ...current.about, englishNameStyle: value } }))
+          }
+        />
+        <ResumeField
+          label="Preferred English Name"
+          value={draft.about.englishPreferredName}
+          onChange={(value) =>
+            onUpdateDraft((current) => ({ ...current, about: { ...current.about, englishPreferredName: value } }))
+          }
+          placeholder="Optional regional preferred name"
+        />
+        <ResumeField
+          label="Given Name"
+          value={draft.about.englishGivenName}
+          onChange={(value) =>
+            onUpdateDraft((current) => ({ ...current, about: { ...current.about, englishGivenName: value } }))
+          }
+        />
+        <ResumeField
+          label="Middle Name"
+          value={draft.about.englishMiddleName}
+          onChange={(value) =>
+            onUpdateDraft((current) => ({ ...current, about: { ...current.about, englishMiddleName: value } }))
+          }
+        />
+        <ResumeField
+          label="Family Name"
+          value={draft.about.englishFamilyName}
+          onChange={(value) =>
+            onUpdateDraft((current) => ({ ...current, about: { ...current.about, englishFamilyName: value } }))
+          }
+        />
+      </div>
+
+      <p className="p-resume-hero__meta">
+        Name preview ({describeResumeNameStyle(draft.about.englishNameStyle)}): {formatResumeDisplayName(draft.about) || "Add structured English name details to preview formatting."}
+      </p>
 
       <ResumeTextAreaField
         label="Personal Bio"

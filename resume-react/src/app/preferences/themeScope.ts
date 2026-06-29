@@ -14,8 +14,10 @@ type ThemeScopeDataKey =
   | "data-ui-motion"
   | "data-ui-transition"
   | "data-ui-feedback-motion"
+  | "data-ui-featured-nav-pair"
   | "data-home-layout"
   | "data-home-hero"
+  | "data-home-visual"
   | "data-home-projects"
   | "data-home-writing"
   | "data-cp-accent"
@@ -79,8 +81,10 @@ export function getThemeScopeProps(preferences: AppPreferences): ThemeScopeProps
     "data-ui-motion": preferences.motionProfile,
     "data-ui-transition": preferences.transitionStyle,
     "data-ui-feedback-motion": preferences.feedbackMotion,
+    "data-ui-featured-nav-pair": preferences.featuredNavPairStyle,
     "data-home-layout": preferences.home.layoutPresetId,
     "data-home-hero": preferences.home.heroPresetId,
+    "data-home-visual": preferences.home.visualPresetId,
     "data-home-projects": preferences.home.projectDisplayId,
     "data-home-writing": preferences.home.writingDisplayId,
     ...getCyberpunkScopeAttributes(preferences.cyberpunk),

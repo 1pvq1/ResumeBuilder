@@ -7,5 +7,6 @@ test("page help guide resolves route-specific tips with a safe fallback", () => 
   assert.equal(getPageHelpContent("/resume").title, "Resume tips");
   assert.equal(getPageHelpContent("/blog/manage").title, "Blog tips");
   assert.equal(getPageHelpContent("/portfolio").title, "Portfolio tips");
+  assert.equal(getPageHelpContent("/showcase/platform-systems").title, "Showcase tips");
   assert.equal(getPageHelpContent("/unknown").title, "Using this page");
 });

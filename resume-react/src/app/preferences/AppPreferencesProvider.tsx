@@ -27,6 +27,7 @@ import type {
   CyberpunkPreferences,
   ElevationStyleId,
   FeedbackMotionId,
+  FeaturedNavPairStyleId,
   HomePreferences,
   InteractionStyleId,
   MotionProfileId,
@@ -56,6 +57,7 @@ interface AppPreferencesContextValue extends AppPreferences {
   setMotionProfile: (profile: MotionProfileId) => void;
   setTransitionStyle: (style: TransitionStyleId) => void;
   setFeedbackMotion: (motion: FeedbackMotionId) => void;
+  setFeaturedNavPairStyle: (style: FeaturedNavPairStyleId) => void;
   setHomePreference: <K extends keyof Omit<HomePreferences, "content">>(
     key: K,
     value: HomePreferences[K],
@@ -129,8 +131,10 @@ export function AppPreferencesProvider({
       root.dataset.uiMotion = preferences.motionProfile;
       root.dataset.uiTransition = preferences.transitionStyle;
       root.dataset.uiFeedbackMotion = preferences.feedbackMotion;
+      root.dataset.uiFeaturedNavPair = preferences.featuredNavPairStyle;
       root.dataset.homeLayout = preferences.home.layoutPresetId;
       root.dataset.homeHero = preferences.home.heroPresetId;
+      root.dataset.homeVisual = preferences.home.visualPresetId;
       root.dataset.homeProjects = preferences.home.projectDisplayId;
       root.dataset.homeWriting = preferences.home.writingDisplayId;
       root.dataset.cpAccent = preferences.cyberpunk.accentSchemeId;
@@ -187,6 +191,7 @@ export function AppPreferencesProvider({
       setMotionProfile: (motionProfile) => setPreferences((current) => ({ ...current, motionProfile })),
       setTransitionStyle: (transitionStyle) => setPreferences((current) => ({ ...current, transitionStyle })),
       setFeedbackMotion: (feedbackMotion) => setPreferences((current) => ({ ...current, feedbackMotion })),
+      setFeaturedNavPairStyle: (featuredNavPairStyle) => setPreferences((current) => ({ ...current, featuredNavPairStyle })),
       setHomePreference: (key, value) => setPreferences((current) => ({
         ...current,
         home: {

@@ -23,12 +23,48 @@
     align-content: start;
   }
 
+  .pg-resume-template-card__meta,
+  .pg-resume-template-card__details {
+    display: grid;
+    gap: var(--space-2);
+  }
+
   .pg-resume-template-card__eyebrow {
     color: var(--color-text-muted);
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+  }
+
+  .pg-resume-template-card__category,
+  .pg-resume-template-card__theme {
+    color: var(--color-text-muted);
+    font-size: 0.86rem;
+  }
+
+  .pg-resume-template-card__category {
+    font-weight: 700;
+  }
+
+  .pg-resume-template-card__details .c-tag-list {
+    margin: 0;
+  }
+
+  .pg-resume-template-card--list {
+    min-height: 0;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+  }
+
+  .pg-resume-template-card--list .pg-resume-template-card__meta {
+    grid-template-columns: repeat(2, max-content);
+    align-items: center;
+    gap: var(--space-2) var(--space-3);
+  }
+
+  .pg-resume-template-card--list .pg-resume-card-actions {
+    justify-content: flex-end;
   }
 
   .pg-resume-template-card__action {
@@ -48,5 +84,15 @@
 
   .pg-resume-card-actions > * {
     flex: 0 0 auto;
+  }
+
+  @media (max-width: 900px) {
+    .pg-resume-template-card--list {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-resume-template-card--list .pg-resume-card-actions {
+      justify-content: flex-start;
+    }
   }
 }

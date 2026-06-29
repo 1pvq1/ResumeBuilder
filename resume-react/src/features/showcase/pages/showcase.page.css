@@ -1,0 +1,6 @@
+@layer pages {
+  .pg-showcase {
+    display: grid;
+    gap: var(--space-5);
+  }
+}

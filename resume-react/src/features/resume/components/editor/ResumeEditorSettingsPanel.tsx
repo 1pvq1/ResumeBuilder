@@ -9,6 +9,7 @@ import {
   resumeSectionSpacingOptions,
   resumeTagDensityOptions,
   resumeTagShapeOptions,
+  resumeThemeOptions,
 } from "../../resumeDesign";
 
 function OptionField<T extends string>({
@@ -66,9 +67,15 @@ export default function ResumeEditorSettingsPanel({
           <p className="pg-resume-index__eyebrow">Layout</p>
           <h3 className="pg-resume-editor-settings__title">Resume Layout</h3>
           <p className="p-resume-hero__meta">
-            Adjust saved spacing and content width for this resume.
+            Choose a resume-specific theme and adjust saved spacing and content width for this resume.
           </p>
         </header>
+        <OptionField
+          label="Resume Theme"
+          value={design.themeId}
+          options={resumeThemeOptions}
+          onSelect={(value) => onUpdateDesign("themeId", value)}
+        />
         <OptionField
           label="Content Width"
           value={design.contentWidth}

@@ -8,6 +8,7 @@ import { useAppPreferences } from "../../../../app/preferences/AppPreferencesPro
 import { resolveTimelineAppearance } from "../../../../app/preferences/timelineAppearance";
 import { resumeRendererGlyphs } from "../../config";
 import { deriveResumeExpertise, isSectionVisible, type RenderableResume } from "../../mappers/resumeRender.mapper";
+import { describeResumeNameStyle, formatResumeDisplayName } from "../../resumeIdentity";
 
 function IconHeading({
   as: Tag = "div",
@@ -79,6 +80,7 @@ function AboutContactItem({
 
 export default function ResumeSections({ resume, printMode = false }: { resume: RenderableResume; printMode?: boolean }) {
   const expertise = deriveResumeExpertise(resume);
+  const displayName = formatResumeDisplayName(resume.about) || resume.printTitle;
   const { cyberpunk } = useAppPreferences();
   const timelineAppearance = resolveTimelineAppearance(cyberpunk, "resume");
 
@@ -93,7 +95,7 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
               <div className="p-resume-about__identity">
                 <CyberpunkAvatarFrame
                   src={resume.about.avatar}
-                  alt={resume.about.name || resume.printTitle}
+                  alt={displayName}
                   size={printMode ? "var(--resume-avatar-size-print, 80px)" : "var(--resume-avatar-size, 96px)"}
                 />
                 <div className="o-stack">
@@ -101,7 +103,8 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
                     Personal Profile
                   </IconHeading>
                   <div className="o-stack">
-                    <h3 className="p-resume-about__name">{resume.about.name || resume.printTitle}</h3>
+                    <h3 className="p-resume-about__name">{displayName}</h3>
+                    <p className="p-resume-about__name-style">{describeResumeNameStyle(resume.about.englishNameStyle)}</p>
                     {resume.about.title ? <p className="p-resume-about__role">{resume.about.title}</p> : null}
                   </div>
                 </div>

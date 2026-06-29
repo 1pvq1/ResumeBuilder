@@ -11,10 +11,10 @@ import ResumeOverviewSection from "../components/editor/sections/ResumeOverviewS
 import ResumeProjectsSection from "../components/editor/sections/ResumeProjectsSection";
 import ResumeSkillsSection from "../components/editor/sections/ResumeSkillsSection";
 import ResumeSections from "../components/viewer/ResumeSections";
+import ResumeThemeScope from "../components/viewer/ResumeThemeScope";
 import type { RenderableResume } from "../mappers/resumeRender.mapper";
 import type { EditorMode, SaveState, SurfaceMode } from "../resume.constants";
 import type { DraftUpdater } from "../viewmodels/useResumeDocumentEditorViewModel";
-import { getResumeDesignScopeProps } from "../resumeDesign";
 import type { ResumeDesignSettings } from "../../../content/types";
 
 export default function ResumeDocumentEditorView({
@@ -91,9 +91,9 @@ export default function ResumeDocumentEditorView({
         editorMode === "look" ? lookContent : dataContent
       }
       previewContent={
-        <div {...getResumeDesignScopeProps(previewResume.design)}>
+        <ResumeThemeScope design={previewResume.design}>
           <ResumeSections resume={previewResume} />
-        </div>
+        </ResumeThemeScope>
       }
     />
   );

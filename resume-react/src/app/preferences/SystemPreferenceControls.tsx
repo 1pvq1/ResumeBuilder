@@ -4,6 +4,7 @@ import {
   cornerStyleOptions,
   elevationStyleOptions,
   feedbackMotionOptions,
+  featuredNavPairStyleOptions,
   interactionStyleOptions,
   motionProfileOptions,
   surfaceStyleOptions,
@@ -14,6 +15,7 @@ import type {
   CornerStyleId,
   ElevationStyleId,
   FeedbackMotionId,
+  FeaturedNavPairStyleId,
   InteractionStyleId,
   MotionProfileId,
   PreferenceOption,
@@ -66,10 +68,12 @@ export function AppearancePresetControls({ idPrefix }: { idPrefix: string }) {
     appearanceDensity,
     cornerStyle,
     elevationStyle,
+    featuredNavPairStyle,
     interactionStyle,
     setAppearanceDensity,
     setCornerStyle,
     setElevationStyle,
+    setFeaturedNavPairStyle,
     setInteractionStyle,
     setSurfaceStyle,
     surfaceStyle,
@@ -124,6 +128,14 @@ export function AppearancePresetControls({ idPrefix }: { idPrefix: string }) {
             options={interactionStyleOptions}
             value={interactionStyle}
             onChange={setInteractionStyle}
+          />
+          <PreferenceSelect<FeaturedNavPairStyleId>
+            id={`${idPrefix}-featured-nav-pair-style`}
+            label="Featured Nav Pair"
+            description="Style the grouped Portfolio and Showcase shell while keeping each destination independently interactive."
+            options={featuredNavPairStyleOptions}
+            value={featuredNavPairStyle}
+            onChange={setFeaturedNavPairStyle}
           />
         </div>
         <div

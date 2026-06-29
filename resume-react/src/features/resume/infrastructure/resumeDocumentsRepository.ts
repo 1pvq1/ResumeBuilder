@@ -1,4 +1,4 @@
-import { getResumeProfile } from "../../../content/resumes";
+import { builtInResumeTemplateIds, getResumeProfile } from "../../../content/resumes";
 import type {
   ResumeDocument,
   ResumeDesignSettings,
@@ -84,6 +84,11 @@ export function createBlankResumeDocument(title = "Untitled Resume"): ResumeDocu
     design: { ...defaultResumeDesignSettings },
     about: {
       name: "",
+      englishGivenName: "",
+      englishMiddleName: "",
+      englishFamilyName: "",
+      englishPreferredName: "",
+      englishNameStyle: "international",
       title: "",
       description: "",
       email: "",
@@ -120,7 +125,10 @@ export function createResumeDocumentFromTemplate(templateId: ResumeTemplateId, t
     status: "draft",
     targetRole: profile.professionalFocus,
     sectionVisibility: createDefaultSectionVisibility(),
-    design: { ...defaultResumeDesignSettings },
+    design: {
+      ...defaultResumeDesignSettings,
+      themeId: profile.recommendedTheme,
+    },
     about: cloneAbout(profile.about),
     skills: profile.skills.map(cloneSkillGroup),
     certificates: profile.certificates.map(cloneCertificate),
@@ -220,7 +228,7 @@ export function duplicateResumeDocumentRecord(id: ResumeDocumentId, storage?: Re
 }
 
 export function isBuiltInResumeTemplateId(value: string | undefined): value is ResumeProfileId {
-  return value === "general" || value === "security" || value === "dev";
+  return typeof value === "string" && builtInResumeTemplateIds.includes(value as ResumeProfileId);
 }
 
 function readStoredResumeDocuments(storage?: ResumeDocumentsStorage): ResumeDocument[] {
@@ -321,8 +329,8 @@ function normalizeDesign(value: unknown): ResumeDesignSettings {
 }
 
 function normalizeTemplateId(value: unknown): ResumeTemplateId | null {
-  if (value === "general" || value === "security" || value === "dev") {
-    return value;
+  if (typeof value === "string" && builtInResumeTemplateIds.includes(value as ResumeTemplateId)) {
+    return value as ResumeTemplateId;
   }
 
   return null;
@@ -334,6 +342,12 @@ function normalizeRequiredString(value: unknown) {
 
 function normalizeOptionalString(value: unknown) {
   return typeof value === "string" ? value : "";
+}
+
+function normalizeEnglishNameStyle(value: unknown): IAbout["englishNameStyle"] {
+  return value === "north-america" || value === "east-asia" || value === "hong-kong"
+    ? value
+    : "international";
 }
 
 function normalizeStringArray(value: unknown) {
@@ -349,6 +363,11 @@ function normalizeAbout(value: unknown): IAbout {
 
   return {
     name: normalizeOptionalString(about.name),
+    englishGivenName: normalizeOptionalString(about.englishGivenName),
+    englishMiddleName: normalizeOptionalString(about.englishMiddleName),
+    englishFamilyName: normalizeOptionalString(about.englishFamilyName),
+    englishPreferredName: normalizeOptionalString(about.englishPreferredName),
+    englishNameStyle: normalizeEnglishNameStyle(about.englishNameStyle),
     title: normalizeOptionalString(about.title),
     description: normalizeOptionalString(about.description),
     email: normalizeOptionalString(about.email),

@@ -5,6 +5,11 @@ export const securityProfile: IResume = {
   name: "Security Edition",
   about: {
     name: "Lin An (Security Role)",
+    englishGivenName: "Lin",
+    englishMiddleName: "",
+    englishFamilyName: "An",
+    englishPreferredName: "",
+    englishNameStyle: "east-asia",
     title: "Security Researcher | Penetration Testing Engineer",
     description: "Solid security theory foundation, extensive hands-on experience, and security tool development skills. Passionate about technology research; able to independently conduct security audits, penetration testing, and vulnerability analysis. Open to hybrid work mode.",
     email: "security@example.com",

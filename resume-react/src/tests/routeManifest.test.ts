@@ -2,6 +2,7 @@ import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import {
   appNavItems,
+  featuredWorkNavItems,
   isResumeDocumentEditPath,
   isResumeDocumentViewerPath,
   isResumePrintPath,
@@ -10,10 +11,14 @@ import {
   routePatterns,
 } from "../app/routeManifest";
 
-test("global navigation is reduced to the four platform sections", () => {
+test("global navigation keeps shared items plus a featured-work pair", () => {
   assert.deepEqual(
     appNavItems.map((item) => item.label),
-    ["Home", "Resume", "Blog", "Portfolio"],
+    ["Home", "Resume", "Blog"],
+  );
+  assert.deepEqual(
+    featuredWorkNavItems.map((item) => item.label),
+    ["Portfolio", "Showcase"],
   );
 });
 
@@ -29,12 +34,16 @@ test("route manifest keeps the expected public paths", () => {
   assert.equal(routePatterns.blogManage, "/blog/manage");
   assert.equal(routePatterns.blogCreate, "/blog/manage/new");
   assert.equal(routePatterns.blogEdit, "/blog/manage/:postId/edit");
+  assert.equal(routePatterns.portfolioProject, "/portfolio/:slug");
+  assert.equal(routePatterns.showcaseIndex, "/showcase");
+  assert.equal(routePatterns.showcaseCollection, "/showcase/:collectionSlug");
   assert.equal(routePatterns.cyberpunkLab, "/lab/cyberpunk");
 });
 
 test("print route detection only matches resume print views", () => {
   assert.equal(isResumePrintPath("/resume/dev/print"), true);
   assert.equal(isResumePrintPath("/resume/security/print"), true);
+  assert.equal(isResumePrintPath("/resume/android/print"), true);
   assert.equal(isResumePrintPath("/resume/my/abc123/print"), true);
   assert.equal(isResumePrintPath("/resume/dev"), false);
   assert.equal(isResumePrintPath("/blog"), false);
@@ -44,6 +53,8 @@ test("built-in resume viewer route detection only matches canonical viewer pages
   assert.equal(isResumeViewerPath("/resume/general"), true);
   assert.equal(isResumeViewerPath("/resume/security"), true);
   assert.equal(isResumeViewerPath("/resume/dev"), true);
+  assert.equal(isResumeViewerPath("/resume/android"), true);
+  assert.equal(isResumeViewerPath("/resume/pentest"), true);
   assert.equal(isResumeViewerPath("/resume"), false);
   assert.equal(isResumeViewerPath("/resume/new"), false);
   assert.equal(isResumeViewerPath("/resume/my/abc123"), false);

@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import ResumeSections from "../components/viewer/ResumeSections";
+import ResumeThemeScope from "../components/viewer/ResumeThemeScope";
 import type { RenderableResume } from "../mappers/resumeRender.mapper";
-import { getResumeDesignScopeProps } from "../resumeDesign";
 
 export default function ResumePrintView({
   backHref,
@@ -19,9 +19,9 @@ export default function ResumePrintView({
       </div>
 
       <article className="pg-resume-print print-page">
-        <div {...getResumeDesignScopeProps(resume.design)}>
+        <ResumeThemeScope design={resume.design}>
           <ResumeSections resume={resume} printMode />
-        </div>
+        </ResumeThemeScope>
       </article>
     </div>
   );

@@ -1,7 +1,14 @@
 // src/domain/resume.types.ts
 
+export type ResumeEnglishNameStyle = "international" | "north-america" | "east-asia" | "hong-kong";
+
 export interface IAbout {
   name: string;
+  englishGivenName: string;
+  englishMiddleName: string;
+  englishFamilyName: string;
+  englishPreferredName: string;
+  englishNameStyle: ResumeEnglishNameStyle;
   title: string;
   description: string;
   email: string;

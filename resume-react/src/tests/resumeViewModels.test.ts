@@ -24,6 +24,9 @@ test("create route resolves only supported template ids", () => {
   assert.equal(resolveRequestedTemplateId(null), undefined);
   assert.equal(resolveRequestedTemplateId("general"), "general");
   assert.equal(resolveRequestedTemplateId("sec"), "security");
+  assert.equal(resolveRequestedTemplateId("android"), "android");
+  assert.equal(resolveRequestedTemplateId("apps"), "applications");
+  assert.equal(resolveRequestedTemplateId("red-team"), "pentest");
   assert.equal(resolveRequestedTemplateId("unknown"), undefined);
 });
 
@@ -31,6 +34,7 @@ test("template viewer view-model resolves canonical and invalid paths", () => {
   assert.equal(useResumeTemplateViewerViewModel("sec").redirectTo, "/resume/security");
   assert.equal(useResumeTemplateViewerViewModel("invalid").redirectTo, "/resume");
   assert.equal(useResumeTemplateViewerViewModel("dev").resume?.id, "dev");
+  assert.equal(useResumeTemplateViewerViewModel("android").resume?.id, "android");
 });
 
 test("document viewer view-model returns a missing-draft redirect when no stored draft exists", () => {

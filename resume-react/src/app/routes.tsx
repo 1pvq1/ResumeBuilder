@@ -16,6 +16,9 @@ import BlogPostRoute from "../features/blog/presentation/routes/BlogPostRoute";
 import BlogManagementRoute from "../features/blog/presentation/routes/BlogManagementRoute";
 import BlogEditorRoute from "../features/blog/presentation/routes/BlogEditorRoute";
 import PortfolioPage from "../features/portfolio/PortfolioPage";
+import PortfolioProjectPage from "../features/portfolio/PortfolioProjectPage";
+import ShowcasePage from "../features/showcase/ShowcasePage";
+import ShowcaseCollectionPage from "../features/showcase/ShowcaseCollectionPage";
 import CyberpunkLabPage from "../features/lab/CyberpunkLabPage";
 
 export default function AppRoutes({ blogModule }: { blogModule: BlogModule }) {
@@ -36,6 +39,9 @@ export default function AppRoutes({ blogModule }: { blogModule: BlogModule }) {
         <Route path="/blog/manage/:postId/edit" element={<BlogEditorRoute module={blogModule} isNew={false} />} />
         <Route path="/blog/:slug" element={<BlogPostRoute module={blogModule} />} />
         <Route path="/portfolio" element={<PortfolioPage />} />
+        <Route path="/portfolio/:slug" element={<PortfolioProjectPage />} />
+        <Route path="/showcase" element={<ShowcasePage />} />
+        <Route path="/showcase/:collectionSlug" element={<ShowcaseCollectionPage />} />
         <Route path="/lab/cyberpunk" element={<CyberpunkLabPage />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>

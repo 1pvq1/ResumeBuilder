@@ -9,9 +9,11 @@ import type {
   ResumeSectionSpacing,
   ResumeTagDensity,
   ResumeTagShape,
+  ResumeThemeChoice,
 } from "../../content/types";
 
 export const defaultResumeDesignSettings: ResumeDesignSettings = {
+  themeId: "app",
   contentWidth: "standard",
   sectionSpacing: "normal",
   cardPadding: "normal",
@@ -31,6 +33,14 @@ export const resumeDesignSections = [
 export const resumeContentWidthOptions: Array<{ id: ResumeContentWidth; label: string }> = [
   { id: "standard", label: "Standard" },
   { id: "wide", label: "Wide" },
+];
+
+export const resumeThemeOptions: Array<{ id: ResumeThemeChoice; label: string }> = [
+  { id: "app", label: "Use App Theme" },
+  { id: "minimal", label: "Minimal" },
+  { id: "cyberpunk", label: "Cyberpunk" },
+  { id: "fluent", label: "Fluent" },
+  { id: "material", label: "Material" },
 ];
 
 export const resumeSectionSpacingOptions: Array<{ id: ResumeSectionSpacing; label: string }> = [
@@ -78,6 +88,7 @@ export function normalizeResumeDesignSettings(candidate: unknown): ResumeDesignS
   const value = candidate && typeof candidate === "object" ? (candidate as Partial<ResumeDesignSettings>) : {};
 
   return {
+    themeId: normalizeThemeChoice(value.themeId),
     contentWidth: normalizeContentWidth(value.contentWidth),
     sectionSpacing: normalizeSectionSpacing(value.sectionSpacing),
     cardPadding: normalizeCardPadding(value.cardPadding),
@@ -92,6 +103,7 @@ export function normalizeResumeDesignSettings(candidate: unknown): ResumeDesignS
 export function getResumeDesignScopeProps(design: ResumeDesignSettings) {
   return {
     className: "pg-resume-design",
+    "data-resume-theme": design.themeId,
     "data-avatar-shape": design.avatarShape,
     style: {
       "--resume-content-max-width": design.contentWidth === "wide" ? "84rem" : "72rem",
@@ -122,7 +134,13 @@ export function getResumeDesignScopeProps(design: ResumeDesignSettings) {
       "--resume-avatar-size": design.avatarSize === "sm" ? "80px" : design.avatarSize === "lg" ? "112px" : "96px",
       "--resume-avatar-size-print": design.avatarSize === "sm" ? "72px" : design.avatarSize === "lg" ? "88px" : "80px",
     } as CSSProperties,
-  } as const;
+} as const;
+}
+
+function normalizeThemeChoice(value: unknown): ResumeThemeChoice {
+  return value === "minimal" || value === "cyberpunk" || value === "fluent" || value === "material"
+    ? value
+    : defaultResumeDesignSettings.themeId;
 }
 
 function normalizeContentWidth(value: unknown): ResumeContentWidth {

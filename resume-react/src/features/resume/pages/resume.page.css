@@ -21,6 +21,17 @@
     align-items: stretch;
   }
 
+  .pg-resume-index .c-field {
+    width: 100%;
+    min-height: 2.7rem;
+    padding: 0.6rem 0.75rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+  }
+
   .pg-resume-workspace,
   .pg-resume-workspace__empty,
   .pg-resume-workspace__notice {
@@ -42,6 +53,55 @@
 
   .pg-resume-document-grid {
     align-items: stretch;
+  }
+
+  .pg-resume-template-catalog,
+  .pg-resume-template-catalog__header,
+  .pg-resume-template-empty,
+  .pg-resume-template-list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pg-resume-template-catalog__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pg-resume-template-filter-bar {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1.5fr) repeat(2, minmax(10rem, 1fr)) auto;
+    gap: var(--space-3);
+    align-items: end;
+  }
+
+  .pg-resume-template-filter-bar label {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .pg-resume-template-filter-bar__search {
+    min-width: 0;
+  }
+
+  .pg-resume-template-view-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .pg-resume-template-list {
+    align-items: stretch;
+  }
+
+  .pg-resume-template-empty {
+    justify-items: start;
   }
 
   .pg-resume-document-card {
@@ -141,10 +201,12 @@
 
   .pg-resume-design .c-avatar-frame__shell,
   .pg-resume-design .c-avatar-frame__scan {
+    clip-path: none;
     border-radius: calc(var(--resume-card-radius, var(--radius-large)) - 6px);
   }
 
   .pg-resume-design .c-avatar-frame__image {
+    clip-path: none;
     border-radius: calc(var(--resume-card-radius, var(--radius-large)) - 12px);
   }
 
@@ -162,6 +224,25 @@
 
   .pg-resume-design[data-avatar-shape="clipped"] .c-avatar-frame__image {
     border-radius: 1.3rem 0.55rem 1.3rem 0.55rem;
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .pg-resume-design[data-theme]:not([data-theme="cyberpunk"]) .c-card {
+    overflow: visible;
+    border-color: var(--color-border);
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    box-shadow: var(--shadow-card);
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .pg-resume-design[data-theme]:not([data-theme="cyberpunk"]) .c-card::after {
+    content: none;
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .pg-resume-design[data-theme]:not([data-theme="cyberpunk"]) .c-tag {
+    border-color: var(--color-border);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    color: var(--color-text);
+    text-transform: none;
+    letter-spacing: normal;
   }
 
   .pg-resume__print-controls {
@@ -692,6 +773,12 @@
     }
   }
 
+  @media (max-width: 980px) {
+    .pg-resume-template-filter-bar {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
   @media (min-width: 1024px) and (max-width: 1199px) {
     .pg-resume-editor[data-surface="split"] .pg-resume-editor__content {
       grid-template-columns: minmax(0, 1.08fr) minmax(20rem, 0.92fr);
@@ -778,6 +865,14 @@
     }
 
     .pg-resume-editor-settings__action-buttons {
+      align-items: stretch;
+    }
+
+    .pg-resume-template-filter-bar {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-resume-template-catalog__toolbar {
       align-items: stretch;
     }
   }

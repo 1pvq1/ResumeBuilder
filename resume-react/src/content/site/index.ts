@@ -1,5 +1,5 @@
 import { listFeaturedProjects } from "../portfolio";
-import { getResumeProfile, listResumeProfiles } from "../resumes";
+import { getResumeProfile, listFeaturedResumeProfiles } from "../resumes";
 import type { SiteProfile } from "../types";
 
 const generalProfile = getResumeProfile("general");
@@ -26,7 +26,7 @@ export const siteProfile: SiteProfile = {
 export function getHomePageData() {
   return {
     siteProfile,
-    resumeProfiles: listResumeProfiles(),
+    resumeProfiles: listFeaturedResumeProfiles(),
     featuredProjects: listFeaturedProjects(),
   };
 }
