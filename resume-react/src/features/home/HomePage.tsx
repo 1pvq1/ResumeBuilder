@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
 import { getHomePageData } from "../../content/site";
+import type { PortfolioProject } from "../../content/types";
 import TagList from "../../shared/ui/TagList";
 import CyberpunkAvatarFrame from "../../shared/ui/CyberpunkAvatarFrame";
 import type { BlogPost } from "../blog/domain/blogPost";
@@ -12,8 +13,16 @@ import "./patterns/home-summary.pattern.css";
 import "./pages/home.page.css";
 import "./pages/home.cyberpunk.css";
 
-export default function HomePage({ featuredPosts }: { featuredPosts: readonly BlogPost[] }) {
-  const { siteProfile, resumeProfiles, featuredProjects } = getHomePageData();
+export default function HomePage({
+  featuredPosts,
+  featuredProjects,
+  portfolioState,
+}: {
+  featuredPosts: readonly BlogPost[];
+  featuredProjects: readonly PortfolioProject[];
+  portfolioState: "idle" | "loading" | "ready" | "error";
+}) {
+  const { siteProfile, resumeProfiles } = getHomePageData();
   const { appMode, home, isEditModeAvailable } = useAppPreferences();
   const content = resolveHomeContent(siteProfile, home.content);
   const canEditHome = isEditModeAvailable && appMode === "edit";
@@ -94,20 +103,33 @@ export default function HomePage({ featuredPosts }: { featuredPosts: readonly Bl
           </Link>
         </div>
 
-        <div className="o-grid p-home-project-grid" data-columns="2">
-          {featuredProjects.map((project) => (
-            <article key={project.slug} className="c-card c-card--soft p-home-project-card">
-              <div className="p-home-project-card__visual" aria-hidden="true" />
-              <div className="o-stack">
-                <span className="p-home-meta">{project.time}</span>
-                <h3 className="p-home-card__title">{project.title}</h3>
-                <p className="p-home-project-card__subtitle">{project.subtitle}</p>
-                <p className="p-home-meta">{project.summary}</p>
-                <TagList items={project.techStack} />
-              </div>
-            </article>
-          ))}
-        </div>
+        {featuredProjects.length === 0 ? (
+          <section className="c-card c-card--soft p-home-project-card">
+            <div className="o-stack">
+              <h3 className="p-home-card__title">Featured projects are not published yet.</h3>
+              <p className="p-home-meta">
+                {portfolioState === "loading"
+                  ? "Official Portfolio content is loading."
+                  : "This public home view only surfaces officially published Portfolio projects."}
+              </p>
+            </div>
+          </section>
+        ) : (
+          <div className="o-grid p-home-project-grid" data-columns="2">
+            {featuredProjects.map((project) => (
+              <article key={project.slug} className="c-card c-card--soft p-home-project-card">
+                <div className="p-home-project-card__visual" aria-hidden="true" />
+                <div className="o-stack">
+                  <span className="p-home-meta">{project.time}</span>
+                  <h3 className="p-home-card__title">{project.title}</h3>
+                  <p className="p-home-project-card__subtitle">{project.subtitle}</p>
+                  <p className="p-home-meta">{project.summary}</p>
+                  <TagList items={project.techStack} />
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
 
       <div className="o-grid pg-home__matrix" data-columns="2">

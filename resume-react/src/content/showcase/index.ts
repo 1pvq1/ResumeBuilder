@@ -1,8 +1,9 @@
 import { getPortfolioProject } from "../portfolio";
 import type { ShowcaseCollection, ShowcaseStory } from "../types";
 
-const showcaseCollections: ShowcaseCollection[] = [
+export const templateShowcaseCollections: ShowcaseCollection[] = [
   {
+    origin: "template",
     id: "platform-systems",
     slug: "platform-systems",
     title: "Platform Systems",
@@ -12,6 +13,7 @@ const showcaseCollections: ShowcaseCollection[] = [
     featured: true,
   },
   {
+    origin: "template",
     id: "security-operations",
     slug: "security-operations",
     title: "Security Operations",
@@ -22,8 +24,9 @@ const showcaseCollections: ShowcaseCollection[] = [
   },
 ];
 
-const showcaseStories: ShowcaseStory[] = [
+export const templateShowcaseStories: ShowcaseStory[] = [
   {
+    origin: "template",
     id: "platform-analyzer",
     collectionId: "platform-systems",
     projectSlug: "cross-platform-file-analyzer",
@@ -42,6 +45,7 @@ const showcaseStories: ShowcaseStory[] = [
     sortOrder: 1,
   },
   {
+    origin: "template",
     id: "platform-rag-reviewer",
     collectionId: "platform-systems",
     projectSlug: "local-rag-code-reviewer",
@@ -60,6 +64,7 @@ const showcaseStories: ShowcaseStory[] = [
     sortOrder: 2,
   },
   {
+    origin: "template",
     id: "security-lateral-movement",
     collectionId: "security-operations",
     projectSlug: "intranet-lateral-movement-platform",
@@ -80,34 +85,44 @@ const showcaseStories: ShowcaseStory[] = [
 ];
 
 export function listShowcaseCollections(): ShowcaseCollection[] {
-  return showcaseCollections;
+  return templateShowcaseCollections;
 }
 
-export function listFeaturedShowcaseCollections(): ShowcaseCollection[] {
-  return showcaseCollections.filter((collection) => collection.featured);
+export function listTemplateShowcaseCollections(): ShowcaseCollection[] {
+  return templateShowcaseCollections;
 }
 
-export function getShowcaseCollection(slug?: string): ShowcaseCollection | null {
+export function listFeaturedTemplateShowcaseCollections(): ShowcaseCollection[] {
+  return templateShowcaseCollections.filter((collection) => collection.featured);
+}
+
+export function getTemplateShowcaseCollection(slug?: string): ShowcaseCollection | null {
   if (!slug) {
     return null;
   }
 
-  return showcaseCollections.find((collection) => collection.slug === slug) ?? null;
+  return templateShowcaseCollections.find((collection) => collection.slug === slug) ?? null;
 }
 
-export function listShowcaseStoriesForCollection(collectionIdOrSlug: string): ShowcaseStory[] {
-  const collection = showcaseCollections.find((item) => item.id === collectionIdOrSlug || item.slug === collectionIdOrSlug);
+export function listTemplateShowcaseStoriesForCollection(collectionIdOrSlug: string): ShowcaseStory[] {
+  const collection = templateShowcaseCollections.find((item) => item.id === collectionIdOrSlug || item.slug === collectionIdOrSlug);
 
   if (!collection) {
     return [];
   }
 
-  return showcaseStories
+  return templateShowcaseStories
     .filter((story) => story.collectionId === collection.id)
     .filter((story) => getPortfolioProject(story.projectSlug))
     .sort((left, right) => left.sortOrder - right.sortOrder);
 }
 
-export function listFeaturedShowcaseStories(): ShowcaseStory[] {
-  return showcaseCollections.flatMap((collection) => listShowcaseStoriesForCollection(collection.id));
+export function listFeaturedTemplateShowcaseStories(): ShowcaseStory[] {
+  return templateShowcaseCollections.flatMap((collection) => listTemplateShowcaseStoriesForCollection(collection.id));
 }
+
+// Template reference aliases retained temporarily for internal compatibility.
+export const getShowcaseCollection = getTemplateShowcaseCollection;
+export const listShowcaseStoriesForCollection = listTemplateShowcaseStoriesForCollection;
+export const listFeaturedShowcaseCollections = listFeaturedTemplateShowcaseCollections;
+export const listFeaturedShowcaseStories = listFeaturedTemplateShowcaseStories;

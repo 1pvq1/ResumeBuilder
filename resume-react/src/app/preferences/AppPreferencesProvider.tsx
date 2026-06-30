@@ -68,6 +68,8 @@ interface AppPreferencesContextValue extends AppPreferences {
   ) => void;
   resetHomeContentPreferences: () => void;
   setBlogContentManifestPath: (path: string) => void;
+  setPortfolioContentManifestPath: (path: string) => void;
+  setShowcaseContentManifestPath: (path: string) => void;
   setTimelineAppearance: <K extends keyof TimelineAppearance>(target: "global" | TimelineModuleId, key: K, value: TimelineAppearance[K]) => void;
   resetTimelineAppearance: (moduleId: TimelineModuleId) => void;
   setCyberpunkPreference: <K extends keyof CyberpunkPreferences>(
@@ -217,6 +219,8 @@ export function AppPreferencesProvider({
         },
       })),
       setBlogContentManifestPath: (blogContentManifestPath) => setPreferences((current) => ({ ...current, blogContentManifestPath })),
+      setPortfolioContentManifestPath: (portfolioContentManifestPath) => setPreferences((current) => ({ ...current, portfolioContentManifestPath })),
+      setShowcaseContentManifestPath: (showcaseContentManifestPath) => setPreferences((current) => ({ ...current, showcaseContentManifestPath })),
       setTimelineAppearance: (target, key, value) => setPreferences((current) => ({
         ...current,
         cyberpunk: setTimelineAppearanceValue(current.cyberpunk, target, key, value),

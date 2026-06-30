@@ -101,6 +101,8 @@ export interface AppPreferences {
   featuredNavPairStyle: FeaturedNavPairStyleId;
   home: HomePreferences;
   blogContentManifestPath: string;
+  portfolioContentManifestPath: string;
+  showcaseContentManifestPath: string;
   cyberpunk: CyberpunkPreferences;
 }
 

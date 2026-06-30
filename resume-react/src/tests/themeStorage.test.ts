@@ -67,6 +67,8 @@ test("preferences storage persists and restores the consolidated object", () => 
         },
       },
       blogContentManifestPath: "/blog-content/manifest.json",
+      portfolioContentManifestPath: "/portfolio-content/manifest.json",
+      showcaseContentManifestPath: "/showcase-content/manifest.json",
       cyberpunk: {
         accentSchemeId: "ice-red",
         navigationPresetId: "glass-tabs",
@@ -121,6 +123,8 @@ test("preferences storage persists and restores the consolidated object", () => 
       },
     },
     blogContentManifestPath: "/blog-content/manifest.json",
+    portfolioContentManifestPath: "/portfolio-content/manifest.json",
+    showcaseContentManifestPath: "/showcase-content/manifest.json",
     cyberpunk: {
       accentSchemeId: "ice-red",
       navigationPresetId: "glass-tabs",
@@ -173,6 +177,8 @@ test("preferences storage persists and restores the consolidated object", () => 
       },
     },
     blogContentManifestPath: "/blog-content/manifest.json",
+    portfolioContentManifestPath: "/portfolio-content/manifest.json",
+    showcaseContentManifestPath: "/showcase-content/manifest.json",
     cyberpunk: {
       accentSchemeId: "ice-red",
       navigationPresetId: "glass-tabs",
@@ -226,6 +232,8 @@ test("preferences storage migrates the v1 consolidated object into v2 with defau
     featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
+    portfolioContentManifestPath: "",
+    showcaseContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
 });
@@ -371,6 +379,8 @@ test("preferences storage migrates legacy theme keys into the new shape", () => 
     featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
+    portfolioContentManifestPath: "",
+    showcaseContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
 });
@@ -398,6 +408,8 @@ test("stored mode stays authoritative when darkness is low", () => {
     featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
+    portfolioContentManifestPath: "",
+    showcaseContentManifestPath: "",
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
 });

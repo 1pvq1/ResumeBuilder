@@ -1,19 +1,30 @@
 import { Link, useParams } from "react-router-dom";
-import { getPortfolioProject } from "../../content/portfolio";
+import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
+import { usePortfolioContentSource } from "../../app/PortfolioContentSourceProvider";
 import TagList from "../../shared/ui/TagList";
 import "./patterns/portfolio-project.pattern.css";
 import "./pages/portfolio.page.css";
 
 export default function PortfolioProjectPage() {
   const { slug } = useParams();
-  const project = getPortfolioProject(slug);
+  const { appMode, isEditModeAvailable } = useAppPreferences();
+  const { findProjectBySlug, findTemplateProjectBySlug, state } = usePortfolioContentSource();
+  const canPreviewTemplates = isEditModeAvailable && appMode === "edit";
+  const officialProject = findProjectBySlug(slug);
+  const templateProject = canPreviewTemplates ? findTemplateProjectBySlug(slug) : null;
+  const project = officialProject ?? templateProject;
+  const isTemplatePreview = !officialProject && !!templateProject;
 
   if (!project) {
     return (
       <div className="o-container pg-portfolio">
         <section className="c-card p-portfolio-empty">
-          <h1>Project not found</h1>
-          <p className="p-portfolio-meta">This project record is unavailable.</p>
+          <h1>{state === "loading" ? "Loading project" : "Project not found"}</h1>
+          <p className="p-portfolio-meta">
+            {state === "loading"
+              ? "Official Portfolio content is still loading."
+              : "This public route only resolves officially published Portfolio records."}
+          </p>
           <div className="p-portfolio-links">
             <Link to="/portfolio" className="c-button c-button--primary">
               Back to Portfolio
@@ -26,8 +37,18 @@ export default function PortfolioProjectPage() {
 
   return (
     <div className="o-container pg-portfolio">
+      {isTemplatePreview ? (
+        <section className="c-card p-portfolio-template-preview">
+          <span className="p-portfolio-meta">Edit Mode · Template Preview</span>
+          <h2>This is a bundled reference project.</h2>
+          <p className="p-portfolio-meta">
+            You are previewing template content because no official Portfolio record is published for this slug.
+          </p>
+        </section>
+      ) : null}
+
       <section className="c-card p-portfolio-hero">
-        <span className="p-portfolio-meta">Project Detail</span>
+        <span className="p-portfolio-meta">{isTemplatePreview ? "Template Project Detail" : "Project Detail"}</span>
         <div className="o-cluster">
           <h1>{project.title}</h1>
           <span className="p-portfolio-meta">{project.time}</span>

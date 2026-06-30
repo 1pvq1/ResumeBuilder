@@ -69,6 +69,8 @@ export const DEFAULT_APP_PREFERENCES: AppPreferences = {
   featuredNavPairStyle: "bridge",
   home: DEFAULT_HOME_PREFERENCES,
   blogContentManifestPath: "",
+  portfolioContentManifestPath: "",
+  showcaseContentManifestPath: "",
   cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
 };
 
@@ -169,6 +171,8 @@ export function writeAppPreferences(preferences: AppPreferences, storage?: Prefe
       featuredNavPairStyle: normalizeFeaturedNavPairStyle(preferences.featuredNavPairStyle),
       home: normalizeHomePreferences(preferences.home),
       blogContentManifestPath: normalizeBlogContentManifestPath(preferences.blogContentManifestPath),
+      portfolioContentManifestPath: normalizeContentManifestPath(preferences.portfolioContentManifestPath),
+      showcaseContentManifestPath: normalizeContentManifestPath(preferences.showcaseContentManifestPath),
       cyberpunk: normalizeCyberpunkPreferences(preferences.cyberpunk),
     }),
   );
@@ -204,6 +208,8 @@ function parseStoredPreferences(serialized: string, allowEditMode: boolean): App
       featuredNavPairStyle: normalizeFeaturedNavPairStyle(parsed.featuredNavPairStyle),
       home: normalizeHomePreferences(parsed.home),
       blogContentManifestPath: normalizeBlogContentManifestPath(parsed.blogContentManifestPath),
+      portfolioContentManifestPath: normalizeContentManifestPath(parsed.portfolioContentManifestPath),
+      showcaseContentManifestPath: normalizeContentManifestPath(parsed.showcaseContentManifestPath),
       cyberpunk: normalizeCyberpunkPreferences(parsed.cyberpunk),
     };
   } catch {
@@ -236,6 +242,8 @@ function readLegacyPreferences(storage: PreferencesStorage, allowEditMode: boole
     featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: DEFAULT_APP_PREFERENCES.blogContentManifestPath,
+    portfolioContentManifestPath: DEFAULT_APP_PREFERENCES.portfolioContentManifestPath,
+    showcaseContentManifestPath: DEFAULT_APP_PREFERENCES.showcaseContentManifestPath,
     cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
   };
 }
@@ -320,6 +328,10 @@ function normalizeFeaturedNavPairStyle(value: unknown): AppPreferences["featured
 
 function normalizeBlogContentManifestPath(value: unknown) {
   return typeof value === "string" ? value.trim() : DEFAULT_APP_PREFERENCES.blogContentManifestPath;
+}
+
+function normalizeContentManifestPath(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
 }
 
 function normalizeHomePreferences(preferences: unknown): HomePreferences {

@@ -22,6 +22,7 @@ export type ResumeTemplateId =
   | "systems"
   | "pentest";
 export type ResumeProfileId = ResumeTemplateId;
+export type ContentOrigin = "template" | "official";
 export type ResumeTemplateCategoryId = "broad" | "mobile" | "applications" | "systems" | "security";
 export type ResumeDocumentId = string;
 export type ResumeDocumentStatus = "draft";
@@ -130,6 +131,7 @@ export interface ResumeDocumentSummary extends ResumeDocumentMeta {
 }
 
 export interface PortfolioProject extends IPortfolioItem {
+  origin: ContentOrigin;
   slug: string;
   featured?: boolean;
   heroImage?: string;
@@ -139,6 +141,7 @@ export interface PortfolioProject extends IPortfolioItem {
 }
 
 export interface ShowcaseStory {
+  origin: ContentOrigin;
   id: string;
   collectionId: string;
   projectSlug: string;
@@ -154,6 +157,7 @@ export interface ShowcaseStory {
 }
 
 export interface ShowcaseCollection {
+  origin: ContentOrigin;
   id: string;
   slug: string;
   title: string;

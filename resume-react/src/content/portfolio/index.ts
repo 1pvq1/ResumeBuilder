@@ -1,8 +1,9 @@
 import { mockProjects as legacyProjects } from "./projects";
 import type { PortfolioProject } from "../types";
 
-const projects: PortfolioProject[] = legacyProjects.map<PortfolioProject>((project, index) => ({
+export const templateProjects: PortfolioProject[] = legacyProjects.map<PortfolioProject>((project, index) => ({
   ...project,
+  origin: "template",
   slug: project.id,
   featured: index < 2,
   heroImage: project.heroImage ?? project.images[0],
@@ -10,18 +11,23 @@ const projects: PortfolioProject[] = legacyProjects.map<PortfolioProject>((proje
   recommendedResumeProfileIds: project.recommendedResumeProfileIds as PortfolioProject["recommendedResumeProfileIds"],
 }));
 
-export function listPortfolioProjects(): PortfolioProject[] {
-  return projects;
+export function listTemplatePortfolioProjects(): PortfolioProject[] {
+  return templateProjects;
 }
 
-export function listFeaturedProjects(): PortfolioProject[] {
-  return projects.filter((project) => project.featured);
+export function listFeaturedTemplateProjects(): PortfolioProject[] {
+  return templateProjects.filter((project) => project.featured);
 }
 
-export function getPortfolioProject(slug?: string): PortfolioProject | null {
+export function getTemplatePortfolioProject(slug?: string): PortfolioProject | null {
   if (!slug) {
     return null;
   }
 
-  return projects.find((project) => project.slug === slug) ?? null;
+  return templateProjects.find((project) => project.slug === slug) ?? null;
 }
+
+// Template reference aliases retained temporarily for internal compatibility.
+export const listPortfolioProjects = listTemplatePortfolioProjects;
+export const listFeaturedProjects = listFeaturedTemplateProjects;
+export const getPortfolioProject = getTemplatePortfolioProject;

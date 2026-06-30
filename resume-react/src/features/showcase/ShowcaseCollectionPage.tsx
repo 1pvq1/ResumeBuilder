@@ -1,20 +1,38 @@
 import { Link, useParams } from "react-router-dom";
-import { getShowcaseCollection, listShowcaseStoriesForCollection } from "../../content/showcase";
-import { getPortfolioProject } from "../../content/portfolio";
+import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
+import { usePortfolioContentSource } from "../../app/PortfolioContentSourceProvider";
+import { useShowcaseContentSource } from "../../app/ShowcaseContentSourceProvider";
 import TagList from "../../shared/ui/TagList";
 import "./patterns/showcase-story.pattern.css";
 import "./pages/showcase.page.css";
 
 export default function ShowcaseCollectionPage() {
   const { collectionSlug } = useParams();
-  const collection = getShowcaseCollection(collectionSlug);
+  const { appMode, isEditModeAvailable } = useAppPreferences();
+  const { findProjectBySlug, findTemplateProjectBySlug, state: portfolioState } = usePortfolioContentSource();
+  const {
+    findCollectionBySlug,
+    findTemplateCollectionBySlug,
+    listStoriesForCollection,
+    listTemplateStoriesForCollection,
+    state,
+  } = useShowcaseContentSource();
+  const canPreviewTemplates = isEditModeAvailable && appMode === "edit";
+  const officialCollection = findCollectionBySlug(collectionSlug);
+  const templateCollection = canPreviewTemplates ? findTemplateCollectionBySlug(collectionSlug) : null;
+  const collection = officialCollection ?? templateCollection;
+  const isTemplatePreview = !officialCollection && !!templateCollection;
 
   if (!collection) {
     return (
       <div className="o-container pg-showcase">
         <section className="c-card p-showcase-empty">
-          <h1>Showcase collection not found</h1>
-          <p className="p-showcase-meta">This collection is unavailable. Return to Showcase to open an available case-study set.</p>
+          <h1>{state === "loading" || portfolioState === "loading" ? "Loading showcase collection" : "Showcase collection not found"}</h1>
+          <p className="p-showcase-meta">
+            {state === "loading" || portfolioState === "loading"
+              ? "Official Showcase content is still loading."
+              : "This public route only resolves officially published Showcase collections."}
+          </p>
           <div className="p-showcase-links">
             <Link to="/showcase" className="c-button c-button--primary">
               Back to Showcase
@@ -25,12 +43,22 @@ export default function ShowcaseCollectionPage() {
     );
   }
 
-  const stories = listShowcaseStoriesForCollection(collection.slug);
+  const stories = isTemplatePreview ? listTemplateStoriesForCollection(collection.slug) : listStoriesForCollection(collection.slug);
 
   return (
     <div className="o-container pg-showcase">
+      {isTemplatePreview ? (
+        <section className="c-card p-showcase-template-preview">
+          <span className="p-showcase-meta">Edit Mode · Template Preview</span>
+          <h2>This is a bundled reference collection.</h2>
+          <p className="p-showcase-meta">
+            You are previewing template content because no official Showcase collection is published for this slug.
+          </p>
+        </section>
+      ) : null}
+
       <section className="c-card p-showcase-hero">
-        <span className="p-showcase-meta">Collection</span>
+        <span className="p-showcase-meta">{isTemplatePreview ? "Template Collection" : "Collection"}</span>
         <h1>{collection.title}</h1>
         <p className="p-showcase-hero__lead">{collection.summary}</p>
       </section>
@@ -43,7 +71,9 @@ export default function ShowcaseCollectionPage() {
       ) : (
         <div className="o-stack">
           {stories.map((story) => {
-            const project = getPortfolioProject(story.projectSlug);
+            const project = isTemplatePreview
+              ? (findTemplateProjectBySlug(story.projectSlug) ?? findProjectBySlug(story.projectSlug))
+              : findProjectBySlug(story.projectSlug);
 
             if (!project) {
               return null;

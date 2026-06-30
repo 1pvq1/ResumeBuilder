@@ -713,6 +713,34 @@
     gap: var(--space-3);
   }
 
+  .pg-platform-shell__content-source-grid,
+  .pg-platform-shell__content-source-stats,
+  .pg-platform-shell__content-source-links {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .pg-platform-shell__content-source-grid {
+    min-width: 0;
+  }
+
+  .pg-platform-shell__content-source-stats {
+    grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+  }
+
+  .pg-platform-shell__content-source-links {
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+  }
+
+  .pg-platform-shell__content-source-stat {
+    display: grid;
+    gap: var(--space-1);
+    padding: var(--space-3);
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: color-mix(in srgb, var(--color-surface-strong) 76%, transparent);
+  }
+
   .pg-platform-shell__variant-row {
     display: grid;
     grid-template-columns: minmax(14rem, 18rem) minmax(0, 1fr);

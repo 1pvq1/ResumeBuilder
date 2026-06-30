@@ -155,7 +155,7 @@ export const settingsSections: SettingsSectionDefinition[] = [
   {
     id: "content",
     title: "Content",
-    summary: "Configure author-managed Blog content sources.",
+    summary: "Manage Blog, Portfolio, and Showcase content sources with a clear split between template references and official public data.",
   },
   {
     id: "motion",

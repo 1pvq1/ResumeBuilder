@@ -1,4 +1,3 @@
-import { listFeaturedProjects } from "../portfolio";
 import { getResumeProfile, listFeaturedResumeProfiles } from "../resumes";
 import type { SiteProfile } from "../types";
 
@@ -27,6 +26,5 @@ export function getHomePageData() {
   return {
     siteProfile,
     resumeProfiles: listFeaturedResumeProfiles(),
-    featuredProjects: listFeaturedProjects(),
   };
 }

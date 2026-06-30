@@ -3,9 +3,15 @@ import { BrowserRouter } from "react-router-dom";
 import AppRoutes from "./routes";
 import { AppPreferencesProvider } from "./preferences/AppPreferencesProvider";
 import { blogCategories, blogTemplates } from "../content/blog";
+import { templateProjects } from "../content/portfolio";
+import { templateShowcaseCollections, templateShowcaseStories } from "../content/showcase";
 import { createBlogModule } from "../features/blog/application/BlogModule";
 import { getBrowserBlogStorage } from "../features/blog/infrastructure/BlogStorage";
 import { BlogContentSourceProvider } from "./BlogContentSourceProvider";
+import { PortfolioContentSourceProvider } from "./PortfolioContentSourceProvider";
+import { ShowcaseContentSourceProvider } from "./ShowcaseContentSourceProvider";
+import { createPortfolioModule } from "../features/portfolio/application/PortfolioModule";
+import { createShowcaseModule } from "../features/showcase/application/ShowcaseModule";
 
 export default function App() {
   const blogModule = useMemo(() => createBlogModule({
@@ -14,13 +20,24 @@ export default function App() {
     templates: blogTemplates,
     storage: getBrowserBlogStorage(),
   }), []);
+  const portfolioModule = useMemo(() => createPortfolioModule({
+    templates: templateProjects,
+  }), []);
+  const showcaseModule = useMemo(() => createShowcaseModule({
+    templateCollections: templateShowcaseCollections,
+    templateStories: templateShowcaseStories,
+  }), []);
 
   return (
     <AppPreferencesProvider>
       <BlogContentSourceProvider module={blogModule}>
-        <BrowserRouter>
-          <AppRoutes blogModule={blogModule} />
-        </BrowserRouter>
+        <PortfolioContentSourceProvider module={portfolioModule}>
+          <ShowcaseContentSourceProvider module={showcaseModule}>
+            <BrowserRouter>
+              <AppRoutes blogModule={blogModule} />
+            </BrowserRouter>
+          </ShowcaseContentSourceProvider>
+        </PortfolioContentSourceProvider>
       </BlogContentSourceProvider>
     </AppPreferencesProvider>
   );

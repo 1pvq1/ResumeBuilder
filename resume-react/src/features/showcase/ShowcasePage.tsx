@@ -1,13 +1,29 @@
 import { Link } from "react-router-dom";
-import { listFeaturedShowcaseCollections, listFeaturedShowcaseStories } from "../../content/showcase";
-import { getPortfolioProject } from "../../content/portfolio";
+import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
+import { usePortfolioContentSource } from "../../app/PortfolioContentSourceProvider";
+import { useShowcaseContentSource } from "../../app/ShowcaseContentSourceProvider";
 import TagList from "../../shared/ui/TagList";
 import "./patterns/showcase-story.pattern.css";
 import "./pages/showcase.page.css";
 
 export default function ShowcasePage() {
-  const collections = listFeaturedShowcaseCollections();
-  const featuredStories = listFeaturedShowcaseStories().slice(0, 3);
+  const { appMode, isEditModeAvailable } = useAppPreferences();
+  const { findProjectBySlug, findTemplateProjectBySlug } = usePortfolioContentSource();
+  const { collections, featuredStories, state, error, templateCollections, featuredTemplateStories } = useShowcaseContentSource();
+  const canPreviewTemplates = isEditModeAvailable && appMode === "edit";
+  const collectionsById = new Map(collections.map((collection) => [collection.id, collection]));
+  const templateCollectionsById = new Map(templateCollections.map((collection) => [collection.id, collection]));
+
+  if (state === "idle" && collections.length === 0 && !canPreviewTemplates) {
+    return (
+      <div className="o-container pg-showcase">
+        <section className="c-card p-showcase-empty">
+          <h1>Showcase is not published yet</h1>
+          <p className="p-showcase-meta">This public view only shows officially published Showcase collections and stories.</p>
+        </section>
+      </div>
+    );
+  }
 
   return (
     <div className="o-container pg-showcase">
@@ -27,25 +43,62 @@ export default function ShowcasePage() {
           </div>
         </div>
 
-        <div className="o-grid p-showcase-collection-grid" data-columns="2">
-          {collections.map((collection) => (
-            <article key={collection.id} className="c-card p-showcase-collection-card">
-              <div className="p-showcase-visual">
-                <img src={collection.coverImage} alt="" loading="lazy" />
-              </div>
-              <div className="o-stack">
-                <h3>{collection.title}</h3>
-                <p className="p-showcase-meta">{collection.summary}</p>
-                <div className="p-showcase-links">
-                  <Link to={`/showcase/${collection.slug}`} className="c-button c-button--primary">
-                    Open collection
-                  </Link>
+        {collections.length === 0 ? (
+          <section className="c-card p-showcase-empty">
+            <h2>{state === "loading" ? "Loading official Showcase content…" : "No published collections are available."}</h2>
+            <p className="p-showcase-meta">{error ?? "Official Showcase content has not been published or is currently unavailable."}</p>
+          </section>
+        ) : (
+          <div className="o-grid p-showcase-collection-grid" data-columns="2">
+            {collections.map((collection) => (
+              <article key={collection.id} className="c-card p-showcase-collection-card">
+                <div className="p-showcase-visual">
+                  <img src={collection.coverImage} alt="" loading="lazy" />
                 </div>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="o-stack">
+                  <h3>{collection.title}</h3>
+                  <p className="p-showcase-meta">{collection.summary}</p>
+                  <div className="p-showcase-links">
+                    <Link to={`/showcase/${collection.slug}`} className="c-button c-button--primary">
+                      Open collection
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        )}
       </section>
+
+      {canPreviewTemplates ? (
+        <section className="p-showcase-section">
+          <div className="p-showcase-section__header">
+            <div className="o-stack p-showcase-section__heading">
+              <span className="p-showcase-meta">Edit Mode · Template Preview</span>
+              <h2>Bundled template collections</h2>
+            </div>
+          </div>
+
+          <div className="o-grid p-showcase-collection-grid" data-columns="2">
+            {templateCollections.map((collection) => (
+              <article key={collection.id} className="c-card p-showcase-collection-card p-showcase-collection-card--template">
+                <div className="p-showcase-visual">
+                  <img src={collection.coverImage} alt="" loading="lazy" />
+                </div>
+                <div className="o-stack">
+                  <h3>{collection.title}</h3>
+                  <p className="p-showcase-meta">{collection.summary}</p>
+                  <div className="p-showcase-links">
+                    <Link to={`/showcase/${collection.slug}`} className="c-button c-button--secondary">
+                      Preview template
+                    </Link>
+                  </div>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <section className="p-showcase-section">
         <div className="p-showcase-section__header">
@@ -55,41 +108,96 @@ export default function ShowcasePage() {
           </div>
         </div>
 
-        <div className="o-stack">
-          {featuredStories.map((story) => {
-            const project = getPortfolioProject(story.projectSlug);
+        {featuredStories.length === 0 ? (
+          <section className="c-card p-showcase-empty">
+            <h3>{state === "loading" ? "Loading story highlights…" : "No published story highlights are available."}</h3>
+            <p className="p-showcase-meta">{error ?? "Showcase story highlights will appear after an official source is published."}</p>
+          </section>
+        ) : (
+          <div className="o-stack">
+            {featuredStories.slice(0, 3).map((story) => {
+              const project = findProjectBySlug(story.projectSlug);
+              const collection = collectionsById.get(story.collectionId);
 
-            if (!project) {
-              return null;
-            }
+              if (!project || !collection) {
+                return null;
+              }
 
-            return (
-              <article key={story.id} className="c-card p-showcase-story">
-                <div className="p-showcase-story__grid">
-                  <div className="p-showcase-visual p-showcase-visual--story">
-                    <img src={story.coverImage} alt="" loading="lazy" />
-                  </div>
-                  <div className="o-stack">
-                    <span className="p-showcase-meta">{story.eyebrow}</span>
-                    <h3>{story.title}</h3>
-                    <p className="p-showcase-story__hook">{story.hook}</p>
-                    <p className="p-showcase-meta">{project.summary}</p>
-                    <TagList items={project.techStack} />
-                    <div className="p-showcase-links">
-                      <Link to={`/showcase/${story.collectionId}`} className="c-button c-button--primary">
-                        {story.ctaLabel}
-                      </Link>
-                      <Link to={`/portfolio/${project.slug}`} className="c-button c-button--secondary">
-                        View full project
-                      </Link>
+              return (
+                <article key={story.id} className="c-card p-showcase-story">
+                  <div className="p-showcase-story__grid">
+                    <div className="p-showcase-visual p-showcase-visual--story">
+                      <img src={story.coverImage} alt="" loading="lazy" />
+                    </div>
+                    <div className="o-stack">
+                      <span className="p-showcase-meta">{story.eyebrow}</span>
+                      <h3>{story.title}</h3>
+                      <p className="p-showcase-story__hook">{story.hook}</p>
+                      <p className="p-showcase-meta">{project.summary}</p>
+                      <TagList items={project.techStack} />
+                      <div className="p-showcase-links">
+                        <Link to={`/showcase/${collection.slug}`} className="c-button c-button--primary">
+                          {story.ctaLabel}
+                        </Link>
+                        <Link to={`/portfolio/${project.slug}`} className="c-button c-button--secondary">
+                          View full project
+                        </Link>
+                      </div>
                     </div>
                   </div>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+                </article>
+              );
+            })}
+          </div>
+        )}
       </section>
+
+      {canPreviewTemplates ? (
+        <section className="p-showcase-section">
+          <div className="p-showcase-section__header">
+            <div className="o-stack p-showcase-section__heading">
+              <span className="p-showcase-meta">Edit Mode · Template Preview</span>
+              <h2>Bundled template stories</h2>
+            </div>
+          </div>
+
+          <div className="o-stack">
+            {featuredTemplateStories.slice(0, 3).map((story) => {
+              const project = findTemplateProjectBySlug(story.projectSlug) ?? findProjectBySlug(story.projectSlug);
+              const collection = templateCollectionsById.get(story.collectionId);
+
+              if (!project || !collection) {
+                return null;
+              }
+
+              return (
+                <article key={story.id} className="c-card p-showcase-story p-showcase-story--template">
+                  <div className="p-showcase-story__grid">
+                    <div className="p-showcase-visual p-showcase-visual--story">
+                      <img src={story.coverImage} alt="" loading="lazy" />
+                    </div>
+                    <div className="o-stack">
+                      <span className="p-showcase-meta">{story.eyebrow}</span>
+                      <h3>{story.title}</h3>
+                      <p className="p-showcase-story__hook">{story.hook}</p>
+                      <p className="p-showcase-meta">{project.summary}</p>
+                      <TagList items={project.techStack} />
+                      <div className="p-showcase-links">
+                        <Link to={`/showcase/${collection.slug}`} className="c-button c-button--secondary">
+                          Preview template collection
+                        </Link>
+                        <Link to={`/portfolio/${project.slug}`} className="c-button c-button--secondary">
+                          Preview template project
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
