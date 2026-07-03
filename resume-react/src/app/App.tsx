@@ -12,6 +12,7 @@ import { PortfolioContentSourceProvider } from "./PortfolioContentSourceProvider
 import { ShowcaseContentSourceProvider } from "./ShowcaseContentSourceProvider";
 import { createPortfolioModule } from "../features/portfolio/application/PortfolioModule";
 import { createShowcaseModule } from "../features/showcase/application/ShowcaseModule";
+import { PlatformWorkspaceProvider } from "./workspace/PlatformWorkspaceProvider";
 
 export default function App() {
   const blogModule = useMemo(() => createBlogModule({
@@ -34,7 +35,9 @@ export default function App() {
         <PortfolioContentSourceProvider module={portfolioModule}>
           <ShowcaseContentSourceProvider module={showcaseModule}>
             <BrowserRouter>
-              <AppRoutes blogModule={blogModule} />
+              <PlatformWorkspaceProvider blogModule={blogModule}>
+                <AppRoutes blogModule={blogModule} />
+              </PlatformWorkspaceProvider>
             </BrowserRouter>
           </ShowcaseContentSourceProvider>
         </PortfolioContentSourceProvider>

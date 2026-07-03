@@ -66,6 +66,7 @@ function OfficialSourceBlock({
   error,
   placeholder,
   disabled = false,
+  disabledStatusText,
   idleText,
   note,
   onChange,
@@ -78,6 +79,7 @@ function OfficialSourceBlock({
   error: string | null;
   placeholder: string;
   disabled?: boolean;
+  disabledStatusText?: string;
   idleText: string;
   note: string;
   onChange: (value: string) => void;
@@ -95,6 +97,7 @@ function OfficialSourceBlock({
           className="pg-platform-shell__theme-select"
           value={manifestPath}
           placeholder={placeholder}
+          disabled={disabled}
           onChange={(event) => onChange(event.target.value)}
         />
       </label>
@@ -103,7 +106,7 @@ function OfficialSourceBlock({
           {state === "loading" ? "Loading…" : "Reload content"}
         </button>
         <span className="pg-platform-shell__settings-helper">
-          {disabled ? "Waiting for official Portfolio content…" : getStatusText(state, error, idleText)}
+          {disabled && disabledStatusText ? disabledStatusText : getStatusText(state, error, idleText)}
         </span>
       </div>
       {manifestUrl ? <p className="pg-platform-shell__settings-helper">Resolved manifest: {manifestUrl}</p> : null}
@@ -124,16 +127,13 @@ export function ContentSourcesControls() {
     showcaseContentManifestPath,
   } = useAppPreferences();
   const canConfigure = isEditModeAvailable && appMode === "edit";
+  const modeDisabledText = "Switch to Edit mode to configure official content sources.";
   const blog = useBlogContentSource();
   const portfolio = usePortfolioContentSource();
   const showcase = useShowcaseContentSource();
 
-  if (!canConfigure) {
-    return <p className="pg-platform-shell__settings-helper">Content source configuration is available in development Edit Mode.</p>;
-  }
-
   return (
-    <div className="pg-platform-shell__mode-settings">
+    <div className="pg-platform-shell__mode-settings" data-disabled={!canConfigure} aria-disabled={!canConfigure}>
       <section className="pg-platform-shell__variant-row">
         <div className="pg-platform-shell__variant-meta">
           <div className="pg-platform-shell__preview-card">
@@ -151,6 +151,8 @@ export function ContentSourcesControls() {
           state={blog.state}
           error={blog.error}
           placeholder="/blog-content/manifest.json"
+          disabled={!canConfigure}
+          disabledStatusText={modeDisabledText}
           idleText="No external Blog manifest configured."
           note="The manifest must be app-served or CORS-enabled and list Markdown paths with YAML frontmatter."
           onChange={setBlogContentManifestPath}
@@ -181,6 +183,8 @@ export function ContentSourcesControls() {
             state={portfolio.state}
             error={portfolio.error}
             placeholder="/portfolio-content/manifest.json"
+            disabled={!canConfigure}
+            disabledStatusText={modeDisabledText}
             idleText="No official source configured. Public Portfolio display stays unpublished."
             note="Public Portfolio display uses only official source data. An empty path leaves Portfolio publicly unpublished."
             onChange={setPortfolioContentManifestPath}
@@ -215,7 +219,8 @@ export function ContentSourcesControls() {
             state={showcase.state}
             error={showcase.error}
             placeholder="/showcase-content/manifest.json"
-            disabled={portfolio.state === "loading"}
+            disabled={!canConfigure || portfolio.state === "loading"}
+            disabledStatusText={!canConfigure ? modeDisabledText : "Waiting for official Portfolio content…"}
             idleText="No official source configured. Public Showcase display stays unpublished."
             note="Public Showcase display uses only official source data. Official stories must reference official Portfolio projects."
             onChange={setShowcaseContentManifestPath}

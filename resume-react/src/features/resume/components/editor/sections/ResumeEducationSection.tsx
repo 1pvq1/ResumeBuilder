@@ -132,6 +132,8 @@ export default function ResumeEducationSection({
               label="Highlights"
               items={education.details}
               emptyLabel="Add academic details, highlights, or notes."
+              addLabel="Add Highlight"
+              placeholder="Highlight or academic note"
               onChange={(items) =>
                 onUpdateDraft((current) => ({
                   ...current,

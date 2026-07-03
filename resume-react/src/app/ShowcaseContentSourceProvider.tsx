@@ -12,6 +12,7 @@ interface ShowcaseContentSourceContextValue {
   error: string | null;
   manifestUrl: string | null;
   collections: readonly ShowcaseCollection[];
+  stories: readonly ShowcaseStory[];
   featuredCollections: readonly ShowcaseCollection[];
   featuredStories: readonly ShowcaseStory[];
   templateCollections: readonly ShowcaseCollection[];
@@ -67,6 +68,7 @@ export function ShowcaseContentSourceProvider({
   }, [reload]);
 
   const collections = module.queries.listCollections();
+  const stories = collections.flatMap((collection) => module.queries.listStoriesForCollection(collection.id));
   const featuredCollections = module.queries.listFeaturedCollections();
   const featuredStories = module.queries.listFeaturedStories();
   const templateCollections = module.templateCollections;
@@ -87,6 +89,7 @@ export function ShowcaseContentSourceProvider({
       error,
       manifestUrl,
       collections,
+      stories,
       featuredCollections,
       featuredStories,
       templateCollections,
@@ -103,12 +106,12 @@ export function ShowcaseContentSourceProvider({
       error,
       featuredCollections,
       featuredStories,
+      stories,
       featuredTemplateCollections,
       featuredTemplateStories,
       manifestUrl,
       module.queries,
       module.templateCollections,
-      module.templateStories,
       listTemplateStoriesForCollection,
       reload,
       state,

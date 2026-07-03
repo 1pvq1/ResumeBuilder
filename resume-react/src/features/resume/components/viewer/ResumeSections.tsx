@@ -1,30 +1,32 @@
 import { useState } from "react";
 import CyberpunkAvatarFrame from "../../../../shared/ui/CyberpunkAvatarFrame";
-import CyberpunkGlyph, { type CyberpunkGlyphName } from "../../../../shared/ui/CyberpunkGlyph";
 import { classNames } from "../../../../shared/lib/classNames";
-import TagList from "../../../../shared/ui/TagList";
 import CyberpunkTimeline from "../../../../shared/ui/CyberpunkTimeline";
 import { useAppPreferences } from "../../../../app/preferences/AppPreferencesProvider";
 import { resolveTimelineAppearance } from "../../../../app/preferences/timelineAppearance";
-import { resumeRendererGlyphs } from "../../config";
 import { deriveResumeExpertise, isSectionVisible, type RenderableResume } from "../../mappers/resumeRender.mapper";
+import { resolveResumeSectionAppearance } from "../../resumeDesign";
 import { describeResumeNameStyle, formatResumeDisplayName } from "../../resumeIdentity";
+import ResumeIcon, { type ResumeSemanticIconId } from "./ResumeIcon";
+import ResumeTagList from "./ResumeTagList";
 
 function IconHeading({
   as: Tag = "div",
   glyph,
+  provider,
   children,
   className,
 }: {
   as?: "div" | "h2" | "h3";
-  glyph: keyof typeof resumeRendererGlyphs;
+  glyph: ResumeSemanticIconId;
+  provider: RenderableResume["design"]["iconProvider"];
   children: string;
   className?: string;
 }) {
   return (
     <Tag className={classNames("p-resume-icon-heading", className)}>
       <span className="p-resume-icon-heading__glyph">
-        <CyberpunkGlyph name={resumeRendererGlyphs[glyph]} />
+        <ResumeIcon iconId={glyph} provider={provider} />
       </span>
       <span>{children}</span>
     </Tag>
@@ -58,11 +60,13 @@ function splitProjectTech(tech: string) {
 
 function AboutContactItem({
   glyph,
+  provider,
   label,
   value,
   href,
 }: {
-  glyph: CyberpunkGlyphName;
+  glyph: ResumeSemanticIconId;
+  provider: RenderableResume["design"]["iconProvider"];
   label: string;
   value: string;
   href: string;
@@ -70,11 +74,74 @@ function AboutContactItem({
   return (
     <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined} className="p-resume-contact-panel__item">
       <span className="p-resume-contact-panel__heading">
-        <CyberpunkGlyph name={glyph} className="p-resume-contact-panel__glyph" />
+        <ResumeIcon iconId={glyph} provider={provider} className="p-resume-contact-panel__glyph" />
         <strong className="p-resume-contact-panel__label">{label}</strong>
       </span>
       <span className="p-resume-contact-panel__value">{value}</span>
     </a>
+  );
+}
+
+function splitAboutExpertiseRows(expertise: string[]) {
+  const featured = expertise.slice(0, 3);
+  const supporting = expertise.slice(3);
+
+  if (!supporting.length) {
+    return { featured, supportingRows: [] as string[][] };
+  }
+
+  if (supporting.length <= 3) {
+    return { featured, supportingRows: [supporting] };
+  }
+
+  const rowSize = Math.ceil(supporting.length / 2);
+
+  return {
+    featured,
+    supportingRows: [supporting.slice(0, rowSize), supporting.slice(rowSize)].filter((row) => row.length),
+  };
+}
+
+function AboutExpertiseShowcase({ expertise, resume }: { expertise: string[]; resume: RenderableResume }) {
+  const { featured, supportingRows } = splitAboutExpertiseRows(expertise);
+  const appearance = resolveResumeSectionAppearance(resume.design, "about");
+
+  return (
+    <div className="o-stack p-resume-about__expertise">
+      <div className="p-resume-about__expertise-header">
+        <IconHeading glyph="skillTags" provider={appearance.iconProvider} className="p-resume-inline-heading">
+          Skills &amp; Expertise
+        </IconHeading>
+        <span className="p-resume-about__expertise-kicker">Primary toolkit</span>
+      </div>
+
+      <div className="p-resume-about__expertise-board">
+        <div className="p-resume-about__expertise-featured">
+          <ResumeTagList
+            items={featured}
+            sectionId="about"
+            design={resume.design}
+            className="p-resume-about__expertise-row p-resume-about__expertise-row--featured"
+            itemClassName="p-resume-about__expertise-tag p-resume-about__expertise-tag--featured"
+          />
+        </div>
+
+        {supportingRows.length ? (
+          <div className="p-resume-about__expertise-supporting">
+            {supportingRows.map((row, index) => (
+              <ResumeTagList
+                key={index}
+                items={row}
+                sectionId="about"
+                design={resume.design}
+                className="p-resume-about__expertise-row p-resume-about__expertise-row--supporting"
+                itemClassName="p-resume-about__expertise-tag"
+              />
+            ))}
+          </div>
+        ) : null}
+      </div>
+    </div>
   );
 }
 
@@ -83,6 +150,12 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
   const displayName = formatResumeDisplayName(resume.about) || resume.printTitle;
   const { cyberpunk } = useAppPreferences();
   const timelineAppearance = resolveTimelineAppearance(cyberpunk, "resume");
+  const aboutAppearance = resolveResumeSectionAppearance(resume.design, "about");
+  const skillsAppearance = resolveResumeSectionAppearance(resume.design, "skills");
+  const projectsAppearance = resolveResumeSectionAppearance(resume.design, "projects");
+  const experienceAppearance = resolveResumeSectionAppearance(resume.design, "experience");
+  const educationAppearance = resolveResumeSectionAppearance(resume.design, "education");
+  const certificatesAppearance = resolveResumeSectionAppearance(resume.design, "certificates");
 
   return (
     <>
@@ -99,7 +172,7 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
                   size={printMode ? "var(--resume-avatar-size-print, 80px)" : "var(--resume-avatar-size, 96px)"}
                 />
                 <div className="o-stack">
-                  <IconHeading as="h3" glyph="aboutProfile" className="p-resume-section__subtitle">
+                  <IconHeading as="h3" glyph="aboutProfile" provider={aboutAppearance.iconProvider} className="p-resume-section__subtitle">
                     Personal Profile
                   </IconHeading>
                   <div className="o-stack">
@@ -130,24 +203,19 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
                 {(resume.about.email || resume.about.github || resume.about.phone) ? (
                   <div className="c-card c-card--soft p-resume-contact-panel">
                     {resume.about.email ? (
-                      <AboutContactItem glyph="mail" label="Email" value={resume.about.email} href={`mailto:${resume.about.email}`} />
+                      <AboutContactItem glyph="mail" provider={aboutAppearance.iconProvider} label="Email" value={resume.about.email} href={`mailto:${resume.about.email}`} />
                     ) : null}
                     {resume.about.github ? (
-                      <AboutContactItem glyph="link" label="Git Repositories" value={resume.about.github} href={resume.about.github} />
+                      <AboutContactItem glyph="link" provider={aboutAppearance.iconProvider} label="Git Repositories" value={resume.about.github} href={resume.about.github} />
                     ) : null}
                     {resume.about.phone ? (
-                      <AboutContactItem glyph="phone" label="Phone" value={resume.about.phone} href={`tel:${resume.about.phone}`} />
+                      <AboutContactItem glyph="phone" provider={aboutAppearance.iconProvider} label="Phone" value={resume.about.phone} href={`tel:${resume.about.phone}`} />
                     ) : null}
                   </div>
                 ) : null}
 
                 {expertise.length ? (
-                  <div className="o-stack p-resume-about__expertise">
-                    <IconHeading glyph="skillTags" className="p-resume-inline-heading">
-                      Skills &amp; Expertise
-                    </IconHeading>
-                    <TagList items={expertise} />
-                  </div>
+                  <AboutExpertiseShowcase expertise={expertise} resume={resume} />
                 ) : null}
               </div>
             ) : null}
@@ -157,7 +225,7 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
 
       {isSectionVisible(resume.sectionVisibility, "skills") ? (
         <section id="skills" className={classNames("c-card", "p-resume-section", printMode && "print-card")}>
-          <IconHeading as="h2" glyph="skills" className="p-resume-section__title">
+          <IconHeading as="h2" glyph="skills" provider={skillsAppearance.iconProvider} className="p-resume-section__title">
             Skills
           </IconHeading>
           <div className="o-grid" data-columns="2">
@@ -167,7 +235,7 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
                 {group.items.map((item) => (
                   <div key={item.title} className="o-stack">
                     <strong>{item.title}</strong>
-                    {item.list.length ? <TagList items={item.list} /> : null}
+                    {item.list.length ? <ResumeTagList items={item.list} sectionId="skills" design={resume.design} /> : null}
                     {item.description?.length ? (
                       <ul className="p-resume-list">
                         {item.description.map((description) => (
@@ -185,7 +253,7 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
 
       {isSectionVisible(resume.sectionVisibility, "projects") ? (
         <section id="projects" className={classNames("c-card", "p-resume-section", printMode && "print-card")}>
-          <IconHeading as="h2" glyph="projects" className="p-resume-section__title">
+          <IconHeading as="h2" glyph="projects" provider={projectsAppearance.iconProvider} className="p-resume-section__title">
             Projects
           </IconHeading>
           <div className="p-resume-grid-list">
@@ -206,10 +274,10 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
                 ) : null}
                 {project.tech ? (
                   <div className="p-resume-project__tech-row">
-                    <IconHeading glyph="projectTech" className="p-resume-inline-heading">
+                    <IconHeading glyph="projectTech" provider={projectsAppearance.iconProvider} className="p-resume-inline-heading">
                       Tech Stack
                     </IconHeading>
-                    <TagList items={splitProjectTech(project.tech)} />
+                    <ResumeTagList items={splitProjectTech(project.tech)} sectionId="projects" design={resume.design} />
                   </div>
                 ) : null}
                 <ul className="p-resume-list">
@@ -225,7 +293,7 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
 
       {isSectionVisible(resume.sectionVisibility, "experience") ? (
         <section id="experience" className={classNames("c-card", "p-resume-section", printMode && "print-card")}>
-          <IconHeading as="h2" glyph="experience" className="p-resume-section__title">
+          <IconHeading as="h2" glyph="experience" provider={experienceAppearance.iconProvider} className="p-resume-section__title">
             Experience
           </IconHeading>
           {printMode ? (
@@ -265,7 +333,7 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
 
       {isSectionVisible(resume.sectionVisibility, "education") ? (
         <section id="education" className={classNames("c-card", "p-resume-section", printMode && "print-card")}>
-          <IconHeading as="h2" glyph="education" className="p-resume-section__title">
+          <IconHeading as="h2" glyph="education" provider={educationAppearance.iconProvider} className="p-resume-section__title">
             Education
           </IconHeading>
           <div className="p-resume-grid-list">
@@ -291,7 +359,7 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
 
       {isSectionVisible(resume.sectionVisibility, "certificates") ? (
         <section id="certificates" className={classNames("c-card", "p-resume-section", printMode && "print-card")}>
-          <IconHeading as="h2" glyph="certificates" className="p-resume-section__title">
+          <IconHeading as="h2" glyph="certificates" provider={certificatesAppearance.iconProvider} className="p-resume-section__title">
             Certificates
           </IconHeading>
           {resume.certificates.length ? (

@@ -1,16 +1,19 @@
 import ArrayItemToolbar from "./ArrayItemToolbar";
-import ResumeTextAreaField from "../fields/ResumeTextAreaField";
 import { moveItem, removeItem, updateStringList } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 
 export default function StringListEditor({
   label,
   items,
   emptyLabel,
+  addLabel = "Add item",
+  placeholder,
   onChange,
 }: {
   label: string;
   items: string[];
   emptyLabel: string;
+  addLabel?: string;
+  placeholder?: string;
   onChange: (items: string[]) => void;
 }) {
   return (
@@ -22,20 +25,24 @@ export default function StringListEditor({
           className="c-button c-button--secondary"
           onClick={() => onChange([...items, ""])}
         >
-          Add item
+          {addLabel}
         </button>
       </div>
 
       {items.length ? (
         items.map((item, index) => (
-          <div key={`${label}-${index}`} className="c-card c-card--soft pg-resume-editor__array-item">
-            <ResumeTextAreaField
-              label={`${label} ${index + 1}`}
-              value={item}
-              onChange={(value) => onChange(updateStringList(items, index, value))}
-              rows={3}
-            />
-
+          <div key={`${label}-${index}`} className="pg-resume-editor__list-row">
+            <label className="pg-resume-editor__field">
+              <span className="pg-resume-editor__field-label">{`${label} ${index + 1}`}</span>
+              <div className="c-field-shell">
+                <input
+                  className="c-field-shell__input"
+                  value={item}
+                  placeholder={placeholder}
+                  onChange={(event) => onChange(updateStringList(items, index, event.target.value))}
+                />
+              </div>
+            </label>
             <ArrayItemToolbar
               canMoveUp={index > 0}
               canMoveDown={index < items.length - 1}

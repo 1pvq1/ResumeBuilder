@@ -8,6 +8,7 @@ import type { BlogPost } from "../blog/domain/blogPost";
 import { HomeEditControls } from "./HomeEditControls";
 import { HomeHeroVisual } from "./HomeHeroVisual";
 import { resolveHomeContent } from "./homeContent";
+import { usePlatformWorkspace } from "../../app/workspace/PlatformWorkspaceProvider";
 import "./patterns/home-hero.pattern.css";
 import "./patterns/home-summary.pattern.css";
 import "./pages/home.page.css";
@@ -24,12 +25,14 @@ export default function HomePage({
 }) {
   const { siteProfile, resumeProfiles } = getHomePageData();
   const { appMode, home, isEditModeAvailable } = useAppPreferences();
+  const { moduleReadiness, syncSuggestions } = usePlatformWorkspace();
   const content = resolveHomeContent(siteProfile, home.content);
   const canEditHome = isEditModeAvailable && appMode === "edit";
   const signalMetrics = [
     { label: "Resume Profiles", value: String(resumeProfiles.length).padStart(2, "0") },
     { label: "Featured Projects", value: String(featuredProjects.length).padStart(2, "0") },
     { label: "Recent Posts", value: String(featuredPosts.length).padStart(2, "0") },
+    { label: "Active Prompts", value: String(syncSuggestions.filter((suggestion) => suggestion.status === "pending").length).padStart(2, "0") },
   ];
 
   return (
@@ -186,6 +189,30 @@ export default function HomePage({
           </div>
         </section>
       </div>
+
+      <section className="c-card p-home-section">
+        <div className="p-home-section__header">
+          <div className="o-stack p-home-section__heading">
+            <span className="p-home-section__eyebrow">Platform Readiness</span>
+            <h2>What needs attention next</h2>
+          </div>
+          <span className="u-text-muted">Authoring and publishing states are tracked separately.</span>
+        </div>
+
+        <div className="o-grid p-home-profile-grid" data-columns="3">
+          {moduleReadiness.map((entry) => (
+            <article key={entry.moduleId} className="c-card c-card--soft p-home-profile-card">
+              <span className="p-home-profile-card__code">{entry.label.slice(0, 3).toUpperCase()}</span>
+              <h3 className="p-home-card__title">{entry.label}</h3>
+              <p className="p-home-meta">Authoring: {entry.authoringReadiness}</p>
+              <p className="p-home-meta">Publishing: {entry.publishingReadiness}</p>
+              <p className="p-home-meta">
+                {entry.issues[0]?.detail ?? "No active blockers. This module is in a healthy state."}
+              </p>
+            </article>
+          ))}
+        </div>
+      </section>
 
       <section className="c-card p-home-contact">
         <div className="p-home-section__header">

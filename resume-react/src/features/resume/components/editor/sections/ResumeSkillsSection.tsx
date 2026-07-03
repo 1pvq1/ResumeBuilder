@@ -3,6 +3,7 @@ import ResumeField from "../fields/ResumeField";
 import ArrayItemToolbar from "../shared/ArrayItemToolbar";
 import ResumeSectionCard from "../shared/ResumeSectionCard";
 import StringListEditor from "../shared/StringListEditor";
+import TagValueEditor from "../shared/TagValueEditor";
 import type { DraftUpdater } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 import { moveItem, removeItem, replaceItem } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 
@@ -161,7 +162,7 @@ export default function ResumeSkillsSection({
                   }
                 />
 
-                <StringListEditor
+                <TagValueEditor
                   label="Tags"
                   items={item.list}
                   emptyLabel="Add technology or skill tags for this item."
@@ -183,6 +184,8 @@ export default function ResumeSkillsSection({
                   label="Supporting Notes"
                   items={item.description ?? []}
                   emptyLabel="Add optional bullet points for this skill item."
+                  addLabel="Add Note"
+                  placeholder="Short supporting note"
                   onChange={(items) =>
                     onUpdateDraft((current) => ({
                       ...current,

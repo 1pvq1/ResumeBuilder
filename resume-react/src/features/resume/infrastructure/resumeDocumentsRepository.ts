@@ -19,6 +19,7 @@ import type {
   ISkillGroup,
 } from "../../../domain/resume.types";
 import { defaultResumeDesignSettings, normalizeResumeDesignSettings } from "../resumeDesign";
+import { dispatchWorkspaceStorageEvent } from "../../../app/workspace/storageEvents";
 
 export interface ResumeDocumentsStorage {
   getItem(key: string): string | null;
@@ -27,6 +28,11 @@ export interface ResumeDocumentsStorage {
 }
 
 interface StoredResumeDocumentsPayload {
+  version: 3;
+  documents: ResumeDocument[];
+}
+
+interface PreviousStoredResumeDocumentsPayload {
   version: 2;
   documents: ResumeDocument[];
 }
@@ -36,7 +42,8 @@ interface LegacyStoredResumeDocumentsPayload {
   documents: Array<Omit<ResumeDocument, "design">>;
 }
 
-export const RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v2";
+export const RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v3";
+export const PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v2";
 export const LEGACY_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v1";
 
 const resumeSectionIds: ResumeSectionId[] = [
@@ -154,6 +161,10 @@ export function listResumeDocumentRecords(storage?: ResumeDocumentsStorage): Res
     }));
 }
 
+export function listResumeDocumentDetails(storage?: ResumeDocumentsStorage) {
+  return readStoredResumeDocuments(storage);
+}
+
 export function getResumeDocumentRecord(id: ResumeDocumentId, storage?: ResumeDocumentsStorage) {
   return readStoredResumeDocuments(storage).find((document) => document.id === id) ?? null;
 }
@@ -237,19 +248,21 @@ function readStoredResumeDocuments(storage?: ResumeDocumentsStorage): ResumeDocu
   }
 
   const serialized = storage.getItem(RESUME_DOCUMENTS_STORAGE_KEY);
-  const legacySerialized = serialized ? null : storage.getItem(LEGACY_RESUME_DOCUMENTS_STORAGE_KEY);
+  const previousSerialized = serialized ? null : storage.getItem(PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY);
+  const legacySerialized = serialized || previousSerialized ? null : storage.getItem(LEGACY_RESUME_DOCUMENTS_STORAGE_KEY);
 
-  if (!serialized && !legacySerialized) {
+  if (!serialized && !previousSerialized && !legacySerialized) {
     return [];
   }
 
   try {
-    const parsed = JSON.parse(serialized ?? legacySerialized ?? "null") as
+    const parsed = JSON.parse(serialized ?? previousSerialized ?? legacySerialized ?? "null") as
       | Partial<StoredResumeDocumentsPayload>
+      | Partial<PreviousStoredResumeDocumentsPayload>
       | Partial<LegacyStoredResumeDocumentsPayload>
       | null;
 
-    if (!parsed || (parsed.version !== 2 && parsed.version !== 1) || !Array.isArray(parsed.documents)) {
+    if (!parsed || (parsed.version !== 3 && parsed.version !== 2 && parsed.version !== 1) || !Array.isArray(parsed.documents)) {
       return [];
     }
 
@@ -267,12 +280,14 @@ function writeStoredResumeDocuments(documents: ResumeDocument[], storage?: Resum
   }
 
   const payload: StoredResumeDocumentsPayload = {
-    version: 2,
+    version: 3,
     documents,
   };
 
   storage.setItem(RESUME_DOCUMENTS_STORAGE_KEY, JSON.stringify(payload));
+  storage.removeItem?.(PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY);
   storage.removeItem?.(LEGACY_RESUME_DOCUMENTS_STORAGE_KEY);
+  dispatchWorkspaceStorageEvent("resume-documents");
 }
 
 function createResumeDocumentId() {

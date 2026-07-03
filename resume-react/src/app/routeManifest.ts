@@ -1,15 +1,9 @@
 import { builtInResumeTemplateIds } from "../content/resumes";
+import { featuredNavItems, primaryNavItems } from "./moduleManifest";
 
-export const appNavItems = [
-  { to: "/", label: "Home" },
-  { to: "/resume", label: "Resume" },
-  { to: "/blog", label: "Blog" },
-] as const;
+export const appNavItems = primaryNavItems;
 
-export const featuredWorkNavItems = [
-  { to: "/portfolio", label: "Portfolio" },
-  { to: "/showcase", label: "Showcase" },
-] as const;
+export const featuredWorkNavItems = featuredNavItems;
 
 export const routePatterns = {
   home: "/",

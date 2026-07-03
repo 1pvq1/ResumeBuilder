@@ -1,5 +1,5 @@
 import type { AppMode, ColorMode, ThemeId } from "../../content/types";
-import type { AppPreferences, CyberpunkPreferences, HomePreferences } from "./types";
+import type { AppPreferences, CyberpunkPreferences, HomePreferences, ResumeEditorPreferences } from "./types";
 import type { TimelineAppearance, TimelineModuleId } from "./types";
 
 export interface PreferencesStorage {
@@ -52,6 +52,11 @@ export const DEFAULT_HOME_PREFERENCES: HomePreferences = {
   },
 };
 
+export const DEFAULT_RESUME_EDITOR_PREFERENCES: ResumeEditorPreferences = {
+  splitPaneRatio: 56,
+  splitScrollMode: "independent",
+};
+
 export const DEFAULT_APP_PREFERENCES: AppPreferences = {
   themeId: "minimal",
   mode: "light",
@@ -71,6 +76,7 @@ export const DEFAULT_APP_PREFERENCES: AppPreferences = {
   blogContentManifestPath: "",
   portfolioContentManifestPath: "",
   showcaseContentManifestPath: "",
+  resumeEditor: DEFAULT_RESUME_EDITOR_PREFERENCES,
   cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
 };
 
@@ -173,6 +179,7 @@ export function writeAppPreferences(preferences: AppPreferences, storage?: Prefe
       blogContentManifestPath: normalizeBlogContentManifestPath(preferences.blogContentManifestPath),
       portfolioContentManifestPath: normalizeContentManifestPath(preferences.portfolioContentManifestPath),
       showcaseContentManifestPath: normalizeContentManifestPath(preferences.showcaseContentManifestPath),
+      resumeEditor: normalizeResumeEditorPreferences(preferences.resumeEditor),
       cyberpunk: normalizeCyberpunkPreferences(preferences.cyberpunk),
     }),
   );
@@ -210,6 +217,7 @@ function parseStoredPreferences(serialized: string, allowEditMode: boolean): App
       blogContentManifestPath: normalizeBlogContentManifestPath(parsed.blogContentManifestPath),
       portfolioContentManifestPath: normalizeContentManifestPath(parsed.portfolioContentManifestPath),
       showcaseContentManifestPath: normalizeContentManifestPath(parsed.showcaseContentManifestPath),
+      resumeEditor: normalizeResumeEditorPreferences(parsed.resumeEditor),
       cyberpunk: normalizeCyberpunkPreferences(parsed.cyberpunk),
     };
   } catch {
@@ -244,6 +252,7 @@ function readLegacyPreferences(storage: PreferencesStorage, allowEditMode: boole
     blogContentManifestPath: DEFAULT_APP_PREFERENCES.blogContentManifestPath,
     portfolioContentManifestPath: DEFAULT_APP_PREFERENCES.portfolioContentManifestPath,
     showcaseContentManifestPath: DEFAULT_APP_PREFERENCES.showcaseContentManifestPath,
+    resumeEditor: DEFAULT_APP_PREFERENCES.resumeEditor,
     cyberpunk: DEFAULT_CYBERPUNK_PREFERENCES,
   };
 }
@@ -332,6 +341,27 @@ function normalizeBlogContentManifestPath(value: unknown) {
 
 function normalizeContentManifestPath(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
+}
+
+function normalizeResumeEditorPreferences(value: unknown): ResumeEditorPreferences {
+  const candidate = value && typeof value === "object" ? (value as Partial<ResumeEditorPreferences>) : {};
+
+  return {
+    splitPaneRatio: normalizeResumeEditorSplitPaneRatio(candidate.splitPaneRatio),
+    splitScrollMode: normalizeResumeEditorSplitScrollMode(candidate.splitScrollMode),
+  };
+}
+
+function normalizeResumeEditorSplitPaneRatio(value: unknown) {
+  if (typeof value !== "number" || Number.isNaN(value)) {
+    return DEFAULT_RESUME_EDITOR_PREFERENCES.splitPaneRatio;
+  }
+
+  return Math.min(68, Math.max(42, Math.round(value)));
+}
+
+function normalizeResumeEditorSplitScrollMode(value: unknown): ResumeEditorPreferences["splitScrollMode"] {
+  return value === "synced" ? value : DEFAULT_RESUME_EDITOR_PREFERENCES.splitScrollMode;
 }
 
 function normalizeHomePreferences(preferences: unknown): HomePreferences {

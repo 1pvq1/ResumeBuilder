@@ -6,7 +6,12 @@ import type {
   ResumeCardRadius,
   ResumeContentWidth,
   ResumeDesignSettings,
+  ResumeIconProvider,
+  ResumeSectionAppearanceOverride,
+  ResumeSectionAppearanceOverrides,
   ResumeSectionSpacing,
+  ResumeSectionId,
+  ResumeTagDisplayMode,
   ResumeTagDensity,
   ResumeTagShape,
   ResumeThemeChoice,
@@ -18,15 +23,22 @@ export const defaultResumeDesignSettings: ResumeDesignSettings = {
   sectionSpacing: "normal",
   cardPadding: "normal",
   cardRadius: "medium",
+  iconProvider: "local",
   tagShape: "pill",
   tagDensity: "normal",
+  tagDisplayMode: "text",
+  tagIconProvider: "local",
   avatarSize: "md",
   avatarShape: "ring",
+  sectionAppearanceOverrides: {},
 };
 
 export const resumeDesignSections = [
   { id: "layout", label: "Layout" },
   { id: "components", label: "Components" },
+  { id: "icons", label: "Icons" },
+  { id: "tags", label: "Tags" },
+  { id: "section-overrides", label: "Section Overrides" },
   { id: "actions", label: "Actions" },
 ] as const;
 
@@ -40,6 +52,12 @@ export const resumeThemeOptions: Array<{ id: ResumeThemeChoice; label: string }>
   { id: "minimal", label: "Minimal" },
   { id: "cyberpunk", label: "Cyberpunk" },
   { id: "fluent", label: "Fluent" },
+  { id: "material", label: "Material" },
+];
+
+export const resumeIconProviderOptions: Array<{ id: ResumeIconProvider; label: string }> = [
+  { id: "local", label: "Local" },
+  { id: "lucide", label: "Lucide" },
   { id: "material", label: "Material" },
 ];
 
@@ -72,6 +90,12 @@ export const resumeTagDensityOptions: Array<{ id: ResumeTagDensity; label: strin
   { id: "normal", label: "Normal" },
 ];
 
+export const resumeTagDisplayModeOptions: Array<{ id: ResumeTagDisplayMode; label: string }> = [
+  { id: "text", label: "Text" },
+  { id: "icon", label: "Icon" },
+  { id: "icon-text", label: "Icon + Text" },
+];
+
 export const resumeAvatarSizeOptions: Array<{ id: ResumeAvatarSize; label: string }> = [
   { id: "sm", label: "Small" },
   { id: "md", label: "Medium" },
@@ -93,10 +117,24 @@ export function normalizeResumeDesignSettings(candidate: unknown): ResumeDesignS
     sectionSpacing: normalizeSectionSpacing(value.sectionSpacing),
     cardPadding: normalizeCardPadding(value.cardPadding),
     cardRadius: normalizeCardRadius(value.cardRadius),
+    iconProvider: normalizeIconProvider(value.iconProvider),
     tagShape: normalizeTagShape(value.tagShape),
     tagDensity: normalizeTagDensity(value.tagDensity),
+    tagDisplayMode: normalizeTagDisplayMode(value.tagDisplayMode),
+    tagIconProvider: normalizeIconProvider(value.tagIconProvider),
     avatarSize: normalizeAvatarSize(value.avatarSize),
     avatarShape: normalizeAvatarShape(value.avatarShape),
+    sectionAppearanceOverrides: normalizeSectionAppearanceOverrides(value.sectionAppearanceOverrides),
+  };
+}
+
+export function resolveResumeSectionAppearance(design: ResumeDesignSettings, sectionId: ResumeSectionId) {
+  const override = design.sectionAppearanceOverrides[sectionId] ?? {};
+
+  return {
+    iconProvider: override.iconProvider ?? design.iconProvider,
+    tagDisplayMode: override.tagDisplayMode ?? design.tagDisplayMode,
+    tagIconProvider: override.tagIconProvider ?? design.tagIconProvider,
   };
 }
 
@@ -122,6 +160,7 @@ export function getResumeDesignScopeProps(design: ResumeDesignSettings) {
         : design.cardRadius === "soft"
           ? "30px"
           : "24px",
+      "--resume-icon-scale": design.iconProvider === "material" ? "0.98" : design.iconProvider === "lucide" ? "0.94" : "1",
       "--resume-tag-radius": design.tagShape === "angular"
         ? "12px"
         : design.tagShape === "rounded"
@@ -159,6 +198,10 @@ function normalizeCardRadius(value: unknown): ResumeCardRadius {
   return value === "sharp" || value === "soft" ? value : defaultResumeDesignSettings.cardRadius;
 }
 
+function normalizeIconProvider(value: unknown): ResumeIconProvider {
+  return value === "lucide" || value === "material" ? value : defaultResumeDesignSettings.iconProvider;
+}
+
 function normalizeTagShape(value: unknown): ResumeTagShape {
   return value === "rounded" || value === "angular" ? value : defaultResumeDesignSettings.tagShape;
 }
@@ -167,10 +210,56 @@ function normalizeTagDensity(value: unknown): ResumeTagDensity {
   return value === "compact" ? value : defaultResumeDesignSettings.tagDensity;
 }
 
+function normalizeTagDisplayMode(value: unknown): ResumeTagDisplayMode {
+  return value === "icon" || value === "icon-text" ? value : defaultResumeDesignSettings.tagDisplayMode;
+}
+
 function normalizeAvatarSize(value: unknown): ResumeAvatarSize {
   return value === "sm" || value === "lg" ? value : defaultResumeDesignSettings.avatarSize;
 }
 
 function normalizeAvatarShape(value: unknown): ResumeAvatarShape {
   return value === "hex" || value === "clipped" ? value : defaultResumeDesignSettings.avatarShape;
+}
+
+function normalizeSectionAppearanceOverrides(value: unknown): ResumeSectionAppearanceOverrides {
+  if (!value || typeof value !== "object") {
+    return {};
+  }
+
+  const candidate = value as Partial<Record<ResumeSectionId, unknown>>;
+  const overrides: ResumeSectionAppearanceOverrides = {};
+
+  (["about", "skills", "projects", "experience", "education", "certificates"] as const).forEach((sectionId) => {
+    const normalized = normalizeSectionAppearanceOverride(candidate[sectionId]);
+
+    if (normalized) {
+      overrides[sectionId] = normalized;
+    }
+  });
+
+  return overrides;
+}
+
+function normalizeSectionAppearanceOverride(value: unknown): ResumeSectionAppearanceOverride | null {
+  if (!value || typeof value !== "object") {
+    return null;
+  }
+
+  const candidate = value as Partial<ResumeSectionAppearanceOverride>;
+  const normalized: ResumeSectionAppearanceOverride = {};
+
+  if (candidate.iconProvider === "local" || candidate.iconProvider === "lucide" || candidate.iconProvider === "material") {
+    normalized.iconProvider = candidate.iconProvider;
+  }
+
+  if (candidate.tagDisplayMode === "text" || candidate.tagDisplayMode === "icon" || candidate.tagDisplayMode === "icon-text") {
+    normalized.tagDisplayMode = candidate.tagDisplayMode;
+  }
+
+  if (candidate.tagIconProvider === "local" || candidate.tagIconProvider === "lucide" || candidate.tagIconProvider === "material") {
+    normalized.tagIconProvider = candidate.tagIconProvider;
+  }
+
+  return Object.keys(normalized).length ? normalized : null;
 }

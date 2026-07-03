@@ -12,6 +12,7 @@ import type { IPortfolioItem } from "../domain/portfolio.types";
 export type ThemeId = "minimal" | "cyberpunk" | "fluent" | "material";
 export type ColorMode = "light" | "dark";
 export type AppMode = "view" | "edit";
+export type ModuleId = "home" | "resume" | "blog" | "portfolio" | "showcase";
 export type ResumeTemplateId =
   | "general"
   | "security"
@@ -33,10 +34,19 @@ export type ResumeContentWidth = "standard" | "wide";
 export type ResumeSectionSpacing = "tight" | "normal" | "relaxed";
 export type ResumeCardPadding = "tight" | "normal" | "roomy";
 export type ResumeCardRadius = "sharp" | "medium" | "soft";
+export type ResumeIconProvider = "local" | "lucide" | "material";
 export type ResumeTagShape = "pill" | "rounded" | "angular";
 export type ResumeTagDensity = "compact" | "normal";
+export type ResumeTagDisplayMode = "text" | "icon" | "icon-text";
 export type ResumeAvatarSize = "sm" | "md" | "lg";
 export type ResumeAvatarShape = "ring" | "hex" | "clipped";
+export type DerivedContentType = "portfolio-project" | "showcase-story" | "blog-note";
+export type ReadinessLevel = "empty" | "partial" | "ready" | "published-ready";
+export type NotificationCategory = "sync" | "completion" | "quality" | "system";
+export type ReadinessDimension = "authoring" | "publishing";
+export type ReadinessIssueCategory = "missing-content" | "sync" | "quality" | "system";
+export type SuggestionDisposition = "pending" | "accepted" | "dismissed" | "deferred";
+export type SourceFingerprint = string;
 
 export interface SiteLink {
   label: string;
@@ -91,16 +101,28 @@ export interface ResumeProfile {
 
 export type ResumeSectionVisibility = Record<ResumeSectionId, boolean>;
 
+export interface ResumeSectionAppearanceOverride {
+  iconProvider?: ResumeIconProvider;
+  tagDisplayMode?: ResumeTagDisplayMode;
+  tagIconProvider?: ResumeIconProvider;
+}
+
+export type ResumeSectionAppearanceOverrides = Partial<Record<ResumeSectionId, ResumeSectionAppearanceOverride>>;
+
 export interface ResumeDesignSettings {
   themeId: ResumeThemeChoice;
   contentWidth: ResumeContentWidth;
   sectionSpacing: ResumeSectionSpacing;
   cardPadding: ResumeCardPadding;
   cardRadius: ResumeCardRadius;
+  iconProvider: ResumeIconProvider;
   tagShape: ResumeTagShape;
   tagDensity: ResumeTagDensity;
+  tagDisplayMode: ResumeTagDisplayMode;
+  tagIconProvider: ResumeIconProvider;
   avatarSize: ResumeAvatarSize;
   avatarShape: ResumeAvatarShape;
+  sectionAppearanceOverrides: ResumeSectionAppearanceOverrides;
 }
 
 export interface ResumeDocumentMeta {
@@ -165,4 +187,110 @@ export interface ShowcaseCollection {
   coverImage: string;
   storyIds: string[];
   featured: boolean;
+}
+
+export interface ContentLink {
+  id: string;
+  sourceModuleId: ModuleId;
+  sourceDocumentId: string;
+  sourceSectionId?: ResumeSectionId;
+  sourceItemId: string;
+  sourceFingerprint: SourceFingerprint;
+  targetModuleId: ModuleId;
+  targetType: DerivedContentType;
+  targetRecordId: string;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface ContentSeedSuggestion {
+  id: string;
+  sourceModuleId: ModuleId;
+  sourceDocumentId: string;
+  sourceSectionId?: ResumeSectionId;
+  sourceItemId: string;
+  sourceFingerprint: SourceFingerprint;
+  targetModuleId: ModuleId;
+  targetType: DerivedContentType;
+  title: string;
+  description: string;
+  route: string;
+  status: SuggestionDisposition;
+  linkedRecordId?: string;
+}
+
+export interface ContentSyncSnapshot {
+  suggestions: ContentSeedSuggestion[];
+  links: ContentLink[];
+  updatedAt: string;
+}
+
+export interface ReadinessIssue {
+  id: string;
+  moduleId: ModuleId;
+  dimension: ReadinessDimension;
+  category: ReadinessIssueCategory;
+  level: ReadinessLevel;
+  title: string;
+  detail: string;
+  route: string;
+}
+
+export interface ModuleReadiness {
+  moduleId: ModuleId;
+  label: string;
+  authoringReadiness: ReadinessLevel;
+  publishingReadiness: ReadinessLevel;
+  issues: ReadonlyArray<ReadinessIssue>;
+}
+
+export interface NotificationItem {
+  id: string;
+  moduleId: ModuleId;
+  category: NotificationCategory;
+  title: string;
+  detail: string;
+  route: string;
+  severity: "info" | "warning" | "action";
+  relatedSuggestionId?: string;
+}
+
+export interface PortfolioDraft extends IPortfolioItem {
+  slug: string;
+  createdAt: string;
+  updatedAt: string;
+  status: "draft";
+  sourceResumeDocumentId: string;
+  sourceResumeSectionId: ResumeSectionId;
+  sourceResumeItemId: string;
+  sourceFingerprint: SourceFingerprint;
+}
+
+export interface ShowcaseDraft {
+  id: string;
+  slug: string;
+  collectionSlug: string;
+  projectSlug: string;
+  title: string;
+  eyebrow: string;
+  hook: string;
+  angle: string;
+  coverImage: string;
+  gallery: string[];
+  highlightPoints: string[];
+  ctaLabel: string;
+  createdAt: string;
+  updatedAt: string;
+  status: "draft";
+  sourceResumeDocumentId: string;
+  sourceResumeSectionId: ResumeSectionId;
+  sourceResumeItemId: string;
+  sourceFingerprint: SourceFingerprint;
+}
+
+export interface RelatedContentSummary {
+  moduleId: ModuleId;
+  totalCount: number;
+  draftCount: number;
+  publishedCount: number;
 }

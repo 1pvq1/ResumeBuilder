@@ -1,4 +1,4 @@
-import type { ResumeDocument } from "../../../content/types";
+import type { ResumeDocument, ResumeSectionAppearanceOverride, ResumeSectionId } from "../../../content/types";
 import { useAppPreferences } from "../../../app/preferences/AppPreferencesProvider";
 import ResumeEditorShell from "../components/editor/ResumeEditorShell";
 import ResumeEditorSectionNav from "../components/editor/ResumeEditorSectionNav";
@@ -27,6 +27,8 @@ export default function ResumeDocumentEditorView({
   setEditorMode,
   onUpdateDraft,
   onUpdateDesign,
+  onUpdateSectionAppearance,
+  onResetSectionAppearance,
   onResetDesign,
   onToggleSection,
   onDuplicate,
@@ -41,12 +43,14 @@ export default function ResumeDocumentEditorView({
   setEditorMode: (mode: EditorMode) => void;
   onUpdateDraft: DraftUpdater;
   onUpdateDesign: <K extends keyof ResumeDesignSettings>(key: K, value: ResumeDesignSettings[K]) => void;
+  onUpdateSectionAppearance: (sectionId: ResumeSectionId, patch: Partial<ResumeSectionAppearanceOverride>) => void;
+  onResetSectionAppearance: (sectionId: ResumeSectionId) => void;
   onResetDesign: () => void;
   onToggleSection: (sectionId: keyof ResumeDocument["sectionVisibility"]) => void;
   onDuplicate: () => void;
   onDelete: () => void;
 }) {
-  const { openSettingsPanel } = useAppPreferences();
+  const { openSettingsPanel, resumeEditor, setResumeEditorPreference } = useAppPreferences();
 
   const dataContent = (
     <>
@@ -64,6 +68,8 @@ export default function ResumeDocumentEditorView({
     <ResumeEditorSettingsPanel
       design={draft.design}
       onUpdateDesign={onUpdateDesign}
+      onUpdateSectionAppearance={onUpdateSectionAppearance}
+      onResetSectionAppearance={onResetSectionAppearance}
       onResetDesign={onResetDesign}
       onOpenAppSettings={() => openSettingsPanel("appearance")}
     />
@@ -77,6 +83,11 @@ export default function ResumeDocumentEditorView({
       surfaceMode={surfaceMode}
       saveState={saveState}
       setSurfaceMode={setSurfaceMode}
+      splitPaneRatio={resumeEditor.splitPaneRatio}
+      splitScrollMode={resumeEditor.splitScrollMode}
+      setSplitPaneRatio={(splitPaneRatio) => setResumeEditorPreference("splitPaneRatio", splitPaneRatio)}
+      resetSplitPaneRatio={() => setResumeEditorPreference("splitPaneRatio", 56)}
+      setSplitScrollMode={(splitScrollMode) => setResumeEditorPreference("splitScrollMode", splitScrollMode)}
       onDuplicate={onDuplicate}
       onDelete={onDelete}
       formRail={

@@ -149,6 +149,8 @@ export default function ResumeProjectsSection({
               label="Contributions"
               items={project.contribution}
               emptyLabel="Add project contribution bullets."
+              addLabel="Add Bullet"
+              placeholder="Concrete project contribution"
               onChange={(items) =>
                 onUpdateDraft((current) => ({
                   ...current,

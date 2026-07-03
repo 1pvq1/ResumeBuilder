@@ -35,6 +35,7 @@ import type {
   SurfaceStyleId,
   TransitionStyleId,
   UtilityButtonDisplay,
+  ResumeEditorPreferences,
 } from "./types";
 import type { TimelineAppearance, TimelineModuleId } from "./types";
 import { resetTimelineAppearanceOverride, setTimelineAppearanceValue } from "./timelineAppearance";
@@ -70,6 +71,10 @@ interface AppPreferencesContextValue extends AppPreferences {
   setBlogContentManifestPath: (path: string) => void;
   setPortfolioContentManifestPath: (path: string) => void;
   setShowcaseContentManifestPath: (path: string) => void;
+  setResumeEditorPreference: <K extends keyof ResumeEditorPreferences>(
+    key: K,
+    value: ResumeEditorPreferences[K],
+  ) => void;
   setTimelineAppearance: <K extends keyof TimelineAppearance>(target: "global" | TimelineModuleId, key: K, value: TimelineAppearance[K]) => void;
   resetTimelineAppearance: (moduleId: TimelineModuleId) => void;
   setCyberpunkPreference: <K extends keyof CyberpunkPreferences>(
@@ -221,6 +226,13 @@ export function AppPreferencesProvider({
       setBlogContentManifestPath: (blogContentManifestPath) => setPreferences((current) => ({ ...current, blogContentManifestPath })),
       setPortfolioContentManifestPath: (portfolioContentManifestPath) => setPreferences((current) => ({ ...current, portfolioContentManifestPath })),
       setShowcaseContentManifestPath: (showcaseContentManifestPath) => setPreferences((current) => ({ ...current, showcaseContentManifestPath })),
+      setResumeEditorPreference: (key, value) => setPreferences((current) => ({
+        ...current,
+        resumeEditor: {
+          ...current.resumeEditor,
+          [key]: value,
+        },
+      })),
       setTimelineAppearance: (target, key, value) => setPreferences((current) => ({
         ...current,
         cyberpunk: setTimelineAppearanceValue(current.cyberpunk, target, key, value),

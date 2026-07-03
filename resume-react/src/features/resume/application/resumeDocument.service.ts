@@ -6,6 +6,7 @@ import {
   deleteResumeDocumentRecord,
   duplicateResumeDocumentRecord,
   getResumeDocumentRecord,
+  listResumeDocumentDetails,
   listResumeDocumentRecords,
   updateResumeDocumentRecord,
   type ResumeDocumentsStorage,
@@ -13,6 +14,10 @@ import {
 
 export function listResumeDocuments(storage?: ResumeDocumentsStorage) {
   return listResumeDocumentRecords(storage);
+}
+
+export function listResumeDocumentDrafts(storage?: ResumeDocumentsStorage) {
+  return listResumeDocumentDetails(storage);
 }
 
 export function loadResumeDocument(resumeId: ResumeDocumentId, storage?: ResumeDocumentsStorage) {

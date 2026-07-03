@@ -10,18 +10,39 @@
 
   .theme-scope {
     min-height: 100vh;
+    position: relative;
+    isolation: isolate;
     background: var(--color-bg);
     color: var(--color-text);
     font-family: var(--font-body);
-    filter: brightness(var(--theme-brightness));
-    transition: filter var(--motion-medium) ease;
+    transition: background-color var(--motion-medium) ease;
+  }
+
+  .theme-scope::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    opacity: calc(var(--theme-darkness) * 0.0032);
+    background: rgba(2, 6, 14, 1);
+    transition: opacity var(--motion-medium) ease;
   }
 
   .theme-scope[data-mode="dark"] {
     color-scheme: dark;
   }
 
+  .theme-scope[data-mode="dark"]::after {
+    opacity: calc(var(--theme-darkness) * 0.0018);
+  }
+
   .theme-scope[data-mode="light"] {
     color-scheme: light;
+  }
+
+  .theme-scope > * {
+    position: relative;
+    z-index: 1;
   }
 }

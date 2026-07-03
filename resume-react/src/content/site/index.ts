@@ -9,7 +9,7 @@ if (!generalProfile) {
 
 export const siteProfile: SiteProfile = {
   name: generalProfile.about.name,
-  tagline: "Personal platform for resume, portfolio, and technical writing",
+  tagline: "An elegant technical platform for public signal, selected work, and thoughtful writing",
   introduction: generalProfile.about.description,
   avatar: generalProfile.about.avatar,
   email: generalProfile.about.email,

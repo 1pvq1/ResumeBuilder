@@ -32,6 +32,8 @@ export default function ResumeDocumentEditorRoute() {
       setEditorMode={model.setEditorMode}
       onUpdateDraft={model.updateDraft}
       onUpdateDesign={model.updateDesign}
+      onUpdateSectionAppearance={model.updateSectionAppearance}
+      onResetSectionAppearance={model.resetSectionAppearance}
       onResetDesign={model.resetDesign}
       onToggleSection={model.toggleSection}
       onDuplicate={model.handleDuplicate}

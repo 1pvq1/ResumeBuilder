@@ -69,6 +69,10 @@ test("preferences storage persists and restores the consolidated object", () => 
       blogContentManifestPath: "/blog-content/manifest.json",
       portfolioContentManifestPath: "/portfolio-content/manifest.json",
       showcaseContentManifestPath: "/showcase-content/manifest.json",
+      resumeEditor: {
+        splitPaneRatio: 63,
+        splitScrollMode: "synced",
+      },
       cyberpunk: {
         accentSchemeId: "ice-red",
         navigationPresetId: "glass-tabs",
@@ -125,6 +129,10 @@ test("preferences storage persists and restores the consolidated object", () => 
     blogContentManifestPath: "/blog-content/manifest.json",
     portfolioContentManifestPath: "/portfolio-content/manifest.json",
     showcaseContentManifestPath: "/showcase-content/manifest.json",
+    resumeEditor: {
+      splitPaneRatio: 63,
+      splitScrollMode: "synced",
+    },
     cyberpunk: {
       accentSchemeId: "ice-red",
       navigationPresetId: "glass-tabs",
@@ -179,6 +187,10 @@ test("preferences storage persists and restores the consolidated object", () => 
     blogContentManifestPath: "/blog-content/manifest.json",
     portfolioContentManifestPath: "/portfolio-content/manifest.json",
     showcaseContentManifestPath: "/showcase-content/manifest.json",
+    resumeEditor: {
+      splitPaneRatio: 63,
+      splitScrollMode: "synced",
+    },
     cyberpunk: {
       accentSchemeId: "ice-red",
       navigationPresetId: "glass-tabs",
@@ -234,6 +246,7 @@ test("preferences storage migrates the v1 consolidated object into v2 with defau
     blogContentManifestPath: "",
     portfolioContentManifestPath: "",
     showcaseContentManifestPath: "",
+    resumeEditor: DEFAULT_APP_PREFERENCES.resumeEditor,
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
 });
@@ -280,6 +293,10 @@ test("invalid shared preferences normalize back to defaults", () => {
           contactLead: null,
         },
       },
+      resumeEditor: {
+        splitPaneRatio: 99,
+        splitScrollMode: "locked",
+      },
     }),
   });
 
@@ -293,6 +310,10 @@ test("invalid shared preferences normalize back to defaults", () => {
   assert.equal(preferences.transitionStyle, DEFAULT_APP_PREFERENCES.transitionStyle);
   assert.equal(preferences.feedbackMotion, DEFAULT_APP_PREFERENCES.feedbackMotion);
   assert.equal(preferences.featuredNavPairStyle, DEFAULT_APP_PREFERENCES.featuredNavPairStyle);
+  assert.deepEqual(preferences.resumeEditor, {
+    splitPaneRatio: 68,
+    splitScrollMode: DEFAULT_APP_PREFERENCES.resumeEditor.splitScrollMode,
+  });
   assert.deepEqual(preferences.home, {
     ...DEFAULT_APP_PREFERENCES.home,
     content: {
@@ -381,6 +402,7 @@ test("preferences storage migrates legacy theme keys into the new shape", () => 
     blogContentManifestPath: "",
     portfolioContentManifestPath: "",
     showcaseContentManifestPath: "",
+    resumeEditor: DEFAULT_APP_PREFERENCES.resumeEditor,
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
 });
@@ -410,6 +432,7 @@ test("stored mode stays authoritative when darkness is low", () => {
     blogContentManifestPath: "",
     portfolioContentManifestPath: "",
     showcaseContentManifestPath: "",
+    resumeEditor: DEFAULT_APP_PREFERENCES.resumeEditor,
     cyberpunk: DEFAULT_APP_PREFERENCES.cyberpunk,
   });
 });

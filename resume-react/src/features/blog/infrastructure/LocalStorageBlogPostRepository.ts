@@ -2,6 +2,7 @@ import type { BlogPost, BlogPostId, BlogPostRecord, BlogSeedPost } from "../doma
 import type { BlogPostRepository } from "../domain/blogPostRepository";
 import { BlogMarkdownDocumentParser } from "../domain/blogMarkdownDocumentParser";
 import type { BlogStorage } from "./BlogStorage";
+import { dispatchWorkspaceStorageEvent } from "../../../app/workspace/storageEvents";
 
 interface StoredBlogPostsPayloadV2 {
   version: 2;
@@ -117,6 +118,7 @@ export class LocalStorageBlogPostRepository implements BlogPostRepository {
 
   private write(payload: StoredBlogPostsPayloadV2) {
     this.storage?.setItem(STORAGE_KEY, JSON.stringify(payload));
+    dispatchWorkspaceStorageEvent("blog-posts");
   }
 
   private migrateV1(payload: StoredBlogPostsPayloadV1): StoredBlogPostsPayloadV2 {

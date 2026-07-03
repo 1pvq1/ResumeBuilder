@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import type { ResumeDocument, ResumeSectionId } from "../../../content/types";
+import type { ResumeDocument, ResumeSectionAppearanceOverride, ResumeSectionId } from "../../../content/types";
 import { deleteResumeDocument, duplicateResumeDocument, loadResumeDocument, saveResumeDocument } from "../application/resumeDocument.service";
 import { getBrowserResumeDocumentsStorage } from "../infrastructure/resumeDocumentsRepository";
 import { toRenderableDocument } from "../mappers/resumeRender.mapper";
@@ -48,6 +48,33 @@ export function updateResumeDesignSetting<K extends keyof ResumeDesignSettings>(
   return {
     ...current,
     [key]: value,
+  };
+}
+
+export function updateResumeSectionAppearanceOverride(
+  current: ResumeDesignSettings,
+  sectionId: ResumeSectionId,
+  patch: Partial<ResumeSectionAppearanceOverride>,
+) {
+  const currentOverride = current.sectionAppearanceOverrides[sectionId] ?? {};
+  const nextOverride = Object.fromEntries(
+    Object.entries({
+      ...currentOverride,
+      ...patch,
+    }).filter(([, value]) => value !== undefined),
+  ) as ResumeSectionAppearanceOverride;
+
+  const nextOverrides = { ...current.sectionAppearanceOverrides };
+
+  if (Object.keys(nextOverride).length) {
+    nextOverrides[sectionId] = nextOverride;
+  } else {
+    delete nextOverrides[sectionId];
+  }
+
+  return {
+    ...current,
+    sectionAppearanceOverrides: nextOverrides,
   };
 }
 
@@ -135,6 +162,24 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
     }));
   }
 
+  function updateSectionAppearance(sectionId: ResumeSectionId, patch: Partial<ResumeSectionAppearanceOverride>) {
+    updateDraft((current) => ({
+      ...current,
+      design: updateResumeSectionAppearanceOverride(current.design, sectionId, patch),
+    }));
+  }
+
+  function resetSectionAppearance(sectionId: ResumeSectionId) {
+    updateDraft((current) => ({
+      ...current,
+      design: updateResumeSectionAppearanceOverride(current.design, sectionId, {
+        iconProvider: undefined,
+        tagDisplayMode: undefined,
+        tagIconProvider: undefined,
+      }),
+    }));
+  }
+
   function handleDuplicate() {
     if (!draft) {
       return;
@@ -176,7 +221,9 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
       updateDraft,
       toggleSection,
       updateDesign,
+      updateSectionAppearance,
       resetDesign,
+      resetSectionAppearance,
       handleDuplicate,
       handleDelete,
     } as const;
@@ -195,7 +242,9 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
     updateDraft,
     toggleSection,
     updateDesign,
+    updateSectionAppearance,
     resetDesign,
+    resetSectionAppearance,
     handleDuplicate,
     handleDelete,
   } as const;

@@ -4,8 +4,8 @@ Please fill in your answers or select the desired options below. I will use your
 
 ---
 
-### Q1: Should the resume builder support dynamic editing?
-*Do you want users to edit their resume directly on the screen (interactive form builder) and save drafts, or is it read-only for now (viewing and printing static data profiles)?*
+### Q1: Should the platform support dynamic editing?
+*Do you want users to edit their structured professional profile directly on the screen and save drafts, or is it read-only for now (viewing and printing static data profiles)?*
 
 - [ x ] **Option A (Recommended):** View-only & Printable first. Focus on structural clean-up, multi-theme layouts, styling scope isolation, and print styling. Add editable forms later.
 - [ ] **Option B:** Fully Interactive. Include in-browser editing, form state management in ViewModel, and drafts saved to `localStorage`.

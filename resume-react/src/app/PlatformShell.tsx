@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { createPortal } from "react-dom";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { appNavItems, featuredWorkNavItems, isResumeShelllessPath } from "./routeManifest";
@@ -9,6 +9,7 @@ import { AppearanceControls } from "./preferences/PreferenceControls";
 import { SettingsPanel } from "./preferences/SettingsPanel";
 import { getThemeScopeProps } from "./preferences/themeScope";
 import CyberpunkGlyph, { type CyberpunkGlyphName } from "../shared/ui/CyberpunkGlyph";
+import { NotificationCenter } from "./NotificationCenter";
 
 function isActivePath(currentPath: string, targetPath: string) {
   if (targetPath === "/") {
@@ -50,6 +51,8 @@ function UtilityButton({
 
 export default function PlatformShell() {
   const location = useLocation();
+  const headerRef = useRef<HTMLElement | null>(null);
+  const [headerHeight, setHeaderHeight] = useState(0);
   const {
     closeSettingsPanel,
     isEditModeAvailable,
@@ -62,7 +65,36 @@ export default function PlatformShell() {
 
   useEffect(() => {
     closeSettingsPanel();
+
+    if (typeof window !== "undefined") {
+      window.requestAnimationFrame(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "auto" });
+      });
+    }
   }, [closeSettingsPanel, location.pathname]);
+
+  useEffect(() => {
+    const header = headerRef.current;
+
+    if (!header) {
+      return undefined;
+    }
+
+    const updateHeaderHeight = () => {
+      setHeaderHeight(header.getBoundingClientRect().height);
+    };
+
+    updateHeaderHeight();
+
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(() => updateHeaderHeight());
+      observer.observe(header);
+      return () => observer.disconnect();
+    }
+
+    window.addEventListener("resize", updateHeaderHeight);
+    return () => window.removeEventListener("resize", updateHeaderHeight);
+  }, []);
 
   if (isResumeShelllessPath(location.pathname)) {
       return <Outlet />;
@@ -110,15 +142,19 @@ export default function PlatformShell() {
         document.body,
       );
 
+  const shellStyle = {
+    "--platform-header-height": `${Math.max(headerHeight, 0)}px`,
+  } as CSSProperties;
+
   return (
-    <div className="pg-platform-shell">
-      <header className="pg-platform-shell__header u-hide-print">
+    <div className="pg-platform-shell" style={shellStyle}>
+      <header ref={headerRef} className="pg-platform-shell__header u-hide-print">
         <div className="o-container pg-platform-shell__header-inner">
           <div className="pg-platform-shell__brand-block">
             <NavLink to="/" className="pg-platform-shell__brand">
               {siteProfile.name}
             </NavLink>
-            <span className="pg-platform-shell__tagline">{siteProfile.tagline}</span>
+            <span className="pg-platform-shell__tagline" title={siteProfile.tagline}>{siteProfile.tagline}</span>
           </div>
 
           <nav className="pg-platform-shell__nav" aria-label="Primary navigation">
@@ -154,6 +190,7 @@ export default function PlatformShell() {
 
           <div className="pg-platform-shell__controls">
             <AppearanceControls idPrefix="header" surface="header" />
+            <NotificationCenter />
             <PageHelpGuide />
           </div>
         </div>
@@ -165,7 +202,7 @@ export default function PlatformShell() {
 
       <footer className="pg-platform-shell__footer u-hide-print">
         <div className="o-container pg-platform-shell__footer-inner">
-          <span>{siteProfile.name} · Personal platform for resume, portfolio, and writing</span>
+          <span>{siteProfile.name} · A composed platform for professional signal, selected work, and technical writing.</span>
           <span>{siteProfile.email}</span>
         </div>
       </footer>

@@ -75,3 +75,23 @@ test("edit mode exposes homepage content and layout controls", async ({ page }) 
   await expect(page.locator(".pg-platform-shell__home-layout-preview")).toHaveAttribute("data-home-projects", "dense-list");
   await expect(page.locator(".pg-platform-shell__home-layout-preview")).toHaveAttribute("data-home-writing", "hidden");
 });
+
+test("settings keeps mode-gated options visible but unavailable", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Open settings" }).click();
+
+  await page.locator(".pg-platform-shell__settings-nav").getByRole("button", { name: "Home" }).click();
+  await expect(page.getByRole("heading", { name: "Homepage Content" })).toBeVisible();
+  await expect(page.getByLabel("Tagline")).toBeVisible();
+  await expect(page.getByLabel("Tagline")).toBeDisabled();
+  await expect(page.getByLabel("Introduction")).toBeVisible();
+  await expect(page.getByLabel("Introduction")).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Reset homepage copy" })).toBeDisabled();
+
+  await page.locator(".pg-platform-shell__settings-nav").getByRole("button", { name: "Content" }).click();
+  await expect(page.getByRole("heading", { name: "Blog" })).toBeVisible();
+  const manifestInputs = page.getByLabel("Manifest path");
+  await expect(manifestInputs).toHaveCount(3);
+  await expect(manifestInputs.first()).toBeDisabled();
+  await expect(page.getByRole("button", { name: "Reload content" }).first()).toBeDisabled();
+});

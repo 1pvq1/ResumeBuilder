@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
 import { usePortfolioContentSource } from "../../app/PortfolioContentSourceProvider";
 import { useShowcaseContentSource } from "../../app/ShowcaseContentSourceProvider";
+import { usePlatformWorkspace } from "../../app/workspace/PlatformWorkspaceProvider";
 import TagList from "../../shared/ui/TagList";
 import "./patterns/showcase-story.pattern.css";
 import "./pages/showcase.page.css";
@@ -9,8 +10,10 @@ import "./pages/showcase.page.css";
 export default function ShowcasePage() {
   const { appMode, isEditModeAvailable } = useAppPreferences();
   const { findProjectBySlug, findTemplateProjectBySlug } = usePortfolioContentSource();
+  const { showcaseDrafts, syncSuggestions } = usePlatformWorkspace();
   const { collections, featuredStories, state, error, templateCollections, featuredTemplateStories } = useShowcaseContentSource();
   const canPreviewTemplates = isEditModeAvailable && appMode === "edit";
+  const showcaseSuggestions = syncSuggestions.filter((suggestion) => suggestion.targetModuleId === "showcase" && suggestion.status === "pending");
   const collectionsById = new Map(collections.map((collection) => [collection.id, collection]));
   const templateCollectionsById = new Map(templateCollections.map((collection) => [collection.id, collection]));
 
@@ -28,10 +31,10 @@ export default function ShowcasePage() {
   return (
     <div className="o-container pg-showcase">
       <section className="c-card p-showcase-hero">
-        <span className="p-showcase-meta">Featured Work</span>
+        <span className="p-showcase-meta">Narrative Work</span>
         <h1>Showcase</h1>
         <p className="p-showcase-hero__lead">
-          Curated case-study collections that connect project execution, technical writing, and role-specific positioning.
+          Curated case-study narratives that connect project execution, technical reasoning, and the public shape of the work.
         </p>
       </section>
 
@@ -69,6 +72,43 @@ export default function ShowcasePage() {
           </div>
         )}
       </section>
+
+      {canPreviewTemplates ? (
+        <section className="p-showcase-section">
+          <div className="p-showcase-section__header">
+            <div className="o-stack p-showcase-section__heading">
+              <span className="p-showcase-meta">Workspace Drafts</span>
+              <h2>Case-study drafts from Resume content</h2>
+            </div>
+          </div>
+
+          <div className="o-stack">
+            {showcaseDrafts.map((draft) => (
+              <article key={draft.id} className="c-card p-showcase-story p-showcase-story--template">
+                <div className="p-showcase-story__grid">
+                  <div className="o-stack">
+                    <span className="p-showcase-meta">{draft.eyebrow}</span>
+                    <h3>{draft.title}</h3>
+                    <p className="p-showcase-story__hook">{draft.hook}</p>
+                    <p className="p-showcase-meta">{draft.angle}</p>
+                    <TagList items={draft.highlightPoints} />
+                  </div>
+                </div>
+              </article>
+            ))}
+            {showcaseDrafts.length === 0 ? (
+              <article className="c-card p-showcase-empty">
+                <h3>No local Showcase drafts yet.</h3>
+                <p className="p-showcase-meta">
+                  {showcaseSuggestions.length
+                    ? `${showcaseSuggestions.length} Resume-driven story suggestion${showcaseSuggestions.length === 1 ? "" : "s"} are waiting in the notification panel.`
+                    : "Accept Resume-derived sync prompts to generate starter Showcase stories here."}
+                </p>
+              </article>
+            ) : null}
+          </div>
+        </section>
+      ) : null}
 
       {canPreviewTemplates ? (
         <section className="p-showcase-section">

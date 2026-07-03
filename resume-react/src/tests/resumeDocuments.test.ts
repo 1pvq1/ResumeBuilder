@@ -2,6 +2,7 @@ import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import {
   LEGACY_RESUME_DOCUMENTS_STORAGE_KEY,
+  PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY,
   RESUME_DOCUMENTS_STORAGE_KEY,
   createBlankResumeDocument,
   createResumeDocumentRecord,
@@ -44,6 +45,8 @@ test("creating a blank resume yields a valid default document shape", () => {
   assert.equal(blankDocument.design.themeId, "app");
   assert.equal(blankDocument.design.contentWidth, "standard");
   assert.equal(blankDocument.design.avatarShape, "ring");
+  assert.equal(blankDocument.design.iconProvider, "local");
+  assert.equal(blankDocument.design.tagDisplayMode, "text");
   assert.equal(blankDocument.about.englishNameStyle, "international");
 });
 
@@ -59,8 +62,9 @@ test("creating and listing resumes persists them in local storage", () => {
     documents?: Array<{ id?: string }>;
   };
 
-  assert.equal(payload.version, 2);
+  assert.equal(payload.version, 3);
   assert.equal(created.design.cardPadding, "normal");
+  assert.equal(created.design.tagIconProvider, "local");
   assert.equal(payload.documents?.[0]?.id, created.id);
 });
 
@@ -196,12 +200,47 @@ test("legacy v1 resume documents gain default design settings during normalizati
   assert.equal(legacyDocument?.design.contentWidth, "standard");
   assert.equal(legacyDocument?.design.cardRadius, "medium");
   assert.equal(legacyDocument?.design.themeId, "app");
+  assert.equal(legacyDocument?.design.iconProvider, "local");
+  assert.equal(legacyDocument?.design.sectionAppearanceOverrides.about, undefined);
+});
+
+test("previous v2 resume documents gain icon and tag defaults during normalization", () => {
+  const storage = createMemoryStorage({
+    [PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
+      version: 2,
+      documents: [
+        {
+          ...createBlankResumeDocument(),
+          id: "v2-doc",
+          title: "V2 Resume",
+          design: {
+            themeId: "minimal",
+            contentWidth: "wide",
+            sectionSpacing: "relaxed",
+            cardPadding: "roomy",
+            cardRadius: "soft",
+            tagShape: "rounded",
+            tagDensity: "compact",
+            avatarSize: "lg",
+            avatarShape: "hex",
+          },
+        },
+      ],
+    }),
+  });
+
+  const migratedDocument = getResumeDocumentRecord("v2-doc", storage);
+
+  assert.equal(migratedDocument?.design.themeId, "minimal");
+  assert.equal(migratedDocument?.design.iconProvider, "local");
+  assert.equal(migratedDocument?.design.tagDisplayMode, "text");
+  assert.equal(migratedDocument?.design.tagIconProvider, "local");
 });
 
 test("malformed stored documents are ignored without breaking the workspace", () => {
   const storage = createMemoryStorage({
     [RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
-      version: 2,
+      version: 3,
       documents: [
         {
           id: "valid-doc",
@@ -225,10 +264,14 @@ test("malformed stored documents are ignored without breaking the workspace", ()
             sectionSpacing: "normal",
             cardPadding: "normal",
             cardRadius: "medium",
+            iconProvider: "local",
             tagShape: "pill",
             tagDensity: "normal",
+            tagDisplayMode: "text",
+            tagIconProvider: "local",
             avatarSize: "md",
             avatarShape: "ring",
+            sectionAppearanceOverrides: {},
           },
           about: {
             name: "Lin An",

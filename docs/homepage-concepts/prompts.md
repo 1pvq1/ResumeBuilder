@@ -4,8 +4,8 @@
 
 ```text
 Use case: ui-mockup
-Asset type: desktop portfolio homepage concept art for a resume builder project
-Primary request: create a polished cyberpunk-themed personal homepage mockup for a developer resume and portfolio site
+Asset type: desktop portfolio homepage concept art for a personal platform project
+Primary request: create a polished cyberpunk-themed personal homepage mockup for a developer platform site
 Scene/backdrop: futuristic interface canvas with layered neon panels and a subtle holographic city-grid atmosphere
 Subject: hero section for a personal homepage with profile area, featured projects strip, skills modules, timeline, and call-to-action blocks
 Style/medium: high-fidelity website UI mockup, not concept art painting
@@ -22,7 +22,7 @@ Avoid: clutter, low contrast, fantasy illustrations, characters, extra floating 
 
 ```text
 Use case: ui-mockup
-Asset type: concept drawing sheet for a desktop personal homepage in a resume builder project
+Asset type: concept drawing sheet for a desktop personal homepage in a personal platform project
 Primary request: create a cyberpunk portfolio homepage design sketch showing layout exploration rather than a final render
 Scene/backdrop: dark blueprint board with neon technical annotations and modular frame guides
 Subject: homepage wireframe with hero, project gallery, skill cards, timeline, and contact module
@@ -40,8 +40,8 @@ Avoid: finished production UI, clutter, handwritten paragraphs, random devices
 
 ```text
 Use case: ui-mockup
-Asset type: desktop portfolio homepage concept for a resume builder project
-Primary request: create a polished Fluent-inspired personal homepage mockup for a developer resume and portfolio site
+Asset type: desktop portfolio homepage concept for a personal platform project
+Primary request: create a polished Fluent-inspired personal homepage mockup for a developer platform site
 Scene/backdrop: airy workspace atmosphere with soft layered panels and quiet blue gradients
 Subject: hero section with profile intro, featured work cards, experience timeline, and modular info panes
 Style/medium: high-fidelity website UI mockup, Microsoft Fluent-inspired but original
@@ -58,7 +58,7 @@ Avoid: neon cyberpunk glow, excessive color noise, clutter, hand-drawn elements
 
 ```text
 Use case: ui-mockup
-Asset type: concept drawing sheet for a desktop personal homepage in a resume builder project
+Asset type: concept drawing sheet for a desktop personal homepage in a personal platform project
 Primary request: create a Fluent-inspired homepage concept board with layout sketches and interaction notes
 Scene/backdrop: bright drafting canvas with translucent pane overlays and soft blue note blocks
 Subject: desktop homepage wireframe showing hero, work cards, timeline, skill modules, and contact area
@@ -76,8 +76,8 @@ Avoid: dark cyberpunk aesthetics, rough marker messiness, heavy gradients, devic
 
 ```text
 Use case: ui-mockup
-Asset type: desktop portfolio homepage concept for a resume builder project
-Primary request: create a polished Material-inspired personal homepage mockup for a developer resume and portfolio site
+Asset type: desktop portfolio homepage concept for a personal platform project
+Primary request: create a polished Material-inspired personal homepage mockup for a developer platform site
 Scene/backdrop: clean editorial canvas with card-based sections and subtle tonal surfaces
 Subject: hero intro, projects grid, skills matrix, experience timeline, and contact card for a developer portfolio homepage
 Style/medium: high-fidelity website UI mockup, Material-inspired but original
@@ -94,7 +94,7 @@ Avoid: glassmorphism-heavy effects, neon glow, playful doodles, clutter
 
 ```text
 Use case: ui-mockup
-Asset type: concept drawing sheet for a desktop personal homepage in a resume builder project
+Asset type: concept drawing sheet for a desktop personal homepage in a personal platform project
 Primary request: create a Material-inspired homepage concept board with structural wireframes and design rationale callouts
 Scene/backdrop: clean white design review board with blue section markers and card outlines
 Subject: homepage blueprint showing hero, project cards, skills matrix, timeline, side navigation, and contact block

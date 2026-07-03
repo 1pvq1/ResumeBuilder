@@ -1,6 +1,6 @@
 # Homepage Concept Set
 
-This folder contains theme-aligned homepage concept images for the resume builder project.
+This folder contains theme-aligned homepage concept images for the personal platform project.
 
 ## Online reference notes
 

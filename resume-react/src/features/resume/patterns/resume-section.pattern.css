@@ -124,21 +124,121 @@
     line-break: anywhere;
   }
 
+  .p-resume-tag-list {
+    min-width: 0;
+  }
+
+  .p-resume-tag {
+    position: relative;
+    gap: 0.45rem;
+  }
+
+  .p-resume-tag--icon-only {
+    min-width: 2.3rem;
+    justify-content: center;
+    padding-inline: 0.55rem;
+  }
+
+  .p-resume-tag__icon.c-glyph {
+    width: 1rem;
+    height: 1rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: currentColor;
+  }
+
+  .p-resume-tag__icon .c-glyph__svg {
+    width: 1rem;
+    height: 1rem;
+    transform: scale(var(--resume-icon-scale, 1));
+  }
+
+  .p-resume-tag__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+    white-space: nowrap;
+  }
+
   .p-resume-about__expertise {
-    gap: var(--space-2);
+    gap: var(--space-3);
     padding-top: var(--space-1);
   }
 
-  .p-resume-about__expertise .c-tag-list {
-    display: grid;
-    grid-template-columns: repeat(3, max-content);
-    justify-content: center;
-    gap: var(--space-2);
-    margin-inline: auto;
+  .p-resume-about__expertise-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    align-items: baseline;
+    justify-content: space-between;
   }
 
-  .p-resume-about__expertise .c-tag {
-    justify-self: center;
+  .p-resume-about__expertise-kicker {
+    color: var(--color-text-muted);
+    font-size: 0.76rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .p-resume-about__expertise-board {
+    display: grid;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 68%, transparent);
+    border-radius: calc(var(--resume-card-radius, var(--radius-large)) - 8px);
+    background:
+      linear-gradient(180deg, color-mix(in srgb, var(--color-accent-soft) 40%, transparent), transparent 55%),
+      color-mix(in srgb, var(--color-surface) 90%, transparent);
+  }
+
+  .p-resume-about__expertise-featured {
+    padding: var(--space-3);
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-accent) 16%, var(--color-border));
+    border-radius: calc(var(--resume-card-radius, var(--radius-large)) - 12px);
+    background: color-mix(in srgb, var(--color-accent-soft) 38%, var(--color-surface));
+  }
+
+  .p-resume-about__expertise-supporting {
+    display: grid;
+    gap: 0.7rem;
+  }
+
+  .p-resume-about__expertise-row {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .p-resume-about__expertise-row--featured {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: max(var(--resume-tag-gap, var(--space-2)), 0.55rem);
+  }
+
+  .p-resume-about__expertise-row--supporting {
+    display: flex;
+    flex-wrap: wrap;
+    gap: max(var(--resume-tag-gap, var(--space-2)), 0.45rem);
+  }
+
+  .p-resume-about__expertise-tag {
+    justify-content: center;
+  }
+
+  .p-resume-about__expertise-tag--featured {
+    min-height: 3rem;
+    border-color: color-mix(in srgb, var(--color-accent) 24%, var(--color-border));
+    background: color-mix(in srgb, var(--color-surface) 88%, var(--color-accent-soft));
+    font-size: clamp(0.78rem, 0.74rem + 0.12vw, 0.84rem);
+    letter-spacing: 0.03em;
   }
 
   .p-resume-grid-list {
@@ -216,8 +316,24 @@
       grid-template-columns: 1fr;
     }
 
-    .p-resume-about__expertise .c-tag-list {
-      grid-template-columns: repeat(2, max-content);
+    .p-resume-about__expertise-row--featured {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 640px) {
+    .p-resume-about__expertise-header {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .p-resume-about__expertise-board,
+    .p-resume-about__expertise-featured {
+      padding: var(--space-3);
+    }
+
+    .p-resume-about__expertise-row--featured {
+      grid-template-columns: 1fr;
     }
   }
 }

@@ -57,12 +57,14 @@ function HomeContentField({
   value,
   fallback,
   onChange,
+  disabled = false,
   multiline = false,
 }: {
   label: string;
   value: string;
   fallback: string;
   onChange: (value: string) => void;
+  disabled?: boolean;
   multiline?: boolean;
 }) {
   return (
@@ -74,6 +76,7 @@ function HomeContentField({
           value={value}
           placeholder={fallback}
           rows={4}
+          disabled={disabled}
           onChange={(event) => onChange(event.target.value)}
         />
       ) : (
@@ -81,6 +84,7 @@ function HomeContentField({
           className="pg-platform-shell__home-input"
           value={value}
           placeholder={fallback}
+          disabled={disabled}
           onChange={(event) => onChange(event.target.value)}
         />
       )}
@@ -196,33 +200,34 @@ export function HomeSettingsControls() {
             {canEditContent ? "Edit local homepage copy overrides for this browser." : "Switch to Edit mode to change homepage copy."}
           </p>
         </header>
-        {canEditContent ? (
-          <div className="pg-platform-shell__home-content-grid">
-            <HomeContentField
-              label="Tagline"
-              value={home.content.tagline}
-              fallback={siteProfile.tagline}
-              onChange={(value) => setHomeContentPreference("tagline", value)}
-            />
-            <HomeContentField
-              label="Introduction"
-              value={home.content.introduction}
-              fallback={siteProfile.introduction}
-              multiline
-              onChange={(value) => setHomeContentPreference("introduction", value)}
-            />
-            <HomeContentField
-              label="Contact lead"
-              value={home.content.contactLead}
-              fallback={DEFAULT_HOME_CONTACT_LEAD}
-              multiline
-              onChange={(value) => setHomeContentPreference("contactLead", value)}
-            />
-            <button type="button" className="c-button c-button--secondary" onClick={resetHomeContentPreferences}>
-              Reset homepage copy
-            </button>
-          </div>
-        ) : null}
+        <div className="pg-platform-shell__home-content-grid" data-disabled={!canEditContent} aria-disabled={!canEditContent}>
+          <HomeContentField
+            label="Tagline"
+            value={home.content.tagline}
+            fallback={siteProfile.tagline}
+            disabled={!canEditContent}
+            onChange={(value) => setHomeContentPreference("tagline", value)}
+          />
+          <HomeContentField
+            label="Introduction"
+            value={home.content.introduction}
+            fallback={siteProfile.introduction}
+            disabled={!canEditContent}
+            multiline
+            onChange={(value) => setHomeContentPreference("introduction", value)}
+          />
+          <HomeContentField
+            label="Contact lead"
+            value={home.content.contactLead}
+            fallback={DEFAULT_HOME_CONTACT_LEAD}
+            disabled={!canEditContent}
+            multiline
+            onChange={(value) => setHomeContentPreference("contactLead", value)}
+          />
+          <button type="button" className="c-button c-button--secondary" disabled={!canEditContent} onClick={resetHomeContentPreferences}>
+            Reset homepage copy
+          </button>
+        </div>
       </section>
     </div>
   );

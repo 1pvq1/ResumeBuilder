@@ -15,6 +15,11 @@ export const resumeSectionNav = [
   { id: "certificates", label: "Certificates" },
 ] as const;
 
+export const resumeAppearanceOverrideSections = resumeSectionNav.map((section) => ({
+  ...section,
+  supportsTags: section.id === "about" || section.id === "skills" || section.id === "projects",
+})) as Array<{ id: typeof resumeSectionNav[number]["id"]; label: string; supportsTags: boolean }>;
+
 export const resumeRendererGlyphs = {
   aboutProfile: "user",
   skills: "bolt",

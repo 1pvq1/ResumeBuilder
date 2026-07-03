@@ -135,6 +135,8 @@ export default function ResumeExperienceSection({
               label="Detail Bullets"
               items={experience.details}
               emptyLabel="Add specific accomplishments or responsibilities."
+              addLabel="Add Bullet"
+              placeholder="Specific accomplishment or responsibility"
               onChange={(items) =>
                 onUpdateDraft((current) => ({
                   ...current,
