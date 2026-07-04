@@ -35,6 +35,7 @@ import type {
   SurfaceStyleId,
   TransitionStyleId,
 } from "./types";
+import type { DisplayNameMode, PlaceholderFamilyId } from "../identity/types";
 
 export const themeOptions: Array<{ id: ThemeId; label: string }> = [
   { id: "minimal", label: "Minimal" },
@@ -134,6 +135,18 @@ export const homeWritingDisplayOptions: PreferenceOption<HomeWritingDisplayId>[]
   { id: "compact", label: "Compact" },
   { id: "stacked", label: "Stacked" },
   { id: "hidden", label: "Hidden" },
+];
+
+export const displayNameModeOptions: PreferenceOption<DisplayNameMode>[] = [
+  { id: "placeholder", label: "Placeholder" },
+  { id: "resume-candidate", label: "Resume candidate" },
+  { id: "custom", label: "Custom" },
+];
+
+export const placeholderFamilyOptions: PreferenceOption<PlaceholderFamilyId>[] = [
+  { id: "localized", label: "Localized" },
+  { id: "masked", label: "Masked" },
+  { id: "technical", label: "Technical" },
 ];
 
 export const settingsSections: SettingsSectionDefinition[] = [

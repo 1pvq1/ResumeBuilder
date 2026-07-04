@@ -1,4 +1,5 @@
 import type { AppMode, ColorMode, ThemeId } from "../../content/types";
+import type { PlatformIdentityPreferences } from "../identity/types";
 import type { AppPreferences, CyberpunkPreferences, HomePreferences, ResumeEditorPreferences } from "./types";
 import type { TimelineAppearance, TimelineModuleId } from "./types";
 
@@ -57,11 +58,20 @@ export const DEFAULT_RESUME_EDITOR_PREFERENCES: ResumeEditorPreferences = {
   splitScrollMode: "independent",
 };
 
+export const DEFAULT_PLATFORM_IDENTITY_PREFERENCES: PlatformIdentityPreferences = {
+  mode: "placeholder",
+  placeholderFamilyId: "localized",
+  selectedResumeNameCandidateId: "",
+  customDisplayName: "",
+  nickname: "",
+};
+
 export const DEFAULT_APP_PREFERENCES: AppPreferences = {
   themeId: "minimal",
   mode: "light",
   darkness: 0,
   appMode: "view",
+  identity: DEFAULT_PLATFORM_IDENTITY_PREFERENCES,
   utilityButtonDisplay: "icons",
   appearanceDensity: "balanced",
   surfaceStyle: "clean",
@@ -165,6 +175,7 @@ export function writeAppPreferences(preferences: AppPreferences, storage?: Prefe
       mode: normalizeColorMode(preferences.mode),
       darkness: clampDarkness(preferences.darkness),
       appMode: preferences.appMode,
+      identity: normalizePlatformIdentityPreferences(preferences.identity),
       utilityButtonDisplay: normalizeUtilityButtonDisplay(preferences.utilityButtonDisplay),
       appearanceDensity: normalizeAppearanceDensity(preferences.appearanceDensity),
       surfaceStyle: normalizeSurfaceStyle(preferences.surfaceStyle),
@@ -203,6 +214,7 @@ function parseStoredPreferences(serialized: string, allowEditMode: boolean): App
       mode: normalizeColorMode(parsed.mode),
       darkness: clampDarkness(typeof parsed.darkness === "number" ? parsed.darkness : DEFAULT_APP_PREFERENCES.darkness),
       appMode: coerceAppMode(normalizeAppMode(parsed.appMode), allowEditMode),
+      identity: normalizePlatformIdentityPreferences(parsed.identity),
       utilityButtonDisplay: normalizeUtilityButtonDisplay(parsed.utilityButtonDisplay),
       appearanceDensity: normalizeAppearanceDensity(parsed.appearanceDensity),
       surfaceStyle: normalizeSurfaceStyle(parsed.surfaceStyle),
@@ -238,6 +250,7 @@ function readLegacyPreferences(storage: PreferencesStorage, allowEditMode: boole
     mode: storedMode === "dark" || storedMode === "light" ? storedMode : getModeForDarkness(darkness),
     darkness,
     appMode: coerceAppMode(DEFAULT_APP_PREFERENCES.appMode, allowEditMode),
+    identity: DEFAULT_APP_PREFERENCES.identity,
     utilityButtonDisplay: DEFAULT_APP_PREFERENCES.utilityButtonDisplay,
     appearanceDensity: DEFAULT_APP_PREFERENCES.appearanceDensity,
     surfaceStyle: DEFAULT_APP_PREFERENCES.surfaceStyle,
@@ -279,6 +292,25 @@ function normalizeAppMode(mode: unknown): AppMode {
 
 function normalizeUtilityButtonDisplay(value: unknown) {
   return value === "labels" ? value : DEFAULT_APP_PREFERENCES.utilityButtonDisplay;
+}
+
+function normalizePlatformIdentityPreferences(value: unknown): PlatformIdentityPreferences {
+  if (!value || typeof value !== "object") {
+    return DEFAULT_PLATFORM_IDENTITY_PREFERENCES;
+  }
+
+  const input = value as Partial<PlatformIdentityPreferences>;
+
+  return {
+    mode: input.mode === "resume-candidate" || input.mode === "custom" ? input.mode : "placeholder",
+    placeholderFamilyId:
+      input.placeholderFamilyId === "masked" || input.placeholderFamilyId === "technical"
+        ? input.placeholderFamilyId
+        : "localized",
+    selectedResumeNameCandidateId: normalizeString(input.selectedResumeNameCandidateId),
+    customDisplayName: normalizeString(input.customDisplayName),
+    nickname: normalizeString(input.nickname),
+  };
 }
 
 function normalizeAppearanceDensity(value: unknown): AppPreferences["appearanceDensity"] {
@@ -395,6 +427,10 @@ function normalizeHomePreferences(preferences: unknown): HomePreferences {
 }
 
 function normalizeHomeContentText(value: unknown) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function normalizeString(value: unknown) {
   return typeof value === "string" ? value.trim() : "";
 }
 

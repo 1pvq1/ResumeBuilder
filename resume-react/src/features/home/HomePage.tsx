@@ -9,6 +9,7 @@ import { HomeEditControls } from "./HomeEditControls";
 import { HomeHeroVisual } from "./HomeHeroVisual";
 import { resolveHomeContent } from "./homeContent";
 import { usePlatformWorkspace } from "../../app/workspace/PlatformWorkspaceProvider";
+import { usePlatformIdentity } from "../../app/identity/usePlatformIdentity";
 import "./patterns/home-hero.pattern.css";
 import "./patterns/home-summary.pattern.css";
 import "./pages/home.page.css";
@@ -26,6 +27,7 @@ export default function HomePage({
   const { siteProfile, resumeProfiles } = getHomePageData();
   const { appMode, home, isEditModeAvailable } = useAppPreferences();
   const { moduleReadiness, syncSuggestions } = usePlatformWorkspace();
+  const { resolvedIdentity } = usePlatformIdentity();
   const content = resolveHomeContent(siteProfile, home.content);
   const canEditHome = isEditModeAvailable && appMode === "edit";
   const signalMetrics = [
@@ -53,7 +55,7 @@ export default function HomePage({
       <section className="c-card c-card--hero p-home-hero">
         <div className="p-home-hero__grid">
           <aside className="p-home-hero__identity c-card c-card--soft">
-            <CyberpunkAvatarFrame src={siteProfile.avatar} alt={siteProfile.name} />
+            <CyberpunkAvatarFrame src={siteProfile.avatar} alt={resolvedIdentity.displayName} />
             <div className="o-stack">
               <span className="p-home-hero__eyebrow">Personal Platform</span>
               <p className="p-home-hero__call-sign">SYS_01 · {siteProfile.location}</p>
@@ -66,7 +68,7 @@ export default function HomePage({
 
           <div className="p-home-hero__content o-stack">
             <p className="p-home-hero__kicker">{content.tagline}</p>
-            <h1 className="p-home-hero__title">{siteProfile.name}</h1>
+            <h1 className="p-home-hero__title">{resolvedIdentity.displayName}</h1>
             <p className="p-home-hero__lead">{content.introduction}</p>
 
             <div className="p-home-actions">

@@ -9,6 +9,7 @@ import {
   type ReactNode,
 } from "react";
 import type { AppMode, ColorMode, ThemeId } from "../../content/types";
+import type { PlatformIdentityPreferences } from "../identity/types";
 import {
   DEFAULT_APP_PREFERENCES,
   clampDarkness,
@@ -49,6 +50,10 @@ interface AppPreferencesContextValue extends AppPreferences {
   setMode: (mode: ColorMode) => void;
   setDarkness: (darkness: number) => void;
   setAppMode: (appMode: AppMode) => void;
+  setIdentityPreference: <K extends keyof PlatformIdentityPreferences>(
+    key: K,
+    value: PlatformIdentityPreferences[K],
+  ) => void;
   setUtilityButtonDisplay: (display: UtilityButtonDisplay) => void;
   setAppearanceDensity: (density: AppearanceDensityId) => void;
   setSurfaceStyle: (style: SurfaceStyleId) => void;
@@ -130,6 +135,7 @@ export function AppPreferencesProvider({
       root.dataset.theme = preferences.themeId;
       root.dataset.mode = preferences.mode;
       root.dataset.appMode = preferences.appMode;
+      root.dataset.identityMode = preferences.identity.mode;
       root.dataset.uiDensity = preferences.appearanceDensity;
       root.dataset.uiSurface = preferences.surfaceStyle;
       root.dataset.uiCorners = preferences.cornerStyle;
@@ -189,6 +195,13 @@ export function AppPreferencesProvider({
           ...current,
           appMode: coerceAppMode(appMode, allowEditMode),
         })),
+      setIdentityPreference: (key, value) => setPreferences((current) => ({
+        ...current,
+        identity: {
+          ...current.identity,
+          [key]: value,
+        },
+      })),
       setUtilityButtonDisplay: (utilityButtonDisplay) => setPreferences((current) => ({ ...current, utilityButtonDisplay })),
       setAppearanceDensity: (appearanceDensity) => setPreferences((current) => ({ ...current, appearanceDensity })),
       setSurfaceStyle: (surfaceStyle) => setPreferences((current) => ({ ...current, surfaceStyle })),

@@ -10,6 +10,7 @@ import { SettingsPanel } from "./preferences/SettingsPanel";
 import { getThemeScopeProps } from "./preferences/themeScope";
 import CyberpunkGlyph, { type CyberpunkGlyphName } from "../shared/ui/CyberpunkGlyph";
 import { NotificationCenter } from "./NotificationCenter";
+import { usePlatformIdentity } from "./identity/usePlatformIdentity";
 
 function isActivePath(currentPath: string, targetPath: string) {
   if (targetPath === "/") {
@@ -62,6 +63,7 @@ export default function PlatformShell() {
     utilityButtonDisplay,
     ...preferences
   } = useAppPreferences();
+  const { resolvedIdentity } = usePlatformIdentity();
 
   useEffect(() => {
     closeSettingsPanel();
@@ -152,7 +154,7 @@ export default function PlatformShell() {
         <div className="o-container pg-platform-shell__header-inner">
           <div className="pg-platform-shell__brand-block">
             <NavLink to="/" className="pg-platform-shell__brand">
-              {siteProfile.name}
+              {resolvedIdentity.displayName}
             </NavLink>
             <span className="pg-platform-shell__tagline" title={siteProfile.tagline}>{siteProfile.tagline}</span>
           </div>
@@ -202,7 +204,7 @@ export default function PlatformShell() {
 
       <footer className="pg-platform-shell__footer u-hide-print">
         <div className="o-container pg-platform-shell__footer-inner">
-          <span>{siteProfile.name} · A composed platform for professional signal, selected work, and technical writing.</span>
+          <span>{resolvedIdentity.displayName} · A composed platform for professional signal, selected work, and technical writing.</span>
           <span>{siteProfile.email}</span>
         </div>
       </footer>

@@ -8,6 +8,7 @@ import {
 } from "./config";
 import { DEFAULT_HOME_CONTACT_LEAD } from "../../features/home/homeContent";
 import { useAppPreferences } from "./AppPreferencesProvider";
+import { PlatformIdentityControls } from "./PlatformIdentityControls";
 import type {
   HomeHeroPresetId,
   HomeLayoutPresetId,
@@ -145,6 +146,16 @@ export function HomeSettingsControls() {
 
   return (
     <div className="pg-platform-shell__home-settings">
+      <section className="pg-platform-shell__variant-group">
+        <header className="pg-platform-shell__settings-subsection">
+          <h5 className="pg-platform-shell__variant-group-title">Identity</h5>
+          <p className="pg-platform-shell__settings-helper">
+            Choose how the platform presents your public display name before publishing real identity data.
+          </p>
+        </header>
+        <PlatformIdentityControls variant="settings" />
+      </section>
+
       <section className="pg-platform-shell__variant-group">
         <header className="pg-platform-shell__settings-subsection">
           <h5 className="pg-platform-shell__variant-group-title">Homepage Layout</h5>

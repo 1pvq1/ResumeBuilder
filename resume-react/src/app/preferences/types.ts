@@ -1,4 +1,5 @@
 import type { AppMode, ColorMode, ThemeId } from "../../content/types";
+import type { PlatformIdentityPreferences } from "../identity/types";
 import type {
   TimelineAppearance,
   TimelineConnectorId,
@@ -95,6 +96,7 @@ export interface AppPreferences {
   mode: ColorMode;
   darkness: number;
   appMode: AppMode;
+  identity: PlatformIdentityPreferences;
   utilityButtonDisplay: UtilityButtonDisplay;
   appearanceDensity: AppearanceDensityId;
   surfaceStyle: SurfaceStyleId;
