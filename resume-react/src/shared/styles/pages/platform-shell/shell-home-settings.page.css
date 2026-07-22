@@ -1,0 +1,197 @@
+@layer pages {
+  .pg-platform-shell__home-settings {
+    display: grid;
+    gap: var(--space-5);
+  }
+
+  .pg-platform-shell__identity-settings {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pg-platform-shell__identity-preview {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--space-3);
+    padding: var(--space-4);
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--color-surface) 84%, transparent);
+  }
+
+  .pg-platform-shell__identity-preview strong {
+    display: block;
+    margin-top: 0.35rem;
+    color: var(--color-text);
+    font-size: 1rem;
+  }
+
+  .pg-platform-shell__identity-preview span:not(.pg-platform-shell__field-label) {
+    color: var(--color-text-muted);
+  }
+
+  .pg-platform-shell__home-content-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-4);
+  }
+
+  .pg-platform-shell__home-input,
+  .pg-platform-shell__home-textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 0.75rem 0.85rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  .pg-platform-shell__home-textarea {
+    resize: vertical;
+  }
+
+  .pg-platform-shell__home-input:disabled,
+  .pg-platform-shell__home-textarea:disabled {
+    cursor: not-allowed;
+    color: var(--color-text-muted);
+    background: color-mix(in srgb, var(--color-surface) 72%, var(--color-bg));
+  }
+
+  .pg-platform-shell__home-layout-preview {
+    position: sticky;
+    top: var(--space-4);
+    display: grid;
+    gap: var(--space-4);
+    min-height: 24rem;
+    padding: var(--space-5);
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-border) 24%, transparent) 1px, transparent 1px),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-border) 18%, transparent) 1px, transparent 1px),
+      color-mix(in srgb, var(--color-surface) 86%, transparent);
+    background-size: 2.2rem 2.2rem;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .pg-platform-shell__home-preview-hero,
+  .pg-platform-shell__home-preview-projects,
+  .pg-platform-shell__home-preview-matrix {
+    display: grid;
+    gap: var(--space-3);
+    min-width: 0;
+  }
+
+  .pg-platform-shell__home-preview-hero {
+    grid-template-columns: 0.65fr 1fr 0.85fr;
+    min-height: 10rem;
+  }
+
+  .pg-platform-shell__home-preview-identity,
+  .pg-platform-shell__home-preview-copy,
+  .pg-platform-shell__home-preview-visual,
+  .pg-platform-shell__home-preview-projects > span,
+  .pg-platform-shell__home-preview-matrix > span {
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
+    border-radius: var(--radius-small);
+    background: color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
+  .pg-platform-shell__home-preview-copy {
+    background:
+      linear-gradient(180deg, var(--color-accent) 0 18%, transparent 18% 100%),
+      color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
+  .pg-platform-shell__home-preview-visual {
+    background:
+      radial-gradient(circle at bottom, color-mix(in srgb, var(--color-accent) 34%, transparent), transparent 56%),
+      color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-visual="competency-radar"] .pg-platform-shell__home-preview-visual {
+    background:
+      radial-gradient(circle, transparent 28%, color-mix(in srgb, var(--color-accent) 36%, transparent) 29% 30%, transparent 31%),
+      radial-gradient(circle, transparent 50%, color-mix(in srgb, var(--color-accent) 28%, transparent) 51% 52%, transparent 53%),
+      conic-gradient(from 12deg, transparent 0 12%, color-mix(in srgb, var(--color-accent) 42%, transparent) 12% 15%, transparent 15% 28%, color-mix(in srgb, var(--color-accent-strong) 42%, transparent) 28% 32%, transparent 32% 100%),
+      color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-visual="capability-map"] .pg-platform-shell__home-preview-visual {
+    background:
+      radial-gradient(circle at 50% 52%, var(--color-accent-strong) 0 7%, transparent 8%),
+      radial-gradient(circle at 24% 24%, var(--color-accent) 0 5%, transparent 6%),
+      radial-gradient(circle at 78% 24%, var(--color-accent) 0 5%, transparent 6%),
+      radial-gradient(circle at 24% 78%, var(--color-accent) 0 5%, transparent 6%),
+      radial-gradient(circle at 78% 78%, var(--color-accent) 0 5%, transparent 6%),
+      linear-gradient(35deg, transparent 47%, color-mix(in srgb, var(--color-accent) 32%, transparent) 48% 50%, transparent 51%),
+      linear-gradient(145deg, transparent 47%, color-mix(in srgb, var(--color-accent) 32%, transparent) 48% 50%, transparent 51%),
+      color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-visual="impact-grid"] .pg-platform-shell__home-preview-visual {
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 58%, transparent) 0 68%, transparent 68%) 18% 72% / 68% 8% no-repeat,
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent-strong) 52%, transparent) 0 52%, transparent 52%) 18% 84% / 68% 8% no-repeat,
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 42%, transparent) 0 82%, transparent 82%) 18% 60% / 68% 8% no-repeat,
+      linear-gradient(135deg, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 54%),
+      color-mix(in srgb, var(--color-surface-strong) 72%, transparent);
+  }
+
+  .pg-platform-shell__home-preview-projects {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-height: 6rem;
+  }
+
+  .pg-platform-shell__home-preview-matrix {
+    grid-template-columns: 1fr 0.8fr;
+    min-height: 5rem;
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-layout="editorial"] .pg-platform-shell__home-preview-hero {
+    grid-template-columns: 0.75fr 1.4fr;
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-layout="editorial"] .pg-platform-shell__home-preview-visual {
+    display: none;
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-layout="dashboard"] .pg-platform-shell__home-preview-matrix {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-layout="compact"] {
+    gap: var(--space-2);
+    padding: var(--space-4);
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-hero="statement-led"] .pg-platform-shell__home-preview-copy {
+    grid-column: span 2;
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-hero="visual-led"] .pg-platform-shell__home-preview-hero {
+    grid-template-columns: 1.2fr 0.8fr;
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-hero="visual-led"] .pg-platform-shell__home-preview-identity {
+    display: none;
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-projects="dense-list"] .pg-platform-shell__home-preview-projects {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-projects="spotlight"] .pg-platform-shell__home-preview-projects {
+    grid-template-columns: 1.3fr 0.7fr;
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-writing="stacked"] .pg-platform-shell__home-preview-matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-platform-shell__home-layout-preview[data-home-writing="hidden"] .pg-platform-shell__home-preview-matrix > span:last-child {
+    display: none;
+  }
+}

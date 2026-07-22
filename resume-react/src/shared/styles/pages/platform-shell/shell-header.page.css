@@ -1,0 +1,175 @@
+@layer pages {
+  .pg-platform-shell__header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: var(--z-shell);
+    border-bottom: var(--border-width-1) solid var(--color-border);
+    background: color-mix(in srgb, var(--color-bg) 82%, transparent);
+    backdrop-filter: blur(18px);
+  }
+
+  .pg-platform-shell__header-inner {
+    display: grid;
+    grid-template-columns: minmax(0, clamp(12rem, 20vw, 18rem)) minmax(0, 1fr) auto;
+    gap: var(--space-3) var(--space-4);
+    align-items: center;
+    width: 100%;
+    max-width: none;
+    min-height: 4.9rem;
+    padding: var(--space-3) clamp(var(--space-4), 3vw, var(--space-6));
+  }
+
+  .pg-platform-shell__brand-block {
+    display: grid;
+    gap: 0.2rem;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .pg-platform-shell__brand {
+    display: -webkit-box;
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .pg-platform-shell__tagline {
+    display: block;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    mask-image: linear-gradient(90deg, transparent 0, black 0.75rem, black calc(100% - 0.75rem), transparent 100%);
+  }
+
+  .pg-platform-shell__tagline::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pg-platform-shell__nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: flex-start;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-block: 0.1rem;
+  }
+
+  .pg-platform-shell__nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .pg-platform-shell__nav-link {
+    flex: 0 0 auto;
+    padding: 0.7rem 0.9rem;
+    border: var(--border-width-1) solid transparent;
+    border-radius: var(--radius-small);
+    color: var(--color-text-muted);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+
+  .pg-platform-shell__nav-link:hover,
+  .pg-platform-shell__nav-link--active {
+    border-color: var(--color-border);
+    background: var(--color-surface);
+    color: var(--color-text);
+  }
+
+  .pg-platform-shell__nav-pair {
+    display: inline-flex;
+    flex: 0 0 auto;
+    flex-wrap: nowrap;
+    gap: 0.25rem;
+    padding: 0.25rem;
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 82%, transparent);
+    border-radius: calc(var(--radius-small) + 6px);
+    background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .pg-platform-shell__nav-pair--active {
+    border-color: color-mix(in srgb, var(--color-accent) 38%, var(--color-border));
+  }
+
+  .pg-platform-shell__nav-link--paired {
+    position: relative;
+  }
+
+  .pg-platform-shell__nav-link--paired + .pg-platform-shell__nav-link--paired::before {
+    content: "";
+    position: absolute;
+    left: calc(-0.125rem - var(--border-width-1));
+    top: 0.55rem;
+    bottom: 0.55rem;
+    width: 1px;
+    background: color-mix(in srgb, var(--color-border) 78%, transparent);
+  }
+
+  .theme-scope[data-ui-featured-nav-pair="capsule"] .pg-platform-shell__nav-pair {
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface-strong) 88%, transparent);
+  }
+
+  .theme-scope[data-ui-featured-nav-pair="capsule"] .pg-platform-shell__nav-link--paired {
+    border-radius: 999px;
+  }
+
+  .theme-scope[data-ui-featured-nav-pair="split-frame"] .pg-platform-shell__nav-pair {
+    gap: 0.4rem;
+    padding: 0.28rem;
+    border-style: solid;
+    border-width: var(--border-width-1);
+    border-radius: calc(var(--radius-small) + 2px);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 44%),
+      color-mix(in srgb, var(--color-surface) 86%, transparent);
+  }
+
+  .theme-scope[data-ui-featured-nav-pair="split-frame"] .pg-platform-shell__nav-link--paired {
+    border-radius: max(6px, var(--radius-small));
+  }
+
+  .theme-scope[data-ui-featured-nav-pair="split-frame"] .pg-platform-shell__nav-link--paired + .pg-platform-shell__nav-link--paired::before {
+    top: 0.25rem;
+    bottom: 0.25rem;
+  }
+
+  .pg-platform-shell__controls {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: flex-end;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    padding-block: 0.1rem;
+  }
+
+  .pg-platform-shell__controls::-webkit-scrollbar {
+    display: none;
+  }
+}

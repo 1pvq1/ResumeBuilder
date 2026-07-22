@@ -1,0 +1,124 @@
+@layer pages {
+  .pg-platform-shell__utility-area {
+    position: fixed;
+    left: var(--space-4);
+    bottom: var(--space-4);
+    z-index: calc(var(--z-shell) + 4);
+    display: grid;
+    justify-items: flex-start;
+    gap: var(--space-2);
+    max-width: calc(100vw - (var(--space-4) * 2));
+  }
+
+  .pg-platform-shell__mode-status {
+    padding: 0.55rem 0.8rem;
+    border: var(--border-width-1) solid var(--color-accent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    color: var(--color-text);
+    font-size: 0.74rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .pg-platform-shell__utility-rail {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pg-platform-shell__utility-rail--persistent {
+    pointer-events: auto;
+  }
+
+  .pg-platform-shell__utility-button {
+    position: relative;
+    min-width: 7.25rem;
+    justify-content: center;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .pg-platform-shell__utility-icon.c-glyph,
+  .pg-platform-shell__segment-glyph.c-glyph {
+    flex: 0 0 auto;
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 0;
+    background: transparent;
+    color: currentColor;
+  }
+
+  .pg-platform-shell__utility-icon .c-glyph__svg,
+  .pg-platform-shell__segment-glyph .c-glyph__svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .pg-platform-shell__utility-label {
+    overflow: hidden;
+    white-space: nowrap;
+    transition:
+      max-width var(--motion-medium) ease,
+      opacity var(--motion-fast) ease,
+      transform var(--motion-fast) ease;
+  }
+
+  .pg-platform-shell__utility-area[data-utility-display="icons"] .pg-platform-shell__utility-button {
+    width: 3rem;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding: 0.75rem;
+  }
+
+  .pg-platform-shell__utility-area[data-utility-display="icons"] .pg-platform-shell__utility-label {
+    max-width: 0;
+    opacity: 0;
+    transform: translateX(-0.25rem);
+  }
+
+  .pg-platform-shell__utility-area[data-utility-display="icons"] .pg-platform-shell__utility-button:hover,
+  .pg-platform-shell__utility-area[data-utility-display="icons"] .pg-platform-shell__utility-button:focus-visible {
+    width: auto;
+    padding-inline: 0.75rem 1rem;
+  }
+
+  .pg-platform-shell__utility-area[data-utility-display="icons"] .pg-platform-shell__utility-button:hover .pg-platform-shell__utility-label,
+  .pg-platform-shell__utility-area[data-utility-display="icons"] .pg-platform-shell__utility-button:focus-visible .pg-platform-shell__utility-label,
+  .pg-platform-shell__utility-area[data-utility-display="labels"] .pg-platform-shell__utility-label {
+    max-width: 8rem;
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  .pg-platform-shell__utility-button[data-tooltip]::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    z-index: calc(var(--z-shell) + 12);
+    left: calc(100% + var(--space-2));
+    top: 50%;
+    width: max-content;
+    max-width: 14rem;
+    padding: 0.45rem 0.65rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: color-mix(in srgb, var(--color-surface-strong) 94%, transparent);
+    color: var(--color-text);
+    font-size: 0.78rem;
+    font-weight: 700;
+    line-height: 1.35;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(0.25rem, -50%);
+    transition:
+      opacity var(--motion-fast) ease,
+      transform var(--motion-fast) ease;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .pg-platform-shell__utility-button[data-tooltip]:hover::after,
+  .pg-platform-shell__utility-button[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}

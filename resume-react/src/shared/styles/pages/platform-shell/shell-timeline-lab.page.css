@@ -1,0 +1,221 @@
+@layer pages {
+  .pg-platform-shell__timeline-layout {
+    display: grid;
+    grid-template-columns: minmax(18rem, 0.9fr) minmax(21rem, 1.1fr);
+    gap: var(--space-4);
+    align-items: stretch;
+  }
+
+  .pg-platform-shell__timeline-controls {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    max-height: min(36rem, calc(100vh - 16rem));
+    min-width: 0;
+    padding-inline-end: var(--space-2);
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .pg-platform-shell__timeline-control-row {
+    grid-template-columns: 1fr;
+  }
+
+  .pg-platform-shell__timeline-preview {
+    position: sticky;
+    top: var(--space-4);
+    display: grid;
+    align-self: stretch;
+    min-height: min(36rem, calc(100vh - 16rem));
+    max-height: min(36rem, calc(100vh - 16rem));
+    overflow: auto;
+    border: var(--border-width-1) solid var(--color-border);
+    background: color-mix(in srgb, var(--color-surface) 78%, transparent);
+  }
+
+  .pg-platform-shell__timeline-preview--wireframe {
+    overflow: hidden;
+  }
+
+  .pg-platform-shell__motion-wireframe {
+    position: relative;
+    display: grid;
+    grid-template-columns: 5rem minmax(0, 1fr);
+    gap: var(--space-5);
+    align-items: stretch;
+    min-height: 28rem;
+    padding: var(--space-5);
+    border-radius: var(--radius-medium);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--color-border) 28%, transparent) 1px, transparent 1px),
+      linear-gradient(180deg, color-mix(in srgb, var(--color-border) 22%, transparent) 1px, transparent 1px);
+    background-size: 2.5rem 2.5rem;
+  }
+
+  .pg-platform-shell__motion-rail {
+    display: grid;
+    grid-template-rows: auto 1fr auto 1fr auto;
+    justify-items: center;
+    align-items: stretch;
+  }
+
+  .pg-platform-shell__motion-node {
+    width: 1.35rem;
+    height: 1.35rem;
+    border: 2px solid var(--color-accent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 32%, transparent);
+  }
+
+  .pg-platform-shell__motion-node--primary {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-color: var(--color-accent-strong);
+  }
+
+  .pg-platform-shell__motion-node--small {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  .pg-platform-shell__motion-path {
+    position: relative;
+    width: 2px;
+    min-height: 6rem;
+    background: color-mix(in srgb, var(--color-accent) 64%, transparent);
+    overflow: hidden;
+  }
+
+  .pg-platform-shell__motion-path--offset {
+    background: repeating-linear-gradient(to bottom, var(--color-accent) 0 0.5rem, transparent 0.5rem 0.9rem);
+  }
+
+  .pg-platform-shell__motion-frames {
+    position: relative;
+    min-width: 0;
+  }
+
+  .pg-platform-shell__motion-frame {
+    position: absolute;
+    display: block;
+    border: 2px solid color-mix(in srgb, var(--color-accent) 62%, transparent);
+    background: color-mix(in srgb, var(--color-surface) 48%, transparent);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-text) 8%, transparent);
+  }
+
+  .pg-platform-shell__motion-frame--one {
+    inset: 12% 18% auto 0;
+    height: 7rem;
+    clip-path: polygon(0 0, calc(100% - 1.1rem) 0, 100% 1.1rem, 100% 100%, 0 100%);
+  }
+
+  .pg-platform-shell__motion-frame--two {
+    inset: 38% 4% auto 16%;
+    height: 6.25rem;
+    border-color: color-mix(in srgb, var(--color-accent-strong) 62%, transparent);
+    transform: skewX(-6deg);
+  }
+
+  .pg-platform-shell__motion-frame--three {
+    inset: auto 26% 10% 6%;
+    height: 5rem;
+    border-style: dashed;
+    transform: translateX(1.25rem) scaleX(0.82);
+  }
+
+  .pg-platform-shell__motion-wireframe[data-motion="signal-sweep"] .pg-platform-shell__motion-path::after {
+    content: "";
+    position: absolute;
+    inset: -2rem -0.35rem auto;
+    height: 2rem;
+    background: linear-gradient(180deg, transparent, var(--color-accent-strong), transparent);
+    box-shadow: 0 0 18px var(--color-accent);
+    animation: pg-platform-shell-motion-sweep 2.6s linear infinite;
+  }
+
+  .pg-platform-shell__motion-wireframe[data-motion="signal-sweep"] .pg-platform-shell__motion-frame--two {
+    animation: pg-platform-shell-motion-frame 2.6s ease-in-out infinite;
+  }
+
+  .pg-platform-shell__motion-wireframe[data-motion="signal-sweep"] .pg-platform-shell__motion-frame--three {
+    animation: pg-platform-shell-motion-deform 2.6s ease-in-out infinite;
+  }
+
+  .pg-platform-shell__motion-wireframe[data-motion="node-pulse"] .pg-platform-shell__motion-node {
+    animation: pg-platform-shell-motion-node-pulse 1.8s ease-in-out infinite;
+  }
+
+  .pg-platform-shell__motion-wireframe[data-motion="panel-reveal"] .pg-platform-shell__motion-frame {
+    animation: pg-platform-shell-motion-panel-reveal 2.8s ease-in-out infinite;
+  }
+
+  .pg-platform-shell__motion-wireframe[data-motion="scan-cascade"] .pg-platform-shell__motion-frame--one,
+  .pg-platform-shell__motion-wireframe[data-motion="scan-cascade"] .pg-platform-shell__motion-frame--two,
+  .pg-platform-shell__motion-wireframe[data-motion="scan-cascade"] .pg-platform-shell__motion-frame--three {
+    animation: pg-platform-shell-motion-cascade 2.7s ease-in-out infinite;
+  }
+
+  .pg-platform-shell__motion-wireframe[data-motion="scan-cascade"] .pg-platform-shell__motion-frame--two {
+    animation-delay: 140ms;
+  }
+
+  .pg-platform-shell__motion-wireframe[data-motion="scan-cascade"] .pg-platform-shell__motion-frame--three {
+    animation-delay: 280ms;
+  }
+
+  .pg-platform-shell__motion-wireframe[data-motion="data-flow"] .pg-platform-shell__motion-path::after {
+    content: "";
+    position: absolute;
+    inset: -0.6rem -0.25rem auto;
+    height: 0.6rem;
+    background: var(--color-accent);
+    box-shadow: 0 0 14px var(--color-accent);
+    animation: pg-platform-shell-motion-flow 1.2s linear infinite;
+  }
+
+  .pg-platform-shell__motion-wireframe[data-motion="data-flow"] .pg-platform-shell__motion-frame--two {
+    border-style: dashed;
+    animation: pg-platform-shell-motion-data-frame 1.8s steps(2, end) infinite;
+  }
+
+  @keyframes pg-platform-shell-motion-sweep {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(100% + 9rem)); }
+  }
+
+  @keyframes pg-platform-shell-motion-flow {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(100% + 7rem)); }
+  }
+
+  @keyframes pg-platform-shell-motion-node-pulse {
+    0%, 100% { box-shadow: 0 0 18px color-mix(in srgb, var(--color-accent) 32%, transparent); }
+    50% { box-shadow: 0 0 0 0.55rem color-mix(in srgb, var(--color-accent) 18%, transparent), 0 0 24px color-mix(in srgb, var(--color-accent) 46%, transparent); }
+  }
+
+  @keyframes pg-platform-shell-motion-panel-reveal {
+    0%, 100% { clip-path: inset(0); }
+    50% { clip-path: inset(0 0 0 22%); }
+  }
+
+  @keyframes pg-platform-shell-motion-cascade {
+    0%, 100% { opacity: 0.5; transform: translateY(0); }
+    45%, 65% { opacity: 1; transform: translateY(-0.45rem); }
+  }
+
+  @keyframes pg-platform-shell-motion-data-frame {
+    0%, 100% { border-color: color-mix(in srgb, var(--color-accent-strong) 62%, transparent); }
+    50% { border-color: var(--color-accent); }
+  }
+
+  @keyframes pg-platform-shell-motion-frame {
+    0%, 100% { transform: skewX(-6deg) translateX(0); }
+    50% { transform: skewX(-10deg) translateX(0.8rem); }
+  }
+
+  @keyframes pg-platform-shell-motion-deform {
+    0%, 100% { transform: translateX(1.25rem) scaleX(0.82); }
+    50% { transform: translateX(0) scaleX(1); }
+  }
+}

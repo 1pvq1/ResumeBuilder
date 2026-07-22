@@ -1,0 +1,119 @@
+@layer pages {
+  @media (max-width: 1150px) {
+    .pg-platform-shell__header-inner {
+      grid-template-columns: minmax(0, clamp(10rem, 24vw, 15rem)) minmax(0, 1fr) auto;
+    }
+
+    .pg-platform-shell__controls {
+      justify-content: flex-end;
+    }
+
+    .pg-platform-shell__appearance-controls--header {
+      flex-wrap: nowrap;
+    }
+
+    .pg-platform-shell__settings-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-platform-shell__settings-nav {
+      position: static;
+      grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr));
+    }
+
+    .pg-platform-shell__variant-row {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-platform-shell__system-layout,
+    .pg-platform-shell__timeline-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-platform-shell__system-controls,
+    .pg-platform-shell__timeline-controls,
+    .pg-platform-shell__timeline-preview {
+      max-height: none;
+      min-height: 0;
+      overflow: visible;
+    }
+
+    .pg-platform-shell__style-preview,
+    .pg-platform-shell__system-motion-preview,
+    .pg-platform-shell__home-layout-preview,
+    .pg-platform-shell__timeline-preview {
+      position: static;
+    }
+  }
+
+  @media (max-width: 900px) {
+    .pg-platform-shell__header-inner {
+      grid-template-columns: 1fr;
+      justify-items: stretch;
+      gap: var(--space-3);
+    }
+
+    .pg-platform-shell__brand-block,
+    .pg-platform-shell__controls {
+      justify-self: flex-start;
+    }
+
+    .pg-platform-shell__controls {
+      justify-content: flex-start;
+      flex-wrap: nowrap;
+    }
+
+    .pg-platform-shell__nav-pair {
+      width: max-content;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .pg-platform-shell__tagline {
+      display: none;
+    }
+
+    .pg-platform-shell__appearance-controls {
+      gap: var(--space-2);
+    }
+
+    .pg-platform-shell__footer-inner {
+      flex-direction: column;
+      align-items: flex-start;
+    }
+
+    .pg-platform-shell__settings-panel-inner {
+      padding: var(--space-4);
+    }
+
+    .pg-platform-shell__settings-header {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-platform-shell__utility-area {
+      left: var(--space-3);
+      bottom: var(--space-3);
+    }
+
+    .pg-platform-shell__appearance-controls--panel {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-platform-shell__variant-meta {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-platform-shell__home-content-grid,
+    .pg-platform-shell__home-preview-hero,
+    .pg-platform-shell__home-preview-projects,
+    .pg-platform-shell__home-preview-matrix {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-platform-shell__motion-wireframe {
+      grid-template-columns: 3rem minmax(0, 1fr);
+      min-height: 22rem;
+      padding: var(--space-4);
+    }
+  }
+}
