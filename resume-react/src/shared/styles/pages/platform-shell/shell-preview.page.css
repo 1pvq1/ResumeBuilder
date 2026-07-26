@@ -107,6 +107,19 @@
     min-height: 0;
   }
 
+  .pg-platform-shell__style-preview[data-ui-layout="portrait"] .pg-platform-shell__style-preview-grid {
+    grid-template-columns: minmax(0, 0.72fr);
+    justify-content: center;
+  }
+
+  .pg-platform-shell__style-preview[data-ui-layout="landscape"] .pg-platform-shell__style-preview-grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr) minmax(0, 0.8fr);
+  }
+
+  .pg-platform-shell__style-preview[data-ui-layout="landscape"] .pg-platform-shell__style-preview-card--wide {
+    grid-column: span 2;
+  }
+
   .pg-platform-shell__style-preview-card {
     min-height: 5rem;
     border: var(--border-width-1) solid var(--color-border);

@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { classNames } from "../../../../shared/lib/classNames";
 import type { SaveState, SurfaceMode } from "../../resume.constants";
 import { resumeSurfaceModes } from "../../resume.constants";
+import type { ResumeEditorResponsiveLayout } from "../../viewmodels/useResumeEditorWorkspaceCoordinator";
 
 function clampSplitPaneRatio(value: number) {
   return Math.min(68, Math.max(42, Math.round(value)));
@@ -13,6 +14,7 @@ export default function ResumeEditorShell({
   title,
   targetRole,
   surfaceMode,
+  layoutMode,
   saveState,
   setSurfaceMode,
   splitPaneRatio,
@@ -30,6 +32,7 @@ export default function ResumeEditorShell({
   title: string;
   targetRole: string;
   surfaceMode: SurfaceMode;
+  layoutMode: ResumeEditorResponsiveLayout;
   saveState: SaveState;
   setSurfaceMode: (mode: SurfaceMode) => void;
   splitPaneRatio: number;
@@ -150,6 +153,7 @@ export default function ResumeEditorShell({
     <div
       className="pg-resume-editor"
       data-surface={surfaceMode}
+      data-layout={layoutMode}
       data-split-scroll-mode={isSplit ? splitScrollMode : undefined}
       style={
         isSplit

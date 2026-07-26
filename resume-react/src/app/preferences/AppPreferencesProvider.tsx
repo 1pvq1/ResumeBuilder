@@ -32,11 +32,12 @@ import type {
   HomePreferences,
   InteractionStyleId,
   MotionProfileId,
+  ResumeEditorPreferences,
+  ScreenLayoutModeId,
   SettingsSectionId,
   SurfaceStyleId,
   TransitionStyleId,
   UtilityButtonDisplay,
-  ResumeEditorPreferences,
 } from "./types";
 import type { TimelineAppearance, TimelineModuleId } from "./types";
 import { resetTimelineAppearanceOverride, setTimelineAppearanceValue } from "./timelineAppearance";
@@ -64,6 +65,7 @@ interface AppPreferencesContextValue extends AppPreferences {
   setTransitionStyle: (style: TransitionStyleId) => void;
   setFeedbackMotion: (motion: FeedbackMotionId) => void;
   setFeaturedNavPairStyle: (style: FeaturedNavPairStyleId) => void;
+  setScreenLayoutMode: (mode: ScreenLayoutModeId) => void;
   setHomePreference: <K extends keyof Omit<HomePreferences, "content">>(
     key: K,
     value: HomePreferences[K],
@@ -145,6 +147,7 @@ export function AppPreferencesProvider({
       root.dataset.uiTransition = preferences.transitionStyle;
       root.dataset.uiFeedbackMotion = preferences.feedbackMotion;
       root.dataset.uiFeaturedNavPair = preferences.featuredNavPairStyle;
+      root.dataset.uiLayout = preferences.screenLayoutMode;
       root.dataset.homeLayout = preferences.home.layoutPresetId;
       root.dataset.homeHero = preferences.home.heroPresetId;
       root.dataset.homeVisual = preferences.home.visualPresetId;
@@ -212,6 +215,7 @@ export function AppPreferencesProvider({
       setTransitionStyle: (transitionStyle) => setPreferences((current) => ({ ...current, transitionStyle })),
       setFeedbackMotion: (feedbackMotion) => setPreferences((current) => ({ ...current, feedbackMotion })),
       setFeaturedNavPairStyle: (featuredNavPairStyle) => setPreferences((current) => ({ ...current, featuredNavPairStyle })),
+      setScreenLayoutMode: (screenLayoutMode) => setPreferences((current) => ({ ...current, screenLayoutMode })),
       setHomePreference: (key, value) => setPreferences((current) => ({
         ...current,
         home: {

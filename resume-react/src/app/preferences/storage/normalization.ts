@@ -108,6 +108,12 @@ export function normalizeFeaturedNavPairStyle(value: unknown): AppPreferences["f
     : DEFAULT_APP_PREFERENCES.featuredNavPairStyle;
 }
 
+export function normalizeScreenLayoutMode(value: unknown): AppPreferences["screenLayoutMode"] {
+  return isOneOf(value, ["auto", "portrait", "landscape"] as const)
+    ? value
+    : DEFAULT_APP_PREFERENCES.screenLayoutMode;
+}
+
 export function normalizeBlogContentManifestPath(value: unknown) {
   return typeof value === "string" ? value.trim() : DEFAULT_APP_PREFERENCES.blogContentManifestPath;
 }

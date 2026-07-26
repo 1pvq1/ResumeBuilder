@@ -61,6 +61,7 @@ test("preferences storage persists and restores the consolidated object", () => 
       transitionStyle: "reveal",
       feedbackMotion: "emphasis",
       featuredNavPairStyle: "split-frame",
+      screenLayoutMode: "landscape",
       home: {
         layoutPresetId: "dashboard",
         heroPresetId: "visual-led",
@@ -128,6 +129,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     transitionStyle: "reveal",
     feedbackMotion: "emphasis",
     featuredNavPairStyle: "split-frame",
+    screenLayoutMode: "landscape",
     home: {
       layoutPresetId: "dashboard",
       heroPresetId: "visual-led",
@@ -193,6 +195,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     transitionStyle: "reveal",
     feedbackMotion: "emphasis",
     featuredNavPairStyle: "split-frame",
+    screenLayoutMode: "landscape",
     home: {
       layoutPresetId: "dashboard",
       heroPresetId: "visual-led",
@@ -264,6 +267,7 @@ test("preferences storage migrates the v1 consolidated object into v2 with defau
     transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
     feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
     featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
+    screenLayoutMode: DEFAULT_APP_PREFERENCES.screenLayoutMode,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
     portfolioContentManifestPath: "",
@@ -303,6 +307,7 @@ test("invalid shared preferences normalize back to defaults", () => {
       transitionStyle: "spin",
       feedbackMotion: "shake",
       featuredNavPairStyle: "braided",
+      screenLayoutMode: "cinema",
       home: {
         layoutPresetId: "freeform",
         heroPresetId: "immersive",
@@ -332,6 +337,7 @@ test("invalid shared preferences normalize back to defaults", () => {
   assert.equal(preferences.transitionStyle, DEFAULT_APP_PREFERENCES.transitionStyle);
   assert.equal(preferences.feedbackMotion, DEFAULT_APP_PREFERENCES.feedbackMotion);
   assert.equal(preferences.featuredNavPairStyle, DEFAULT_APP_PREFERENCES.featuredNavPairStyle);
+  assert.equal(preferences.screenLayoutMode, DEFAULT_APP_PREFERENCES.screenLayoutMode);
   assert.deepEqual(preferences.resumeEditor, {
     splitPaneRatio: 68,
     splitScrollMode: DEFAULT_APP_PREFERENCES.resumeEditor.splitScrollMode,
@@ -377,6 +383,7 @@ test("theme scope exposes shared ui preference attributes", () => {
     transitionStyle: "slide",
     feedbackMotion: "slide",
     featuredNavPairStyle: "capsule",
+    screenLayoutMode: "portrait",
     home: {
       ...DEFAULT_APP_PREFERENCES.home,
       layoutPresetId: "editorial",
@@ -396,6 +403,7 @@ test("theme scope exposes shared ui preference attributes", () => {
   assert.equal(props["data-ui-transition"], "slide");
   assert.equal(props["data-ui-feedback-motion"], "slide");
   assert.equal(props["data-ui-featured-nav-pair"], "capsule");
+  assert.equal(props["data-ui-layout"], "portrait");
   assert.equal(props["data-home-layout"], "editorial");
   assert.equal(props["data-home-hero"], "statement-led");
   assert.equal(props["data-home-visual"], "capability-map");
@@ -421,6 +429,7 @@ test("preferences storage migrates legacy theme keys into the new shape", () => 
     transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
     feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
     featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
+    screenLayoutMode: DEFAULT_APP_PREFERENCES.screenLayoutMode,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
     portfolioContentManifestPath: "",
@@ -452,6 +461,7 @@ test("stored mode stays authoritative when darkness is low", () => {
     transitionStyle: DEFAULT_APP_PREFERENCES.transitionStyle,
     feedbackMotion: DEFAULT_APP_PREFERENCES.feedbackMotion,
     featuredNavPairStyle: DEFAULT_APP_PREFERENCES.featuredNavPairStyle,
+    screenLayoutMode: DEFAULT_APP_PREFERENCES.screenLayoutMode,
     home: DEFAULT_APP_PREFERENCES.home,
     blogContentManifestPath: "",
     portfolioContentManifestPath: "",

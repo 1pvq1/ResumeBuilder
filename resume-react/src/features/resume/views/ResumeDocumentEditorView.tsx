@@ -15,6 +15,7 @@ import ResumeThemeScope from "../components/viewer/ResumeThemeScope";
 import type { RenderableResume } from "../mappers/resumeRender.mapper";
 import type { EditorMode, SaveState, SurfaceMode } from "../resume.constants";
 import type { DraftUpdater } from "../viewmodels/useResumeDocumentEditorViewModel";
+import { useResumeEditorWorkspaceCoordinator } from "../viewmodels/useResumeEditorWorkspaceCoordinator";
 import type { ResumeDesignSettings } from "../../../content/types";
 
 export default function ResumeDocumentEditorView({
@@ -51,16 +52,49 @@ export default function ResumeDocumentEditorView({
   onDelete: () => void;
 }) {
   const { openSettingsPanel, resumeEditor, setResumeEditorPreference } = useAppPreferences();
+  const workspace = useResumeEditorWorkspaceCoordinator(draft, surfaceMode);
 
   const dataContent = (
     <>
       <ResumeOverviewSection draft={draft} onUpdateDraft={onUpdateDraft} />
       <ResumeAboutSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("about")} />
-      <ResumeSkillsSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("skills")} />
-      <ResumeProjectsSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("projects")} />
-      <ResumeExperienceSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("experience")} />
-      <ResumeEducationSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("education")} />
-      <ResumeCertificatesSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("certificates")} />
+      <ResumeSkillsSection
+        draft={draft}
+        onUpdateDraft={onUpdateDraft}
+        onToggle={() => onToggleSection("skills")}
+        activeGroupIndex={workspace.activeSkillGroupIndex}
+        onSelectGroupIndex={workspace.setActiveSkillGroupIndex}
+        activeItemIndex={workspace.activeSkillItemIndex}
+        onSelectItemIndex={workspace.setActiveSkillItemIndex}
+      />
+      <ResumeProjectsSection
+        draft={draft}
+        onUpdateDraft={onUpdateDraft}
+        onToggle={() => onToggleSection("projects")}
+        activeIndex={workspace.collectionIndices.projects}
+        onSelectIndex={(index) => workspace.setCollectionIndex("projects", index)}
+      />
+      <ResumeExperienceSection
+        draft={draft}
+        onUpdateDraft={onUpdateDraft}
+        onToggle={() => onToggleSection("experience")}
+        activeIndex={workspace.collectionIndices.experience}
+        onSelectIndex={(index) => workspace.setCollectionIndex("experience", index)}
+      />
+      <ResumeEducationSection
+        draft={draft}
+        onUpdateDraft={onUpdateDraft}
+        onToggle={() => onToggleSection("education")}
+        activeIndex={workspace.collectionIndices.education}
+        onSelectIndex={(index) => workspace.setCollectionIndex("education", index)}
+      />
+      <ResumeCertificatesSection
+        draft={draft}
+        onUpdateDraft={onUpdateDraft}
+        onToggle={() => onToggleSection("certificates")}
+        activeIndex={workspace.collectionIndices.certificates}
+        onSelectIndex={(index) => workspace.setCollectionIndex("certificates", index)}
+      />
     </>
   );
 
@@ -81,6 +115,7 @@ export default function ResumeDocumentEditorView({
       title={draft.title}
       targetRole={draft.targetRole}
       surfaceMode={surfaceMode}
+      layoutMode={workspace.layoutMode}
       saveState={saveState}
       setSurfaceMode={setSurfaceMode}
       splitPaneRatio={resumeEditor.splitPaneRatio}

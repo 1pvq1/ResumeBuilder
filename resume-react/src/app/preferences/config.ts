@@ -31,6 +31,7 @@ import type {
   InteractionStyleId,
   MotionProfileId,
   PreferenceOption,
+  ScreenLayoutModeId,
   SettingsSectionDefinition,
   SurfaceStyleId,
   TransitionStyleId,
@@ -103,6 +104,12 @@ export const featuredNavPairStyleOptions: PreferenceOption<FeaturedNavPairStyleI
   { id: "bridge", label: "Bridge" },
   { id: "capsule", label: "Capsule" },
   { id: "split-frame", label: "Split Frame" },
+];
+
+export const screenLayoutModeOptions: PreferenceOption<ScreenLayoutModeId>[] = [
+  { id: "auto", label: "Auto" },
+  { id: "portrait", label: "Portrait" },
+  { id: "landscape", label: "Landscape" },
 ];
 
 export const homeLayoutPresetOptions: PreferenceOption<HomeLayoutPresetId>[] = [

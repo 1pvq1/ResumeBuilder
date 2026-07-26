@@ -2,20 +2,32 @@ import type { ResumeDocument } from "../../../../../content/types";
 import ResumeField from "../fields/ResumeField";
 import ResumeTextAreaField from "../fields/ResumeTextAreaField";
 import ArrayItemToolbar from "../shared/ArrayItemToolbar";
+import ResumeEditorEntryShell from "../shared/ResumeEditorEntryShell";
+import ResumeEditorTabs from "../shared/ResumeEditorTabs";
 import ResumeSectionCard from "../shared/ResumeSectionCard";
 import StringListEditor from "../shared/StringListEditor";
 import type { DraftUpdater } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 import { moveItem, removeItem, replaceItem } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 
+function getNextIndexAfterRemove(length: number, currentIndex: number) {
+  return Math.max(0, Math.min(currentIndex, length - 2));
+}
+
 export default function ResumeProjectsSection({
   draft,
   onUpdateDraft,
   onToggle,
+  activeIndex,
+  onSelectIndex,
 }: {
   draft: ResumeDocument;
   onUpdateDraft: DraftUpdater;
   onToggle: () => void;
+  activeIndex: number;
+  onSelectIndex: (index: number) => void;
 }) {
+  const activeProject = draft.projects[activeIndex];
+
   return (
     <ResumeSectionCard
       id="editor-projects"
@@ -28,7 +40,7 @@ export default function ResumeProjectsSection({
         <button
           type="button"
           className="c-button c-button--secondary"
-          onClick={() =>
+          onClick={() => {
             onUpdateDraft((current) => ({
               ...current,
               projects: [
@@ -42,48 +54,69 @@ export default function ResumeProjectsSection({
                   contribution: [],
                 },
               ],
-            }))
-          }
+            }));
+            onSelectIndex(draft.projects.length);
+          }}
         >
           Add Project
         </button>
       </div>
 
       {draft.projects.length ? (
-        draft.projects.map((project, projectIndex) => (
-          <section key={`project-${projectIndex}`} className="c-card c-card--soft pg-resume-editor__array-item">
-            <ArrayItemToolbar
-              canMoveUp={projectIndex > 0}
-              canMoveDown={projectIndex < draft.projects.length - 1}
-              onMoveUp={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  projects: moveItem(current.projects, projectIndex, -1),
-                }))
-              }
-              onMoveDown={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  projects: moveItem(current.projects, projectIndex, 1),
-                }))
-              }
-              onRemove={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  projects: removeItem(current.projects, projectIndex),
-                }))
-              }
-            />
+        <div className="pg-resume-editor__collection">
+          <ResumeEditorTabs
+            ariaLabel="Project entries"
+            items={draft.projects.map((project, projectIndex) => ({
+              id: `project-${projectIndex}`,
+              label: project.title || `Project ${projectIndex + 1}`,
+              meta: project.time || undefined,
+            }))}
+            activeIndex={activeIndex}
+            onSelect={onSelectIndex}
+          />
 
+          {activeProject ? (
+            <ResumeEditorEntryShell
+              eyebrow={`Project ${activeIndex + 1} of ${draft.projects.length}`}
+              title={activeProject.title || "Untitled project"}
+              summary="Edit one project at a time while keeping the preview visible beside the form."
+              toolbar={
+                <ArrayItemToolbar
+                  canMoveUp={activeIndex > 0}
+                  canMoveDown={activeIndex < draft.projects.length - 1}
+                  onMoveUp={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      projects: moveItem(current.projects, activeIndex, -1),
+                    }));
+                    onSelectIndex(activeIndex - 1);
+                  }}
+                  onMoveDown={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      projects: moveItem(current.projects, activeIndex, 1),
+                    }));
+                    onSelectIndex(activeIndex + 1);
+                  }}
+                  onRemove={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      projects: removeItem(current.projects, activeIndex),
+                    }));
+                    onSelectIndex(getNextIndexAfterRemove(draft.projects.length, activeIndex));
+                  }}
+                />
+              }
+            >
             <div className="o-grid" data-columns="2">
               <ResumeField
                 label="Project Title"
-                value={project.title}
+                value={activeProject.title}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    projects: replaceItem(current.projects, projectIndex, {
-                      ...project,
+                    projects: replaceItem(current.projects, activeIndex, {
+                      ...activeProject,
                       title: value,
                     }),
                   }))
@@ -91,12 +124,12 @@ export default function ResumeProjectsSection({
               />
               <ResumeField
                 label="Time"
-                value={project.time}
+                value={activeProject.time}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    projects: replaceItem(current.projects, projectIndex, {
-                      ...project,
+                    projects: replaceItem(current.projects, activeIndex, {
+                      ...activeProject,
                       time: value,
                     }),
                   }))
@@ -106,12 +139,12 @@ export default function ResumeProjectsSection({
 
             <ResumeField
               label="Tech Stack"
-              value={project.tech}
+              value={activeProject.tech}
               onChange={(value) =>
                 onUpdateDraft((current) => ({
                   ...current,
-                  projects: replaceItem(current.projects, projectIndex, {
-                    ...project,
+                  projects: replaceItem(current.projects, activeIndex, {
+                    ...activeProject,
                     tech: value,
                   }),
                 }))
@@ -119,12 +152,12 @@ export default function ResumeProjectsSection({
             />
             <ResumeField
               label="Git Repository URL"
-              value={project.repoUrl ?? ""}
+              value={activeProject.repoUrl ?? ""}
               onChange={(value) =>
                 onUpdateDraft((current) => ({
                   ...current,
-                  projects: replaceItem(current.projects, projectIndex, {
-                    ...project,
+                  projects: replaceItem(current.projects, activeIndex, {
+                    ...activeProject,
                     repoUrl: value,
                   }),
                 }))
@@ -133,12 +166,12 @@ export default function ResumeProjectsSection({
 
             <ResumeTextAreaField
               label="Summary"
-              value={project.summary}
+              value={activeProject.summary}
               onChange={(value) =>
                 onUpdateDraft((current) => ({
                   ...current,
-                  projects: replaceItem(current.projects, projectIndex, {
-                    ...project,
+                  projects: replaceItem(current.projects, activeIndex, {
+                    ...activeProject,
                     summary: value,
                   }),
                 }))
@@ -147,22 +180,23 @@ export default function ResumeProjectsSection({
 
             <StringListEditor
               label="Contributions"
-              items={project.contribution}
+              items={activeProject.contribution}
               emptyLabel="Add project contribution bullets."
               addLabel="Add Bullet"
               placeholder="Concrete project contribution"
               onChange={(items) =>
                 onUpdateDraft((current) => ({
                   ...current,
-                  projects: replaceItem(current.projects, projectIndex, {
-                    ...project,
+                  projects: replaceItem(current.projects, activeIndex, {
+                    ...activeProject,
                     contribution: items,
                   }),
                 }))
               }
             />
-          </section>
-        ))
+            </ResumeEditorEntryShell>
+          ) : null}
+        </div>
       ) : (
         <p className="p-resume-hero__meta">No projects yet.</p>
       )}

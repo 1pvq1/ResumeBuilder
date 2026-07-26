@@ -15,6 +15,7 @@ type ThemeScopeDataKey =
   | "data-ui-transition"
   | "data-ui-feedback-motion"
   | "data-ui-featured-nav-pair"
+  | "data-ui-layout"
   | "data-home-layout"
   | "data-home-hero"
   | "data-home-visual"
@@ -82,6 +83,7 @@ export function getThemeScopeProps(preferences: AppPreferences): ThemeScopeProps
     "data-ui-transition": preferences.transitionStyle,
     "data-ui-feedback-motion": preferences.feedbackMotion,
     "data-ui-featured-nav-pair": preferences.featuredNavPairStyle,
+    "data-ui-layout": preferences.screenLayoutMode,
     "data-home-layout": preferences.home.layoutPresetId,
     "data-home-hero": preferences.home.heroPresetId,
     "data-home-visual": preferences.home.visualPresetId,

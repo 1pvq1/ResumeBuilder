@@ -65,6 +65,7 @@ export const DEFAULT_APP_PREFERENCES: AppPreferences = {
   transitionStyle: "fade",
   feedbackMotion: "pulse",
   featuredNavPairStyle: "bridge",
+  screenLayoutMode: "auto",
   home: DEFAULT_HOME_PREFERENCES,
   blogContentManifestPath: "",
   portfolioContentManifestPath: "",

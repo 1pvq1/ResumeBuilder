@@ -2,20 +2,32 @@ import type { ResumeDocument } from "../../../../../content/types";
 import ResumeField from "../fields/ResumeField";
 import ResumeTextAreaField from "../fields/ResumeTextAreaField";
 import ArrayItemToolbar from "../shared/ArrayItemToolbar";
+import ResumeEditorEntryShell from "../shared/ResumeEditorEntryShell";
+import ResumeEditorTabs from "../shared/ResumeEditorTabs";
 import ResumeSectionCard from "../shared/ResumeSectionCard";
 import StringListEditor from "../shared/StringListEditor";
 import type { DraftUpdater } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 import { moveItem, removeItem, replaceItem } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 
+function getNextIndexAfterRemove(length: number, currentIndex: number) {
+  return Math.max(0, Math.min(currentIndex, length - 2));
+}
+
 export default function ResumeExperienceSection({
   draft,
   onUpdateDraft,
   onToggle,
+  activeIndex,
+  onSelectIndex,
 }: {
   draft: ResumeDocument;
   onUpdateDraft: DraftUpdater;
   onToggle: () => void;
+  activeIndex: number;
+  onSelectIndex: (index: number) => void;
 }) {
+  const activeExperience = draft.experience[activeIndex];
+
   return (
     <ResumeSectionCard
       id="editor-experience"
@@ -28,7 +40,7 @@ export default function ResumeExperienceSection({
         <button
           type="button"
           className="c-button c-button--secondary"
-          onClick={() =>
+          onClick={() => {
             onUpdateDraft((current) => ({
               ...current,
               experience: [
@@ -41,48 +53,69 @@ export default function ResumeExperienceSection({
                   details: [],
                 },
               ],
-            }))
-          }
+            }));
+            onSelectIndex(draft.experience.length);
+          }}
         >
           Add Experience
         </button>
       </div>
 
       {draft.experience.length ? (
-        draft.experience.map((experience, experienceIndex) => (
-          <section key={`experience-${experienceIndex}`} className="c-card c-card--soft pg-resume-editor__array-item">
-            <ArrayItemToolbar
-              canMoveUp={experienceIndex > 0}
-              canMoveDown={experienceIndex < draft.experience.length - 1}
-              onMoveUp={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  experience: moveItem(current.experience, experienceIndex, -1),
-                }))
-              }
-              onMoveDown={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  experience: moveItem(current.experience, experienceIndex, 1),
-                }))
-              }
-              onRemove={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  experience: removeItem(current.experience, experienceIndex),
-                }))
-              }
-            />
+        <div className="pg-resume-editor__collection">
+          <ResumeEditorTabs
+            ariaLabel="Experience entries"
+            items={draft.experience.map((experience, experienceIndex) => ({
+              id: `experience-${experienceIndex}`,
+              label: experience.company || `Experience ${experienceIndex + 1}`,
+              meta: experience.role || undefined,
+            }))}
+            activeIndex={activeIndex}
+            onSelect={onSelectIndex}
+          />
 
+          {activeExperience ? (
+            <ResumeEditorEntryShell
+              eyebrow={`Experience ${activeIndex + 1} of ${draft.experience.length}`}
+              title={activeExperience.company || "Untitled experience"}
+              summary={activeExperience.role || "Focus the editor on a single experience entry."}
+              toolbar={
+                <ArrayItemToolbar
+                  canMoveUp={activeIndex > 0}
+                  canMoveDown={activeIndex < draft.experience.length - 1}
+                  onMoveUp={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      experience: moveItem(current.experience, activeIndex, -1),
+                    }));
+                    onSelectIndex(activeIndex - 1);
+                  }}
+                  onMoveDown={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      experience: moveItem(current.experience, activeIndex, 1),
+                    }));
+                    onSelectIndex(activeIndex + 1);
+                  }}
+                  onRemove={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      experience: removeItem(current.experience, activeIndex),
+                    }));
+                    onSelectIndex(getNextIndexAfterRemove(draft.experience.length, activeIndex));
+                  }}
+                />
+              }
+            >
             <div className="o-grid" data-columns="2">
               <ResumeField
                 label="Company"
-                value={experience.company}
+                value={activeExperience.company}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    experience: replaceItem(current.experience, experienceIndex, {
-                      ...experience,
+                    experience: replaceItem(current.experience, activeIndex, {
+                      ...activeExperience,
                       company: value,
                     }),
                   }))
@@ -90,12 +123,12 @@ export default function ResumeExperienceSection({
               />
               <ResumeField
                 label="Role"
-                value={experience.role}
+                value={activeExperience.role}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    experience: replaceItem(current.experience, experienceIndex, {
-                      ...experience,
+                    experience: replaceItem(current.experience, activeIndex, {
+                      ...activeExperience,
                       role: value,
                     }),
                   }))
@@ -105,12 +138,12 @@ export default function ResumeExperienceSection({
 
             <ResumeField
               label="Time"
-              value={experience.time}
+              value={activeExperience.time}
               onChange={(value) =>
                 onUpdateDraft((current) => ({
                   ...current,
-                  experience: replaceItem(current.experience, experienceIndex, {
-                    ...experience,
+                  experience: replaceItem(current.experience, activeIndex, {
+                    ...activeExperience,
                     time: value,
                   }),
                 }))
@@ -119,12 +152,12 @@ export default function ResumeExperienceSection({
 
             <ResumeTextAreaField
               label="Summary"
-              value={experience.summary}
+              value={activeExperience.summary}
               onChange={(value) =>
                 onUpdateDraft((current) => ({
                   ...current,
-                  experience: replaceItem(current.experience, experienceIndex, {
-                    ...experience,
+                  experience: replaceItem(current.experience, activeIndex, {
+                    ...activeExperience,
                     summary: value,
                   }),
                 }))
@@ -133,22 +166,23 @@ export default function ResumeExperienceSection({
 
             <StringListEditor
               label="Detail Bullets"
-              items={experience.details}
+              items={activeExperience.details}
               emptyLabel="Add specific accomplishments or responsibilities."
               addLabel="Add Bullet"
               placeholder="Specific accomplishment or responsibility"
               onChange={(items) =>
                 onUpdateDraft((current) => ({
                   ...current,
-                  experience: replaceItem(current.experience, experienceIndex, {
-                    ...experience,
+                  experience: replaceItem(current.experience, activeIndex, {
+                    ...activeExperience,
                     details: items,
                   }),
                 }))
               }
             />
-          </section>
-        ))
+            </ResumeEditorEntryShell>
+          ) : null}
+        </div>
       ) : (
         <p className="p-resume-hero__meta">No experience entries yet.</p>
       )}

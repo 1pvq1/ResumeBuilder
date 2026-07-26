@@ -23,6 +23,7 @@ export type MotionProfileId = "none" | "subtle" | "smooth" | "expressive";
 export type TransitionStyleId = "fade" | "slide" | "scale" | "reveal";
 export type FeedbackMotionId = "none" | "pulse" | "slide" | "emphasis";
 export type FeaturedNavPairStyleId = "bridge" | "capsule" | "split-frame";
+export type ScreenLayoutModeId = "auto" | "portrait" | "landscape";
 export type HomeLayoutPresetId = "showcase" | "editorial" | "dashboard" | "compact";
 export type HomeHeroPresetId = "profile-led" | "statement-led" | "visual-led";
 export type HomeVisualPresetId = "profile-matrix" | "competency-radar" | "capability-map" | "impact-grid";
@@ -107,6 +108,7 @@ export interface AppPreferences {
   transitionStyle: TransitionStyleId;
   feedbackMotion: FeedbackMotionId;
   featuredNavPairStyle: FeaturedNavPairStyleId;
+  screenLayoutMode: ScreenLayoutModeId;
   home: HomePreferences;
   blogContentManifestPath: string;
   portfolioContentManifestPath: string;

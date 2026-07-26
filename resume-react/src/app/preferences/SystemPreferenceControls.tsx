@@ -7,6 +7,7 @@ import {
   featuredNavPairStyleOptions,
   interactionStyleOptions,
   motionProfileOptions,
+  screenLayoutModeOptions,
   surfaceStyleOptions,
   transitionStyleOptions,
 } from "./config";
@@ -19,6 +20,7 @@ import type {
   InteractionStyleId,
   MotionProfileId,
   PreferenceOption,
+  ScreenLayoutModeId,
   SurfaceStyleId,
   TransitionStyleId,
 } from "./types";
@@ -70,11 +72,13 @@ export function AppearancePresetControls({ idPrefix }: { idPrefix: string }) {
     elevationStyle,
     featuredNavPairStyle,
     interactionStyle,
+    screenLayoutMode,
     setAppearanceDensity,
     setCornerStyle,
     setElevationStyle,
     setFeaturedNavPairStyle,
     setInteractionStyle,
+    setScreenLayoutMode,
     setSurfaceStyle,
     surfaceStyle,
   } = useAppPreferences();
@@ -104,6 +108,14 @@ export function AppearancePresetControls({ idPrefix }: { idPrefix: string }) {
             options={surfaceStyleOptions}
             value={surfaceStyle}
             onChange={setSurfaceStyle}
+          />
+          <PreferenceSelect<ScreenLayoutModeId>
+            id={`${idPrefix}-screen-layout-mode`}
+            label="Screen layout"
+            description="Coordinate portrait, landscape, or adaptive desktop composition across modules."
+            options={screenLayoutModeOptions}
+            value={screenLayoutMode}
+            onChange={setScreenLayoutMode}
           />
           <PreferenceSelect<CornerStyleId>
             id={`${idPrefix}-corner-style`}
@@ -145,6 +157,7 @@ export function AppearancePresetControls({ idPrefix }: { idPrefix: string }) {
           data-ui-corners={cornerStyle}
           data-ui-elevation={elevationStyle}
           data-ui-interaction={interactionStyle}
+          data-ui-layout={screenLayoutMode}
           aria-label="Interface preset preview"
         >
           <span className="pg-platform-shell__style-preview-topbar" aria-hidden="true" />

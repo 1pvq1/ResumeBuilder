@@ -1,19 +1,31 @@
 import type { ResumeDocument } from "../../../../../content/types";
 import ResumeField from "../fields/ResumeField";
 import ArrayItemToolbar from "../shared/ArrayItemToolbar";
+import ResumeEditorEntryShell from "../shared/ResumeEditorEntryShell";
+import ResumeEditorTabs from "../shared/ResumeEditorTabs";
 import ResumeSectionCard from "../shared/ResumeSectionCard";
 import type { DraftUpdater } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 import { moveItem, removeItem, replaceItem } from "../../../viewmodels/useResumeDocumentEditorViewModel";
+
+function getNextIndexAfterRemove(length: number, currentIndex: number) {
+  return Math.max(0, Math.min(currentIndex, length - 2));
+}
 
 export default function ResumeCertificatesSection({
   draft,
   onUpdateDraft,
   onToggle,
+  activeIndex,
+  onSelectIndex,
 }: {
   draft: ResumeDocument;
   onUpdateDraft: DraftUpdater;
   onToggle: () => void;
+  activeIndex: number;
+  onSelectIndex: (index: number) => void;
 }) {
+  const activeCertificate = draft.certificates[activeIndex];
+
   return (
     <ResumeSectionCard
       id="editor-certificates"
@@ -26,7 +38,7 @@ export default function ResumeCertificatesSection({
         <button
           type="button"
           className="c-button c-button--secondary"
-          onClick={() =>
+          onClick={() => {
             onUpdateDraft((current) => ({
               ...current,
               certificates: [
@@ -39,48 +51,69 @@ export default function ResumeCertificatesSection({
                   id: "",
                 },
               ],
-            }))
-          }
+            }));
+            onSelectIndex(draft.certificates.length);
+          }}
         >
           Add Certificate
         </button>
       </div>
 
       {draft.certificates.length ? (
-        draft.certificates.map((certificate, certificateIndex) => (
-          <section key={`certificate-${certificateIndex}`} className="c-card c-card--soft pg-resume-editor__array-item">
-            <ArrayItemToolbar
-              canMoveUp={certificateIndex > 0}
-              canMoveDown={certificateIndex < draft.certificates.length - 1}
-              onMoveUp={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  certificates: moveItem(current.certificates, certificateIndex, -1),
-                }))
-              }
-              onMoveDown={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  certificates: moveItem(current.certificates, certificateIndex, 1),
-                }))
-              }
-              onRemove={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  certificates: removeItem(current.certificates, certificateIndex),
-                }))
-              }
-            />
+        <div className="pg-resume-editor__collection">
+          <ResumeEditorTabs
+            ariaLabel="Certificate entries"
+            items={draft.certificates.map((certificate, certificateIndex) => ({
+              id: `certificate-${certificateIndex}`,
+              label: certificate.name || `Certificate ${certificateIndex + 1}`,
+              meta: certificate.org || undefined,
+            }))}
+            activeIndex={activeIndex}
+            onSelect={onSelectIndex}
+          />
 
+          {activeCertificate ? (
+            <ResumeEditorEntryShell
+              eyebrow={`Certificate ${activeIndex + 1} of ${draft.certificates.length}`}
+              title={activeCertificate.name || "Untitled certificate"}
+              summary="Manage a single certificate record and preview it alongside the rendered resume."
+              toolbar={
+                <ArrayItemToolbar
+                  canMoveUp={activeIndex > 0}
+                  canMoveDown={activeIndex < draft.certificates.length - 1}
+                  onMoveUp={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      certificates: moveItem(current.certificates, activeIndex, -1),
+                    }));
+                    onSelectIndex(activeIndex - 1);
+                  }}
+                  onMoveDown={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      certificates: moveItem(current.certificates, activeIndex, 1),
+                    }));
+                    onSelectIndex(activeIndex + 1);
+                  }}
+                  onRemove={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      certificates: removeItem(current.certificates, activeIndex),
+                    }));
+                    onSelectIndex(getNextIndexAfterRemove(draft.certificates.length, activeIndex));
+                  }}
+                />
+              }
+            >
             <div className="o-grid" data-columns="2">
               <ResumeField
                 label="Certificate Name"
-                value={certificate.name}
+                value={activeCertificate.name}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    certificates: replaceItem(current.certificates, certificateIndex, {
-                      ...certificate,
+                    certificates: replaceItem(current.certificates, activeIndex, {
+                      ...activeCertificate,
                       name: value,
                     }),
                   }))
@@ -88,12 +121,12 @@ export default function ResumeCertificatesSection({
               />
               <ResumeField
                 label="Organization"
-                value={certificate.org ?? ""}
+                value={activeCertificate.org ?? ""}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    certificates: replaceItem(current.certificates, certificateIndex, {
-                      ...certificate,
+                    certificates: replaceItem(current.certificates, activeIndex, {
+                      ...activeCertificate,
                       org: value,
                     }),
                   }))
@@ -101,12 +134,12 @@ export default function ResumeCertificatesSection({
               />
               <ResumeField
                 label="Time"
-                value={certificate.time ?? ""}
+                value={activeCertificate.time ?? ""}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    certificates: replaceItem(current.certificates, certificateIndex, {
-                      ...certificate,
+                    certificates: replaceItem(current.certificates, activeIndex, {
+                      ...activeCertificate,
                       time: value,
                     }),
                   }))
@@ -114,12 +147,12 @@ export default function ResumeCertificatesSection({
               />
               <ResumeField
                 label="Credential ID"
-                value={certificate.id ?? ""}
+                value={activeCertificate.id ?? ""}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    certificates: replaceItem(current.certificates, certificateIndex, {
-                      ...certificate,
+                    certificates: replaceItem(current.certificates, activeIndex, {
+                      ...activeCertificate,
                       id: value,
                     }),
                   }))
@@ -127,20 +160,21 @@ export default function ResumeCertificatesSection({
               />
               <ResumeField
                 label="Image Path"
-                value={certificate.img ?? ""}
+                value={activeCertificate.img ?? ""}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    certificates: replaceItem(current.certificates, certificateIndex, {
-                      ...certificate,
+                    certificates: replaceItem(current.certificates, activeIndex, {
+                      ...activeCertificate,
                       img: value,
                     }),
                   }))
                 }
               />
             </div>
-          </section>
-        ))
+            </ResumeEditorEntryShell>
+          ) : null}
+        </div>
       ) : (
         <p className="p-resume-hero__meta">No certificates yet.</p>
       )}

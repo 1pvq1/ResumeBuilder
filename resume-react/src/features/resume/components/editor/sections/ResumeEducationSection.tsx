@@ -1,20 +1,32 @@
 import type { ResumeDocument } from "../../../../../content/types";
 import ResumeField from "../fields/ResumeField";
 import ArrayItemToolbar from "../shared/ArrayItemToolbar";
+import ResumeEditorEntryShell from "../shared/ResumeEditorEntryShell";
+import ResumeEditorTabs from "../shared/ResumeEditorTabs";
 import ResumeSectionCard from "../shared/ResumeSectionCard";
 import StringListEditor from "../shared/StringListEditor";
 import type { DraftUpdater } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 import { moveItem, removeItem, replaceItem } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 
+function getNextIndexAfterRemove(length: number, currentIndex: number) {
+  return Math.max(0, Math.min(currentIndex, length - 2));
+}
+
 export default function ResumeEducationSection({
   draft,
   onUpdateDraft,
   onToggle,
+  activeIndex,
+  onSelectIndex,
 }: {
   draft: ResumeDocument;
   onUpdateDraft: DraftUpdater;
   onToggle: () => void;
+  activeIndex: number;
+  onSelectIndex: (index: number) => void;
 }) {
+  const activeEducation = draft.education[activeIndex];
+
   return (
     <ResumeSectionCard
       id="editor-education"
@@ -27,7 +39,7 @@ export default function ResumeEducationSection({
         <button
           type="button"
           className="c-button c-button--secondary"
-          onClick={() =>
+          onClick={() => {
             onUpdateDraft((current) => ({
               ...current,
               education: [
@@ -40,48 +52,69 @@ export default function ResumeEducationSection({
                   details: [],
                 },
               ],
-            }))
-          }
+            }));
+            onSelectIndex(draft.education.length);
+          }}
         >
           Add Education
         </button>
       </div>
 
       {draft.education.length ? (
-        draft.education.map((education, educationIndex) => (
-          <section key={`education-${educationIndex}`} className="c-card c-card--soft pg-resume-editor__array-item">
-            <ArrayItemToolbar
-              canMoveUp={educationIndex > 0}
-              canMoveDown={educationIndex < draft.education.length - 1}
-              onMoveUp={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  education: moveItem(current.education, educationIndex, -1),
-                }))
-              }
-              onMoveDown={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  education: moveItem(current.education, educationIndex, 1),
-                }))
-              }
-              onRemove={() =>
-                onUpdateDraft((current) => ({
-                  ...current,
-                  education: removeItem(current.education, educationIndex),
-                }))
-              }
-            />
+        <div className="pg-resume-editor__collection">
+          <ResumeEditorTabs
+            ariaLabel="Education entries"
+            items={draft.education.map((education, educationIndex) => ({
+              id: `education-${educationIndex}`,
+              label: education.school || `Education ${educationIndex + 1}`,
+              meta: education.degree || undefined,
+            }))}
+            activeIndex={activeIndex}
+            onSelect={onSelectIndex}
+          />
 
+          {activeEducation ? (
+            <ResumeEditorEntryShell
+              eyebrow={`Education ${activeIndex + 1} of ${draft.education.length}`}
+              title={activeEducation.school || "Untitled education"}
+              summary={activeEducation.major || "Edit one education entry without scanning a long stacked form."}
+              toolbar={
+                <ArrayItemToolbar
+                  canMoveUp={activeIndex > 0}
+                  canMoveDown={activeIndex < draft.education.length - 1}
+                  onMoveUp={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      education: moveItem(current.education, activeIndex, -1),
+                    }));
+                    onSelectIndex(activeIndex - 1);
+                  }}
+                  onMoveDown={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      education: moveItem(current.education, activeIndex, 1),
+                    }));
+                    onSelectIndex(activeIndex + 1);
+                  }}
+                  onRemove={() => {
+                    onUpdateDraft((current) => ({
+                      ...current,
+                      education: removeItem(current.education, activeIndex),
+                    }));
+                    onSelectIndex(getNextIndexAfterRemove(draft.education.length, activeIndex));
+                  }}
+                />
+              }
+            >
             <div className="o-grid" data-columns="2">
               <ResumeField
                 label="School"
-                value={education.school}
+                value={activeEducation.school}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    education: replaceItem(current.education, educationIndex, {
-                      ...education,
+                    education: replaceItem(current.education, activeIndex, {
+                      ...activeEducation,
                       school: value,
                     }),
                   }))
@@ -89,12 +122,12 @@ export default function ResumeEducationSection({
               />
               <ResumeField
                 label="Major"
-                value={education.major}
+                value={activeEducation.major}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    education: replaceItem(current.education, educationIndex, {
-                      ...education,
+                    education: replaceItem(current.education, activeIndex, {
+                      ...activeEducation,
                       major: value,
                     }),
                   }))
@@ -102,12 +135,12 @@ export default function ResumeEducationSection({
               />
               <ResumeField
                 label="Degree"
-                value={education.degree}
+                value={activeEducation.degree}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    education: replaceItem(current.education, educationIndex, {
-                      ...education,
+                    education: replaceItem(current.education, activeIndex, {
+                      ...activeEducation,
                       degree: value,
                     }),
                   }))
@@ -115,12 +148,12 @@ export default function ResumeEducationSection({
               />
               <ResumeField
                 label="Time"
-                value={education.time}
+                value={activeEducation.time}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
-                    education: replaceItem(current.education, educationIndex, {
-                      ...education,
+                    education: replaceItem(current.education, activeIndex, {
+                      ...activeEducation,
                       time: value,
                     }),
                   }))
@@ -130,22 +163,23 @@ export default function ResumeEducationSection({
 
             <StringListEditor
               label="Highlights"
-              items={education.details}
+              items={activeEducation.details}
               emptyLabel="Add academic details, highlights, or notes."
               addLabel="Add Highlight"
               placeholder="Highlight or academic note"
               onChange={(items) =>
                 onUpdateDraft((current) => ({
                   ...current,
-                  education: replaceItem(current.education, educationIndex, {
-                    ...education,
+                  education: replaceItem(current.education, activeIndex, {
+                    ...activeEducation,
                     details: items,
                   }),
                 }))
               }
             />
-          </section>
-        ))
+            </ResumeEditorEntryShell>
+          ) : null}
+        </div>
       ) : (
         <p className="p-resume-hero__meta">No education entries yet.</p>
       )}

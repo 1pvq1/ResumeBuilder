@@ -1,6 +1,40 @@
 @layer patterns {
+  .theme-scope {
+    --layout-container-gutter: 1rem;
+    --layout-container-max: 1120px;
+  }
+
+  .theme-scope[data-ui-layout="portrait"] {
+    --layout-container-gutter: clamp(1rem, 3vw, 2.5rem);
+    --layout-container-max: 1120px;
+  }
+
+  .theme-scope[data-ui-layout="landscape"] {
+    --layout-container-gutter: clamp(1.25rem, 3vw, 4rem);
+    --layout-container-max: 1760px;
+  }
+
+  @media (min-width: 1280px) {
+    .theme-scope[data-ui-layout="portrait"] {
+      --layout-container-gutter: calc((100vw - 1120px) / 2);
+    }
+
+    .theme-scope[data-ui-layout="auto"] {
+      --layout-container-gutter: clamp(1.25rem, 3vw, 3.5rem);
+      --layout-container-max: 1680px;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .theme-scope {
+      --layout-container-gutter: 1rem;
+    }
+  }
+
   .o-container {
-    width: min(1120px, calc(100% - 2rem));
+    width: calc(100% - var(--layout-container-gutter) - var(--layout-container-gutter));
+    max-width: var(--layout-container-max);
+    min-width: 0;
     margin-inline: auto;
   }
 

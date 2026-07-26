@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
-import { normalizeHomePreferences, normalizePlatformIdentityPreferences } from "../app/preferences/storage/normalization";
+import { normalizeHomePreferences, normalizePlatformIdentityPreferences, normalizeScreenLayoutMode } from "../app/preferences/storage/normalization";
 
 test("preferences normalization trims identity values and keeps placeholder mode as the safe default", () => {
   assert.deepEqual(
@@ -41,4 +41,10 @@ test("preferences normalization bounds homepage presets and trims copy overrides
   assert.equal(normalized.content.tagline, "Signals first");
   assert.equal(normalized.content.introduction, "Hello world");
   assert.equal(normalized.content.contactLead, "Reach out");
+});
+
+test("preferences normalization bounds adaptive screen layout mode", () => {
+  assert.equal(normalizeScreenLayoutMode("portrait"), "portrait");
+  assert.equal(normalizeScreenLayoutMode("landscape"), "landscape");
+  assert.equal(normalizeScreenLayoutMode("cinema"), "auto");
 });

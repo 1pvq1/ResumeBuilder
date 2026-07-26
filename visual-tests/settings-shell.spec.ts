@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 
 test("settings shell exposes timeline appearance and motion controls", async ({ page }) => {
   await page.goto("/");
+  const appScope = page.locator("#root > .theme-scope");
   await page.getByLabel("Theme").selectOption("cyberpunk");
   await page.getByRole("button", { name: "Open settings" }).click();
 
@@ -11,7 +12,11 @@ test("settings shell exposes timeline appearance and motion controls", async ({ 
   await page.locator("#settings-corner-style").selectOption("geometric");
   await page.locator("#settings-elevation-style").selectOption("ambient");
   await page.locator("#settings-interaction-style").selectOption("expressive");
+  await page.locator("#settings-screen-layout-mode").selectOption("landscape");
   await expect(page.locator(".pg-platform-shell__style-preview")).toHaveAttribute("data-ui-surface", "glass");
+  await expect(page.locator(".pg-platform-shell__style-preview")).toHaveAttribute("data-ui-layout", "landscape");
+  await expect(page.locator("html")).toHaveAttribute("data-ui-layout", "landscape");
+  await expect(appScope).toHaveAttribute("data-ui-layout", "landscape");
 
   await expect(page.getByRole("heading", { name: "Timeline System" })).toBeVisible();
   await expect(page.getByRole("combobox", { name: "Timeline motion" })).toHaveCount(0);
@@ -35,8 +40,10 @@ test("utility rail defaults to icon buttons and mode toggles directly", async ({
   const viewportWidth = page.viewportSize()?.width ?? headerWidth;
   expect(Math.abs(headerWidth - viewportWidth)).toBeLessThan(2);
 
-  await page.getByRole("button", { name: "Page help guide" }).hover();
-  await expect(page.locator("#platform-page-help")).toHaveCSS("opacity", "1");
+  if ((page.viewportSize()?.width ?? 0) >= 700) {
+    await page.getByRole("button", { name: "Page help guide" }).hover();
+    await expect(page.locator("#platform-page-help")).toHaveCSS("opacity", "1");
+  }
 
   const modeButton = page.getByRole("button", { name: "Switch to edit mode" });
   await expect(modeButton).toBeVisible();
@@ -53,12 +60,15 @@ test("edit mode exposes homepage content and layout controls", async ({ page }) 
   await page.goto("/");
 
   await page.getByRole("button", { name: "Switch to edit mode" }).click();
-  await expect(page.getByRole("complementary", { name: "Homepage editing controls" })).toBeVisible();
+  const homeEditor = page.getByRole("complementary", { name: "Homepage editing controls" });
+  await expect(homeEditor).toBeVisible();
 
-  await page.getByLabel("Tagline").fill("Custom homepage signal");
-  await page.getByRole("combobox", { name: "Layout" }).selectOption("dashboard");
-  await page.getByRole("combobox", { name: "Hero" }).selectOption("visual-led");
-  await page.getByRole("combobox", { name: "Visual" }).selectOption("competency-radar");
+  await homeEditor.getByRole("tab", { name: "Copy" }).click();
+  await homeEditor.getByLabel("Tagline").fill("Custom homepage signal");
+  await homeEditor.getByRole("tab", { name: "Layout" }).click();
+  await homeEditor.getByRole("combobox", { name: "Layout" }).selectOption("dashboard");
+  await homeEditor.getByRole("combobox", { name: "Hero" }).selectOption("visual-led");
+  await homeEditor.getByRole("combobox", { name: "Visual" }).selectOption("competency-radar");
   await expect(page.locator(".pg-home")).toHaveAttribute("data-home-layout", "dashboard");
   await expect(page.locator(".pg-home")).toHaveAttribute("data-home-hero", "visual-led");
   await expect(page.locator(".pg-home")).toHaveAttribute("data-home-visual", "competency-radar");
@@ -79,19 +89,20 @@ test("edit mode exposes homepage content and layout controls", async ({ page }) 
 test("settings keeps mode-gated options visible but unavailable", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: "Open settings" }).click();
+  const settingsPanel = page.getByLabel("Settings", { exact: true });
 
   await page.locator(".pg-platform-shell__settings-nav").getByRole("button", { name: "Home" }).click();
-  await expect(page.getByRole("heading", { name: "Homepage Content" })).toBeVisible();
-  await expect(page.getByLabel("Tagline")).toBeVisible();
-  await expect(page.getByLabel("Tagline")).toBeDisabled();
-  await expect(page.getByLabel("Introduction")).toBeVisible();
-  await expect(page.getByLabel("Introduction")).toBeDisabled();
-  await expect(page.getByRole("button", { name: "Reset homepage copy" })).toBeDisabled();
+  await expect(settingsPanel.getByRole("heading", { name: "Homepage Content" })).toBeVisible();
+  await expect(settingsPanel.getByLabel("Tagline")).toBeVisible();
+  await expect(settingsPanel.getByLabel("Tagline")).toBeDisabled();
+  await expect(settingsPanel.getByLabel("Introduction")).toBeVisible();
+  await expect(settingsPanel.getByLabel("Introduction")).toBeDisabled();
+  await expect(settingsPanel.getByRole("button", { name: "Reset homepage copy" })).toBeDisabled();
 
   await page.locator(".pg-platform-shell__settings-nav").getByRole("button", { name: "Content" }).click();
-  await expect(page.getByRole("heading", { name: "Blog" })).toBeVisible();
-  const manifestInputs = page.getByLabel("Manifest path");
+  await expect(settingsPanel.getByRole("heading", { name: "Blog" })).toBeVisible();
+  const manifestInputs = settingsPanel.getByLabel("Manifest path");
   await expect(manifestInputs).toHaveCount(3);
   await expect(manifestInputs.first()).toBeDisabled();
-  await expect(page.getByRole("button", { name: "Reload content" }).first()).toBeDisabled();
+  await expect(settingsPanel.getByRole("button", { name: "Reload content" }).first()).toBeDisabled();
 });

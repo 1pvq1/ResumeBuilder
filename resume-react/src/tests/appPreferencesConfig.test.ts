@@ -22,6 +22,7 @@ import {
   homeWritingDisplayOptions,
   interactionStyleOptions,
   motionProfileOptions,
+  screenLayoutModeOptions,
   settingsSections,
   surfaceStyleOptions,
   themeOptions,
@@ -56,6 +57,7 @@ test("shared appearance and motion registries expose bounded presets", () => {
   assert.deepEqual(transitionStyleOptions.map((option) => option.id), ["fade", "slide", "scale", "reveal"]);
   assert.deepEqual(feedbackMotionOptions.map((option) => option.id), ["none", "pulse", "slide", "emphasis"]);
   assert.deepEqual(featuredNavPairStyleOptions.map((option) => option.id), ["bridge", "capsule", "split-frame"]);
+  assert.deepEqual(screenLayoutModeOptions.map((option) => option.id), ["auto", "portrait", "landscape"]);
 });
 
 test("home registries expose stable layout and display presets", () => {
