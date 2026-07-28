@@ -1,11 +1,14 @@
-import { useEffect, useMemo, useState } from "react";
-import type { ResumeDocument } from "../../../content/types";
-import type { SurfaceMode } from "../resume.constants";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { ResumeDocument, ResumeSectionId } from "../../../content/types";
+import { resumeSectionNav } from "../config";
+import type { ResumeEditorSplitDisplayMode, SurfaceMode } from "../resume.constants";
+import { defaultResumeEditorSplitDisplayMode } from "../resume.constants";
 
 export type ResumeEditorCollectionId = "projects" | "experience" | "education" | "certificates";
 export type ResumeEditorResponsiveLayout = "wide" | "desktop" | "compact" | "stacked";
 
 type CollectionIndexState = Record<ResumeEditorCollectionId, number>;
+const resumeSectionIds = resumeSectionNav.map((section) => section.id);
 
 const defaultCollectionIndexState: CollectionIndexState = {
   projects: 0,
@@ -38,6 +41,23 @@ function deriveResponsiveLayout(width: number, surfaceMode: SurfaceMode): Resume
   return "stacked";
 }
 
+export function resolveFocusedResumeSectionId(
+  requestedSectionId: ResumeSectionId | undefined,
+  draft: ResumeDocument | null,
+): ResumeSectionId {
+  const visibleSections = resumeSectionIds.filter((sectionId) => (draft?.sectionVisibility ? draft.sectionVisibility[sectionId] : true));
+
+  if (!visibleSections.length) {
+    return "about";
+  }
+
+  if (requestedSectionId && visibleSections.includes(requestedSectionId)) {
+    return requestedSectionId;
+  }
+
+  return visibleSections[0] ?? "about";
+}
+
 export function useResumeEditorWorkspaceCoordinator(
   draft: ResumeDocument | null,
   surfaceMode: SurfaceMode,
@@ -48,6 +68,10 @@ export function useResumeEditorWorkspaceCoordinator(
   const [collectionIndices, setCollectionIndices] = useState<CollectionIndexState>(defaultCollectionIndexState);
   const [activeSkillGroupIndex, setActiveSkillGroupIndex] = useState(0);
   const [activeSkillItemIndexByGroup, setActiveSkillItemIndexByGroup] = useState<Record<number, number>>({});
+  const [splitDisplayMode, setSplitDisplayMode] = useState<ResumeEditorSplitDisplayMode>(defaultResumeEditorSplitDisplayMode);
+  const [focusedSectionId, setFocusedSectionId] = useState<ResumeSectionId>("about");
+  const [activePreviewTargetId, setActivePreviewTargetId] = useState<string | null>(null);
+  const previewHighlightTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -58,6 +82,12 @@ export function useResumeEditorWorkspaceCoordinator(
     updateViewportWidth();
     window.addEventListener("resize", updateViewportWidth);
     return () => window.removeEventListener("resize", updateViewportWidth);
+  }, []);
+
+  useEffect(() => () => {
+    if (previewHighlightTimeoutRef.current !== null) {
+      window.clearTimeout(previewHighlightTimeoutRef.current);
+    }
   }, []);
 
   useEffect(() => {
@@ -82,6 +112,8 @@ export function useResumeEditorWorkspaceCoordinator(
 
       return next;
     });
+
+    setFocusedSectionId((current) => resolveFocusedResumeSectionId(current, draft));
   }, [draft]);
 
   const layoutMode = useMemo(
@@ -90,9 +122,41 @@ export function useResumeEditorWorkspaceCoordinator(
   );
 
   const activeSkillItemIndex = activeSkillItemIndexByGroup[activeSkillGroupIndex] ?? 0;
+  const splitDesktopVisible = viewportWidth >= 1024;
+  const canUseSplitFocusMode = surfaceMode === "split" && splitDesktopVisible;
+  const normalizedFocusedSectionId = resolveFocusedResumeSectionId(focusedSectionId, draft);
+
+  function activatePreviewTarget(targetId: string | null) {
+    if (previewHighlightTimeoutRef.current !== null) {
+      window.clearTimeout(previewHighlightTimeoutRef.current);
+      previewHighlightTimeoutRef.current = null;
+    }
+
+    setActivePreviewTargetId(targetId);
+  }
+
+  function clearPreviewTarget(delayMs = 140) {
+    if (previewHighlightTimeoutRef.current !== null) {
+      window.clearTimeout(previewHighlightTimeoutRef.current);
+    }
+
+    previewHighlightTimeoutRef.current = window.setTimeout(() => {
+      setActivePreviewTargetId(null);
+      previewHighlightTimeoutRef.current = null;
+    }, delayMs);
+  }
 
   return {
     layoutMode,
+    splitDesktopVisible,
+    splitDisplayMode,
+    setSplitDisplayMode,
+    focusedSectionId: normalizedFocusedSectionId,
+    setFocusedSectionId: (sectionId: ResumeSectionId) => setFocusedSectionId(resolveFocusedResumeSectionId(sectionId, draft)),
+    canUseSplitFocusMode,
+    activePreviewTargetId,
+    activatePreviewTarget,
+    clearPreviewTarget,
     collectionIndices,
     setCollectionIndex: (collectionId: ResumeEditorCollectionId, nextIndex: number) =>
       setCollectionIndices((current) => ({

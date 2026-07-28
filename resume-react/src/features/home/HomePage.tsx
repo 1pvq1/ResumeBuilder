@@ -1,35 +1,42 @@
 import { Link } from "react-router-dom";
-import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
-import { getHomePageData } from "../../content/site";
-import type { PortfolioProject } from "../../content/types";
-import TagList from "../../shared/ui/TagList";
-import CyberpunkAvatarFrame from "../../shared/ui/CyberpunkAvatarFrame";
+import type { HomePreferences } from "@app/preferences/types";
+import type { ResolvedPlatformIdentity } from "@app/identity/types";
+import type { ContentSeedSuggestion, ModuleReadiness, PortfolioProject, ResumeProfile, SiteProfile } from "@content/types";
+import TagList from "@shared/ui/TagList";
+import AvatarFrame from "@shared/ui/components/AvatarFrame";
 import type { BlogPost } from "../blog/domain/blogPost";
 import { HomeEditControls } from "./HomeEditControls";
 import { HomeHeroVisual } from "./HomeHeroVisual";
 import { resolveHomeContent } from "./homeContent";
-import { usePlatformWorkspace } from "../../app/workspace/PlatformWorkspaceProvider";
-import { usePlatformIdentity } from "../../app/identity/usePlatformIdentity";
 import "./patterns/home-hero.pattern.css";
 import "./patterns/home-summary.pattern.css";
 import "./pages/home.page.css";
 import "./pages/home.cyberpunk.css";
 
 export default function HomePage({
+  siteProfile,
+  resumeProfiles,
+  home,
+  canEditHome,
+  moduleReadiness,
+  syncSuggestions,
+  resolvedIdentity,
   featuredPosts,
   featuredProjects,
   portfolioState,
 }: {
+  siteProfile: SiteProfile;
+  resumeProfiles: readonly ResumeProfile[];
+  home: HomePreferences;
+  canEditHome: boolean;
+  moduleReadiness: readonly ModuleReadiness[];
+  syncSuggestions: readonly ContentSeedSuggestion[];
+  resolvedIdentity: ResolvedPlatformIdentity;
   featuredPosts: readonly BlogPost[];
   featuredProjects: readonly PortfolioProject[];
   portfolioState: "idle" | "loading" | "ready" | "error";
 }) {
-  const { siteProfile, resumeProfiles } = getHomePageData();
-  const { appMode, home, isEditModeAvailable } = useAppPreferences();
-  const { moduleReadiness, syncSuggestions } = usePlatformWorkspace();
-  const { resolvedIdentity } = usePlatformIdentity();
   const content = resolveHomeContent(siteProfile, home.content);
-  const canEditHome = isEditModeAvailable && appMode === "edit";
   const signalMetrics = [
     { label: "Resume Profiles", value: String(resumeProfiles.length).padStart(2, "0") },
     { label: "Featured Projects", value: String(featuredProjects.length).padStart(2, "0") },
@@ -55,7 +62,7 @@ export default function HomePage({
       <section className="c-card c-card--hero p-home-hero">
         <div className="p-home-hero__grid">
           <aside className="p-home-hero__identity c-card c-card--soft">
-            <CyberpunkAvatarFrame src={siteProfile.avatar} alt={resolvedIdentity.displayName} />
+            <AvatarFrame src={siteProfile.avatar} alt={resolvedIdentity.displayName} />
             <div className="o-stack">
               <span className="p-home-hero__eyebrow">Personal Platform</span>
               <p className="p-home-hero__call-sign">SYS_01 · {siteProfile.location}</p>

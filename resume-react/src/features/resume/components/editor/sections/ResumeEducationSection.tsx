@@ -110,6 +110,7 @@ export default function ResumeEducationSection({
               <ResumeField
                 label="School"
                 value={activeEducation.school}
+                previewTargetId={`education.${activeIndex}.heading`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -123,6 +124,7 @@ export default function ResumeEducationSection({
               <ResumeField
                 label="Major"
                 value={activeEducation.major}
+                previewTargetId={`education.${activeIndex}.degree`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -136,6 +138,7 @@ export default function ResumeEducationSection({
               <ResumeField
                 label="Degree"
                 value={activeEducation.degree}
+                previewTargetId={`education.${activeIndex}.degree`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -149,6 +152,7 @@ export default function ResumeEducationSection({
               <ResumeField
                 label="Time"
                 value={activeEducation.time}
+                previewTargetId={`education.${activeIndex}.heading`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -164,6 +168,7 @@ export default function ResumeEducationSection({
             <StringListEditor
               label="Highlights"
               items={activeEducation.details}
+              previewTargetId={`education.${activeIndex}.details`}
               emptyLabel="Add academic details, highlights, or notes."
               addLabel="Add Highlight"
               placeholder="Highlight or academic note"

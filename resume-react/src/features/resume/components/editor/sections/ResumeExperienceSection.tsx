@@ -111,6 +111,7 @@ export default function ResumeExperienceSection({
               <ResumeField
                 label="Company"
                 value={activeExperience.company}
+                previewTargetId={`experience.${activeIndex}.heading`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -124,6 +125,7 @@ export default function ResumeExperienceSection({
               <ResumeField
                 label="Role"
                 value={activeExperience.role}
+                previewTargetId={`experience.${activeIndex}.role`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -139,6 +141,7 @@ export default function ResumeExperienceSection({
             <ResumeField
               label="Time"
               value={activeExperience.time}
+              previewTargetId={`experience.${activeIndex}.heading`}
               onChange={(value) =>
                 onUpdateDraft((current) => ({
                   ...current,
@@ -153,6 +156,7 @@ export default function ResumeExperienceSection({
             <ResumeTextAreaField
               label="Summary"
               value={activeExperience.summary}
+              previewTargetId={`experience.${activeIndex}.summary`}
               onChange={(value) =>
                 onUpdateDraft((current) => ({
                   ...current,
@@ -167,6 +171,7 @@ export default function ResumeExperienceSection({
             <StringListEditor
               label="Detail Bullets"
               items={activeExperience.details}
+              previewTargetId={`experience.${activeIndex}.details`}
               emptyLabel="Add specific accomplishments or responsibilities."
               addLabel="Add Bullet"
               placeholder="Specific accomplishment or responsibility"

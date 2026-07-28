@@ -1,0 +1,138 @@
+@layer pages {
+  .pg-resume-index {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .o-container.pg-resume-index,
+  .o-container.pg-resume-viewer__content {
+    width: min(1700px, calc(100% - clamp(1.5rem, 3vw, 3.75rem)));
+  }
+
+  .pg-resume-index__hero {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pg-resume-index__eyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pg-resume-index__grid {
+    align-items: stretch;
+  }
+
+  .pg-resume-index .c-field {
+    width: 100%;
+    min-height: 2.7rem;
+    padding: 0.6rem 0.75rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    color: var(--color-text);
+    font: inherit;
+  }
+
+  .pg-resume-workspace,
+  .pg-resume-workspace__empty,
+  .pg-resume-workspace__notice {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pg-resume-workspace__header {
+    display: flex;
+    gap: var(--space-4);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pg-resume-workspace__empty {
+    justify-items: start;
+    padding: var(--space-3) 0;
+  }
+
+  .pg-resume-document-grid {
+    align-items: stretch;
+  }
+
+  .pg-resume-template-catalog,
+  .pg-resume-template-catalog__header,
+  .pg-resume-template-empty,
+  .pg-resume-template-list {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pg-resume-template-catalog__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pg-resume-template-filter-bar {
+    display: grid;
+    grid-template-columns: minmax(12rem, 1.5fr) repeat(2, minmax(10rem, 1fr)) auto;
+    gap: var(--space-3);
+    align-items: end;
+  }
+
+  .pg-resume-template-filter-bar label {
+    display: grid;
+    gap: var(--space-2);
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+
+  .pg-resume-template-filter-bar__search {
+    min-width: 0;
+  }
+
+  .pg-resume-template-view-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .pg-resume-template-list {
+    align-items: stretch;
+  }
+
+  .pg-resume-template-empty {
+    justify-items: start;
+  }
+
+  .pg-resume-document-card {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .pg-resume-document-card__body {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .pg-resume-document-card__eyebrow {
+    color: var(--color-text-muted);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pg-resume-document-card__meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    color: var(--color-text-muted);
+    font-size: 0.9rem;
+  }
+
+}

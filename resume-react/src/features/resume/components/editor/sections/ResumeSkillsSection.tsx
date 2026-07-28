@@ -115,6 +115,7 @@ export default function ResumeSkillsSection({
               <ResumeField
                 label="Group Title"
                 value={activeGroup.group}
+                previewTargetId={`skills.${activeGroupIndex}.group`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -213,6 +214,7 @@ export default function ResumeSkillsSection({
                         <ResumeField
                           label="Skill Title"
                           value={activeItem.title}
+                          previewTargetId={`skills.${activeGroupIndex}.item.${activeItemIndex}.title`}
                           onChange={(value) =>
                             onUpdateDraft((current) => ({
                               ...current,
@@ -230,6 +232,7 @@ export default function ResumeSkillsSection({
                         <TagValueEditor
                           label="Tags"
                           items={activeItem.list}
+                          previewTargetId={`skills.${activeGroupIndex}.item.${activeItemIndex}.tags`}
                           emptyLabel="Add technology or skill tags for this item."
                           onChange={(items) =>
                             onUpdateDraft((current) => ({
@@ -248,6 +251,7 @@ export default function ResumeSkillsSection({
                         <StringListEditor
                           label="Supporting Notes"
                           items={activeItem.description ?? []}
+                          previewTargetId={`skills.${activeGroupIndex}.item.${activeItemIndex}.notes`}
                           emptyLabel="Add optional bullet points for this skill item."
                           addLabel="Add Note"
                           placeholder="Short supporting note"

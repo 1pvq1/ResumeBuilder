@@ -9,6 +9,7 @@ import { resolveResumeSectionAppearance } from "../../resumeDesign";
 import { describeResumeNameStyle, formatResumeDisplayName } from "../../resumeIdentity";
 import ResumeIcon, { type ResumeSemanticIconId } from "./ResumeIcon";
 import ResumeTagList from "./ResumeTagList";
+import type { ResumeSectionId } from "../../../../content/types";
 
 function IconHeading({
   as: Tag = "div",
@@ -64,15 +65,25 @@ function AboutContactItem({
   label,
   value,
   href,
+  targetId,
+  highlightedPreviewTargetId,
 }: {
   glyph: ResumeSemanticIconId;
   provider: RenderableResume["design"]["iconProvider"];
   label: string;
   value: string;
   href: string;
+  targetId: string;
+  highlightedPreviewTargetId?: string | null;
 }) {
   return (
-    <a href={href} target={href.startsWith("http") ? "_blank" : undefined} rel={href.startsWith("http") ? "noreferrer" : undefined} className="p-resume-contact-panel__item">
+    <a
+      href={href}
+      target={href.startsWith("http") ? "_blank" : undefined}
+      rel={href.startsWith("http") ? "noreferrer" : undefined}
+      className="p-resume-contact-panel__item"
+      {...getPreviewTargetAttributes(targetId, highlightedPreviewTargetId)}
+    >
       <span className="p-resume-contact-panel__heading">
         <ResumeIcon iconId={glyph} provider={provider} className="p-resume-contact-panel__glyph" />
         <strong className="p-resume-contact-panel__label">{label}</strong>
@@ -145,7 +156,56 @@ function AboutExpertiseShowcase({ expertise, resume }: { expertise: string[]; re
   );
 }
 
-export default function ResumeSections({ resume, printMode = false }: { resume: RenderableResume; printMode?: boolean }) {
+export default function ResumeSections({
+  resume,
+  printMode = false,
+  focusedSectionId,
+  highlightedPreviewTargetId,
+}: {
+  resume: RenderableResume;
+  printMode?: boolean;
+  focusedSectionId?: ResumeSectionId;
+  highlightedPreviewTargetId?: string | null;
+}) {
+  return (
+    <ResumeSectionsContent
+      resume={resume}
+      printMode={printMode}
+      focusedSectionId={focusedSectionId}
+      highlightedPreviewTargetId={highlightedPreviewTargetId}
+    />
+  );
+}
+
+function shouldRenderFocusedSection(focusedSectionId: ResumeSectionId | undefined, sectionId: ResumeSectionId) {
+  return !focusedSectionId || focusedSectionId === sectionId;
+}
+
+function getPreviewTargetAttributes(
+  targetId: string | undefined,
+  highlightedPreviewTargetId?: string | null,
+): Record<string, string | undefined> {
+  if (!targetId) {
+    return {};
+  }
+
+  return {
+    "data-preview-target": targetId,
+    "data-preview-highlighted": highlightedPreviewTargetId === targetId ? "true" : undefined,
+  };
+}
+
+export function ResumeSectionsContent({
+  resume,
+  printMode = false,
+  focusedSectionId,
+  highlightedPreviewTargetId,
+}: {
+  resume: RenderableResume;
+  printMode?: boolean;
+  focusedSectionId?: ResumeSectionId;
+  highlightedPreviewTargetId?: string | null;
+}) {
   const expertise = deriveResumeExpertise(resume);
   const displayName = formatResumeDisplayName(resume.about) || resume.printTitle;
   const { cyberpunk } = useAppPreferences();
@@ -159,39 +219,45 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
 
   return (
     <>
-      {isSectionVisible(resume.sectionVisibility, "about") ? (
+      {isSectionVisible(resume.sectionVisibility, "about") && shouldRenderFocusedSection(focusedSectionId, "about") ? (
         <section id="about" className={classNames("c-card", "p-resume-section", "p-resume-about", printMode && "print-card")}>
           <h2 className="p-resume-section__title">About</h2>
 
           <div className="p-resume-about__layout">
             <div className="p-resume-about__summary">
               <div className="p-resume-about__identity">
-                <CyberpunkAvatarFrame
-                  src={resume.about.avatar}
-                  alt={displayName}
-                  size={printMode ? "var(--resume-avatar-size-print, 80px)" : "var(--resume-avatar-size, 96px)"}
-                />
+                <div {...getPreviewTargetAttributes("about.avatar", highlightedPreviewTargetId)}>
+                  <CyberpunkAvatarFrame
+                    src={resume.about.avatar}
+                    alt={displayName}
+                    size={printMode ? "var(--resume-avatar-size-print, 80px)" : "var(--resume-avatar-size, 96px)"}
+                  />
+                </div>
                 <div className="o-stack">
                   <IconHeading as="h3" glyph="aboutProfile" provider={aboutAppearance.iconProvider} className="p-resume-section__subtitle">
                     Personal Profile
                   </IconHeading>
                   <div className="o-stack">
-                    <h3 className="p-resume-about__name">{displayName}</h3>
-                    <p className="p-resume-about__name-style">{describeResumeNameStyle(resume.about.englishNameStyle)}</p>
-                    {resume.about.title ? <p className="p-resume-about__role">{resume.about.title}</p> : null}
+                    <div {...getPreviewTargetAttributes("about.name", highlightedPreviewTargetId)}>
+                      <h3 className="p-resume-about__name">{displayName}</h3>
+                    </div>
+                    <p className="p-resume-about__name-style" {...getPreviewTargetAttributes("about.nameStyle", highlightedPreviewTargetId)}>
+                      {describeResumeNameStyle(resume.about.englishNameStyle)}
+                    </p>
+                    {resume.about.title ? <p className="p-resume-about__role" {...getPreviewTargetAttributes("about.title", highlightedPreviewTargetId)}>{resume.about.title}</p> : null}
                   </div>
                 </div>
               </div>
 
               {resume.viewerEyebrow ? (
-                <div className="o-stack">
+                <div className="o-stack" {...getPreviewTargetAttributes("about.summary", highlightedPreviewTargetId)}>
                   <strong className="p-resume-about__label">Career Summary</strong>
                   <p className="p-resume-hero__meta">{resume.viewerEyebrow}</p>
                 </div>
               ) : null}
 
               {resume.about.description ? (
-                <div className="o-stack">
+                <div className="o-stack" {...getPreviewTargetAttributes("about.bio", highlightedPreviewTargetId)}>
                   <strong className="p-resume-about__label">Personal Bio</strong>
                   <p>{resume.about.description}</p>
                 </div>
@@ -203,13 +269,13 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
                 {(resume.about.email || resume.about.github || resume.about.phone) ? (
                   <div className="c-card c-card--soft p-resume-contact-panel">
                     {resume.about.email ? (
-                      <AboutContactItem glyph="mail" provider={aboutAppearance.iconProvider} label="Email" value={resume.about.email} href={`mailto:${resume.about.email}`} />
+                      <AboutContactItem glyph="mail" provider={aboutAppearance.iconProvider} label="Email" value={resume.about.email} href={`mailto:${resume.about.email}`} targetId="about.contact.email" highlightedPreviewTargetId={highlightedPreviewTargetId} />
                     ) : null}
                     {resume.about.github ? (
-                      <AboutContactItem glyph="link" provider={aboutAppearance.iconProvider} label="Git Repositories" value={resume.about.github} href={resume.about.github} />
+                      <AboutContactItem glyph="link" provider={aboutAppearance.iconProvider} label="Git Repositories" value={resume.about.github} href={resume.about.github} targetId="about.contact.github" highlightedPreviewTargetId={highlightedPreviewTargetId} />
                     ) : null}
                     {resume.about.phone ? (
-                      <AboutContactItem glyph="phone" provider={aboutAppearance.iconProvider} label="Phone" value={resume.about.phone} href={`tel:${resume.about.phone}`} />
+                      <AboutContactItem glyph="phone" provider={aboutAppearance.iconProvider} label="Phone" value={resume.about.phone} href={`tel:${resume.about.phone}`} targetId="about.contact.phone" highlightedPreviewTargetId={highlightedPreviewTargetId} />
                     ) : null}
                   </div>
                 ) : null}
@@ -223,21 +289,27 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
         </section>
       ) : null}
 
-      {isSectionVisible(resume.sectionVisibility, "skills") ? (
+      {isSectionVisible(resume.sectionVisibility, "skills") && shouldRenderFocusedSection(focusedSectionId, "skills") ? (
         <section id="skills" className={classNames("c-card", "p-resume-section", printMode && "print-card")}>
           <IconHeading as="h2" glyph="skills" provider={skillsAppearance.iconProvider} className="p-resume-section__title">
             Skills
           </IconHeading>
           <div className="o-grid" data-columns="2">
-            {resume.skills.map((group) => (
+            {resume.skills.map((group, groupIndex) => (
               <article key={group.group} className="c-card c-card--soft p-resume-skill-group">
-                <h3>{group.group}</h3>
-                {group.items.map((item) => (
+                <h3 {...getPreviewTargetAttributes(`skills.${groupIndex}.group`, highlightedPreviewTargetId)}>{group.group}</h3>
+                {group.items.map((item, itemIndex) => (
                   <div key={item.title} className="o-stack">
-                    <strong>{item.title}</strong>
-                    {item.list.length ? <ResumeTagList items={item.list} sectionId="skills" design={resume.design} /> : null}
+                    <div {...getPreviewTargetAttributes(`skills.${groupIndex}.item.${itemIndex}.title`, highlightedPreviewTargetId)}>
+                      <strong>{item.title}</strong>
+                    </div>
+                    {item.list.length ? (
+                      <div {...getPreviewTargetAttributes(`skills.${groupIndex}.item.${itemIndex}.tags`, highlightedPreviewTargetId)}>
+                        <ResumeTagList items={item.list} sectionId="skills" design={resume.design} />
+                      </div>
+                    ) : null}
                     {item.description?.length ? (
-                      <ul className="p-resume-list">
+                      <ul className="p-resume-list" {...getPreviewTargetAttributes(`skills.${groupIndex}.item.${itemIndex}.notes`, highlightedPreviewTargetId)}>
                         {item.description.map((description) => (
                           <li key={description}>{description}</li>
                         ))}
@@ -251,21 +323,21 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
         </section>
       ) : null}
 
-      {isSectionVisible(resume.sectionVisibility, "projects") ? (
+      {isSectionVisible(resume.sectionVisibility, "projects") && shouldRenderFocusedSection(focusedSectionId, "projects") ? (
         <section id="projects" className={classNames("c-card", "p-resume-section", printMode && "print-card")}>
           <IconHeading as="h2" glyph="projects" provider={projectsAppearance.iconProvider} className="p-resume-section__title">
             Projects
           </IconHeading>
           <div className="p-resume-grid-list">
-            {resume.projects.map((project) => (
+            {resume.projects.map((project, projectIndex) => (
               <article key={`${project.title}-${project.time}`} className="o-stack p-resume-project">
-                <div className="o-cluster">
+                <div className="o-cluster" {...getPreviewTargetAttributes(`projects.${projectIndex}.heading`, highlightedPreviewTargetId)}>
                   <h3>{project.title}</h3>
                   <span className="p-resume-hero__meta">{project.time}</span>
                 </div>
-                <p className="p-resume-hero__meta">{project.summary}</p>
+                <p className="p-resume-hero__meta" {...getPreviewTargetAttributes(`projects.${projectIndex}.summary`, highlightedPreviewTargetId)}>{project.summary}</p>
                 {project.repoUrl ? (
-                  <p className="p-resume-project__repo-line">
+                  <p className="p-resume-project__repo-line" {...getPreviewTargetAttributes(`projects.${projectIndex}.repo`, highlightedPreviewTargetId)}>
                     <strong>Git Repository</strong>
                     <a href={project.repoUrl} target="_blank" rel="noreferrer">
                       {project.repoUrl}
@@ -273,14 +345,14 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
                   </p>
                 ) : null}
                 {project.tech ? (
-                  <div className="p-resume-project__tech-row">
+                  <div className="p-resume-project__tech-row" {...getPreviewTargetAttributes(`projects.${projectIndex}.tech`, highlightedPreviewTargetId)}>
                     <IconHeading glyph="projectTech" provider={projectsAppearance.iconProvider} className="p-resume-inline-heading">
                       Tech Stack
                     </IconHeading>
                     <ResumeTagList items={splitProjectTech(project.tech)} sectionId="projects" design={resume.design} />
                   </div>
                 ) : null}
-                <ul className="p-resume-list">
+                <ul className="p-resume-list" {...getPreviewTargetAttributes(`projects.${projectIndex}.contributions`, highlightedPreviewTargetId)}>
                   {project.contribution.map((contribution) => (
                     <li key={contribution}>{contribution}</li>
                   ))}
@@ -291,22 +363,22 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
         </section>
       ) : null}
 
-      {isSectionVisible(resume.sectionVisibility, "experience") ? (
+      {isSectionVisible(resume.sectionVisibility, "experience") && shouldRenderFocusedSection(focusedSectionId, "experience") ? (
         <section id="experience" className={classNames("c-card", "p-resume-section", printMode && "print-card")}>
           <IconHeading as="h2" glyph="experience" provider={experienceAppearance.iconProvider} className="p-resume-section__title">
             Experience
           </IconHeading>
           {printMode ? (
             <div className="p-resume-grid-list">
-              {resume.experience.map((experience) => (
+              {resume.experience.map((experience, experienceIndex) => (
                 <article key={`${experience.company}-${experience.time}`} className="o-stack">
-                  <div className="o-cluster">
+                  <div className="o-cluster" {...getPreviewTargetAttributes(`experience.${experienceIndex}.heading`, highlightedPreviewTargetId)}>
                     <h3>{experience.company}</h3>
                     <span className="p-resume-hero__meta">{experience.time}</span>
                   </div>
-                  <p className="p-resume-hero__meta">{experience.role}</p>
-                  <p className="p-resume-hero__meta">{experience.summary}</p>
-                  <ul className="p-resume-list">
+                  <p className="p-resume-hero__meta" {...getPreviewTargetAttributes(`experience.${experienceIndex}.role`, highlightedPreviewTargetId)}>{experience.role}</p>
+                  <p className="p-resume-hero__meta" {...getPreviewTargetAttributes(`experience.${experienceIndex}.summary`, highlightedPreviewTargetId)}>{experience.summary}</p>
+                  <ul className="p-resume-list" {...getPreviewTargetAttributes(`experience.${experienceIndex}.details`, highlightedPreviewTargetId)}>
                     {experience.details.map((detail) => (
                       <li key={detail}>{detail}</li>
                     ))}
@@ -326,27 +398,31 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
               }))}
               detailsMode={timelineAppearance.detailsMode}
               appearance={timelineAppearance}
+              getHeaderProps={(_, index) => getPreviewTargetAttributes(`experience.${index}.heading`, highlightedPreviewTargetId)}
+              getSubtitleProps={(_, index) => getPreviewTargetAttributes(`experience.${index}.role`, highlightedPreviewTargetId)}
+              getBodyProps={(_, index) => getPreviewTargetAttributes(`experience.${index}.summary`, highlightedPreviewTargetId)}
+              getDetailsProps={(_, index) => getPreviewTargetAttributes(`experience.${index}.details`, highlightedPreviewTargetId)}
             />
           )}
         </section>
       ) : null}
 
-      {isSectionVisible(resume.sectionVisibility, "education") ? (
+      {isSectionVisible(resume.sectionVisibility, "education") && shouldRenderFocusedSection(focusedSectionId, "education") ? (
         <section id="education" className={classNames("c-card", "p-resume-section", printMode && "print-card")}>
           <IconHeading as="h2" glyph="education" provider={educationAppearance.iconProvider} className="p-resume-section__title">
             Education
           </IconHeading>
           <div className="p-resume-grid-list">
-            {resume.education.map((education) => (
+            {resume.education.map((education, educationIndex) => (
               <article key={`${education.school}-${education.time}`} className="o-stack">
-                <div className="o-cluster">
+                <div className="o-cluster" {...getPreviewTargetAttributes(`education.${educationIndex}.heading`, highlightedPreviewTargetId)}>
                   <h3>{education.school}</h3>
                   <span className="p-resume-hero__meta">{education.time}</span>
                 </div>
-                <p className="p-resume-hero__meta">
+                <p className="p-resume-hero__meta" {...getPreviewTargetAttributes(`education.${educationIndex}.degree`, highlightedPreviewTargetId)}>
                   {education.major} · {education.degree}
                 </p>
-                <ul className="p-resume-list">
+                <ul className="p-resume-list" {...getPreviewTargetAttributes(`education.${educationIndex}.details`, highlightedPreviewTargetId)}>
                   {education.details.map((detail) => (
                     <li key={detail}>{detail}</li>
                   ))}
@@ -357,19 +433,23 @@ export default function ResumeSections({ resume, printMode = false }: { resume: 
         </section>
       ) : null}
 
-      {isSectionVisible(resume.sectionVisibility, "certificates") ? (
+      {isSectionVisible(resume.sectionVisibility, "certificates") && shouldRenderFocusedSection(focusedSectionId, "certificates") ? (
         <section id="certificates" className={classNames("c-card", "p-resume-section", printMode && "print-card")}>
           <IconHeading as="h2" glyph="certificates" provider={certificatesAppearance.iconProvider} className="p-resume-section__title">
             Certificates
           </IconHeading>
           {resume.certificates.length ? (
             <div className="p-resume-grid-list">
-              {resume.certificates.map((certificate) => (
-                <article key={`${certificate.name}-${certificate.id ?? certificate.time ?? ""}`} className="o-stack p-resume-certificate">
+              {resume.certificates.map((certificate, certificateIndex) => (
+                <article
+                  key={`${certificate.name}-${certificate.id ?? certificate.time ?? ""}`}
+                  className="o-stack p-resume-certificate"
+                  {...getPreviewTargetAttributes(`certificates.${certificateIndex}.card`, highlightedPreviewTargetId)}
+                >
                   <CertificateImage src={certificate.img} alt={certificate.name || "Certificate"} />
                   <div className="o-stack">
-                    <h3>{certificate.name}</h3>
-                    <p className="p-resume-hero__meta">
+                    <h3 {...getPreviewTargetAttributes(`certificates.${certificateIndex}.heading`, highlightedPreviewTargetId)}>{certificate.name}</h3>
+                    <p className="p-resume-hero__meta" {...getPreviewTargetAttributes(`certificates.${certificateIndex}.meta`, highlightedPreviewTargetId)}>
                       {[certificate.org, certificate.time, certificate.id].filter(Boolean).join(" · ")}
                     </p>
                   </div>

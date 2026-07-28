@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { defaultResumeEditorMode, defaultResumeEditorSurfaceMode } from "../features/resume/resume.constants";
+import { calculateBoundaryAwareScrollTarget } from "../features/resume/components/editor/ResumeEditorShell";
 import {
   deriveResumeSaveState,
   moveItem,
@@ -10,7 +11,9 @@ import {
 } from "../features/resume/viewmodels/useResumeDocumentEditorViewModel";
 import { defaultResumeDesignSettings } from "../features/resume/resumeDesign";
 import { resolveRequestedTemplateId } from "../features/resume/viewmodels/useResumeCreateViewModel";
+import { createBlankResume } from "../features/resume/application/resumeDocument.service";
 import { useResumeDocumentViewerViewModel } from "../features/resume/viewmodels/useResumeDocumentViewerViewModel";
+import { resolveFocusedResumeSectionId } from "../features/resume/viewmodels/useResumeEditorWorkspaceCoordinator";
 import { useResumeTemplateViewerViewModel } from "../features/resume/viewmodels/useResumeTemplateViewerViewModel";
 import { readResumeWorkspaceNotice } from "../features/resume/viewmodels/useResumeWorkspaceViewModel";
 
@@ -56,4 +59,19 @@ test("editor helper functions preserve reorder and autosave semantics", () => {
     updateResumeDesignSetting(defaultResumeDesignSettings, "contentWidth", "wide"),
     { ...defaultResumeDesignSettings, contentWidth: "wide" },
   );
+});
+
+test("focused resume section falls back to the first visible section", () => {
+  const draft = createBlankResume();
+  draft.sectionVisibility.about = false;
+  draft.sectionVisibility.skills = true;
+
+  assert.equal(resolveFocusedResumeSectionId("about", draft), "skills");
+  assert.equal(resolveFocusedResumeSectionId("projects", draft), "projects");
+});
+
+test("boundary-aware split syncing delays shorter panes until boundaries align", () => {
+  assert.equal(calculateBoundaryAwareScrollTarget(120, 600, 200), 0);
+  assert.equal(calculateBoundaryAwareScrollTarget(450, 600, 200), 50);
+  assert.equal(calculateBoundaryAwareScrollTarget(150, 300, 600), 300);
 });

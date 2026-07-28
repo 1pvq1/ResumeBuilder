@@ -4,14 +4,24 @@ import type { CyberpunkTimelineItem, TimelineAppearance, TimelineDetailsMode } f
 
 export type { CyberpunkTimelineItem, TimelineAppearance, TimelineDetailsMode } from "./timeline.types";
 
+type CyberpunkTimelineAttributeMap = Record<string, string | undefined>;
+
 export default function CyberpunkTimeline({
   items,
   detailsMode,
   appearance,
+  getHeaderProps,
+  getSubtitleProps,
+  getBodyProps,
+  getDetailsProps,
 }: {
   items: CyberpunkTimelineItem[];
   detailsMode?: TimelineDetailsMode;
   appearance?: TimelineAppearance;
+  getHeaderProps?: (item: CyberpunkTimelineItem, index: number) => CyberpunkTimelineAttributeMap;
+  getSubtitleProps?: (item: CyberpunkTimelineItem, index: number) => CyberpunkTimelineAttributeMap;
+  getBodyProps?: (item: CyberpunkTimelineItem, index: number) => CyberpunkTimelineAttributeMap;
+  getDetailsProps?: (item: CyberpunkTimelineItem, index: number) => CyberpunkTimelineAttributeMap;
 }) {
   const [expandedItemIds, setExpandedItemIds] = useState<Set<string>>(() => new Set());
   const resolvedDetailsMode = detailsMode ?? appearance?.detailsMode ?? "expanded";
@@ -50,12 +60,12 @@ export default function CyberpunkTimeline({
               <span className="c-timeline__line" />
             </div>
             <article className="c-timeline__panel">
-              <div className="c-timeline__header">
+              <div className="c-timeline__header" {...getHeaderProps?.(item, index)}>
                 <div className="c-timeline__heading">
                   <span className="c-timeline__index">{String(index + 1).padStart(2, "0")}</span>
                   <div>
                     <h3 className="c-timeline__title">{item.title}</h3>
-                    {item.subtitle ? <p className="c-timeline__subtitle">{item.subtitle}</p> : null}
+                    {item.subtitle ? <p className="c-timeline__subtitle" {...getSubtitleProps?.(item, index)}>{item.subtitle}</p> : null}
                   </div>
                 </div>
                 {item.meta ? <span className="c-timeline__meta">{item.meta}</span> : null}
@@ -72,8 +82,8 @@ export default function CyberpunkTimeline({
                 </button>
               ) : null}
               {detailsAvailable && expanded ? (
-                <div id={detailsId} className="c-timeline__details">
-                  {item.body ? <p className="c-timeline__body">{item.body}</p> : null}
+                <div id={detailsId} className="c-timeline__details" {...getDetailsProps?.(item, index)}>
+                  {item.body ? <p className="c-timeline__body" {...getBodyProps?.(item, index)}>{item.body}</p> : null}
                   {item.details?.length ? (
                     <ul className="c-timeline__list">
                       {item.details.map((detail) => <li key={detail}>{detail}</li>)}

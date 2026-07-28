@@ -109,6 +109,7 @@ export default function ResumeCertificatesSection({
               <ResumeField
                 label="Certificate Name"
                 value={activeCertificate.name}
+                previewTargetId={`certificates.${activeIndex}.heading`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -122,6 +123,7 @@ export default function ResumeCertificatesSection({
               <ResumeField
                 label="Organization"
                 value={activeCertificate.org ?? ""}
+                previewTargetId={`certificates.${activeIndex}.meta`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -135,6 +137,7 @@ export default function ResumeCertificatesSection({
               <ResumeField
                 label="Time"
                 value={activeCertificate.time ?? ""}
+                previewTargetId={`certificates.${activeIndex}.meta`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -148,6 +151,7 @@ export default function ResumeCertificatesSection({
               <ResumeField
                 label="Credential ID"
                 value={activeCertificate.id ?? ""}
+                previewTargetId={`certificates.${activeIndex}.meta`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -161,6 +165,7 @@ export default function ResumeCertificatesSection({
               <ResumeField
                 label="Image Path"
                 value={activeCertificate.img ?? ""}
+                previewTargetId={`certificates.${activeIndex}.card`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,

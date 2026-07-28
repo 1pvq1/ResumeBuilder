@@ -30,6 +30,7 @@ export default function ResumeAboutSection({
         <ResumeField
           label="Avatar URL"
           value={draft.about.avatar}
+          previewTargetId="about.avatar"
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, avatar: value } }))
           }
@@ -37,6 +38,7 @@ export default function ResumeAboutSection({
         <ResumeField
           label="Fallback Display Name"
           value={draft.about.name}
+          previewTargetId="about.name"
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, name: value } }))
           }
@@ -45,6 +47,7 @@ export default function ResumeAboutSection({
         <ResumeField
           label="Displayed Title"
           value={draft.about.title}
+          previewTargetId="about.title"
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, title: value } }))
           }
@@ -55,6 +58,7 @@ export default function ResumeAboutSection({
         <ResumeSelectField
           label="English Name Style"
           value={draft.about.englishNameStyle}
+          previewTargetId="about.nameStyle"
           options={resumeEnglishNameStyleOptions}
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, englishNameStyle: value } }))
@@ -63,6 +67,7 @@ export default function ResumeAboutSection({
         <ResumeField
           label="Preferred English Name"
           value={draft.about.englishPreferredName}
+          previewTargetId="about.name"
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, englishPreferredName: value } }))
           }
@@ -71,6 +76,7 @@ export default function ResumeAboutSection({
         <ResumeField
           label="Given Name"
           value={draft.about.englishGivenName}
+          previewTargetId="about.name"
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, englishGivenName: value } }))
           }
@@ -78,6 +84,7 @@ export default function ResumeAboutSection({
         <ResumeField
           label="Middle Name"
           value={draft.about.englishMiddleName}
+          previewTargetId="about.name"
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, englishMiddleName: value } }))
           }
@@ -85,6 +92,7 @@ export default function ResumeAboutSection({
         <ResumeField
           label="Family Name"
           value={draft.about.englishFamilyName}
+          previewTargetId="about.name"
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, englishFamilyName: value } }))
           }
@@ -98,6 +106,7 @@ export default function ResumeAboutSection({
       <ResumeTextAreaField
         label="Personal Bio"
         value={draft.about.description}
+        previewTargetId="about.bio"
         onChange={(value) =>
           onUpdateDraft((current) => ({ ...current, about: { ...current.about, description: value } }))
         }
@@ -108,6 +117,7 @@ export default function ResumeAboutSection({
         <ResumeField
           label="Email"
           value={draft.about.email}
+          previewTargetId="about.contact.email"
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, email: value } }))
           }
@@ -115,6 +125,7 @@ export default function ResumeAboutSection({
         <ResumeField
           label="GitHub URL"
           value={draft.about.github}
+          previewTargetId="about.contact.github"
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, github: value } }))
           }
@@ -122,6 +133,7 @@ export default function ResumeAboutSection({
         <ResumeField
           label="Phone"
           value={draft.about.phone}
+          previewTargetId="about.contact.phone"
           onChange={(value) =>
             onUpdateDraft((current) => ({ ...current, about: { ...current.about, phone: value } }))
           }

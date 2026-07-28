@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useResumeEditorPreviewField } from "../ResumeEditorPreviewContext";
 
 function normalizeTagValue(value: string) {
   return value.trim().replace(/\s+/g, " ");
@@ -17,14 +18,17 @@ export default function TagValueEditor({
   emptyLabel,
   placeholder = "Type a tag and press Enter",
   onChange,
+  previewTargetId,
 }: {
   label: string;
   items: string[];
   emptyLabel: string;
   placeholder?: string;
   onChange: (items: string[]) => void;
+  previewTargetId?: string;
 }) {
   const [draftValue, setDraftValue] = useState("");
+  const { onFocus, onBlur } = useResumeEditorPreviewField(previewTargetId);
 
   function addDraftValue() {
     const nextTags = parseTagInput(draftValue).filter(
@@ -58,6 +62,7 @@ export default function TagValueEditor({
             className="c-field-shell__input"
             value={draftValue}
             placeholder={placeholder}
+            onFocus={onFocus}
             onChange={(event) => setDraftValue(event.target.value)}
             onKeyDown={(event) => {
               if (event.key === "Enter" || event.key === ",") {
@@ -65,7 +70,8 @@ export default function TagValueEditor({
                 addDraftValue();
               }
             }}
-            onBlur={() => {
+            onBlur={(event) => {
+              onBlur?.(event);
               if (draftValue.trim()) {
                 addDraftValue();
               }

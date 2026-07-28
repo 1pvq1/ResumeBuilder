@@ -1,0 +1,163 @@
+@layer pages {
+
+  .pg-resume-editor__preview {
+    min-width: 0;
+    align-self: start;
+  }
+
+  .pg-resume-editor__preview--split {
+    min-width: 0;
+  }
+
+  .pg-resume-editor__preview-shell {
+    display: grid;
+    gap: var(--space-4);
+    align-content: start;
+    padding: var(--space-4);
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-large);
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    box-shadow: var(--shadow-panel);
+  }
+
+  .pg-resume-editor__preview-header {
+    display: grid;
+    gap: var(--space-1);
+    padding-bottom: var(--space-2);
+    border-bottom: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 72%, transparent);
+  }
+
+  .pg-resume-editor__preview-shell--split {
+    gap: var(--space-3);
+    padding: var(--space-3);
+    background: color-mix(in srgb, var(--color-surface) 84%, transparent);
+    border-color: color-mix(in srgb, var(--color-border) 72%, transparent);
+    box-shadow: none;
+  }
+
+  .pg-resume-editor__preview-header--split {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: var(--space-1);
+    border-bottom-color: color-mix(in srgb, var(--color-border) 58%, transparent);
+  }
+
+  .pg-resume-editor__preview-heading {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+  .pg-resume-editor__preview-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    justify-content: flex-end;
+    align-items: center;
+  }
+
+  .pg-resume-editor__split-scroll-toggle {
+    display: inline-flex;
+    gap: 0.35rem;
+    padding: 0.25rem;
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 78%, transparent);
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+  }
+
+  .pg-resume-editor__split-scroll-button {
+    min-width: 6rem;
+  }
+
+  .pg-resume-editor__preview-surface {
+    display: grid;
+    gap: var(--space-5);
+    align-items: start;
+    align-content: start;
+    min-width: 0;
+  }
+
+  @keyframes pg-resume-preview-target-pulse {
+    0%,
+    100% {
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--color-accent) 42%, transparent),
+        0 0 0 0 color-mix(in srgb, var(--color-accent) 20%, transparent);
+    }
+
+    50% {
+      box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--color-accent) 58%, transparent),
+        0 0 0 0.42rem color-mix(in srgb, var(--color-accent) 14%, transparent);
+    }
+  }
+
+  .pg-resume-editor__preview [data-preview-highlighted="true"] {
+    border-radius: var(--radius-medium);
+    outline: 1px solid color-mix(in srgb, var(--color-accent) 52%, transparent);
+    outline-offset: 0.2rem;
+    animation: pg-resume-preview-target-pulse 1.8s ease-in-out infinite;
+  }
+
+  .pg-resume-editor__preview-surface--split {
+    max-height: calc(100vh - var(--resume-editor-nav-height) - var(--resume-editor-split-toolbar-height) - var(--space-8));
+    padding-right: var(--space-2);
+    overflow: auto;
+    scrollbar-gutter: stable;
+  }
+
+  .pg-resume-editor__split-divider {
+    display: none;
+    align-self: stretch;
+    width: 100%;
+    min-height: 16rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    cursor: col-resize;
+  }
+
+  .pg-resume-editor__split-divider-handle {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 999px;
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-accent) 18%, transparent),
+        color-mix(in srgb, var(--color-border) 80%, transparent) 24%,
+        color-mix(in srgb, var(--color-border) 80%, transparent) 76%,
+        color-mix(in srgb, var(--color-accent) 18%, transparent)
+      );
+    transition: background var(--motion-fast) ease;
+  }
+
+  .pg-resume-editor__split-divider:hover .pg-resume-editor__split-divider-handle,
+  .pg-resume-editor__split-divider:focus-visible .pg-resume-editor__split-divider-handle {
+    background:
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--color-accent) 42%, transparent),
+        color-mix(in srgb, var(--color-accent) 22%, var(--color-border)) 24%,
+        color-mix(in srgb, var(--color-accent) 22%, var(--color-border)) 76%,
+        color-mix(in srgb, var(--color-accent) 42%, transparent)
+      );
+  }
+
+  .pg-resume-editor__split-preview-affordance {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .pg-resume-editor__split-preview-copy {
+    display: grid;
+    gap: 0.25rem;
+  }
+
+}

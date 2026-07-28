@@ -1,26 +1,41 @@
 import { useLocation } from "react-router-dom";
 import { classNames } from "../../../../shared/lib/classNames";
+import { resumeSectionNav } from "../../config";
 import { resumeEditorLookNav, resumeEditorSectionNav } from "../../resume.constants";
-import type { EditorMode, SurfaceMode } from "../../resume.constants";
+import type { EditorMode, ResumeEditorSplitDisplayMode, SurfaceMode } from "../../resume.constants";
+import type { ResumeSectionId } from "../../../../content/types";
 
 export default function ResumeEditorSectionNav({
   surfaceMode,
   editorMode,
+  splitDisplayMode,
+  focusedSectionId,
   setEditorMode,
+  onDataSectionSelect,
   onOpenAppSettings,
 }: {
   surfaceMode?: SurfaceMode;
   editorMode: EditorMode;
+  splitDisplayMode: ResumeEditorSplitDisplayMode;
+  focusedSectionId: ResumeSectionId;
   setEditorMode: (mode: EditorMode) => void;
+  onDataSectionSelect: (sectionId: ResumeSectionId) => void;
   onOpenAppSettings: () => void;
 }) {
   const location = useLocation();
   const isSplit = surfaceMode === "split";
-  const navigationItems = editorMode === "look" ? resumeEditorLookNav : resumeEditorSectionNav;
+  const isSectionFocus = isSplit && editorMode === "data" && splitDisplayMode === "section-focus";
+  const navigationItems = editorMode === "look"
+    ? resumeEditorLookNav
+    : isSectionFocus
+      ? resumeSectionNav.map((section) => ({ id: `editor-${section.id}`, label: section.label }))
+      : resumeEditorSectionNav;
   const fallbackId = navigationItems[0]?.id ?? "";
-  const activeId = navigationItems.some((item) => item.id === location.hash.replace("#", ""))
-    ? location.hash.replace("#", "")
-    : fallbackId;
+  const activeId = isSectionFocus
+    ? `editor-${focusedSectionId}`
+    : navigationItems.some((item) => item.id === location.hash.replace("#", ""))
+      ? location.hash.replace("#", "")
+      : fallbackId;
 
   return (
     <aside className={classNames("c-card", "pg-resume-editor__rail", isSplit ? "pg-resume-editor__rail--split" : undefined)}>
@@ -63,6 +78,11 @@ export default function ResumeEditorSectionNav({
             <a
               key={section.id}
               href={`#${section.id}`}
+              onClick={() => {
+                if (editorMode === "data" && section.id.startsWith("editor-") && section.id !== "editor-overview") {
+                  onDataSectionSelect(section.id.replace("editor-", "") as ResumeSectionId);
+                }
+              }}
               className={classNames(
                 "pg-resume-editor__section-link",
                 isSplit ? "pg-resume-editor__section-link--split" : undefined,

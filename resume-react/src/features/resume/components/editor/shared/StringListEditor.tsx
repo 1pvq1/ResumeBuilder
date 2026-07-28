@@ -1,3 +1,4 @@
+import { useResumeEditorPreviewField } from "../ResumeEditorPreviewContext";
 import ArrayItemToolbar from "./ArrayItemToolbar";
 import { moveItem, removeItem, updateStringList } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 
@@ -8,6 +9,7 @@ export default function StringListEditor({
   addLabel = "Add item",
   placeholder,
   onChange,
+  previewTargetId,
 }: {
   label: string;
   items: string[];
@@ -15,7 +17,10 @@ export default function StringListEditor({
   addLabel?: string;
   placeholder?: string;
   onChange: (items: string[]) => void;
+  previewTargetId?: string;
 }) {
+  const { onFocus, onBlur } = useResumeEditorPreviewField(previewTargetId);
+
   return (
     <div className="pg-resume-editor__array">
       <div className="pg-resume-editor__section-header">
@@ -39,6 +44,8 @@ export default function StringListEditor({
                   className="c-field-shell__input"
                   value={item}
                   placeholder={placeholder}
+                  onFocus={onFocus}
+                  onBlur={onBlur}
                   onChange={(event) => onChange(updateStringList(items, index, event.target.value))}
                 />
               </div>

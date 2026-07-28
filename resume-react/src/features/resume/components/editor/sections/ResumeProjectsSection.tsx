@@ -112,6 +112,7 @@ export default function ResumeProjectsSection({
               <ResumeField
                 label="Project Title"
                 value={activeProject.title}
+                previewTargetId={`projects.${activeIndex}.heading`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -125,6 +126,7 @@ export default function ResumeProjectsSection({
               <ResumeField
                 label="Time"
                 value={activeProject.time}
+                previewTargetId={`projects.${activeIndex}.heading`}
                 onChange={(value) =>
                   onUpdateDraft((current) => ({
                     ...current,
@@ -140,6 +142,7 @@ export default function ResumeProjectsSection({
             <ResumeField
               label="Tech Stack"
               value={activeProject.tech}
+              previewTargetId={`projects.${activeIndex}.tech`}
               onChange={(value) =>
                 onUpdateDraft((current) => ({
                   ...current,
@@ -153,6 +156,7 @@ export default function ResumeProjectsSection({
             <ResumeField
               label="Git Repository URL"
               value={activeProject.repoUrl ?? ""}
+              previewTargetId={`projects.${activeIndex}.repo`}
               onChange={(value) =>
                 onUpdateDraft((current) => ({
                   ...current,
@@ -167,6 +171,7 @@ export default function ResumeProjectsSection({
             <ResumeTextAreaField
               label="Summary"
               value={activeProject.summary}
+              previewTargetId={`projects.${activeIndex}.summary`}
               onChange={(value) =>
                 onUpdateDraft((current) => ({
                   ...current,
@@ -181,6 +186,7 @@ export default function ResumeProjectsSection({
             <StringListEditor
               label="Contributions"
               items={activeProject.contribution}
+              previewTargetId={`projects.${activeIndex}.contributions`}
               emptyLabel="Add project contribution bullets."
               addLabel="Add Bullet"
               placeholder="Concrete project contribution"

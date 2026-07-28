@@ -33,6 +33,7 @@ export default function ResumeOverviewSection({
         <ResumeField
           label="Target Role"
           value={draft.targetRole}
+          previewTargetId="about.summary"
           onChange={(value) => onUpdateDraft((current) => ({ ...current, targetRole: value }))}
         />
       </div>

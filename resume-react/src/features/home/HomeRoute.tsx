@@ -1,10 +1,8 @@
 import type { BlogQueryService } from "../blog/application/BlogQueryService";
-import { useBlogContentSource } from "../../app/BlogContentSourceProvider";
-import { usePortfolioContentSource } from "../../app/PortfolioContentSourceProvider";
-import HomePage from "./HomePage";
+import { useBlogContentSource } from "../blog/presentation/providers/BlogContentSourceProvider";
+import { HomeScreen } from "./screens/HomeScreen";
 
 export default function HomeRoute({ blogQueries }: { blogQueries: BlogQueryService }) {
   useBlogContentSource();
-  const { featuredProjects, state } = usePortfolioContentSource();
-  return <HomePage featuredPosts={blogQueries.listFeatured()} featuredProjects={featuredProjects} portfolioState={state} />;
+  return <HomeScreen blogQueries={blogQueries} />;
 }

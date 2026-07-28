@@ -1,8 +1,10 @@
+import type { ReactNode } from "react";
 import type { ResumeDocument, ResumeSectionAppearanceOverride, ResumeSectionId } from "../../../content/types";
 import { useAppPreferences } from "../../../app/preferences/AppPreferencesProvider";
 import ResumeEditorShell from "../components/editor/ResumeEditorShell";
 import ResumeEditorSectionNav from "../components/editor/ResumeEditorSectionNav";
 import ResumeEditorSettingsPanel from "../components/editor/ResumeEditorSettingsPanel";
+import { ResumeEditorPreviewProvider } from "../components/editor/ResumeEditorPreviewContext";
 import ResumeAboutSection from "../components/editor/sections/ResumeAboutSection";
 import ResumeCertificatesSection from "../components/editor/sections/ResumeCertificatesSection";
 import ResumeEducationSection from "../components/editor/sections/ResumeEducationSection";
@@ -13,7 +15,7 @@ import ResumeSkillsSection from "../components/editor/sections/ResumeSkillsSecti
 import ResumeSections from "../components/viewer/ResumeSections";
 import ResumeThemeScope from "../components/viewer/ResumeThemeScope";
 import type { RenderableResume } from "../mappers/resumeRender.mapper";
-import type { EditorMode, SaveState, SurfaceMode } from "../resume.constants";
+import type { EditorMode, ResumeEditorSplitDisplayMode, SaveState, SurfaceMode } from "../resume.constants";
 import type { DraftUpdater } from "../viewmodels/useResumeDocumentEditorViewModel";
 import { useResumeEditorWorkspaceCoordinator } from "../viewmodels/useResumeEditorWorkspaceCoordinator";
 import type { ResumeDesignSettings } from "../../../content/types";
@@ -53,11 +55,12 @@ export default function ResumeDocumentEditorView({
 }) {
   const { openSettingsPanel, resumeEditor, setResumeEditorPreference } = useAppPreferences();
   const workspace = useResumeEditorWorkspaceCoordinator(draft, surfaceMode);
+  const isSplitSectionFocus = surfaceMode === "split" && editorMode === "data" && workspace.splitDisplayMode === "section-focus" && workspace.canUseSplitFocusMode;
 
-  const dataContent = (
-    <>
-      <ResumeOverviewSection draft={draft} onUpdateDraft={onUpdateDraft} />
-      <ResumeAboutSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("about")} />
+  const dataPanelsBySection: Record<"overview" | "about" | "skills" | "projects" | "experience" | "education" | "certificates", ReactNode> = {
+    overview: <ResumeOverviewSection draft={draft} onUpdateDraft={onUpdateDraft} />,
+    about: <ResumeAboutSection draft={draft} onUpdateDraft={onUpdateDraft} onToggle={() => onToggleSection("about")} />,
+    skills: (
       <ResumeSkillsSection
         draft={draft}
         onUpdateDraft={onUpdateDraft}
@@ -67,6 +70,8 @@ export default function ResumeDocumentEditorView({
         activeItemIndex={workspace.activeSkillItemIndex}
         onSelectItemIndex={workspace.setActiveSkillItemIndex}
       />
+    ),
+    projects: (
       <ResumeProjectsSection
         draft={draft}
         onUpdateDraft={onUpdateDraft}
@@ -74,6 +79,8 @@ export default function ResumeDocumentEditorView({
         activeIndex={workspace.collectionIndices.projects}
         onSelectIndex={(index) => workspace.setCollectionIndex("projects", index)}
       />
+    ),
+    experience: (
       <ResumeExperienceSection
         draft={draft}
         onUpdateDraft={onUpdateDraft}
@@ -81,6 +88,8 @@ export default function ResumeDocumentEditorView({
         activeIndex={workspace.collectionIndices.experience}
         onSelectIndex={(index) => workspace.setCollectionIndex("experience", index)}
       />
+    ),
+    education: (
       <ResumeEducationSection
         draft={draft}
         onUpdateDraft={onUpdateDraft}
@@ -88,6 +97,8 @@ export default function ResumeDocumentEditorView({
         activeIndex={workspace.collectionIndices.education}
         onSelectIndex={(index) => workspace.setCollectionIndex("education", index)}
       />
+    ),
+    certificates: (
       <ResumeCertificatesSection
         draft={draft}
         onUpdateDraft={onUpdateDraft}
@@ -95,8 +106,22 @@ export default function ResumeDocumentEditorView({
         activeIndex={workspace.collectionIndices.certificates}
         onSelectIndex={(index) => workspace.setCollectionIndex("certificates", index)}
       />
-    </>
-  );
+    ),
+  };
+
+  const dataContent = isSplitSectionFocus
+    ? dataPanelsBySection[workspace.focusedSectionId]
+    : (
+      <>
+        {dataPanelsBySection.overview}
+        {dataPanelsBySection.about}
+        {dataPanelsBySection.skills}
+        {dataPanelsBySection.projects}
+        {dataPanelsBySection.experience}
+        {dataPanelsBySection.education}
+        {dataPanelsBySection.certificates}
+      </>
+    );
 
   const lookContent = (
     <ResumeEditorSettingsPanel
@@ -110,37 +135,63 @@ export default function ResumeDocumentEditorView({
   );
 
   return (
-    <ResumeEditorShell
-      resumeId={draft.id}
-      title={draft.title}
-      targetRole={draft.targetRole}
-      surfaceMode={surfaceMode}
-      layoutMode={workspace.layoutMode}
-      saveState={saveState}
-      setSurfaceMode={setSurfaceMode}
-      splitPaneRatio={resumeEditor.splitPaneRatio}
-      splitScrollMode={resumeEditor.splitScrollMode}
-      setSplitPaneRatio={(splitPaneRatio) => setResumeEditorPreference("splitPaneRatio", splitPaneRatio)}
-      resetSplitPaneRatio={() => setResumeEditorPreference("splitPaneRatio", 56)}
-      setSplitScrollMode={(splitScrollMode) => setResumeEditorPreference("splitScrollMode", splitScrollMode)}
-      onDuplicate={onDuplicate}
-      onDelete={onDelete}
-      formRail={
-        <ResumeEditorSectionNav
-          surfaceMode={surfaceMode}
-          editorMode={editorMode}
-          setEditorMode={setEditorMode}
-          onOpenAppSettings={() => openSettingsPanel("appearance")}
-        />
-      }
-      formContent={
-        editorMode === "look" ? lookContent : dataContent
-      }
-      previewContent={
-        <ResumeThemeScope design={previewResume.design}>
-          <ResumeSections resume={previewResume} />
-        </ResumeThemeScope>
-      }
-    />
+    <ResumeEditorPreviewProvider
+      value={{
+        activePreviewTargetId: workspace.activePreviewTargetId,
+        activatePreviewTarget: workspace.activatePreviewTarget,
+        clearPreviewTarget: workspace.clearPreviewTarget,
+      }}
+    >
+      <ResumeEditorShell
+        resumeId={draft.id}
+        title={draft.title}
+        targetRole={draft.targetRole}
+        surfaceMode={surfaceMode}
+        layoutMode={workspace.layoutMode}
+        splitDesktopVisible={workspace.splitDesktopVisible}
+        splitDisplayMode={workspace.splitDisplayMode}
+        focusedSectionId={workspace.focusedSectionId}
+        focusedSectionLabel={workspace.focusedSectionId.charAt(0).toUpperCase() + workspace.focusedSectionId.slice(1)}
+        saveState={saveState}
+        setSurfaceMode={setSurfaceMode}
+        setSplitDisplayMode={(mode: ResumeEditorSplitDisplayMode) => {
+          workspace.setSplitDisplayMode(mode);
+
+          if (mode === "section-focus") {
+            setResumeEditorPreference("splitScrollMode", "synced");
+          }
+        }}
+        splitPaneRatio={resumeEditor.splitPaneRatio}
+        splitScrollMode={resumeEditor.splitScrollMode}
+        setSplitPaneRatio={(splitPaneRatio) => setResumeEditorPreference("splitPaneRatio", splitPaneRatio)}
+        resetSplitPaneRatio={() => setResumeEditorPreference("splitPaneRatio", 56)}
+        setSplitScrollMode={(splitScrollMode) => setResumeEditorPreference("splitScrollMode", splitScrollMode)}
+        onDuplicate={onDuplicate}
+        onDelete={onDelete}
+        formRail={
+          <ResumeEditorSectionNav
+            surfaceMode={surfaceMode}
+            editorMode={editorMode}
+            splitDisplayMode={workspace.splitDisplayMode}
+            focusedSectionId={workspace.focusedSectionId}
+            setEditorMode={setEditorMode}
+            onDataSectionSelect={workspace.setFocusedSectionId}
+            onOpenAppSettings={() => openSettingsPanel("appearance")}
+          />
+        }
+        formContent={
+          editorMode === "look" ? lookContent : dataContent
+        }
+        previewContent={
+          <ResumeThemeScope design={previewResume.design}>
+            <ResumeSections
+              resume={previewResume}
+              focusedSectionId={isSplitSectionFocus ? workspace.focusedSectionId : undefined}
+              highlightedPreviewTargetId={workspace.activePreviewTargetId}
+            />
+          </ResumeThemeScope>
+        }
+      />
+    </ResumeEditorPreviewProvider>
   );
 }

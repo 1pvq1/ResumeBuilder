@@ -10,6 +10,15 @@
     "verbatimModuleSyntax": false,
     "allowImportingTsExtensions": false,
     "types": ["node"]
+    ,"baseUrl": ".",
+    "paths": {
+      "@app/*": ["src/app/*"],
+      "@domain/*": ["src/domain/*"],
+      "@platform/*": ["src/platform/*"],
+      "@content/*": ["src/content/*"],
+      "@features/*": ["src/features/*"],
+      "@shared/*": ["src/shared/*"]
+    }
   },
   "include": [
     "src/tests/**/*.ts"
