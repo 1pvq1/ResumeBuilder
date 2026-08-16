@@ -11,6 +11,7 @@ export interface IAbout {
   englishNameStyle: ResumeEnglishNameStyle;
   title: string;
   description: string;
+  expertise?: string[];
   email: string;
   github: string;
   phone: string;

@@ -154,18 +154,12 @@ export default function ResumeDocumentEditorView({
         focusedSectionLabel={workspace.focusedSectionId.charAt(0).toUpperCase() + workspace.focusedSectionId.slice(1)}
         saveState={saveState}
         setSurfaceMode={setSurfaceMode}
-        setSplitDisplayMode={(mode: ResumeEditorSplitDisplayMode) => {
-          workspace.setSplitDisplayMode(mode);
-
-          if (mode === "section-focus") {
-            setResumeEditorPreference("splitScrollMode", "synced");
-          }
-        }}
+        setSplitDisplayMode={(mode: ResumeEditorSplitDisplayMode) => workspace.setSplitDisplayMode(mode)}
         splitPaneRatio={resumeEditor.splitPaneRatio}
-        splitScrollMode={resumeEditor.splitScrollMode}
+        entryLayout={resumeEditor.entryLayout}
         setSplitPaneRatio={(splitPaneRatio) => setResumeEditorPreference("splitPaneRatio", splitPaneRatio)}
         resetSplitPaneRatio={() => setResumeEditorPreference("splitPaneRatio", 56)}
-        setSplitScrollMode={(splitScrollMode) => setResumeEditorPreference("splitScrollMode", splitScrollMode)}
+        setEntryLayout={(entryLayout) => setResumeEditorPreference("entryLayout", entryLayout)}
         onDuplicate={onDuplicate}
         onDelete={onDelete}
         formRail={

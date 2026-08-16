@@ -127,7 +127,7 @@ export function normalizeResumeEditorPreferences(value: unknown): ResumeEditorPr
 
   return {
     splitPaneRatio: normalizeResumeEditorSplitPaneRatio(candidate.splitPaneRatio),
-    splitScrollMode: normalizeResumeEditorSplitScrollMode(candidate.splitScrollMode),
+    entryLayout: normalizeResumeEditorEntryLayout(candidate.entryLayout),
   };
 }
 
@@ -139,8 +139,8 @@ export function normalizeResumeEditorSplitPaneRatio(value: unknown) {
   return Math.min(68, Math.max(42, Math.round(value)));
 }
 
-export function normalizeResumeEditorSplitScrollMode(value: unknown): ResumeEditorPreferences["splitScrollMode"] {
-  return value === "synced" ? value : DEFAULT_RESUME_EDITOR_PREFERENCES.splitScrollMode;
+export function normalizeResumeEditorEntryLayout(value: unknown): ResumeEditorPreferences["entryLayout"] {
+  return value === "stacked" ? value : DEFAULT_RESUME_EDITOR_PREFERENCES.entryLayout;
 }
 
 export function normalizeHomePreferences(preferences: unknown): HomePreferences {

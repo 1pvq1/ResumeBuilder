@@ -1,7 +1,12 @@
 @layer components {
   .pg-resume-template-card {
-    display: grid;
-    gap: var(--space-5);
+    --template-card-accent: #9aa7b9;
+    --template-card-accent-strong: #e0e5eb;
+    --template-card-tint: rgba(154, 167, 185, 0.12);
+    --template-card-glow: rgba(154, 167, 185, 0.18);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
     min-height: 18rem;
     color: var(--color-text);
     text-decoration: none;
@@ -11,26 +16,99 @@
       background var(--motion-fast) ease;
   }
 
+  .pg-resume-template-card[data-template-theme="material"] {
+    --template-card-accent: #4c8dff;
+    --template-card-accent-strong: #ffd05b;
+    --template-card-tint: rgba(76, 141, 255, 0.14);
+    --template-card-glow: rgba(76, 141, 255, 0.2);
+  }
+
+  .pg-resume-template-card[data-template-theme="fluent"] {
+    --template-card-accent: #6ec5ff;
+    --template-card-accent-strong: #b695ff;
+    --template-card-tint: rgba(110, 197, 255, 0.14);
+    --template-card-glow: rgba(110, 197, 255, 0.2);
+  }
+
+  .pg-resume-template-card[data-template-theme="cyberpunk"] {
+    --template-card-accent: #00dcff;
+    --template-card-accent-strong: #ff4aad;
+    --template-card-tint: rgba(0, 220, 255, 0.14);
+    --template-card-glow: rgba(255, 74, 173, 0.18);
+  }
+
   .pg-resume-template-card:hover {
     transform: translateY(-3px);
-    border-color: var(--color-border-strong);
-    background: color-mix(in srgb, var(--color-surface) 74%, var(--color-accent) 26%);
+    border-color: color-mix(in srgb, var(--template-card-accent) 68%, var(--color-border-strong));
+    box-shadow:
+      inset 0 0 0 1px color-mix(in srgb, var(--template-card-accent) 14%, transparent),
+      0 18px 36px var(--template-card-glow);
   }
 
   .pg-resume-template-card__body {
     display: grid;
     gap: var(--space-3);
     align-content: start;
+    flex: 1;
+    min-width: 0;
   }
 
-  .pg-resume-template-card__meta,
+  .pg-resume-template-card__header,
   .pg-resume-template-card__details {
+    min-width: 0;
     display: grid;
     gap: var(--space-2);
   }
 
+  .pg-resume-template-card__header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    min-height: 3.7rem;
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid color-mix(in srgb, var(--template-card-accent) 35%, transparent);
+    border-radius: calc(var(--radius-medium) + 0.1rem);
+    background:
+      radial-gradient(circle at 92% 0%, color-mix(in srgb, var(--template-card-accent-strong) 26%, transparent), transparent 44%),
+      linear-gradient(135deg, var(--template-card-tint), transparent 68%);
+  }
+
+  .pg-resume-template-card[data-template-theme="minimal"] .pg-resume-template-card__header {
+    border-radius: var(--radius-small);
+    background:
+      linear-gradient(90deg, color-mix(in srgb, var(--template-card-accent) 24%, transparent) 0 1px, transparent 1px 22%),
+      linear-gradient(135deg, var(--template-card-tint), transparent 70%);
+    background-size: 1.45rem 100%, auto;
+  }
+
+  .pg-resume-template-card[data-template-theme="fluent"] .pg-resume-template-card__header {
+    border-radius: var(--radius-large);
+  }
+
+  .pg-resume-template-card__icon-tile {
+    display: inline-grid;
+    width: 2.3rem;
+    height: 2.3rem;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--template-card-accent) 62%, transparent);
+    border-radius: 0.72rem;
+    background: color-mix(in srgb, var(--template-card-accent) 16%, transparent);
+    color: var(--template-card-accent-strong);
+    box-shadow: 0 0 18px color-mix(in srgb, var(--template-card-glow) 78%, transparent);
+  }
+
+  .pg-resume-template-card__icon-tile .c-glyph {
+    width: 1.18rem;
+    height: 1.18rem;
+  }
+
+  .pg-resume-template-card__meta {
+    min-width: 0;
+    display: grid;
+    gap: 0.12rem;
+  }
+
   .pg-resume-template-card__eyebrow {
-    color: var(--color-text-muted);
+    color: var(--template-card-accent);
     font-size: 0.78rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -38,7 +116,8 @@
   }
 
   .pg-resume-template-card__category,
-  .pg-resume-template-card__theme {
+  .pg-resume-template-card__focus,
+  .pg-resume-template-card__details-label {
     color: var(--color-text-muted);
     font-size: 0.86rem;
   }
@@ -47,24 +126,94 @@
     font-weight: 700;
   }
 
-  .pg-resume-template-card__details .c-tag-list {
+  .pg-resume-template-card__theme-preview {
+    padding: 0.34rem 0.48rem;
+    border: 1px solid color-mix(in srgb, var(--template-card-accent) 46%, transparent);
+    border-radius: 999px;
+    color: var(--template-card-accent-strong);
+    font-size: 0.69rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    line-height: 1;
+    text-transform: uppercase;
+  }
+
+  .pg-resume-template-card__title-row {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+  }
+
+  .pg-resume-template-card__title-row h2 {
+    min-width: 0;
     margin: 0;
   }
 
+  .pg-resume-template-card__title-icon {
+    flex: 0 0 auto;
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--template-card-accent);
+  }
+
+  .pg-resume-template-card__focus {
+    margin: 0;
+    line-height: 1.65;
+  }
+
+  .pg-resume-template-card__details {
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-2);
+    border-top: 1px solid color-mix(in srgb, var(--template-card-accent) 24%, transparent);
+  }
+
+  .pg-resume-template-card__details-label {
+    color: var(--template-card-accent);
+    font-size: 0.7rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .pg-resume-template-card__details .c-tag-list {
+    margin: 0;
+    gap: var(--space-2);
+  }
+
+  .pg-resume-template-card__details .c-tag {
+    border-color: color-mix(in srgb, var(--template-card-accent) 48%, transparent);
+    background: color-mix(in srgb, var(--template-card-accent) 10%, transparent);
+    color: color-mix(in srgb, var(--template-card-accent-strong) 82%, var(--color-text));
+  }
+
   .pg-resume-template-card--list {
+    display: grid;
     min-height: 0;
     grid-template-columns: minmax(0, 1fr) auto;
     align-items: center;
   }
 
-  .pg-resume-template-card--list .pg-resume-template-card__meta {
-    grid-template-columns: repeat(2, max-content);
+  .pg-resume-template-card--list .pg-resume-template-card__body {
+    grid-template-columns: minmax(15rem, 0.7fr) minmax(16rem, 1fr) minmax(15rem, 0.8fr);
+    gap: var(--space-4);
     align-items: center;
-    gap: var(--space-2) var(--space-3);
   }
 
   .pg-resume-template-card--list .pg-resume-card-actions {
     justify-content: flex-end;
+  }
+
+  .pg-resume-template-card--list .pg-resume-template-card__header {
+    min-height: 100%;
+  }
+
+  .pg-resume-template-card--list .pg-resume-template-card__focus {
+    align-self: center;
+  }
+
+  .pg-resume-template-card--list .pg-resume-template-card__details {
+    margin-top: 0;
   }
 
   .pg-resume-template-card__action {
@@ -86,9 +235,20 @@
     flex: 0 0 auto;
   }
 
+  @media (prefers-reduced-motion: reduce) {
+    .pg-resume-template-card {
+      transition: none;
+    }
+  }
+
   @media (max-width: 900px) {
     .pg-resume-template-card--list {
       grid-template-columns: 1fr;
+    }
+
+    .pg-resume-template-card--list .pg-resume-template-card__body {
+      grid-template-columns: 1fr;
+      align-items: start;
     }
 
     .pg-resume-template-card--list .pg-resume-card-actions {

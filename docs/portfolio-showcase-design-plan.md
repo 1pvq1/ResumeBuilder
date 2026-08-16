@@ -2,6 +2,8 @@
 
 ## Reviewed Project Context
 
+This document started as a forward-looking product and architecture plan. It is now retained as a boundary and direction document and should be read alongside `docs/project-architecture.md`.
+
 Current implementation review was based on:
 
 - `resume-react/src/app/routes.tsx`
@@ -15,11 +17,11 @@ Current implementation review was based on:
 
 Observed state:
 
-- `resume`, `blog`, and `home` already behave like product modules with clear routing and presentation layers.
-- `portfolio` is currently a thin feature: one route, one page, static seed content, and minimal styling.
-- The homepage already surfaces portfolio data through `featuredProjects`.
-- The term `showcase` already exists only as a homepage layout preset, not as a content module.
-- The platform identity is now broader than a resume tool: it is a personal developer platform with resume, writing, and project content.
+- `resume`, `blog`, `home`, `portfolio`, and `showcase` all exist as routed product modules.
+- `portfolio` now has both index and detail routes, plus application and infrastructure layers.
+- `showcase` now exists as a real content module with collections, story cards, and cross-links back to portfolio.
+- The homepage already surfaces portfolio and blog signals and acts as the platform hub.
+- The platform identity is broader than a resume tool: it is a personal developer platform with resume, writing, project catalog, and narrative showcase surfaces.
 
 ## Core Decision
 
@@ -147,7 +149,7 @@ Showcase must stay intentionally smaller than Portfolio. A good default is one l
 
 ## Content Model Strategy
 
-Portfolio should become the source of truth. Showcase should consume it.
+Portfolio should remain the source of truth. Showcase should consume it.
 
 Recommended `PortfolioProject` expansion:
 
@@ -235,7 +237,7 @@ Presentation tone:
 
 ## Architecture Recommendation
 
-Current `portfolio` is page-first. It should be promoted to a full feature module similar to `blog`.
+The implemented direction is already moving toward this structure and should continue to reinforce the same boundary.
 
 Recommended structure:
 
@@ -265,11 +267,15 @@ Showcase should depend on Portfolio and other read models, not the other way aro
 
 ### Phase 1: Strengthen Portfolio Data
 
+Status: partially implemented
+
 - Replace the legacy `IPortfolioItem` shape with a richer canonical project model.
 - Normalize dates, links, outcomes, and artifact fields.
 - Add related references to blog posts and resume profiles.
 
 ### Phase 2: Promote Portfolio To A Real Module
+
+Status: implemented in baseline form
 
 - Split page logic from content access.
 - Add a portfolio query layer.
@@ -278,6 +284,8 @@ Showcase should depend on Portfolio and other read models, not the other way aro
 
 ### Phase 3: Improve Portfolio Experience
 
+Status: partially implemented
+
 - Build project cards with better information hierarchy.
 - Build a project detail template.
 - Add reusable sections for challenges, outcomes, and links.
@@ -285,12 +293,16 @@ Showcase should depend on Portfolio and other read models, not the other way aro
 
 ### Phase 4: Introduce Showcase
 
+Status: implemented in baseline form
+
 - Create a single editorial landing route.
 - Add curated story blocks that reference canonical portfolio projects.
 - Add cross-links to Blog and Resume.
 - Keep the initial scope small and hand-authored.
 
 ### Phase 5: Shared Refinement
+
+Status: ongoing
 
 - Add tests for content integrity and route behavior.
 - Add empty and partial data states.
@@ -303,14 +315,14 @@ Showcase should depend on Portfolio and other read models, not the other way aro
 - Do not let Portfolio become a blog substitute with long prose-first articles.
 - Keep Home as the overview surface, Portfolio as the archive, and Showcase as the curated feature layer.
 
-## Recommended First Build Order
+## Recommended Next Build Order
 
-1. Refactor `Portfolio` into a real module with detail pages and a stronger content model.
-2. Add relationship fields connecting projects to blog posts and resume profiles.
-3. Reuse those relations on Home.
-4. Build `Showcase` as a thin editorial layer on top of the now-stable portfolio data.
+1. Strengthen `portfolio` filtering, taxonomy, and richer canonical metadata.
+2. Expand `showcase` collection/story authoring beyond template-first content.
+3. Tighten cross-module relationships among `resume`, `portfolio`, `showcase`, and `blog`.
+4. Add more explicit publishing workflows and verification around official content sources.
 
 ## Notes From Validation
 
-- `npm run build` in `resume-react` succeeds.
-- `npm test` in `resume-react` currently has one unrelated failing copy audit due to old naming references and the default document title.
+- This document is intentionally product-facing and should not be treated as the canonical route or provider map.
+- Use `docs/project-architecture.md` for the current engineering structure and Mermaid diagrams.

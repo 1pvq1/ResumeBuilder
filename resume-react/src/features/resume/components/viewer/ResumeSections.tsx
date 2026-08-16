@@ -113,12 +113,20 @@ function splitAboutExpertiseRows(expertise: string[]) {
   };
 }
 
-function AboutExpertiseShowcase({ expertise, resume }: { expertise: string[]; resume: RenderableResume }) {
+function AboutExpertiseShowcase({
+  expertise,
+  resume,
+  highlightedPreviewTargetId,
+}: {
+  expertise: string[];
+  resume: RenderableResume;
+  highlightedPreviewTargetId?: string | null;
+}) {
   const { featured, supportingRows } = splitAboutExpertiseRows(expertise);
   const appearance = resolveResumeSectionAppearance(resume.design, "about");
 
   return (
-    <div className="o-stack p-resume-about__expertise">
+    <div className="o-stack p-resume-about__expertise" {...getPreviewTargetAttributes("about.expertise", highlightedPreviewTargetId)}>
       <div className="p-resume-about__expertise-header">
         <IconHeading glyph="skillTags" provider={appearance.iconProvider} className="p-resume-inline-heading">
           Skills &amp; Expertise
@@ -281,7 +289,7 @@ export function ResumeSectionsContent({
                 ) : null}
 
                 {expertise.length ? (
-                  <AboutExpertiseShowcase expertise={expertise} resume={resume} />
+                  <AboutExpertiseShowcase expertise={expertise} resume={resume} highlightedPreviewTargetId={highlightedPreviewTargetId} />
                 ) : null}
               </div>
             ) : null}

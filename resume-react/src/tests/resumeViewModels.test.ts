@@ -1,7 +1,6 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { defaultResumeEditorMode, defaultResumeEditorSurfaceMode } from "../features/resume/resume.constants";
-import { calculateBoundaryAwareScrollTarget } from "../features/resume/components/editor/ResumeEditorShell";
 import {
   deriveResumeSaveState,
   moveItem,
@@ -68,10 +67,4 @@ test("focused resume section falls back to the first visible section", () => {
 
   assert.equal(resolveFocusedResumeSectionId("about", draft), "skills");
   assert.equal(resolveFocusedResumeSectionId("projects", draft), "projects");
-});
-
-test("boundary-aware split syncing delays shorter panes until boundaries align", () => {
-  assert.equal(calculateBoundaryAwareScrollTarget(120, 600, 200), 0);
-  assert.equal(calculateBoundaryAwareScrollTarget(450, 600, 200), 50);
-  assert.equal(calculateBoundaryAwareScrollTarget(150, 300, 600), 300);
 });

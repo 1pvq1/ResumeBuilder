@@ -1,5 +1,6 @@
 @layer pages {
   .pg-resume-editor {
+    --resume-editor-edge-gutter: clamp(0.75rem, 1vw, 1.25rem);
     --resume-editor-nav-height: 6.5rem;
     --resume-editor-topbar-padding: var(--space-3);
     --resume-editor-split-toolbar-height: 0px;
@@ -8,7 +9,8 @@
   }
 
   .o-container.pg-resume-editor__frame {
-    width: min(1720px, calc(100% - clamp(1.5rem, 3vw, 4rem)));
+    width: calc(100% - (var(--resume-editor-edge-gutter) * 2));
+    max-width: none;
   }
 
   .pg-resume-editor[data-surface="split"] {
@@ -18,10 +20,6 @@
 
   .pg-resume-editor[data-surface="split"][data-split-desktop="true"] {
     --resume-editor-split-toolbar-height: 4.5rem;
-  }
-
-  .pg-resume-editor[data-surface="split"] .o-container.pg-resume-editor__frame {
-    width: min(1840px, calc(100% - clamp(1.5rem, 3vw, 4rem)));
   }
 
   .pg-resume-editor__topbar {
@@ -318,18 +316,13 @@
   }
 
   .pg-resume-editor__form-viewport--split {
-    max-height: calc(100vh - var(--resume-editor-nav-height) - var(--resume-editor-split-toolbar-height) - var(--space-8));
+    align-content: start;
+    grid-auto-rows: max-content;
+    max-height: calc(100vh - var(--resume-editor-nav-height) - var(--resume-editor-split-toolbar-height) - var(--space-6));
     padding-right: var(--space-2);
     overflow: auto;
+    overscroll-behavior: contain;
     scrollbar-gutter: stable;
-  }
-
-  .pg-resume-editor__content--form .pg-resume-editor__form {
-    max-width: 84rem;
-  }
-
-  .pg-resume-editor[data-layout="wide"] .pg-resume-editor__content--form .pg-resume-editor__form {
-    max-width: 92rem;
   }
 
   .pg-resume-editor__panel {
@@ -344,6 +337,34 @@
 
   .pg-resume-editor__panel .o-grid[data-columns="2"] {
     gap: var(--space-4);
+  }
+
+  .pg-resume-editor[data-entry-layout="stacked"] .pg-resume-editor__panel .o-grid[data-columns="2"] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pg-resume-editor__about-group {
+    display: grid;
+    gap: var(--space-4);
+    padding-top: var(--space-4);
+    border-top: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 72%, transparent);
+  }
+
+  .pg-resume-editor__about-group:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .pg-resume-editor__about-group-header {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .pg-resume-editor__about-group-header h3 {
+    margin: 0;
   }
 
 }

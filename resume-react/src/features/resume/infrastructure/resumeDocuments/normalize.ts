@@ -16,6 +16,7 @@ import type {
   ISkillGroup,
 } from "../../../../domain/resume.types";
 import { normalizeResumeDesignSettings } from "../../resumeDesign";
+import { deriveResumeExpertiseFromSkills, normalizeResumeExpertise } from "../../resumeExpertise";
 import { createDefaultSectionVisibility, fallbackAvatar } from "./factories";
 
 const resumeSectionIds: ResumeSectionId[] = [
@@ -40,6 +41,7 @@ export function normalizeResumeDocument(candidate: unknown): ResumeDocument | nu
   }
 
   const now = new Date().toISOString();
+  const skills = normalizeSkillGroups(document.skills);
 
   return {
     id,
@@ -51,8 +53,8 @@ export function normalizeResumeDocument(candidate: unknown): ResumeDocument | nu
     targetRole: normalizeOptionalString(document.targetRole),
     sectionVisibility: normalizeSectionVisibility(document.sectionVisibility),
     design: normalizeDesign(document.design),
-    about: normalizeAbout(document.about),
-    skills: normalizeSkillGroups(document.skills),
+    skills,
+    about: normalizeAbout(document.about, skills),
     certificates: normalizeCertificates(document.certificates),
     projects: normalizeProjects(document.projects),
     experience: normalizeExperience(document.experience),
@@ -62,7 +64,30 @@ export function normalizeResumeDocument(candidate: unknown): ResumeDocument | nu
 }
 
 export function normalizeDesign(value: unknown): ResumeDesignSettings {
-  return normalizeResumeDesignSettings(value);
+  const design = normalizeResumeDesignSettings(value);
+  const overrides = value && typeof value === "object"
+    ? (value as { sectionAppearanceOverrides?: unknown }).sectionAppearanceOverrides
+    : undefined;
+  const hasAboutOverride = Boolean(
+    overrides
+    && typeof overrides === "object"
+    && Object.prototype.hasOwnProperty.call(overrides, "about"),
+  );
+
+  if (hasAboutOverride) {
+    return design;
+  }
+
+  return {
+    ...design,
+    sectionAppearanceOverrides: {
+      ...design.sectionAppearanceOverrides,
+      about: {
+        tagDisplayMode: "icon",
+        tagIconProvider: "brand",
+      },
+    },
+  };
 }
 
 export function normalizeTemplateId(value: unknown): ResumeTemplateId | null {
@@ -95,7 +120,7 @@ export function normalizeStringArray(value: unknown) {
   return value.filter((item): item is string => typeof item === "string");
 }
 
-export function normalizeAbout(value: unknown): IAbout {
+export function normalizeAbout(value: unknown, skills: ISkillGroup[]): IAbout {
   const about = value && typeof value === "object" ? (value as Partial<IAbout>) : {};
 
   return {
@@ -107,6 +132,9 @@ export function normalizeAbout(value: unknown): IAbout {
     englishNameStyle: normalizeEnglishNameStyle(about.englishNameStyle),
     title: normalizeOptionalString(about.title),
     description: normalizeOptionalString(about.description),
+    expertise: Array.isArray(about.expertise)
+      ? normalizeResumeExpertise(about.expertise)
+      : deriveResumeExpertiseFromSkills(skills),
     email: normalizeOptionalString(about.email),
     github: normalizeOptionalString(about.github),
     phone: normalizeOptionalString(about.phone),

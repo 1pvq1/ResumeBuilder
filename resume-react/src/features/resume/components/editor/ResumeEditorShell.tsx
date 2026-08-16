@@ -1,36 +1,38 @@
 /* eslint-disable react-refresh/only-export-components */
-import type { CSSProperties, ReactNode } from "react";
+import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { classNames } from "../../../../shared/lib/classNames";
 import type { ResumeSectionId } from "../../../../content/types";
+import type { ResumeEditorEntryLayout } from "../../../../app/preferences/types";
 import type { ResumeEditorSplitDisplayMode, SaveState, SurfaceMode } from "../../resume.constants";
 import type { ResumeEditorResponsiveLayout } from "../../viewmodels/useResumeEditorWorkspaceCoordinator";
 import { clampSplitPaneRatio, useSplitPaneResize } from "../../coordinators/useSplitPaneResize";
-import { calculateBoundaryAwareScrollTarget, useSplitScrollSync } from "../../coordinators/useSplitScrollSync";
 import { ResumeEditorSplitToolbar } from "./ResumeEditorSplitToolbar";
 import { ResumeEditorTopbar } from "./ResumeEditorTopbar";
 
-export { calculateBoundaryAwareScrollTarget };
-
 export default function ResumeEditorShell({
   resumeId, title, targetRole, surfaceMode, layoutMode, splitDesktopVisible, splitDisplayMode, focusedSectionId,
-  focusedSectionLabel, saveState, setSurfaceMode, setSplitDisplayMode, splitPaneRatio, splitScrollMode,
-  setSplitPaneRatio, resetSplitPaneRatio, setSplitScrollMode, onDuplicate, onDelete, formRail, formContent, previewContent,
+  focusedSectionLabel, saveState, setSurfaceMode, setSplitDisplayMode, splitPaneRatio, entryLayout,
+  setSplitPaneRatio, resetSplitPaneRatio, setEntryLayout, onDuplicate, onDelete, formRail, formContent, previewContent,
 }: {
   resumeId: string; title: string; targetRole: string; surfaceMode: SurfaceMode; layoutMode: ResumeEditorResponsiveLayout;
   splitDesktopVisible: boolean; splitDisplayMode: ResumeEditorSplitDisplayMode; focusedSectionId: ResumeSectionId;
   focusedSectionLabel: string; saveState: SaveState; setSurfaceMode: (mode: SurfaceMode) => void;
   setSplitDisplayMode: (mode: ResumeEditorSplitDisplayMode) => void; splitPaneRatio: number;
-  splitScrollMode: "synced" | "independent"; setSplitPaneRatio: (ratio: number) => void; resetSplitPaneRatio: () => void;
-  setSplitScrollMode: (mode: "synced" | "independent") => void; onDuplicate: () => void; onDelete: () => void;
+  entryLayout: ResumeEditorEntryLayout; setSplitPaneRatio: (ratio: number) => void; resetSplitPaneRatio: () => void;
+  setEntryLayout: (layout: ResumeEditorEntryLayout) => void; onDuplicate: () => void; onDelete: () => void;
   formRail: ReactNode; formContent: ReactNode; previewContent: ReactNode;
 }) {
   const isSplit = surfaceMode === "split";
   const showSplitDesktopControls = isSplit && splitDesktopVisible;
   const isSectionFocus = showSplitDesktopControls && splitDisplayMode === "section-focus";
-  const { formViewportRef, previewViewportRef, syncSourceLabel } = useSplitScrollSync({
-    enabled: showSplitDesktopControls && splitScrollMode === "synced" && !isSectionFocus,
-    resetKey: isSectionFocus ? focusedSectionId : undefined,
-  });
+  const formViewportRef = useRef<HTMLDivElement | null>(null);
+  const previewViewportRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!isSectionFocus) return;
+    if (formViewportRef.current) formViewportRef.current.scrollTop = 0;
+    if (previewViewportRef.current) previewViewportRef.current.scrollTop = 0;
+  }, [focusedSectionId, isSectionFocus]);
   const handleSplitDividerPointerDown = useSplitPaneResize({
     enabled: showSplitDesktopControls,
     refs: { formViewportRef, previewViewportRef },
@@ -39,9 +41,9 @@ export default function ResumeEditorShell({
   const normalizedPaneRatio = clampSplitPaneRatio(splitPaneRatio);
 
   return (
-    <div className="pg-resume-editor" data-surface={surfaceMode} data-layout={layoutMode} data-split-desktop={showSplitDesktopControls ? "true" : "false"} data-focused-section={isSectionFocus ? focusedSectionId : undefined} data-split-scroll-mode={isSplit ? splitScrollMode : undefined} style={isSplit ? ({ "--resume-split-form-width": `${normalizedPaneRatio}fr`, "--resume-split-preview-width": `${100 - normalizedPaneRatio}fr` } as CSSProperties) : undefined}>
+    <div className="pg-resume-editor" data-surface={surfaceMode} data-layout={layoutMode} data-entry-layout={entryLayout} data-split-desktop={showSplitDesktopControls ? "true" : "false"} data-focused-section={isSectionFocus ? focusedSectionId : undefined} style={isSplit ? ({ "--resume-split-form-width": `${normalizedPaneRatio}fr`, "--resume-split-preview-width": `${100 - normalizedPaneRatio}fr` } as CSSProperties) : undefined}>
       <ResumeEditorTopbar resumeId={resumeId} title={title} targetRole={targetRole} saveState={saveState} surfaceMode={surfaceMode} setSurfaceMode={setSurfaceMode} onDuplicate={onDuplicate} onDelete={onDelete} />
-      {showSplitDesktopControls ? <ResumeEditorSplitToolbar focusedSectionLabel={focusedSectionLabel} isSectionFocus={isSectionFocus} splitDisplayMode={splitDisplayMode} splitScrollMode={splitScrollMode} setSplitDisplayMode={setSplitDisplayMode} setSplitScrollMode={setSplitScrollMode} resetSplitPaneRatio={resetSplitPaneRatio} syncSourceLabel={syncSourceLabel} /> : null}
+      {showSplitDesktopControls ? <ResumeEditorSplitToolbar focusedSectionLabel={focusedSectionLabel} isSectionFocus={isSectionFocus} splitDisplayMode={splitDisplayMode} setSplitDisplayMode={setSplitDisplayMode} entryLayout={entryLayout} setEntryLayout={setEntryLayout} resetSplitPaneRatio={resetSplitPaneRatio} /> : null}
       <div className={classNames("o-container", "pg-resume-editor__frame", "pg-resume-editor__content", `pg-resume-editor__content--${surfaceMode}`)}>
         {surfaceMode !== "preview" ? formRail : null}
         {isSplit ? <div className="c-card pg-resume-editor__split-preview-affordance"><div className="pg-resume-editor__split-preview-copy"><span className="pg-resume-index__eyebrow">Preview Available</span><p className="p-resume-hero__meta">Open the full preview on smaller screens.</p></div><button type="button" className="c-button c-button--secondary" onClick={() => setSurfaceMode("preview")}>Open Preview</button></div> : null}

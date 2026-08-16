@@ -14,6 +14,7 @@ export type ResumeSectionSpacing = "tight" | "normal" | "relaxed";
 export type ResumeCardPadding = "tight" | "normal" | "roomy";
 export type ResumeCardRadius = "sharp" | "medium" | "soft";
 export type ResumeIconProvider = "local" | "lucide" | "material";
+export type ResumeTagIconProvider = ResumeIconProvider | "brand";
 export type ResumeTagShape = "pill" | "rounded" | "angular";
 export type ResumeTagDensity = "compact" | "normal";
 export type ResumeTagDisplayMode = "text" | "icon" | "icon-text";
@@ -47,7 +48,7 @@ export interface ResumeProfile {
 }
 
 export type ResumeSectionVisibility = Record<ResumeSectionId, boolean>;
-export interface ResumeSectionAppearanceOverride { iconProvider?: ResumeIconProvider; tagDisplayMode?: ResumeTagDisplayMode; tagIconProvider?: ResumeIconProvider; }
+export interface ResumeSectionAppearanceOverride { iconProvider?: ResumeIconProvider; tagDisplayMode?: ResumeTagDisplayMode; tagIconProvider?: ResumeTagIconProvider; }
 export type ResumeSectionAppearanceOverrides = Partial<Record<ResumeSectionId, ResumeSectionAppearanceOverride>>;
 
 export interface ResumeDesignSettings {
@@ -60,7 +61,7 @@ export interface ResumeDesignSettings {
   tagShape: ResumeTagShape;
   tagDensity: ResumeTagDensity;
   tagDisplayMode: ResumeTagDisplayMode;
-  tagIconProvider: ResumeIconProvider;
+  tagIconProvider: ResumeTagIconProvider;
   avatarSize: ResumeAvatarSize;
   avatarShape: ResumeAvatarShape;
   sectionAppearanceOverrides: ResumeSectionAppearanceOverrides;

@@ -125,7 +125,7 @@
 
     .pg-resume-editor__form-viewport--split,
     .pg-resume-editor__preview-surface--split {
-      max-height: calc(100vh - var(--resume-editor-nav-height) - var(--space-9));
+      max-height: calc(100vh - var(--resume-editor-nav-height) - var(--space-7));
     }
   }
 

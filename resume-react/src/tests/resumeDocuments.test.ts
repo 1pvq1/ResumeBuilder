@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import {
+  EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY,
   LEGACY_RESUME_DOCUMENTS_STORAGE_KEY,
   PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY,
   RESUME_DOCUMENTS_STORAGE_KEY,
@@ -47,7 +48,12 @@ test("creating a blank resume yields a valid default document shape", () => {
   assert.equal(blankDocument.design.avatarShape, "ring");
   assert.equal(blankDocument.design.iconProvider, "local");
   assert.equal(blankDocument.design.tagDisplayMode, "text");
+  assert.deepEqual(blankDocument.design.sectionAppearanceOverrides.about, {
+    tagDisplayMode: "icon",
+    tagIconProvider: "brand",
+  });
   assert.equal(blankDocument.about.englishNameStyle, "international");
+  assert.deepEqual(blankDocument.about.expertise, []);
 });
 
 test("creating and listing resumes persists them in local storage", () => {
@@ -62,9 +68,10 @@ test("creating and listing resumes persists them in local storage", () => {
     documents?: Array<{ id?: string }>;
   };
 
-  assert.equal(payload.version, 3);
+  assert.equal(payload.version, 4);
   assert.equal(created.design.cardPadding, "normal");
   assert.equal(created.design.tagIconProvider, "local");
+  assert.equal(created.design.sectionAppearanceOverrides.about?.tagIconProvider, "brand");
   assert.equal(payload.documents?.[0]?.id, created.id);
 });
 
@@ -77,6 +84,7 @@ test("creating from each built-in template clones built-in profile content", () 
     assert.equal(created.sourceTemplateId, templateId);
     assert.ok(created.title.length > 0);
     assert.ok(created.skills.length > 0);
+    assert.ok(created.about.expertise?.length);
     assert.notEqual(created.design.themeId, "app");
     assert.equal(created.design.tagDensity, "normal");
   }
@@ -147,9 +155,9 @@ test("certificate image paths persist through document updates", () => {
   assert.equal(getResumeDocumentRecord(created.id, storage)?.certificates[0]?.img, "/assets/certificates/secure-coding.png");
 });
 
-test("legacy v1 resume documents gain default design settings during normalization", () => {
+test("legacy v1 resume documents gain default design and About expertise settings during normalization", () => {
   const storage = createMemoryStorage({
-    [LEGACY_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
+    [EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
       version: 1,
       documents: [
         {
@@ -201,13 +209,17 @@ test("legacy v1 resume documents gain default design settings during normalizati
   assert.equal(legacyDocument?.design.cardRadius, "medium");
   assert.equal(legacyDocument?.design.themeId, "app");
   assert.equal(legacyDocument?.design.iconProvider, "local");
-  assert.equal(legacyDocument?.design.sectionAppearanceOverrides.about, undefined);
+  assert.deepEqual(legacyDocument?.design.sectionAppearanceOverrides.about, {
+    tagDisplayMode: "icon",
+    tagIconProvider: "brand",
+  });
+  assert.deepEqual(legacyDocument?.about.expertise, []);
 });
 
-test("previous v2 resume documents gain icon and tag defaults during normalization", () => {
+test("previous v3 resume documents gain icon and tag defaults during normalization", () => {
   const storage = createMemoryStorage({
     [PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
-      version: 2,
+      version: 3,
       documents: [
         {
           ...createBlankResumeDocument(),
@@ -235,12 +247,34 @@ test("previous v2 resume documents gain icon and tag defaults during normalizati
   assert.equal(migratedDocument?.design.iconProvider, "local");
   assert.equal(migratedDocument?.design.tagDisplayMode, "text");
   assert.equal(migratedDocument?.design.tagIconProvider, "local");
+  assert.equal(migratedDocument?.design.sectionAppearanceOverrides.about?.tagIconProvider, "brand");
+});
+
+test("migrated expertise is seeded from Skills while curated values normalize in stable order", () => {
+  const source = createBlankResumeDocument();
+  const storage = createMemoryStorage({
+    [LEGACY_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
+      version: 2,
+      documents: [{
+        ...source,
+        id: "expertise-doc",
+        about: {
+          ...source.about,
+          expertise: [" React ", "react", "TypeScript", "", "Docker", "Kotlin", "Python", "Linux", "Figma", "FastAPI", "Overflow"],
+        },
+      }],
+    }),
+  });
+
+  assert.deepEqual(getResumeDocumentRecord("expertise-doc", storage)?.about.expertise, [
+    "React", "TypeScript", "Docker", "Kotlin", "Python", "Linux", "Figma", "FastAPI",
+  ]);
 });
 
 test("malformed stored documents are ignored without breaking the workspace", () => {
   const storage = createMemoryStorage({
     [RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
-      version: 3,
+      version: 4,
       documents: [
         {
           id: "valid-doc",

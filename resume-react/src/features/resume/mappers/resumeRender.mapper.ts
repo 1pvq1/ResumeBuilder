@@ -15,6 +15,7 @@ import type {
   ISkillGroup,
 } from "../../../domain/resume.types";
 import { defaultResumeDesignSettings } from "../resumeDesign";
+import { deriveResumeExpertiseFromSkills, normalizeResumeExpertise } from "../resumeExpertise";
 
 export interface RenderableResume {
   id: string;
@@ -72,33 +73,9 @@ export function isSectionVisible(visibility: ResumeSectionVisibility | undefined
 }
 
 export function deriveResumeExpertise(resume: RenderableResume, limit = 8) {
-  const expertise: string[] = [];
-  const seen = new Set<string>();
-
-  for (const group of resume.skills) {
-    for (const item of group.items) {
-      for (const tag of item.list) {
-        const trimmed = tag.trim();
-
-        if (!trimmed) {
-          continue;
-        }
-
-        const key = trimmed.toLowerCase();
-
-        if (seen.has(key)) {
-          continue;
-        }
-
-        seen.add(key);
-        expertise.push(trimmed);
-
-        if (expertise.length >= limit) {
-          return expertise;
-        }
-      }
-    }
+  if (Array.isArray(resume.about.expertise)) {
+    return normalizeResumeExpertise(resume.about.expertise, limit);
   }
 
-  return expertise;
+  return deriveResumeExpertiseFromSkills(resume.skills, limit);
 }

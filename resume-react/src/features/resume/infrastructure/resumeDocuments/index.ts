@@ -15,6 +15,7 @@ export {
 } from "./repository";
 
 export {
+  EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY,
   getBrowserResumeDocumentsStorage,
   LEGACY_RESUME_DOCUMENTS_STORAGE_KEY,
   PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY,

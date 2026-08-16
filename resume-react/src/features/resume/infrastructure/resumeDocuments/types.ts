@@ -7,16 +7,21 @@ export interface ResumeDocumentsStorage {
 }
 
 export interface StoredResumeDocumentsPayload {
-  version: 3;
+  version: 4;
   documents: ResumeDocument[];
 }
 
 export interface PreviousStoredResumeDocumentsPayload {
-  version: 2;
+  version: 3;
   documents: ResumeDocument[];
 }
 
 export interface LegacyStoredResumeDocumentsPayload {
+  version: 2;
+  documents: ResumeDocument[];
+}
+
+export interface EarliestStoredResumeDocumentsPayload {
   version: 1;
   documents: Array<Omit<ResumeDocument, "design">>;
 }

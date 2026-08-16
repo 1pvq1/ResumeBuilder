@@ -48,7 +48,7 @@ export type CyberpunkTimelineMotionId = TimelineMotionId;
 export type CyberpunkTimelineDetailsMode = TimelineDetailsMode;
 export type { TimelineAppearance, TimelineModuleId };
 export type CyberpunkFeedbackPresetId = "banner" | "toast" | "alert";
-export type ResumeEditorSplitScrollMode = "synced" | "independent";
+export type ResumeEditorEntryLayout = "adaptive" | "stacked";
 
 export interface CyberpunkPreferences {
   accentSchemeId: CyberpunkAccentSchemeId;
@@ -89,7 +89,7 @@ export interface HomePreferences {
 
 export interface ResumeEditorPreferences {
   splitPaneRatio: number;
-  splitScrollMode: ResumeEditorSplitScrollMode;
+  entryLayout: ResumeEditorEntryLayout;
 }
 
 export interface AppPreferences {

@@ -148,6 +148,13 @@
     color: currentColor;
   }
 
+  .p-resume-tag__brand-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+    color: currentColor;
+  }
+
   .p-resume-tag__icon .c-glyph__svg {
     width: 1rem;
     height: 1rem;

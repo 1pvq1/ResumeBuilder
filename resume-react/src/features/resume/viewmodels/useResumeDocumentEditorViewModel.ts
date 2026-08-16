@@ -4,7 +4,7 @@ import { deleteResumeDocument, duplicateResumeDocument, loadResumeDocument, save
 import { getBrowserResumeDocumentsStorage } from "../infrastructure/resumeDocumentsRepository";
 import { toRenderableDocument } from "../mappers/resumeRender.mapper";
 import type { EditorMode, SaveState, SurfaceMode } from "../resume.constants";
-import { defaultResumeDesignSettings } from "../resumeDesign";
+import { createDefaultResumeDocumentDesignSettings } from "../resumeDesign";
 import { defaultResumeEditorMode, defaultResumeEditorSurfaceMode } from "../resume.constants";
 import { missingResumeNotice } from "./useResumeDocumentViewerViewModel";
 import type { ResumeDesignSettings } from "../../../content/types";
@@ -158,7 +158,7 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
   function resetDesign() {
     updateDraft((current) => ({
       ...current,
-      design: { ...defaultResumeDesignSettings },
+      design: createDefaultResumeDocumentDesignSettings(),
     }));
   }
 

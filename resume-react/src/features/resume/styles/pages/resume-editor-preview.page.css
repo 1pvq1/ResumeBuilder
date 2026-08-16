@@ -102,9 +102,10 @@
   }
 
   .pg-resume-editor__preview-surface--split {
-    max-height: calc(100vh - var(--resume-editor-nav-height) - var(--resume-editor-split-toolbar-height) - var(--space-8));
+    max-height: calc(100vh - var(--resume-editor-nav-height) - var(--resume-editor-split-toolbar-height) - var(--space-6));
     padding-right: var(--space-2);
     overflow: auto;
+    overscroll-behavior: contain;
     scrollbar-gutter: stable;
   }
 

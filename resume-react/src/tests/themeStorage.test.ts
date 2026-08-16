@@ -79,7 +79,7 @@ test("preferences storage persists and restores the consolidated object", () => 
       showcaseContentManifestPath: "/showcase-content/manifest.json",
       resumeEditor: {
         splitPaneRatio: 63,
-        splitScrollMode: "synced",
+        entryLayout: "stacked",
       },
       cyberpunk: {
         accentSchemeId: "ice-red",
@@ -147,7 +147,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     showcaseContentManifestPath: "/showcase-content/manifest.json",
     resumeEditor: {
       splitPaneRatio: 63,
-      splitScrollMode: "synced",
+      entryLayout: "stacked",
     },
     cyberpunk: {
       accentSchemeId: "ice-red",
@@ -213,7 +213,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     showcaseContentManifestPath: "/showcase-content/manifest.json",
     resumeEditor: {
       splitPaneRatio: 63,
-      splitScrollMode: "synced",
+      entryLayout: "stacked",
     },
     cyberpunk: {
       accentSchemeId: "ice-red",
@@ -322,7 +322,7 @@ test("invalid shared preferences normalize back to defaults", () => {
       },
       resumeEditor: {
         splitPaneRatio: 99,
-        splitScrollMode: "locked",
+        entryLayout: "unbounded",
       },
     }),
   });
@@ -340,7 +340,7 @@ test("invalid shared preferences normalize back to defaults", () => {
   assert.equal(preferences.screenLayoutMode, DEFAULT_APP_PREFERENCES.screenLayoutMode);
   assert.deepEqual(preferences.resumeEditor, {
     splitPaneRatio: 68,
-    splitScrollMode: DEFAULT_APP_PREFERENCES.resumeEditor.splitScrollMode,
+    entryLayout: DEFAULT_APP_PREFERENCES.resumeEditor.entryLayout,
   });
   assert.deepEqual(preferences.home, {
     ...DEFAULT_APP_PREFERENCES.home,

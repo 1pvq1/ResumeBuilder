@@ -1,5 +1,16 @@
-import { useCallback } from "react";
-import { getSplitViewportBounds, type SplitViewportRefs } from "./useSplitScrollSync";
+import { useCallback, type RefObject } from "react";
+
+export interface SplitViewportRefs {
+  formViewportRef: RefObject<HTMLDivElement | null>;
+  previewViewportRef: RefObject<HTMLDivElement | null>;
+}
+
+function getSplitViewportBounds(refs: SplitViewportRefs) {
+  const formViewport = refs.formViewportRef.current;
+  const previewViewport = refs.previewViewportRef.current;
+  if (!formViewport || !previewViewport) return null;
+  return { left: formViewport.getBoundingClientRect().left, right: previewViewport.getBoundingClientRect().right };
+}
 
 function clampSplitPaneRatio(value: number) {
   return Math.min(68, Math.max(42, Math.round(value)));

@@ -12,6 +12,7 @@ import type {
   ResumeSectionSpacing,
   ResumeSectionId,
   ResumeTagDisplayMode,
+  ResumeTagIconProvider,
   ResumeTagDensity,
   ResumeTagShape,
   ResumeThemeChoice,
@@ -32,6 +33,18 @@ export const defaultResumeDesignSettings: ResumeDesignSettings = {
   avatarShape: "ring",
   sectionAppearanceOverrides: {},
 };
+
+export function createDefaultResumeDocumentDesignSettings(): ResumeDesignSettings {
+  return {
+    ...defaultResumeDesignSettings,
+    sectionAppearanceOverrides: {
+      about: {
+        tagDisplayMode: "icon",
+        tagIconProvider: "brand",
+      },
+    },
+  };
+}
 
 export const resumeDesignSections = [
   { id: "layout", label: "Layout" },
@@ -59,6 +72,11 @@ export const resumeIconProviderOptions: Array<{ id: ResumeIconProvider; label: s
   { id: "local", label: "Local" },
   { id: "lucide", label: "Lucide" },
   { id: "material", label: "Material" },
+];
+
+export const resumeTagIconProviderOptions: Array<{ id: ResumeTagIconProvider; label: string }> = [
+  { id: "brand", label: "Brand Logos" },
+  ...resumeIconProviderOptions,
 ];
 
 export const resumeSectionSpacingOptions: Array<{ id: ResumeSectionSpacing; label: string }> = [
@@ -121,7 +139,7 @@ export function normalizeResumeDesignSettings(candidate: unknown): ResumeDesignS
     tagShape: normalizeTagShape(value.tagShape),
     tagDensity: normalizeTagDensity(value.tagDensity),
     tagDisplayMode: normalizeTagDisplayMode(value.tagDisplayMode),
-    tagIconProvider: normalizeIconProvider(value.tagIconProvider),
+    tagIconProvider: normalizeTagIconProvider(value.tagIconProvider),
     avatarSize: normalizeAvatarSize(value.avatarSize),
     avatarShape: normalizeAvatarShape(value.avatarShape),
     sectionAppearanceOverrides: normalizeSectionAppearanceOverrides(value.sectionAppearanceOverrides),
@@ -202,6 +220,12 @@ function normalizeIconProvider(value: unknown): ResumeIconProvider {
   return value === "lucide" || value === "material" ? value : defaultResumeDesignSettings.iconProvider;
 }
 
+function normalizeTagIconProvider(value: unknown): ResumeTagIconProvider {
+  return value === "brand" || value === "lucide" || value === "material"
+    ? value
+    : defaultResumeDesignSettings.tagIconProvider;
+}
+
 function normalizeTagShape(value: unknown): ResumeTagShape {
   return value === "rounded" || value === "angular" ? value : defaultResumeDesignSettings.tagShape;
 }
@@ -257,7 +281,7 @@ function normalizeSectionAppearanceOverride(value: unknown): ResumeSectionAppear
     normalized.tagDisplayMode = candidate.tagDisplayMode;
   }
 
-  if (candidate.tagIconProvider === "local" || candidate.tagIconProvider === "lucide" || candidate.tagIconProvider === "material") {
+  if (candidate.tagIconProvider === "brand" || candidate.tagIconProvider === "local" || candidate.tagIconProvider === "lucide" || candidate.tagIconProvider === "material") {
     normalized.tagIconProvider = candidate.tagIconProvider;
   }
 

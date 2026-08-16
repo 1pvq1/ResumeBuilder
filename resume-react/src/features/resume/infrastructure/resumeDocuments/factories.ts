@@ -15,7 +15,8 @@ import type {
   IProject,
   ISkillGroup,
 } from "../../../../domain/resume.types";
-import { defaultResumeDesignSettings } from "../../resumeDesign";
+import { createDefaultResumeDocumentDesignSettings } from "../../resumeDesign";
+import { deriveResumeExpertiseFromSkills } from "../../resumeExpertise";
 import { normalizeResumeDocument } from "./normalize";
 
 const resumeSectionIds: ResumeSectionId[] = [
@@ -57,7 +58,7 @@ export function createBlankResumeDocument(title = "Untitled Resume"): ResumeDocu
     status: "draft",
     targetRole: "",
     sectionVisibility: createDefaultSectionVisibility(),
-    design: { ...defaultResumeDesignSettings },
+    design: createDefaultResumeDocumentDesignSettings(),
     about: {
       name: "",
       englishGivenName: "",
@@ -67,6 +68,7 @@ export function createBlankResumeDocument(title = "Untitled Resume"): ResumeDocu
       englishNameStyle: "international",
       title: "",
       description: "",
+      expertise: [],
       email: "",
       github: "",
       phone: "",
@@ -102,10 +104,13 @@ export function createResumeDocumentFromTemplate(templateId: ResumeTemplateId, t
     targetRole: profile.professionalFocus,
     sectionVisibility: createDefaultSectionVisibility(),
     design: {
-      ...defaultResumeDesignSettings,
+      ...createDefaultResumeDocumentDesignSettings(),
       themeId: profile.recommendedTheme,
     },
-    about: cloneAbout(profile.about),
+    about: {
+      ...cloneAbout(profile.about),
+      expertise: deriveResumeExpertiseFromSkills(profile.skills),
+    },
     skills: profile.skills.map(cloneSkillGroup),
     certificates: profile.certificates.map(cloneCertificate),
     projects: profile.projects.map(cloneProject),

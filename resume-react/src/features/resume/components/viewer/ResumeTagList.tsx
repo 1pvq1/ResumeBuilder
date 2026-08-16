@@ -2,6 +2,7 @@ import type { ResumeDesignSettings, ResumeSectionId } from "../../../../content/
 import { classNames } from "../../../../shared/lib/classNames";
 import { resolveResumeSectionAppearance } from "../../resumeDesign";
 import ResumeIcon, { resolveResumeTagIconId } from "./ResumeIcon";
+import { resolveResumeBrandIcon } from "./ResumeBrandIcon";
 
 export default function ResumeTagList({
   items,
@@ -29,9 +30,11 @@ export default function ResumeTagList({
       )}
     >
       {items.map((item) => {
+        const BrandIcon = appearance.tagIconProvider === "brand" ? resolveResumeBrandIcon(item) : null;
+        const semanticProvider = appearance.tagIconProvider === "brand" ? null : appearance.tagIconProvider;
         const iconId = resolveResumeTagIconId(item);
-        const showIcon = appearance.tagDisplayMode !== "text";
-        const showText = appearance.tagDisplayMode !== "icon";
+        const showIcon = appearance.tagDisplayMode !== "text" && (appearance.tagIconProvider !== "brand" || BrandIcon !== null);
+        const showText = appearance.tagDisplayMode !== "icon" || (appearance.tagIconProvider === "brand" && BrandIcon === null);
 
         return (
           <li
@@ -46,7 +49,8 @@ export default function ResumeTagList({
             title={item}
             aria-label={!showText ? item : undefined}
           >
-            {showIcon ? <ResumeIcon iconId={iconId} provider={appearance.tagIconProvider} className="p-resume-tag__icon" /> : null}
+            {showIcon && BrandIcon ? <BrandIcon className="p-resume-tag__brand-icon" aria-hidden="true" focusable="false" /> : null}
+            {showIcon && !BrandIcon && semanticProvider ? <ResumeIcon iconId={iconId} provider={semanticProvider} className="p-resume-tag__icon" /> : null}
             {showText ? <span>{item}</span> : <span className="p-resume-tag__sr">{item}</span>}
           </li>
         );

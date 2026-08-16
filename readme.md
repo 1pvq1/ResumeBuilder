@@ -1,115 +1,110 @@
-# 📄 Interactive Resume & Personal Developer Platform
+# Interactive Resume And Personal Platform
 
-A modern, developer-friendly platform for building interactive resumes, A4‑optimized printable PDFs, personal geek homepages, and future-ready project showcases.  
-Originally created as a resume builder, the project is now evolving into a modular personal platform for developers.
+`ResumeBuilder` is no longer just a printable resume project. The current codebase is a multi-module personal platform built around:
 
-Built with **React**, **TypeScript**, and **Material UI**, the system is fully component-driven, themeable, and designed for long-term extensibility.
+- resume authoring and printable resume views
+- a homepage that acts as the platform hub
+- blog authoring and public reading flows
+- a structured portfolio module
+- a narrative showcase module
+- theme, preference, and workspace tooling
 
----
+The main application lives in `resume-react/`. Root-level scripts are reserved for visual testing and repo-level tooling.
 
-## ✨ Features Overview
+## Repository Map
 
-| Module | Description | Status | Next Steps |
-|--------|-------------|--------|------------|
-| Multi-version Resume | Security / Developer / General versions | ✅ Completed | Continuous refinement |
-| A4 Print Optimization | Print styles, fonts, layout tuning | ⚠️ Partial | Improve typography & layout |
-| Theme Switching | Light / Dark mode | ✅ Completed | - |
-| Modular Architecture | Component-driven, scalable structure | ✅ Completed | Add feature modules |
-| Personal Homepage | Geek-style landing page | ⏳ Planned | Design layout |
-| Blog System | Markdown-based blog with routing | ⏳ Planned | Architecture design |
-| Project Showcase | Project cards, tags, filtering | ⏳ Planned | UI & data model |
-| Multi-language Support | i18n for UI & content | ⏳ Planned | Add translation layer |
-
----
-
-## 🧩 Project Goals
-
-### Initial Goal  
-A clean, interactive online resume with PDF export.
-
-### Current Goal  
-A unified personal developer platform combining:
-
-- Interactive resume
-- Personal homepage
-- Blog system
-- Project showcase
-
-### Long-term Vision  
-A fully extensible personal brand system for developers.
-
----
-
-## 🛠 Tech Stack
-
-- **React 18**
-- **TypeScript**
-- **Material UI (MUI v5)**
-- **React Router**
-- **CSS print optimization**
-- **Modular architecture (components / modules / features)**
-
----
-
-## 📁 Project Structure
-
-Reconstructing and adjusting currently... ...
-
-
----
-
-## 🧭 Routing Structure
-
-Reconstructing and adjusting currently... ...
-
----
-
-## 🖨 Print Optimization
-
-The project includes:
-
-- A4‑friendly layout  
-- Print-specific typography  
-- Background & color adjustments  
-- Font fallback for multilingual support  
-- Material UI overrides for print mode  
-
----
-
-## 🚀 Development
-
-### Install
+```text
+ResumeBuilder/
+├─ readme.md
+├─ docs/
+│  ├─ project-architecture.md
+│  ├─ portfolio-showcase-design-plan.md
+│  ├─ homepage-concepts/
+│  └─ cyberpunk-component-atlas/
+├─ resume-react/
+│  ├─ package.json
+│  ├─ src/
+│  │  ├─ app/
+│  │  ├─ content/
+│  │  ├─ domain/
+│  │  ├─ features/
+│  │  ├─ platform/
+│  │  ├─ shared/
+│  │  └─ tests/
+│  └─ public/
+├─ visual-tests/
+└─ playwright.config.ts
 ```
+
+## Platform Modules
+
+```mermaid
+flowchart LR
+    Home["Home"] --> Resume["Resume"]
+    Home --> Blog["Blog"]
+    Home --> Portfolio["Portfolio"]
+    Home --> Showcase["Showcase"]
+    Resume --> Sync["Content Sync"]
+    Sync --> Portfolio
+    Sync --> Showcase
+    Blog --> Home
+    Portfolio --> Showcase
+```
+
+## Current Scope
+
+| Area | Purpose | Current shape |
+| --- | --- | --- |
+| `home` | Platform landing hub | Intro, featured work, resume profiles, recent writing, contact |
+| `resume` | Authoring + viewing + printing | Template viewers, local drafts, editor, print routes |
+| `blog` | Writing system | Official content loading, local authoring, management routes |
+| `portfolio` | Structured project catalog | Index, detail pages, official/template content source support |
+| `showcase` | Narrative case-study layer | Collections, highlighted stories, portfolio cross-links |
+| `preferences` | Presentation/runtime controls | Theme, edit mode, content-source, and UI preferences |
+| `workspace` | Cross-module coordination | Sync suggestions, readiness, notifications |
+
+## Architecture Docs
+
+- [Project architecture and Mermaid diagrams](docs/project-architecture.md)
+- [Portfolio and showcase design plan](docs/portfolio-showcase-design-plan.md)
+- [Homepage concept references](docs/homepage-concepts/README.md)
+- [Cyberpunk UI component atlas](docs/cyberpunk-component-atlas/README.md)
+
+## Runtime Composition
+
+The runtime is feature-driven rather than page-driven:
+
+- `createPlatformRuntime()` wires `blog`, `portfolio`, and `showcase` modules.
+- `AppProviders` layers preferences, content-source providers, and workspace state.
+- `AppRoutes` lazy-loads module entry routes under a shared `PlatformShell`.
+
+For the full route map, provider graph, sync flows, and content-model diagrams, see [docs/project-architecture.md](docs/project-architecture.md).
+
+## Development
+
+### App
+
+```bash
+cd resume-react
 npm install
-```
-
-### Start Dev Server
-```
 npm run dev
 ```
 
-### Build
+### App test suite
+
+```bash
+cd resume-react
+npm test
 ```
-npm run build
+
+### Visual tests
+
+```bash
+npm install
+npm run visual:test
 ```
 
-### Deploy
-Supports GitHub Pages, Vercel, Netlify, or any static hosting.
+## Notes
 
----
-
-## 🗺 Roadmap
-
-- [ ] Personal homepage layout  
-- [ ] Blog system (Markdown + routing)  
-- [ ] Project showcase grid  
-- [ ] Skill matrix visualization  
-- [ ] Multi-language support  
-- [ ] PDF export enhancements  
-- [ ] Theme customization panel  
-
----
-
-## 📄 License
-
-MIT License
+- The old `resume-react/README.md` Vite template has been replaced with an app-specific guide.
+- `docs/project-architecture.md` is the source of truth for structure diagrams and engineering-facing documentation.

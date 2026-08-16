@@ -15,6 +15,7 @@ import {
   resumeSectionSpacingOptions,
   resumeTagDensityOptions,
   resumeTagDisplayModeOptions,
+  resumeTagIconProviderOptions,
   resumeTagShapeOptions,
   resumeThemeOptions,
 } from "../../resumeDesign";
@@ -133,7 +134,7 @@ function SectionOverrideCard({
           <OverrideOptionField
             label="Tag Icon Provider"
             value={override?.tagIconProvider}
-            options={resumeIconProviderOptions}
+            options={resumeTagIconProviderOptions}
             onSelect={(value) => onUpdate(sectionId, { tagIconProvider: value })}
           />
         </>
@@ -268,7 +269,7 @@ export default function ResumeEditorSettingsPanel({
         <OptionField
           label="Tag Icon Provider"
           value={design.tagIconProvider}
-          options={resumeIconProviderOptions}
+          options={resumeTagIconProviderOptions}
           onSelect={(value) => onUpdateDesign("tagIconProvider", value)}
         />
       </section>

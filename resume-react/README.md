@@ -1,73 +1,76 @@
-# React + TypeScript + Vite
+# `resume-react`
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+This folder contains the main React application for the `ResumeBuilder` platform.
 
-Currently, two official plugins are available:
+## What Lives Here
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```text
+resume-react/
+├─ public/
+├─ scripts/
+├─ src/
+│  ├─ app/
+│  ├─ content/
+│  ├─ domain/
+│  ├─ features/
+│  ├─ platform/
+│  ├─ shared/
+│  └─ tests/
+├─ package.json
+├─ tsconfig.app.json
+├─ tsconfig.test.json
+└─ vite.config.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+## App Architecture
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```mermaid
+flowchart LR
+    App["App"] --> Bootstrap["Bootstrap Runtime"]
+    Bootstrap --> Providers["App Providers"]
+    Providers --> Shell["Platform Shell"]
+    Shell --> Routes["Feature Routes"]
+    Routes --> Home["Home"]
+    Routes --> Resume["Resume"]
+    Routes --> Blog["Blog"]
+    Routes --> Portfolio["Portfolio"]
+    Routes --> Showcase["Showcase"]
+    Routes --> Lab["Cyberpunk Lab"]
 ```
+
+## Core Source Areas
+
+| Path | Purpose |
+| --- | --- |
+| `src/app` | bootstrap, routing, shell, module manifest, preferences, workspace |
+| `src/content` | bundled templates, seed content, site profile content |
+| `src/domain` | stable contracts for platform, resume, portfolio, showcase |
+| `src/features` | feature-specific application, infrastructure, routes, and views |
+| `src/platform` | lower-level platform stores and providers |
+| `src/shared` | common UI primitives, wrappers, styles, tokens |
+| `src/tests` | TypeScript-based tests for architecture, content, and feature behavior |
+
+## Module Summary
+
+- `home`: landing hub aggregating resume, portfolio, blog, and contact signals
+- `resume`: template viewing, local document authoring, editing, and printing
+- `blog`: local authoring plus official-content loading
+- `portfolio`: structured project catalog and project detail pages
+- `showcase`: editorial collections and case-study narratives tied to portfolio projects
+- `lab`: design and interaction exploration surface for cyberpunk-specific components
+
+## Commands
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run test
+npm run lint
+```
+
+## Related Docs
+
+- [Root overview](../readme.md)
+- [Architecture diagrams](../docs/project-architecture.md)
+- [Portfolio and showcase product plan](../docs/portfolio-showcase-design-plan.md)
