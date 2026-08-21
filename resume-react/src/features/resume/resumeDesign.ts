@@ -4,11 +4,19 @@ import type {
   ResumeAvatarSize,
   ResumeCardPadding,
   ResumeCardRadius,
+  CertificateMediaSettings,
+  ResumeCertificateImageAspect,
+  ResumeCertificateImageFit,
+  ResumeCertificateImageSize,
+  ResumeCertificateImageSpacing,
   ResumeContentWidth,
   ResumeDesignSettings,
   ResumeIconProvider,
   ResumeSectionAppearanceOverride,
   ResumeSectionAppearanceOverrides,
+  ResumeCollectionSectionId,
+  ResumeSectionContentLayout,
+  ResumeSectionContentLayouts,
   ResumeSectionSpacing,
   ResumeSectionId,
   ResumeTagDisplayMode,
@@ -31,7 +39,14 @@ export const defaultResumeDesignSettings: ResumeDesignSettings = {
   tagIconProvider: "local",
   avatarSize: "md",
   avatarShape: "ring",
+  certificateMedia: {
+    size: "standard",
+    spacing: "normal",
+    fit: "contain",
+    aspect: "natural",
+  },
   sectionAppearanceOverrides: {},
+  sectionContentLayouts: {},
 };
 
 export function createDefaultResumeDocumentDesignSettings(): ResumeDesignSettings {
@@ -48,12 +63,35 @@ export function createDefaultResumeDocumentDesignSettings(): ResumeDesignSetting
 
 export const resumeDesignSections = [
   { id: "layout", label: "Layout" },
+  { id: "content-layouts", label: "Content Layouts" },
   { id: "components", label: "Components" },
   { id: "icons", label: "Icons" },
   { id: "tags", label: "Tags" },
   { id: "section-overrides", label: "Section Overrides" },
   { id: "actions", label: "Actions" },
 ] as const;
+
+export const resumeCollectionSectionIds = ["skills", "projects", "experience", "education", "certificates"] as const satisfies readonly ResumeCollectionSectionId[];
+
+export const defaultResumeSectionContentLayouts: Record<ResumeCollectionSectionId, ResumeSectionContentLayout> = {
+  skills: "horizontal",
+  projects: "vertical",
+  experience: "timeline",
+  education: "vertical",
+  certificates: "vertical",
+};
+
+export const resumeSectionContentLayoutOptions: Array<{ id: Exclude<ResumeSectionContentLayout, "timeline">; label: string }> = [
+  { id: "vertical", label: "Vertical" },
+  { id: "horizontal", label: "Horizontal" },
+  { id: "grid", label: "Grid" },
+  { id: "adaptive", label: "Adaptive" },
+];
+
+export const resumeExperienceContentLayoutOptions: Array<{ id: ResumeSectionContentLayout; label: string }> = [
+  ...resumeSectionContentLayoutOptions,
+  { id: "timeline", label: "Timeline" },
+];
 
 export const resumeContentWidthOptions: Array<{ id: ResumeContentWidth; label: string }> = [
   { id: "standard", label: "Standard" },
@@ -126,6 +164,29 @@ export const resumeAvatarShapeOptions: Array<{ id: ResumeAvatarShape; label: str
   { id: "clipped", label: "Clipped" },
 ];
 
+export const resumeCertificateImageSizeOptions: Array<{ id: ResumeCertificateImageSize; label: string }> = [
+  { id: "compact", label: "Compact" },
+  { id: "standard", label: "Standard" },
+  { id: "large", label: "Large" },
+];
+
+export const resumeCertificateImageSpacingOptions: Array<{ id: ResumeCertificateImageSpacing; label: string }> = [
+  { id: "tight", label: "Tight" },
+  { id: "normal", label: "Normal" },
+  { id: "relaxed", label: "Relaxed" },
+];
+
+export const resumeCertificateImageFitOptions: Array<{ id: ResumeCertificateImageFit; label: string }> = [
+  { id: "contain", label: "Contain" },
+  { id: "cover", label: "Cover" },
+];
+
+export const resumeCertificateImageAspectOptions: Array<{ id: ResumeCertificateImageAspect; label: string }> = [
+  { id: "natural", label: "Natural" },
+  { id: "landscape", label: "Landscape" },
+  { id: "document", label: "Document" },
+];
+
 export function normalizeResumeDesignSettings(candidate: unknown): ResumeDesignSettings {
   const value = candidate && typeof candidate === "object" ? (candidate as Partial<ResumeDesignSettings>) : {};
 
@@ -142,7 +203,9 @@ export function normalizeResumeDesignSettings(candidate: unknown): ResumeDesignS
     tagIconProvider: normalizeTagIconProvider(value.tagIconProvider),
     avatarSize: normalizeAvatarSize(value.avatarSize),
     avatarShape: normalizeAvatarShape(value.avatarShape),
+    certificateMedia: normalizeCertificateMediaSettings(value.certificateMedia),
     sectionAppearanceOverrides: normalizeSectionAppearanceOverrides(value.sectionAppearanceOverrides),
+    sectionContentLayouts: normalizeSectionContentLayouts(value.sectionContentLayouts),
   };
 }
 
@@ -156,11 +219,19 @@ export function resolveResumeSectionAppearance(design: ResumeDesignSettings, sec
   };
 }
 
+export function resolveResumeSectionContentLayout(
+  design: ResumeDesignSettings,
+  sectionId: ResumeCollectionSectionId,
+): ResumeSectionContentLayout {
+  return design.sectionContentLayouts[sectionId] ?? defaultResumeSectionContentLayouts[sectionId];
+}
+
 export function getResumeDesignScopeProps(design: ResumeDesignSettings) {
   return {
     className: "pg-resume-design",
     "data-resume-theme": design.themeId,
     "data-avatar-shape": design.avatarShape,
+    "data-certificate-image-aspect": design.certificateMedia.aspect,
     style: {
       "--resume-content-max-width": design.contentWidth === "wide" ? "84rem" : "72rem",
       "--resume-section-gap": design.sectionSpacing === "tight"
@@ -190,6 +261,17 @@ export function getResumeDesignScopeProps(design: ResumeDesignSettings) {
       "--resume-tag-font-size": design.tagDensity === "compact" ? "0.74rem" : "0.78rem",
       "--resume-avatar-size": design.avatarSize === "sm" ? "80px" : design.avatarSize === "lg" ? "112px" : "96px",
       "--resume-avatar-size-print": design.avatarSize === "sm" ? "72px" : design.avatarSize === "lg" ? "88px" : "80px",
+      "--resume-certificate-image-max-height": design.certificateMedia.size === "compact"
+        ? "10rem"
+        : design.certificateMedia.size === "large"
+          ? "22rem"
+          : "16rem",
+      "--resume-certificate-media-gap": design.certificateMedia.spacing === "tight"
+        ? "var(--space-2)"
+        : design.certificateMedia.spacing === "relaxed"
+          ? "var(--space-5)"
+          : "var(--space-3)",
+      "--resume-certificate-image-fit": design.certificateMedia.fit,
     } as CSSProperties,
 } as const;
 }
@@ -246,6 +328,17 @@ function normalizeAvatarShape(value: unknown): ResumeAvatarShape {
   return value === "hex" || value === "clipped" ? value : defaultResumeDesignSettings.avatarShape;
 }
 
+function normalizeCertificateMediaSettings(value: unknown): CertificateMediaSettings {
+  const candidate = value && typeof value === "object" ? (value as Partial<CertificateMediaSettings>) : {};
+
+  return {
+    size: candidate.size === "compact" || candidate.size === "large" ? candidate.size : defaultResumeDesignSettings.certificateMedia.size,
+    spacing: candidate.spacing === "tight" || candidate.spacing === "relaxed" ? candidate.spacing : defaultResumeDesignSettings.certificateMedia.spacing,
+    fit: candidate.fit === "cover" ? candidate.fit : defaultResumeDesignSettings.certificateMedia.fit,
+    aspect: candidate.aspect === "landscape" || candidate.aspect === "document" ? candidate.aspect : defaultResumeDesignSettings.certificateMedia.aspect,
+  };
+}
+
 function normalizeSectionAppearanceOverrides(value: unknown): ResumeSectionAppearanceOverrides {
   if (!value || typeof value !== "object") {
     return {};
@@ -263,6 +356,36 @@ function normalizeSectionAppearanceOverrides(value: unknown): ResumeSectionAppea
   });
 
   return overrides;
+}
+
+function normalizeSectionContentLayouts(value: unknown): ResumeSectionContentLayouts {
+  if (!value || typeof value !== "object") {
+    return {};
+  }
+
+  const candidate = value as Partial<Record<ResumeCollectionSectionId, unknown>>;
+  const layouts: ResumeSectionContentLayouts = {};
+
+  resumeCollectionSectionIds.forEach((sectionId) => {
+    const layout = normalizeSectionContentLayout(candidate[sectionId], sectionId);
+
+    if (layout) {
+      layouts[sectionId] = layout;
+    }
+  });
+
+  return layouts;
+}
+
+function normalizeSectionContentLayout(
+  value: unknown,
+  sectionId: ResumeCollectionSectionId,
+): ResumeSectionContentLayout | null {
+  if (value === "vertical" || value === "horizontal" || value === "grid" || value === "adaptive") {
+    return value;
+  }
+
+  return value === "timeline" && sectionId === "experience" ? value : null;
 }
 
 function normalizeSectionAppearanceOverride(value: unknown): ResumeSectionAppearanceOverride | null {

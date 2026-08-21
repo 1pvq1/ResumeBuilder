@@ -43,7 +43,14 @@ const resumeDrafts: ResumeDocument[] = [
       tagIconProvider: "local",
       avatarSize: "md",
       avatarShape: "ring",
+      certificateMedia: {
+        size: "standard",
+        spacing: "normal",
+        fit: "contain",
+        aspect: "natural",
+      },
       sectionAppearanceOverrides: {},
+      sectionContentLayouts: {},
     },
     about: {
       name: "张三",

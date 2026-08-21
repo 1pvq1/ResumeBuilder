@@ -128,6 +128,7 @@ export function normalizeResumeEditorPreferences(value: unknown): ResumeEditorPr
   return {
     splitPaneRatio: normalizeResumeEditorSplitPaneRatio(candidate.splitPaneRatio),
     entryLayout: normalizeResumeEditorEntryLayout(candidate.entryLayout),
+    expandedRailGroupIds: normalizeResumeEditorRailGroupIds(candidate.expandedRailGroupIds),
   };
 }
 
@@ -141,6 +142,23 @@ export function normalizeResumeEditorSplitPaneRatio(value: unknown) {
 
 export function normalizeResumeEditorEntryLayout(value: unknown): ResumeEditorPreferences["entryLayout"] {
   return value === "stacked" ? value : DEFAULT_RESUME_EDITOR_PREFERENCES.entryLayout;
+}
+
+export function normalizeResumeEditorRailGroupIds(value: unknown): ResumeEditorPreferences["expandedRailGroupIds"] {
+  if (!Array.isArray(value)) {
+    return DEFAULT_RESUME_EDITOR_PREFERENCES.expandedRailGroupIds;
+  }
+
+  const supported = new Set<ResumeEditorPreferences["expandedRailGroupIds"][number]>([
+    "data-sections",
+    "data-tools",
+    "look-appearance",
+    "look-overrides",
+  ]);
+
+  return [...new Set(value.filter((item): item is ResumeEditorPreferences["expandedRailGroupIds"][number] =>
+    typeof item === "string" && supported.has(item as ResumeEditorPreferences["expandedRailGroupIds"][number]),
+  ))];
 }
 
 export function normalizeHomePreferences(preferences: unknown): HomePreferences {

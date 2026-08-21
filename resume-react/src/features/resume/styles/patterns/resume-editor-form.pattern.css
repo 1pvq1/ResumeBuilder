@@ -176,6 +176,91 @@
     gap: var(--space-3);
   }
 
+  .pg-resume-editor__certificate-media-picker {
+    display: grid;
+    grid-template-columns: minmax(11rem, 15rem) minmax(0, 1fr);
+    gap: var(--space-4);
+    align-items: start;
+    padding: var(--space-3);
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 72%, transparent);
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--color-surface) 82%, transparent);
+  }
+
+  .pg-resume-editor__certificate-media-preview {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pg-resume-editor__certificate-media-preview img {
+    display: block;
+    width: 100%;
+    min-height: 7rem;
+    max-height: 10rem;
+    object-fit: contain;
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 70%, transparent);
+    border-radius: var(--radius-small);
+    background: color-mix(in srgb, var(--color-bg) 58%, var(--color-surface));
+  }
+
+  .pg-resume-editor__certificate-media-preview p {
+    display: grid;
+    min-height: 7rem;
+    place-items: center;
+    margin: 0;
+    padding: var(--space-3);
+    border: var(--border-width-1) dashed color-mix(in srgb, var(--color-border) 78%, transparent);
+    border-radius: var(--radius-small);
+    color: var(--color-text-muted);
+    font-size: 0.84rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+
+  .pg-resume-editor__certificate-samples {
+    display: grid;
+    gap: var(--space-2);
+  }
+
+  .pg-resume-editor__certificate-sample-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+
+  .pg-resume-editor__certificate-sample {
+    display: grid;
+    grid-template-columns: 2.75rem minmax(0, 1fr);
+    gap: 0.55rem;
+    align-items: center;
+    min-width: 0;
+    padding: 0.35rem;
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 72%, transparent);
+    border-radius: var(--radius-small);
+    color: var(--color-text-muted);
+    background: color-mix(in srgb, var(--color-bg) 46%, var(--color-surface));
+    cursor: pointer;
+    font: inherit;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-align: left;
+  }
+
+  .pg-resume-editor__certificate-sample:hover,
+  .pg-resume-editor__certificate-sample--selected {
+    border-color: color-mix(in srgb, var(--color-accent) 62%, var(--color-border));
+    color: var(--color-text);
+    background: color-mix(in srgb, var(--color-accent-soft) 58%, var(--color-surface));
+  }
+
+  .pg-resume-editor__certificate-sample img {
+    display: block;
+    width: 2.75rem;
+    height: 2rem;
+    object-fit: cover;
+    border-radius: calc(var(--radius-small) * 0.72);
+  }
+
   .pg-resume-editor[data-surface="split"] .pg-resume-editor__array-item {
     gap: var(--space-3);
     padding: var(--space-3);

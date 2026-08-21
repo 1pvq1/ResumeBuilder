@@ -22,6 +22,7 @@ export default function ResumeThemeScope({
       data-theme={resolvedThemeId}
       data-mode={mode}
       data-avatar-shape={designScope["data-avatar-shape"]}
+      data-certificate-image-aspect={designScope["data-certificate-image-aspect"]}
       data-resume-theme={designScope["data-resume-theme"]}
       {...getCyberpunkScopeAttributes(cyberpunk)}
       style={{

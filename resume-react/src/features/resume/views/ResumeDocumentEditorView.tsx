@@ -3,7 +3,8 @@ import type { ResumeDocument, ResumeSectionAppearanceOverride, ResumeSectionId }
 import { useAppPreferences } from "../../../app/preferences/AppPreferencesProvider";
 import ResumeEditorShell from "../components/editor/ResumeEditorShell";
 import ResumeEditorSectionNav from "../components/editor/ResumeEditorSectionNav";
-import ResumeEditorSettingsPanel from "../components/editor/ResumeEditorSettingsPanel";
+import ResumeLookInspector from "../components/editor/look/ResumeLookInspector";
+import ResumeDesignSummary from "../components/editor/look/ResumeDesignSummary";
 import { ResumeEditorPreviewProvider } from "../components/editor/ResumeEditorPreviewContext";
 import ResumeAboutSection from "../components/editor/sections/ResumeAboutSection";
 import ResumeCertificatesSection from "../components/editor/sections/ResumeCertificatesSection";
@@ -19,6 +20,8 @@ import type { EditorMode, ResumeEditorSplitDisplayMode, SaveState, SurfaceMode }
 import type { DraftUpdater } from "../viewmodels/useResumeDocumentEditorViewModel";
 import { useResumeEditorWorkspaceCoordinator } from "../viewmodels/useResumeEditorWorkspaceCoordinator";
 import type { ResumeDesignSettings } from "../../../content/types";
+import type { ResumeEditorRailGroupId } from "../../../app/preferences/types";
+import ResumeMiniPreview from "../components/editor/look/ResumeMiniPreview";
 
 export default function ResumeDocumentEditorView({
   draft,
@@ -56,6 +59,19 @@ export default function ResumeDocumentEditorView({
   const { openSettingsPanel, resumeEditor, setResumeEditorPreference } = useAppPreferences();
   const workspace = useResumeEditorWorkspaceCoordinator(draft, surfaceMode);
   const isSplitSectionFocus = surfaceMode === "split" && editorMode === "data" && workspace.splitDisplayMode === "section-focus" && workspace.canUseSplitFocusMode;
+  const showLookDock = editorMode === "look" && surfaceMode === "form" && workspace.canShowLookSummaryDock;
+
+  function setRailGroupExpanded(groupId: ResumeEditorRailGroupId, expanded: boolean) {
+    const current = resumeEditor.expandedRailGroupIds;
+    const next = expanded
+      ? [...new Set([...current, groupId])]
+      : current.filter((id) => id !== groupId);
+    setResumeEditorPreference("expandedRailGroupIds", next);
+  }
+
+  function toggleRailGroup(groupId: ResumeEditorRailGroupId) {
+    setRailGroupExpanded(groupId, !resumeEditor.expandedRailGroupIds.includes(groupId));
+  }
 
   const dataPanelsBySection: Record<"overview" | "about" | "skills" | "projects" | "experience" | "education" | "certificates", ReactNode> = {
     overview: <ResumeOverviewSection draft={draft} onUpdateDraft={onUpdateDraft} />,
@@ -109,10 +125,10 @@ export default function ResumeDocumentEditorView({
     ),
   };
 
-  const dataContent = isSplitSectionFocus
-    ? dataPanelsBySection[workspace.focusedSectionId]
-    : (
-      <>
+  const dataContent = (
+    <div id="resume-editor-data-surface" className="pg-resume-editor__data-surface">
+      {isSplitSectionFocus ? dataPanelsBySection[workspace.focusedSectionId] : (
+        <>
         {dataPanelsBySection.overview}
         {dataPanelsBySection.about}
         {dataPanelsBySection.skills}
@@ -120,17 +136,24 @@ export default function ResumeDocumentEditorView({
         {dataPanelsBySection.experience}
         {dataPanelsBySection.education}
         {dataPanelsBySection.certificates}
-      </>
-    );
+        </>
+      )}
+    </div>
+  );
 
   const lookContent = (
-    <ResumeEditorSettingsPanel
+    <ResumeLookInspector
       design={draft.design}
+      saveState={saveState}
+      activeTab={workspace.lookTab}
+      activeOverrideSectionId={workspace.activeLookOverrideSectionId}
+      onActiveTabChange={workspace.setLookTab}
+      onActiveNavigationChange={workspace.setActiveLookNavigationId}
+      onActiveOverrideSectionChange={workspace.setActiveLookOverrideSectionId}
       onUpdateDesign={onUpdateDesign}
       onUpdateSectionAppearance={onUpdateSectionAppearance}
       onResetSectionAppearance={onResetSectionAppearance}
       onResetDesign={onResetDesign}
-      onOpenAppSettings={() => openSettingsPanel("appearance")}
     />
   );
 
@@ -169,13 +192,44 @@ export default function ResumeDocumentEditorView({
             splitDisplayMode={workspace.splitDisplayMode}
             focusedSectionId={workspace.focusedSectionId}
             setEditorMode={setEditorMode}
-            onDataSectionSelect={workspace.setFocusedSectionId}
+            onDataSectionSelect={(sectionId) => {
+              setRailGroupExpanded("data-sections", true);
+              workspace.setFocusedSectionId(sectionId);
+            }}
+            activeLookNavigationId={workspace.activeLookNavigationId}
+            onLookNavigationSelect={(navigationId) => {
+              setRailGroupExpanded(navigationId === "editor-look-section-overrides" ? "look-overrides" : "look-appearance", true);
+              workspace.selectLookNavigation(navigationId);
+              window.requestAnimationFrame(() => {
+                const target = document.getElementById(navigationId);
+                const viewport = document.getElementById("resume-editor-form-viewport");
+
+                if (target && viewport?.classList.contains("pg-resume-editor__form-viewport--split")) {
+                  viewport.scrollTo({ top: target.offsetTop - 16, behavior: "smooth" });
+                  return;
+                }
+
+                target?.scrollIntoView({ behavior: "smooth", block: "start" });
+              });
+            }}
             onOpenAppSettings={() => openSettingsPanel("appearance")}
+            expandedGroupIds={resumeEditor.expandedRailGroupIds}
+            onToggleGroup={toggleRailGroup}
           />
         }
         formContent={
           editorMode === "look" ? lookContent : dataContent
         }
+        lookSummary={showLookDock ? (
+          <ResumeDesignSummary
+            aside
+            design={draft.design}
+            saveState={saveState}
+            overrideCount={Object.keys(draft.design.sectionAppearanceOverrides).length}
+            reference={<ResumeMiniPreview resume={previewResume} />}
+            onOpenPreview={() => setSurfaceMode("preview")}
+          />
+        ) : null}
         previewContent={
           <ResumeThemeScope design={previewResume.design}>
             <ResumeSections

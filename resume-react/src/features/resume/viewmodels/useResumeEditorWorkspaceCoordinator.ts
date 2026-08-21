@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ResumeDocument, ResumeSectionId } from "../../../content/types";
 import { resumeSectionNav } from "../config";
-import type { ResumeEditorSplitDisplayMode, SurfaceMode } from "../resume.constants";
+import type { ResumeEditorSplitDisplayMode, ResumeLookInspectorTab, ResumeLookNavigationId, SurfaceMode } from "../resume.constants";
 import { defaultResumeEditorSplitDisplayMode } from "../resume.constants";
 
 export type ResumeEditorCollectionId = "projects" | "experience" | "education" | "certificates";
@@ -71,6 +71,9 @@ export function useResumeEditorWorkspaceCoordinator(
   const [splitDisplayMode, setSplitDisplayMode] = useState<ResumeEditorSplitDisplayMode>(defaultResumeEditorSplitDisplayMode);
   const [focusedSectionId, setFocusedSectionId] = useState<ResumeSectionId>("about");
   const [activePreviewTargetId, setActivePreviewTargetId] = useState<string | null>(null);
+  const [lookTab, setLookTab] = useState<ResumeLookInspectorTab>("global");
+  const [activeLookNavigationId, setActiveLookNavigationId] = useState<ResumeLookNavigationId>("editor-look-layout");
+  const [activeLookOverrideSectionId, setActiveLookOverrideSectionId] = useState<ResumeSectionId>("about");
   const previewHighlightTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -123,6 +126,7 @@ export function useResumeEditorWorkspaceCoordinator(
 
   const activeSkillItemIndex = activeSkillItemIndexByGroup[activeSkillGroupIndex] ?? 0;
   const splitDesktopVisible = viewportWidth >= 1024;
+  const canShowLookSummaryDock = viewportWidth >= 1440;
   const canUseSplitFocusMode = surfaceMode === "split" && splitDesktopVisible;
   const normalizedFocusedSectionId = resolveFocusedResumeSectionId(focusedSectionId, draft);
 
@@ -146,9 +150,15 @@ export function useResumeEditorWorkspaceCoordinator(
     }, delayMs);
   }
 
+  function selectLookNavigation(navigationId: ResumeLookNavigationId) {
+    setActiveLookNavigationId(navigationId);
+    setLookTab(navigationId === "editor-look-section-overrides" ? "section-overrides" : "global");
+  }
+
   return {
     layoutMode,
     splitDesktopVisible,
+    canShowLookSummaryDock,
     splitDisplayMode,
     setSplitDisplayMode,
     focusedSectionId: normalizedFocusedSectionId,
@@ -157,6 +167,16 @@ export function useResumeEditorWorkspaceCoordinator(
     activePreviewTargetId,
     activatePreviewTarget,
     clearPreviewTarget,
+    lookTab,
+    setLookTab: (tab: ResumeLookInspectorTab) => {
+      setLookTab(tab);
+      setActiveLookNavigationId(tab === "section-overrides" ? "editor-look-section-overrides" : "editor-look-layout");
+    },
+    activeLookNavigationId,
+    setActiveLookNavigationId,
+    activeLookOverrideSectionId,
+    setActiveLookOverrideSectionId: (sectionId: ResumeSectionId) => setActiveLookOverrideSectionId(resolveFocusedResumeSectionId(sectionId, draft)),
+    selectLookNavigation,
     collectionIndices,
     setCollectionIndex: (collectionId: ResumeEditorCollectionId, nextIndex: number) =>
       setCollectionIndices((current) => ({

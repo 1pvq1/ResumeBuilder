@@ -1,6 +1,7 @@
 import type { ResumeDocument } from "../../../../../content/types";
 import ResumeField from "../fields/ResumeField";
 import ArrayItemToolbar from "../shared/ArrayItemToolbar";
+import CertificateImagePicker from "../shared/CertificateImagePicker";
 import ResumeEditorEntryShell from "../shared/ResumeEditorEntryShell";
 import ResumeEditorTabs from "../shared/ResumeEditorTabs";
 import ResumeSectionCard from "../shared/ResumeSectionCard";
@@ -25,6 +26,20 @@ export default function ResumeCertificatesSection({
   onSelectIndex: (index: number) => void;
 }) {
   const activeCertificate = draft.certificates[activeIndex];
+
+  function updateActiveCertificate(patch: Partial<typeof activeCertificate>) {
+    if (!activeCertificate) {
+      return;
+    }
+
+    onUpdateDraft((current) => ({
+      ...current,
+      certificates: replaceItem(current.certificates, activeIndex, {
+        ...activeCertificate,
+        ...patch,
+      }),
+    }));
+  }
 
   return (
     <ResumeSectionCard
@@ -110,73 +125,37 @@ export default function ResumeCertificatesSection({
                 label="Certificate Name"
                 value={activeCertificate.name}
                 previewTargetId={`certificates.${activeIndex}.heading`}
-                onChange={(value) =>
-                  onUpdateDraft((current) => ({
-                    ...current,
-                    certificates: replaceItem(current.certificates, activeIndex, {
-                      ...activeCertificate,
-                      name: value,
-                    }),
-                  }))
-                }
+                onChange={(value) => updateActiveCertificate({ name: value })}
               />
               <ResumeField
                 label="Organization"
                 value={activeCertificate.org ?? ""}
                 previewTargetId={`certificates.${activeIndex}.meta`}
-                onChange={(value) =>
-                  onUpdateDraft((current) => ({
-                    ...current,
-                    certificates: replaceItem(current.certificates, activeIndex, {
-                      ...activeCertificate,
-                      org: value,
-                    }),
-                  }))
-                }
+                onChange={(value) => updateActiveCertificate({ org: value })}
               />
               <ResumeField
                 label="Time"
                 value={activeCertificate.time ?? ""}
                 previewTargetId={`certificates.${activeIndex}.meta`}
-                onChange={(value) =>
-                  onUpdateDraft((current) => ({
-                    ...current,
-                    certificates: replaceItem(current.certificates, activeIndex, {
-                      ...activeCertificate,
-                      time: value,
-                    }),
-                  }))
-                }
+                onChange={(value) => updateActiveCertificate({ time: value })}
               />
               <ResumeField
                 label="Credential ID"
                 value={activeCertificate.id ?? ""}
                 previewTargetId={`certificates.${activeIndex}.meta`}
-                onChange={(value) =>
-                  onUpdateDraft((current) => ({
-                    ...current,
-                    certificates: replaceItem(current.certificates, activeIndex, {
-                      ...activeCertificate,
-                      id: value,
-                    }),
-                  }))
-                }
+                onChange={(value) => updateActiveCertificate({ id: value })}
               />
               <ResumeField
                 label="Image Path"
                 value={activeCertificate.img ?? ""}
                 previewTargetId={`certificates.${activeIndex}.card`}
-                onChange={(value) =>
-                  onUpdateDraft((current) => ({
-                    ...current,
-                    certificates: replaceItem(current.certificates, activeIndex, {
-                      ...activeCertificate,
-                      img: value,
-                    }),
-                  }))
-                }
+                onChange={(value) => updateActiveCertificate({ img: value })}
               />
             </div>
+            <CertificateImagePicker
+              value={activeCertificate.img ?? ""}
+              onChange={(img) => updateActiveCertificate({ img })}
+            />
             </ResumeEditorEntryShell>
           ) : null}
         </div>

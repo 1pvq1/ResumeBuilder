@@ -65,6 +65,14 @@
       gap: var(--space-4);
     }
 
+    .pg-resume-editor[data-look-summary="true"] .pg-resume-editor__content--form {
+      grid-template-columns: 1fr;
+    }
+
+    .pg-resume-editor__look-summary {
+      position: static;
+    }
+
     .o-container.pg-resume-index,
     .o-container.pg-resume-viewer__content,
     .o-container.pg-resume-editor__frame {
@@ -213,10 +221,6 @@
 
     .pg-resume-editor__entry-header .pg-resume-editor__array-actions {
       justify-content: flex-start;
-    }
-
-    .pg-resume-editor-settings__action-buttons {
-      align-items: stretch;
     }
 
     .pg-resume-template-filter-bar {

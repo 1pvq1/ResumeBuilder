@@ -7,6 +7,7 @@ export type ResumeTemplateCategoryId = "broad" | "mobile" | "applications" | "sy
 export type ResumeDocumentId = string;
 export type ResumeDocumentStatus = "draft";
 export type ResumeSectionId = "about" | "skills" | "projects" | "experience" | "education" | "certificates";
+export type ResumeCollectionSectionId = Exclude<ResumeSectionId, "about">;
 export type ResumeTemplateViewMode = "grid" | "list";
 export type ResumeThemeChoice = ThemeId | "app";
 export type ResumeContentWidth = "standard" | "wide";
@@ -20,6 +21,12 @@ export type ResumeTagDensity = "compact" | "normal";
 export type ResumeTagDisplayMode = "text" | "icon" | "icon-text";
 export type ResumeAvatarSize = "sm" | "md" | "lg";
 export type ResumeAvatarShape = "ring" | "hex" | "clipped";
+export type ResumeCertificateImageSize = "compact" | "standard" | "large";
+export type ResumeCertificateImageSpacing = "tight" | "normal" | "relaxed";
+export type ResumeCertificateImageFit = "contain" | "cover";
+export type ResumeCertificateImageAspect = "natural" | "landscape" | "document";
+export type ResumeSectionContentLayout = "vertical" | "horizontal" | "grid" | "adaptive" | "timeline";
+export type ResumeSectionContentLayouts = Partial<Record<ResumeCollectionSectionId, ResumeSectionContentLayout>>;
 
 export interface ResumeTemplateCategory { id: ResumeTemplateCategoryId; label: string; }
 export interface ResumeTemplateFilter { categoryId?: ResumeTemplateCategoryId; tag?: string; query?: string; }
@@ -51,6 +58,13 @@ export type ResumeSectionVisibility = Record<ResumeSectionId, boolean>;
 export interface ResumeSectionAppearanceOverride { iconProvider?: ResumeIconProvider; tagDisplayMode?: ResumeTagDisplayMode; tagIconProvider?: ResumeTagIconProvider; }
 export type ResumeSectionAppearanceOverrides = Partial<Record<ResumeSectionId, ResumeSectionAppearanceOverride>>;
 
+export interface CertificateMediaSettings {
+  size: ResumeCertificateImageSize;
+  spacing: ResumeCertificateImageSpacing;
+  fit: ResumeCertificateImageFit;
+  aspect: ResumeCertificateImageAspect;
+}
+
 export interface ResumeDesignSettings {
   themeId: ResumeThemeChoice;
   contentWidth: ResumeContentWidth;
@@ -64,7 +78,9 @@ export interface ResumeDesignSettings {
   tagIconProvider: ResumeTagIconProvider;
   avatarSize: ResumeAvatarSize;
   avatarShape: ResumeAvatarShape;
+  certificateMedia: CertificateMediaSettings;
   sectionAppearanceOverrides: ResumeSectionAppearanceOverrides;
+  sectionContentLayouts: ResumeSectionContentLayouts;
 }
 
 export interface ResumeDocumentMeta { id: ResumeDocumentId; title: string; sourceTemplateId: ResumeTemplateId | null; createdAt: string; updatedAt: string; status: ResumeDocumentStatus; }

@@ -51,6 +51,8 @@ const glyphPaths = {
   ),
   error: <path d="M7 7l10 10M17 7 7 17" />,
   plus: <path d="M12 5v14M5 12h14" />,
+  chevronLeft: <path d="m14.5 5-7 7 7 7" />,
+  chevronRight: <path d="m9.5 5 7 7-7 7" />,
 } as const;
 
 export type CyberpunkGlyphName = keyof typeof glyphPaths;

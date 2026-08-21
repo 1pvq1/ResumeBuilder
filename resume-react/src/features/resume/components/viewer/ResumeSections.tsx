@@ -1,14 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import CyberpunkAvatarFrame from "../../../../shared/ui/CyberpunkAvatarFrame";
 import { classNames } from "../../../../shared/lib/classNames";
 import CyberpunkTimeline from "../../../../shared/ui/CyberpunkTimeline";
 import { useAppPreferences } from "../../../../app/preferences/AppPreferencesProvider";
 import { resolveTimelineAppearance } from "../../../../app/preferences/timelineAppearance";
 import { deriveResumeExpertise, isSectionVisible, type RenderableResume } from "../../mappers/resumeRender.mapper";
-import { resolveResumeSectionAppearance } from "../../resumeDesign";
+import { scoreResumeCollectionContent } from "../../mappers/resumeCollectionLayout";
+import { resolveResumeSectionAppearance, resolveResumeSectionContentLayout } from "../../resumeDesign";
 import { describeResumeNameStyle, formatResumeDisplayName } from "../../resumeIdentity";
 import ResumeIcon, { type ResumeSemanticIconId } from "./ResumeIcon";
 import ResumeTagList from "./ResumeTagList";
+import ResumeCollectionLayout from "./ResumeCollectionLayout";
 import type { ResumeSectionId } from "../../../../content/types";
 
 function IconHeading({
@@ -37,18 +39,24 @@ function IconHeading({
 function CertificateImage({ src, alt }: { src?: string; alt: string }) {
   const [hidden, setHidden] = useState(false);
 
+  useEffect(() => {
+    setHidden(false);
+  }, [src]);
+
   if (!src || hidden) {
     return null;
   }
 
   return (
-    <img
-      src={src}
-      alt={alt}
-      className="p-resume-certificate__image"
-      loading="lazy"
-      onError={() => setHidden(true)}
-    />
+    <figure className="p-resume-certificate__media">
+      <img
+        src={src}
+        alt={alt}
+        className="p-resume-certificate__image"
+        loading="lazy"
+        onError={() => setHidden(true)}
+      />
+    </figure>
   );
 }
 
@@ -57,6 +65,41 @@ function splitProjectTech(tech: string) {
     .split(/\s*\+\s*|\s*,\s*/)
     .map((item) => item.trim())
     .filter(Boolean);
+}
+
+function getSkillGroupScore(group: RenderableResume["skills"][number]) {
+  return scoreResumeCollectionContent({
+    text: [group.group, ...group.items.flatMap((item) => [item.title, ...item.list, ...(item.description ?? [])])],
+    listItemCount: group.items.reduce((count, item) => count + item.list.length + (item.description?.length ?? 0), 0),
+  });
+}
+
+function getProjectScore(project: RenderableResume["projects"][number]) {
+  return scoreResumeCollectionContent({
+    text: [project.title, project.time, project.tech, project.repoUrl, project.summary, ...project.contribution],
+    listItemCount: project.contribution.length,
+  });
+}
+
+function getExperienceScore(experience: RenderableResume["experience"][number]) {
+  return scoreResumeCollectionContent({
+    text: [experience.company, experience.role, experience.time, experience.summary, ...experience.details],
+    listItemCount: experience.details.length,
+  });
+}
+
+function getEducationScore(education: RenderableResume["education"][number]) {
+  return scoreResumeCollectionContent({
+    text: [education.school, education.major, education.degree, education.time, ...education.details],
+    listItemCount: education.details.length,
+  });
+}
+
+function getCertificateScore(certificate: RenderableResume["certificates"][number]) {
+  return scoreResumeCollectionContent({
+    text: [certificate.name, certificate.org, certificate.time, certificate.id],
+    hasImage: Boolean(certificate.img),
+  });
 }
 
 function AboutContactItem({
@@ -224,6 +267,11 @@ export function ResumeSectionsContent({
   const experienceAppearance = resolveResumeSectionAppearance(resume.design, "experience");
   const educationAppearance = resolveResumeSectionAppearance(resume.design, "education");
   const certificatesAppearance = resolveResumeSectionAppearance(resume.design, "certificates");
+  const skillsLayout = resolveResumeSectionContentLayout(resume.design, "skills");
+  const projectsLayout = resolveResumeSectionContentLayout(resume.design, "projects");
+  const experienceLayout = resolveResumeSectionContentLayout(resume.design, "experience");
+  const educationLayout = resolveResumeSectionContentLayout(resume.design, "education");
+  const certificatesLayout = resolveResumeSectionContentLayout(resume.design, "certificates");
 
   return (
     <>
@@ -302,9 +350,12 @@ export function ResumeSectionsContent({
           <IconHeading as="h2" glyph="skills" provider={skillsAppearance.iconProvider} className="p-resume-section__title">
             Skills
           </IconHeading>
-          <div className="o-grid" data-columns="2">
-            {resume.skills.map((group, groupIndex) => (
-              <article key={group.group} className="c-card c-card--soft p-resume-skill-group">
+          <ResumeCollectionLayout
+            layout={skillsLayout === "timeline" ? "horizontal" : skillsLayout}
+            items={resume.skills}
+            getScore={getSkillGroupScore}
+            renderItem={(group, groupIndex, itemClassName) => (
+              <article key={`${group.group}-${groupIndex}`} className={classNames("c-card", "c-card--soft", "p-resume-skill-group", itemClassName)}>
                 <h3 {...getPreviewTargetAttributes(`skills.${groupIndex}.group`, highlightedPreviewTargetId)}>{group.group}</h3>
                 {group.items.map((item, itemIndex) => (
                   <div key={item.title} className="o-stack">
@@ -326,8 +377,8 @@ export function ResumeSectionsContent({
                   </div>
                 ))}
               </article>
-            ))}
-          </div>
+            )}
+          />
         </section>
       ) : null}
 
@@ -336,9 +387,12 @@ export function ResumeSectionsContent({
           <IconHeading as="h2" glyph="projects" provider={projectsAppearance.iconProvider} className="p-resume-section__title">
             Projects
           </IconHeading>
-          <div className="p-resume-grid-list">
-            {resume.projects.map((project, projectIndex) => (
-              <article key={`${project.title}-${project.time}`} className="o-stack p-resume-project">
+          <ResumeCollectionLayout
+            layout={projectsLayout === "timeline" ? "vertical" : projectsLayout}
+            items={resume.projects}
+            getScore={getProjectScore}
+            renderItem={(project, projectIndex, itemClassName) => (
+              <article key={`${project.title}-${project.time}-${projectIndex}`} className={classNames("o-stack", "p-resume-project", itemClassName)}>
                 <div className="o-cluster" {...getPreviewTargetAttributes(`projects.${projectIndex}.heading`, highlightedPreviewTargetId)}>
                   <h3>{project.title}</h3>
                   <span className="p-resume-hero__meta">{project.time}</span>
@@ -366,8 +420,8 @@ export function ResumeSectionsContent({
                   ))}
                 </ul>
               </article>
-            ))}
-          </div>
+            )}
+          />
         </section>
       ) : null}
 
@@ -376,25 +430,7 @@ export function ResumeSectionsContent({
           <IconHeading as="h2" glyph="experience" provider={experienceAppearance.iconProvider} className="p-resume-section__title">
             Experience
           </IconHeading>
-          {printMode ? (
-            <div className="p-resume-grid-list">
-              {resume.experience.map((experience, experienceIndex) => (
-                <article key={`${experience.company}-${experience.time}`} className="o-stack">
-                  <div className="o-cluster" {...getPreviewTargetAttributes(`experience.${experienceIndex}.heading`, highlightedPreviewTargetId)}>
-                    <h3>{experience.company}</h3>
-                    <span className="p-resume-hero__meta">{experience.time}</span>
-                  </div>
-                  <p className="p-resume-hero__meta" {...getPreviewTargetAttributes(`experience.${experienceIndex}.role`, highlightedPreviewTargetId)}>{experience.role}</p>
-                  <p className="p-resume-hero__meta" {...getPreviewTargetAttributes(`experience.${experienceIndex}.summary`, highlightedPreviewTargetId)}>{experience.summary}</p>
-                  <ul className="p-resume-list" {...getPreviewTargetAttributes(`experience.${experienceIndex}.details`, highlightedPreviewTargetId)}>
-                    {experience.details.map((detail) => (
-                      <li key={detail}>{detail}</li>
-                    ))}
-                  </ul>
-                </article>
-              ))}
-            </div>
-          ) : (
+          {experienceLayout === "timeline" && !printMode ? (
             <CyberpunkTimeline
               items={resume.experience.map((experience) => ({
                 id: `${experience.company}-${experience.time}`,
@@ -411,6 +447,27 @@ export function ResumeSectionsContent({
               getBodyProps={(_, index) => getPreviewTargetAttributes(`experience.${index}.summary`, highlightedPreviewTargetId)}
               getDetailsProps={(_, index) => getPreviewTargetAttributes(`experience.${index}.details`, highlightedPreviewTargetId)}
             />
+          ) : (
+            <ResumeCollectionLayout
+              layout={experienceLayout === "timeline" ? "vertical" : experienceLayout}
+              items={resume.experience}
+              getScore={getExperienceScore}
+              renderItem={(experience, experienceIndex, itemClassName) => (
+                <article key={`${experience.company}-${experience.time}-${experienceIndex}`} className={classNames("o-stack", itemClassName)}>
+                  <div className="o-cluster" {...getPreviewTargetAttributes(`experience.${experienceIndex}.heading`, highlightedPreviewTargetId)}>
+                    <h3>{experience.company}</h3>
+                    <span className="p-resume-hero__meta">{experience.time}</span>
+                  </div>
+                  <p className="p-resume-hero__meta" {...getPreviewTargetAttributes(`experience.${experienceIndex}.role`, highlightedPreviewTargetId)}>{experience.role}</p>
+                  <p className="p-resume-hero__meta" {...getPreviewTargetAttributes(`experience.${experienceIndex}.summary`, highlightedPreviewTargetId)}>{experience.summary}</p>
+                  <ul className="p-resume-list" {...getPreviewTargetAttributes(`experience.${experienceIndex}.details`, highlightedPreviewTargetId)}>
+                    {experience.details.map((detail) => (
+                      <li key={detail}>{detail}</li>
+                    ))}
+                  </ul>
+                </article>
+              )}
+            />
           )}
         </section>
       ) : null}
@@ -420,9 +477,12 @@ export function ResumeSectionsContent({
           <IconHeading as="h2" glyph="education" provider={educationAppearance.iconProvider} className="p-resume-section__title">
             Education
           </IconHeading>
-          <div className="p-resume-grid-list">
-            {resume.education.map((education, educationIndex) => (
-              <article key={`${education.school}-${education.time}`} className="o-stack">
+          <ResumeCollectionLayout
+            layout={educationLayout === "timeline" ? "vertical" : educationLayout}
+            items={resume.education}
+            getScore={getEducationScore}
+            renderItem={(education, educationIndex, itemClassName) => (
+              <article key={`${education.school}-${education.time}-${educationIndex}`} className={classNames("o-stack", itemClassName)}>
                 <div className="o-cluster" {...getPreviewTargetAttributes(`education.${educationIndex}.heading`, highlightedPreviewTargetId)}>
                   <h3>{education.school}</h3>
                   <span className="p-resume-hero__meta">{education.time}</span>
@@ -436,8 +496,8 @@ export function ResumeSectionsContent({
                   ))}
                 </ul>
               </article>
-            ))}
-          </div>
+            )}
+          />
         </section>
       ) : null}
 
@@ -447,11 +507,14 @@ export function ResumeSectionsContent({
             Certificates
           </IconHeading>
           {resume.certificates.length ? (
-            <div className="p-resume-grid-list">
-              {resume.certificates.map((certificate, certificateIndex) => (
+            <ResumeCollectionLayout
+              layout={certificatesLayout === "timeline" ? "vertical" : certificatesLayout}
+              items={resume.certificates}
+              getScore={getCertificateScore}
+              renderItem={(certificate, certificateIndex, itemClassName) => (
                 <article
-                  key={`${certificate.name}-${certificate.id ?? certificate.time ?? ""}`}
-                  className="o-stack p-resume-certificate"
+                  key={`${certificate.name}-${certificate.id ?? certificate.time ?? ""}-${certificateIndex}`}
+                  className={classNames("o-stack", "p-resume-certificate", itemClassName)}
                   {...getPreviewTargetAttributes(`certificates.${certificateIndex}.card`, highlightedPreviewTargetId)}
                 >
                   <CertificateImage src={certificate.img} alt={certificate.name || "Certificate"} />
@@ -462,8 +525,8 @@ export function ResumeSectionsContent({
                     </p>
                   </div>
                 </article>
-              ))}
-            </div>
+              )}
+            />
           ) : (
             <p className="p-resume-hero__meta">No certificates listed for this resume.</p>
           )}

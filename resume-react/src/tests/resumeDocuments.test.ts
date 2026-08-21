@@ -3,8 +3,10 @@ import { strict as assert } from "node:assert";
 import {
   EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY,
   LEGACY_RESUME_DOCUMENTS_STORAGE_KEY,
+  OLDEST_RESUME_DOCUMENTS_STORAGE_KEY,
   PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY,
   RESUME_DOCUMENTS_STORAGE_KEY,
+  VERY_OLDEST_RESUME_DOCUMENTS_STORAGE_KEY,
   createBlankResumeDocument,
   createResumeDocumentRecord,
   deleteResumeDocumentRecord,
@@ -14,6 +16,7 @@ import {
   updateResumeDocumentRecord,
   type ResumeDocumentsStorage,
 } from "../features/resume/infrastructure/resumeDocumentsRepository";
+import { resolveResumeSectionContentLayout } from "../features/resume/resumeDesign";
 
 function createMemoryStorage(seed: Record<string, string> = {}): ResumeDocumentsStorage & { snapshot: () => Record<string, string> } {
   const store = new Map(Object.entries(seed));
@@ -48,6 +51,12 @@ test("creating a blank resume yields a valid default document shape", () => {
   assert.equal(blankDocument.design.avatarShape, "ring");
   assert.equal(blankDocument.design.iconProvider, "local");
   assert.equal(blankDocument.design.tagDisplayMode, "text");
+  assert.deepEqual(blankDocument.design.certificateMedia, {
+    size: "standard",
+    spacing: "normal",
+    fit: "contain",
+    aspect: "natural",
+  });
   assert.deepEqual(blankDocument.design.sectionAppearanceOverrides.about, {
     tagDisplayMode: "icon",
     tagIconProvider: "brand",
@@ -68,7 +77,7 @@ test("creating and listing resumes persists them in local storage", () => {
     documents?: Array<{ id?: string }>;
   };
 
-  assert.equal(payload.version, 4);
+  assert.equal(payload.version, 6);
   assert.equal(created.design.cardPadding, "normal");
   assert.equal(created.design.tagIconProvider, "local");
   assert.equal(created.design.sectionAppearanceOverrides.about?.tagIconProvider, "brand");
@@ -157,7 +166,7 @@ test("certificate image paths persist through document updates", () => {
 
 test("legacy v1 resume documents gain default design and About expertise settings during normalization", () => {
   const storage = createMemoryStorage({
-    [EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
+    [VERY_OLDEST_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
       version: 1,
       documents: [
         {
@@ -216,9 +225,9 @@ test("legacy v1 resume documents gain default design and About expertise setting
   assert.deepEqual(legacyDocument?.about.expertise, []);
 });
 
-test("previous v3 resume documents gain icon and tag defaults during normalization", () => {
+test("legacy v3 resume documents gain icon and tag defaults during normalization", () => {
   const storage = createMemoryStorage({
-    [PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
+    [EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
       version: 3,
       documents: [
         {
@@ -250,10 +259,59 @@ test("previous v3 resume documents gain icon and tag defaults during normalizati
   assert.equal(migratedDocument?.design.sectionAppearanceOverrides.about?.tagIconProvider, "brand");
 });
 
-test("migrated expertise is seeded from Skills while curated values normalize in stable order", () => {
+test("v4 resume documents gain empty composition overrides while retaining compatibility defaults", () => {
   const source = createBlankResumeDocument();
   const storage = createMemoryStorage({
     [LEGACY_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
+      version: 4,
+      documents: [{
+        ...source,
+        id: "v4-layout-doc",
+        design: {
+          ...source.design,
+          sectionContentLayouts: undefined,
+        },
+      }],
+    }),
+  });
+
+  const migratedDocument = getResumeDocumentRecord("v4-layout-doc", storage);
+
+  assert.deepEqual(migratedDocument?.design.sectionContentLayouts, {});
+  assert.equal(migratedDocument && resolveResumeSectionContentLayout(migratedDocument.design, "skills"), "horizontal");
+  assert.equal(migratedDocument && resolveResumeSectionContentLayout(migratedDocument.design, "experience"), "timeline");
+});
+
+test("v5 resume documents gain normalized certificate media settings", () => {
+  const source = createBlankResumeDocument();
+  const storage = createMemoryStorage({
+    [PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
+      version: 5,
+      documents: [{
+        ...source,
+        id: "v5-certificate-media-doc",
+        design: {
+          ...source.design,
+          certificateMedia: undefined,
+        },
+      }],
+    }),
+  });
+
+  const migratedDocument = getResumeDocumentRecord("v5-certificate-media-doc", storage);
+
+  assert.deepEqual(migratedDocument?.design.certificateMedia, {
+    size: "standard",
+    spacing: "normal",
+    fit: "contain",
+    aspect: "natural",
+  });
+});
+
+test("v2 expertise is seeded from Skills while curated values normalize in stable order", () => {
+  const source = createBlankResumeDocument();
+  const storage = createMemoryStorage({
+    [OLDEST_RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
       version: 2,
       documents: [{
         ...source,
@@ -274,7 +332,7 @@ test("migrated expertise is seeded from Skills while curated values normalize in
 test("malformed stored documents are ignored without breaking the workspace", () => {
   const storage = createMemoryStorage({
     [RESUME_DOCUMENTS_STORAGE_KEY]: JSON.stringify({
-      version: 4,
+      version: 6,
       documents: [
         {
           id: "valid-doc",
@@ -306,6 +364,7 @@ test("malformed stored documents are ignored without breaking the workspace", ()
             avatarSize: "md",
             avatarShape: "ring",
             sectionAppearanceOverrides: {},
+            sectionContentLayouts: {},
           },
           about: {
             name: "Lin An",

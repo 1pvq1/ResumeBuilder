@@ -4,15 +4,19 @@ import { normalizeResumeDocument } from "./normalize";
 import type {
   EarliestStoredResumeDocumentsPayload,
   LegacyStoredResumeDocumentsPayload,
+  OldestStoredResumeDocumentsPayload,
   PreviousStoredResumeDocumentsPayload,
   ResumeDocumentsStorage,
   StoredResumeDocumentsPayload,
+  VeryOldestStoredResumeDocumentsPayload,
 } from "./types";
 
-export const RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v4";
-export const PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v3";
-export const LEGACY_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v2";
-export const EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v1";
+export const RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v6";
+export const PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v5";
+export const LEGACY_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v4";
+export const EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v3";
+export const OLDEST_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v2";
+export const VERY_OLDEST_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v1";
 
 export function getBrowserResumeDocumentsStorage(): ResumeDocumentsStorage | undefined {
   if (typeof window === "undefined") {
@@ -33,20 +37,28 @@ export function readStoredResumeDocuments(storage?: ResumeDocumentsStorage): Res
   const earliestSerialized = serialized || previousSerialized || legacySerialized
     ? null
     : storage.getItem(EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY);
+  const oldestSerialized = serialized || previousSerialized || legacySerialized || earliestSerialized
+    ? null
+    : storage.getItem(OLDEST_RESUME_DOCUMENTS_STORAGE_KEY);
+  const veryOldestSerialized = serialized || previousSerialized || legacySerialized || earliestSerialized || oldestSerialized
+    ? null
+    : storage.getItem(VERY_OLDEST_RESUME_DOCUMENTS_STORAGE_KEY);
 
-  if (!serialized && !previousSerialized && !legacySerialized && !earliestSerialized) {
+  if (!serialized && !previousSerialized && !legacySerialized && !earliestSerialized && !oldestSerialized && !veryOldestSerialized) {
     return [];
   }
 
   try {
-    const parsed = JSON.parse(serialized ?? previousSerialized ?? legacySerialized ?? earliestSerialized ?? "null") as
+    const parsed = JSON.parse(serialized ?? previousSerialized ?? legacySerialized ?? earliestSerialized ?? oldestSerialized ?? veryOldestSerialized ?? "null") as
       | Partial<StoredResumeDocumentsPayload>
       | Partial<PreviousStoredResumeDocumentsPayload>
       | Partial<LegacyStoredResumeDocumentsPayload>
       | Partial<EarliestStoredResumeDocumentsPayload>
+      | Partial<OldestStoredResumeDocumentsPayload>
+      | Partial<VeryOldestStoredResumeDocumentsPayload>
       | null;
 
-    if (!parsed || (parsed.version !== 4 && parsed.version !== 3 && parsed.version !== 2 && parsed.version !== 1) || !Array.isArray(parsed.documents)) {
+    if (!parsed || (parsed.version !== 6 && parsed.version !== 5 && parsed.version !== 4 && parsed.version !== 3 && parsed.version !== 2 && parsed.version !== 1) || !Array.isArray(parsed.documents)) {
       return [];
     }
 
@@ -64,7 +76,7 @@ export function writeStoredResumeDocuments(documents: ResumeDocument[], storage?
   }
 
   const payload: StoredResumeDocumentsPayload = {
-    version: 4,
+    version: 6,
     documents,
   };
 
@@ -72,5 +84,7 @@ export function writeStoredResumeDocuments(documents: ResumeDocument[], storage?
   storage.removeItem?.(PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY);
   storage.removeItem?.(LEGACY_RESUME_DOCUMENTS_STORAGE_KEY);
   storage.removeItem?.(EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY);
+  storage.removeItem?.(OLDEST_RESUME_DOCUMENTS_STORAGE_KEY);
+  storage.removeItem?.(VERY_OLDEST_RESUME_DOCUMENTS_STORAGE_KEY);
   dispatchWorkspaceStorageEvent("resume-documents");
 }

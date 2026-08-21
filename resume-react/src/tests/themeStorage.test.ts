@@ -80,6 +80,7 @@ test("preferences storage persists and restores the consolidated object", () => 
       resumeEditor: {
         splitPaneRatio: 63,
         entryLayout: "stacked",
+        expandedRailGroupIds: DEFAULT_APP_PREFERENCES.resumeEditor.expandedRailGroupIds,
       },
       cyberpunk: {
         accentSchemeId: "ice-red",
@@ -148,6 +149,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     resumeEditor: {
       splitPaneRatio: 63,
       entryLayout: "stacked",
+      expandedRailGroupIds: DEFAULT_APP_PREFERENCES.resumeEditor.expandedRailGroupIds,
     },
     cyberpunk: {
       accentSchemeId: "ice-red",
@@ -214,6 +216,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     resumeEditor: {
       splitPaneRatio: 63,
       entryLayout: "stacked",
+      expandedRailGroupIds: DEFAULT_APP_PREFERENCES.resumeEditor.expandedRailGroupIds,
     },
     cyberpunk: {
       accentSchemeId: "ice-red",
@@ -341,6 +344,7 @@ test("invalid shared preferences normalize back to defaults", () => {
   assert.deepEqual(preferences.resumeEditor, {
     splitPaneRatio: 68,
     entryLayout: DEFAULT_APP_PREFERENCES.resumeEditor.entryLayout,
+    expandedRailGroupIds: DEFAULT_APP_PREFERENCES.resumeEditor.expandedRailGroupIds,
   });
   assert.deepEqual(preferences.home, {
     ...DEFAULT_APP_PREFERENCES.home,
@@ -350,6 +354,20 @@ test("invalid shared preferences normalize back to defaults", () => {
       contactLead: "",
     },
   });
+});
+
+test("resume editor rail groups normalize known ids and discard invalid entries", () => {
+  const storage = createMemoryStorage({
+    [APP_PREFERENCES_STORAGE_KEY]: JSON.stringify({
+      resumeEditor: {
+        splitPaneRatio: 56,
+        entryLayout: "adaptive",
+        expandedRailGroupIds: ["look-appearance", "invalid", "data-sections", "look-appearance"],
+      },
+    }),
+  });
+
+  assert.deepEqual(readAppPreferences(storage).resumeEditor.expandedRailGroupIds, ["look-appearance", "data-sections"]);
 });
 
 test("theme scope exposes each timeline preference", () => {
