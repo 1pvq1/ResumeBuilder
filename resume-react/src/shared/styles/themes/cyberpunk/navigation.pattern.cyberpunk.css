@@ -1,0 +1,36 @@
+@layer components {
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="segmented"] .pg-platform-shell__nav-link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="segmented"] .c-resume-anchor-nav__link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="segmented"] .cp-nav-sample__link {
+    border-color: var(--cp-shell-edge);
+    background: linear-gradient(180deg, rgba(6, 12, 24, 0.96), rgba(10, 18, 33, 0.84));
+    clip-path: var(--cp-corner-cut);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="rail"] .pg-platform-shell__nav-link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="rail"] .c-resume-anchor-nav__link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="rail"] .cp-nav-sample__link {
+    border-radius: 0;
+    border-inline-start: 3px solid var(--color-accent);
+    border-color: rgba(255, 255, 255, 0.06);
+    background: rgba(4, 10, 18, 0.92);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="command-bar"] .pg-platform-shell__nav-link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="command-bar"] .c-resume-anchor-nav__link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="command-bar"] .cp-nav-sample__link {
+    border-radius: var(--radius-small);
+    background: rgba(6, 12, 22, 0.94);
+    box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--color-accent) 32%, transparent);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="glass-tabs"] .pg-platform-shell__nav-link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="glass-tabs"] .c-resume-anchor-nav__link,
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-navigation="glass-tabs"] .cp-nav-sample__link {
+    border-color: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-surface) 52%, transparent);
+    backdrop-filter: blur(16px);
+  }
+
+}

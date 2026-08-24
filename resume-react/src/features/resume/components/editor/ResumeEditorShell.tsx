@@ -1,4 +1,3 @@
-/* eslint-disable react-refresh/only-export-components */
 import { useEffect, useRef, type CSSProperties, type ReactNode } from "react";
 import { classNames } from "../../../../shared/lib/classNames";
 import type { ResumeSectionId } from "../../../../content/types";

@@ -1,4 +1,4 @@
-import { useResumeEditorPreviewField } from "../ResumeEditorPreviewContext";
+import { useResumeEditorPreviewField } from "../useResumeEditorPreviewField";
 
 export default function ResumeTextAreaField({
   label,

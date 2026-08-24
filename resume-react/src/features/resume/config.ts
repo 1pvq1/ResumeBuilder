@@ -1,5 +1,5 @@
 import type { ResumeTemplateViewMode } from "../../content/types";
-import type { CyberpunkGlyphName } from "../../shared/ui/CyberpunkGlyph";
+import type { GlyphName } from "../../shared/ui/primitives/Glyph";
 
 export const resumeTemplateViewModes: Array<{ id: ResumeTemplateViewMode; label: string }> = [
   { id: "grid", label: "Grid" },
@@ -29,4 +29,4 @@ export const resumeRendererGlyphs = {
   experience: "network",
   education: "map",
   certificates: "check",
-} satisfies Record<string, CyberpunkGlyphName>;
+} satisfies Record<string, GlyphName>;

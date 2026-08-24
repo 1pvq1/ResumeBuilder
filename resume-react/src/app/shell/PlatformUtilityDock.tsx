@@ -1,4 +1,4 @@
-import CyberpunkGlyph, { type CyberpunkGlyphName } from "../../shared/ui/CyberpunkGlyph";
+import Glyph, { type GlyphName } from "../../shared/ui/primitives/Glyph";
 import { useAppPreferences } from "../preferences/AppPreferencesProvider";
 import { getThemeScopeProps } from "../preferences/themeScope";
 
@@ -12,7 +12,7 @@ function UtilityButton({
 }: {
   description: string;
   disabled?: boolean;
-  icon: CyberpunkGlyphName;
+  icon: GlyphName;
   label: string;
   onClick: () => void;
   tone?: "primary" | "secondary";
@@ -26,7 +26,7 @@ function UtilityButton({
       disabled={disabled}
       onClick={onClick}
     >
-      <CyberpunkGlyph name={icon} className="pg-platform-shell__utility-icon" />
+      <Glyph name={icon} className="pg-platform-shell__utility-icon" />
       <span className="pg-platform-shell__utility-label">{label}</span>
     </button>
   );

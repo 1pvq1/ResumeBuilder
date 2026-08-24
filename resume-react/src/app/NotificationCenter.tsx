@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
-import CyberpunkGlyph from "../shared/ui/CyberpunkGlyph";
+import Glyph from "../shared/ui/primitives/Glyph";
 import { getPlatformModuleByPath } from "./moduleManifest";
 import { usePlatformWorkspace } from "./workspace/PlatformWorkspaceProvider";
 
@@ -30,7 +30,7 @@ export function NotificationCenter() {
         aria-label="Platform notifications"
         onClick={() => setIsOpen((current) => !current)}
       >
-        <CyberpunkGlyph name="target" className="pg-platform-shell__help-icon" />
+        <Glyph name="target" className="pg-platform-shell__help-icon" />
         {unresolvedNotifications > 0 ? (
           <span className="pg-platform-shell__notification-badge">{unresolvedNotifications}</span>
         ) : null}

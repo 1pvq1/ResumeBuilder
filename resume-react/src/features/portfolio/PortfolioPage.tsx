@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
-import { usePortfolioContentSource } from "../../app/PortfolioContentSourceProvider";
+import { usePortfolioContentSource } from "./presentation/providers/PortfolioContentSourceProvider";
 import { usePlatformWorkspace } from "../../app/workspace/PlatformWorkspaceProvider";
 import TagList from "../../shared/ui/TagList";
 import "./patterns/portfolio-project.pattern.css";

@@ -80,59 +80,46 @@ export function updateResumeSectionAppearanceOverride(
 
 export function useResumeDocumentEditorViewModel(resumeId: string | undefined, navigate: (to: string, options?: { replace?: boolean; state?: { resumeNotice: string } }) => void) {
   const storage = getBrowserResumeDocumentsStorage();
-  const [draft, setDraft] = useState<ResumeDocument | null>(null);
-  const [missing, setMissing] = useState(false);
+  const initialDocument = resumeId ? loadResumeDocument(resumeId, storage) : null;
+  const [draft, setDraft] = useState<ResumeDocument | null>(() => initialDocument);
   const [surfaceMode, setSurfaceMode] = useState<SurfaceMode>(defaultResumeEditorSurfaceMode);
   const [editorMode, setEditorMode] = useState<EditorMode>(defaultResumeEditorMode);
-  const [saveState, setSaveState] = useState<SaveState>("saved");
-  const [lastSavedSnapshot, setLastSavedSnapshot] = useState("");
-
-  useEffect(() => {
-    const currentDocument = resumeId ? loadResumeDocument(resumeId, storage) : null;
-
-    if (!currentDocument) {
-      setMissing(true);
-      return;
-    }
-
-    setDraft(currentDocument);
-    setLastSavedSnapshot(JSON.stringify(currentDocument));
-    setSaveState("saved");
-    setMissing(false);
-  }, [resumeId, storage]);
+  const [savePhase, setSavePhase] = useState<"idle" | "saving">("idle");
+  const [lastSavedSnapshot, setLastSavedSnapshot] = useState(() => initialDocument ? JSON.stringify(initialDocument) : "");
+  const currentSnapshot = draft ? JSON.stringify(draft) : "";
+  const saveState: SaveState = savePhase === "saving"
+    ? "saving"
+    : deriveResumeSaveState(currentSnapshot, lastSavedSnapshot);
+  const missing = !initialDocument;
 
   useEffect(() => {
     if (!draft || !lastSavedSnapshot) {
       return;
     }
 
-    const currentSnapshot = JSON.stringify(draft);
     const nextSaveState = deriveResumeSaveState(currentSnapshot, lastSavedSnapshot);
 
     if (nextSaveState === "saved") {
-      setSaveState("saved");
       return;
     }
 
-    setSaveState("unsaved");
-
     const timeoutId = window.setTimeout(() => {
-      setSaveState("saving");
+      setSavePhase("saving");
       const savedDocument = saveResumeDocument(draft.id, draft, storage);
 
       if (!savedDocument) {
-        setSaveState("unsaved");
+        setSavePhase("idle");
         return;
       }
 
       const savedSnapshot = JSON.stringify(savedDocument);
       setDraft(savedDocument);
       setLastSavedSnapshot(savedSnapshot);
-      setSaveState("saved");
+      setSavePhase("idle");
     }, 320);
 
     return () => window.clearTimeout(timeoutId);
-  }, [draft, lastSavedSnapshot, storage]);
+  }, [currentSnapshot, draft, lastSavedSnapshot, storage]);
 
   function updateDraft(update: (current: ResumeDocument) => ResumeDocument) {
     setDraft((current) => (current ? update(current) : current));

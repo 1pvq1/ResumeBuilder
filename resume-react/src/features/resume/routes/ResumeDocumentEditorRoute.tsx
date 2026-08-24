@@ -1,9 +1,15 @@
 import { Navigate, useNavigate, useParams } from "react-router-dom";
 import ResumeDocumentEditorView from "../views/ResumeDocumentEditorView";
 import { useResumeDocumentEditorViewModel } from "../viewmodels/useResumeDocumentEditorViewModel";
+import "../styles/entries/editor.entry.css";
 
 export default function ResumeDocumentEditorRoute() {
   const { resumeId } = useParams();
+
+  return <ResumeDocumentEditorSession key={resumeId ?? "missing"} resumeId={resumeId} />;
+}
+
+function ResumeDocumentEditorSession({ resumeId }: { resumeId?: string }) {
   const navigate = useNavigate();
   const model = useResumeDocumentEditorViewModel(resumeId, navigate);
 

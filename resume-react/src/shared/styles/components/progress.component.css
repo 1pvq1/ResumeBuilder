@@ -40,7 +40,7 @@
   }
 
   .c-progress__segments span {
-    background: rgba(255, 255, 255, 0.08);
+    background: color-mix(in srgb, var(--color-on-accent) 8%, transparent);
   }
 
   .c-progress--radial {

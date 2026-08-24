@@ -11,9 +11,16 @@
     --color-accent: #6ea8fe;
     --color-accent-strong: #c9ddff;
     --color-accent-soft: #1c2d47;
+    --color-on-accent: #ffffff;
     --color-border: #2f3744;
     --color-border-strong: #475163;
     --color-focus: #9bc1ff;
+    --color-success: #2f9e75;
+    --color-info: #4c8dff;
+    --color-warning: #d8892f;
+    --color-danger: #d95c68;
+    --color-overlay: rgb(7 10 18 / 28%);
+    --color-surface-translucent: color-mix(in srgb, var(--color-surface) 84%, transparent);
     --gradient-hero: linear-gradient(135deg, rgba(110, 168, 254, 0.12), rgba(255, 255, 255, 0.04));
     --space-1: 0.25rem;
     --space-2: 0.5rem;
@@ -27,6 +34,7 @@
     --radius-large: 24px;
     --border-width-1: 1px;
     --border-width-2: 2px;
+    --control-height: 2.75rem;
     --shadow-panel: 0 20px 45px rgba(15, 23, 42, 0.12);
     --shadow-hover: 0 24px 60px rgba(15, 23, 42, 0.18);
     --motion-fast: 160ms;

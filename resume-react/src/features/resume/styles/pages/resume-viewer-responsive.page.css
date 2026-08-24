@@ -1,0 +1,13 @@
+@layer pages {
+  @media (max-width: 1199px) {
+    .pg-resume-viewer__topbar-inner { align-items: stretch; }
+    .o-container.pg-resume-viewer__content { width: min(100%, calc(100% - 1.5rem)); }
+  }
+
+  @media (max-width: 720px) {
+    .pg-resume-viewer { --resume-viewer-nav-height: 6.5rem; }
+    .pg-resume-viewer__topbar-inner { flex-direction: column; align-items: stretch; }
+    .pg-resume-viewer__back { justify-content: center; }
+    .pg-resume-viewer__actions { justify-content: stretch; }
+  }
+}

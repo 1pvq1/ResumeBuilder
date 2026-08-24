@@ -1,6 +1,5 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Navigate, Route, Routes } from "react-router-dom";
-import type { PlatformRuntime } from "@app/bootstrap/createPlatformRuntime";
 import PlatformShell from "@app/PlatformShell";
 
 const HomeRoute = lazy(() => import("@features/home/HomeRoute"));
@@ -15,28 +14,20 @@ const BlogIndexRoute = lazy(() => import("@features/blog/presentation/routes/Blo
 const BlogPostRoute = lazy(() => import("@features/blog/presentation/routes/BlogPostRoute"));
 const BlogManagementRoute = lazy(() => import("@features/blog/presentation/routes/BlogManagementRoute"));
 const BlogEditorRoute = lazy(() => import("@features/blog/presentation/routes/BlogEditorRoute"));
+const BlogFeatureBoundary = lazy(() => import("@features/blog/presentation/routes/BlogFeatureBoundary"));
 const PortfolioPage = lazy(() => import("@features/portfolio/PortfolioPage"));
 const PortfolioProjectPage = lazy(() => import("@features/portfolio/PortfolioProjectPage"));
+const PortfolioFeatureBoundary = lazy(() => import("@features/portfolio/PortfolioFeatureBoundary"));
 const ShowcasePage = lazy(() => import("@features/showcase/ShowcasePage"));
 const ShowcaseCollectionPage = lazy(() => import("@features/showcase/ShowcaseCollectionPage"));
+const ShowcaseFeatureBoundary = lazy(() => import("@features/showcase/ShowcaseFeatureBoundary"));
 const CyberpunkLabPage = lazy(() => import("@features/lab/CyberpunkLabPage"));
 
-function RouteFallback() {
+export default function AppRoutes() {
   return (
-    <main className="o-container pg-platform-shell__route-fallback" aria-live="polite">
-      <section className="c-card c-card--soft">
-        <p>Loading view...</p>
-      </section>
-    </main>
-  );
-}
-
-export default function AppRoutes({ runtime }: { runtime: PlatformRuntime }) {
-  return (
-    <Suspense fallback={<RouteFallback />}>
-      <Routes>
-        <Route element={<PlatformShell />}>
-          <Route path="/" element={<HomeRoute blogQueries={runtime.blogModule.queries} />} />
+    <Routes>
+      <Route element={<PlatformShell />}>
+          <Route path="/" element={<HomeRoute />} />
           <Route path="/resume" element={<ResumeWorkspaceRoute />} />
           <Route path="/resume/new" element={<ResumeCreateRoute />} />
           <Route path="/resume/my/:resumeId" element={<ResumeDocumentViewerRoute />} />
@@ -44,19 +35,24 @@ export default function AppRoutes({ runtime }: { runtime: PlatformRuntime }) {
           <Route path="/resume/my/:resumeId/print" element={<ResumeDocumentPrintRoute />} />
           <Route path="/resume/:profileId" element={<ResumeTemplateViewerRoute />} />
           <Route path="/resume/:profileId/print" element={<ResumeTemplatePrintRoute />} />
-          <Route path="/blog" element={<BlogIndexRoute module={runtime.blogModule} />} />
-          <Route path="/blog/manage" element={<BlogManagementRoute module={runtime.blogModule} />} />
-          <Route path="/blog/manage/new" element={<BlogEditorRoute module={runtime.blogModule} isNew />} />
-          <Route path="/blog/manage/:postId/edit" element={<BlogEditorRoute module={runtime.blogModule} isNew={false} />} />
-          <Route path="/blog/:slug" element={<BlogPostRoute module={runtime.blogModule} />} />
-          <Route path="/portfolio" element={<PortfolioPage />} />
-          <Route path="/portfolio/:slug" element={<PortfolioProjectPage />} />
-          <Route path="/showcase" element={<ShowcasePage />} />
-          <Route path="/showcase/:collectionSlug" element={<ShowcaseCollectionPage />} />
+          <Route element={<BlogFeatureBoundary />}>
+            <Route path="/blog" element={<BlogIndexRoute />} />
+            <Route path="/blog/manage" element={<BlogManagementRoute />} />
+            <Route path="/blog/manage/new" element={<BlogEditorRoute isNew />} />
+            <Route path="/blog/manage/:postId/edit" element={<BlogEditorRoute isNew={false} />} />
+            <Route path="/blog/:slug" element={<BlogPostRoute />} />
+          </Route>
+          <Route element={<PortfolioFeatureBoundary />}>
+            <Route path="/portfolio" element={<PortfolioPage />} />
+            <Route path="/portfolio/:slug" element={<PortfolioProjectPage />} />
+          </Route>
+          <Route element={<ShowcaseFeatureBoundary />}>
+            <Route path="/showcase" element={<ShowcasePage />} />
+            <Route path="/showcase/:collectionSlug" element={<ShowcaseCollectionPage />} />
+          </Route>
           <Route path="/lab/cyberpunk" element={<CyberpunkLabPage />} />
           <Route path="*" element={<Navigate to="/" replace />} />
-        </Route>
-      </Routes>
-    </Suspense>
+      </Route>
+    </Routes>
   );
 }

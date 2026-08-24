@@ -1,12 +1,5 @@
-import { createContext, useContext, type FocusEventHandler, type ReactNode } from "react";
-
-type ResumeEditorPreviewContextValue = {
-  activePreviewTargetId: string | null;
-  activatePreviewTarget: (targetId: string | null) => void;
-  clearPreviewTarget: (delayMs?: number) => void;
-};
-
-const ResumeEditorPreviewContext = createContext<ResumeEditorPreviewContextValue | null>(null);
+import type { ReactNode } from "react";
+import { ResumeEditorPreviewContext, type ResumeEditorPreviewContextValue } from "./resumeEditorPreview.context";
 
 export function ResumeEditorPreviewProvider({
   value,
@@ -20,25 +13,4 @@ export function ResumeEditorPreviewProvider({
       {children}
     </ResumeEditorPreviewContext.Provider>
   );
-}
-
-export function useResumeEditorPreviewField(previewTargetId?: string) {
-  const context = useContext(ResumeEditorPreviewContext);
-
-  if (!context || !previewTargetId) {
-    return {
-      onFocus: undefined,
-      onBlur: undefined,
-    } as const;
-  }
-
-  const onFocus: FocusEventHandler<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement> = () => {
-    context.activatePreviewTarget(previewTargetId);
-  };
-
-  const onBlur: FocusEventHandler<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement> = () => {
-    context.clearPreviewTarget();
-  };
-
-  return { onFocus, onBlur } as const;
 }

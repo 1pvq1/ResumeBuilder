@@ -28,7 +28,25 @@ test("content type facade delegates ownership to bounded domain contracts", () =
   assert.equal(facade.includes("export interface ResumeDocument"), false);
 });
 
-test("root app delegates runtime construction to bootstrap", () => {
+test("root app delegates composition to bootstrap and feature runtimes stay route-owned", () => {
   assert.equal(source("app/App.tsx").trim(), 'export { default } from "./bootstrap/App";');
-  assert.ok(source("app/bootstrap/createPlatformRuntime.ts").includes("createPlatformRuntime"));
+  assert.equal(source("app/bootstrap/App.tsx").includes("createPlatformRuntime"), false);
+  assert.ok(source("features/blog/application/blogRuntime.ts").includes("createBlogModule"));
+  assert.ok(source("features/portfolio/application/portfolioRuntime.ts").includes("createPortfolioModule"));
+});
+
+test("eager providers contain platform state only", () => {
+  const providers = source("app/bootstrap/AppProviders.tsx");
+  assert.ok(providers.includes("AppPreferencesProvider"));
+  assert.ok(providers.includes("PlatformWorkspaceProvider"));
+  assert.equal(providers.includes("BlogContentSourceProvider"), false);
+  assert.equal(providers.includes("PortfolioContentSourceProvider"), false);
+  assert.equal(providers.includes("ShowcaseContentSourceProvider"), false);
+});
+
+test("resume viewer delegates section presentation to bounded views", () => {
+  const coordinator = source("features/resume/components/viewer/ResumeSections.tsx");
+  assert.ok(coordinator.includes("ResumeAboutView"));
+  assert.ok(coordinator.includes("ResumeCertificatesView"));
+  assert.ok(coordinator.split("\n").length < 100);
 });

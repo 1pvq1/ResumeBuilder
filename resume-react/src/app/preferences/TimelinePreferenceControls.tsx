@@ -1,5 +1,5 @@
 import { useState } from "react";
-import CyberpunkTimeline from "../../shared/ui/CyberpunkTimeline";
+import Timeline from "../../shared/ui/patterns/Timeline";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { CyberpunkPreviewScope } from "./CyberpunkPreviewScope";
 import { getGlobalTimelineAppearance, resolveTimelineAppearance } from "./timelineAppearance";
@@ -176,7 +176,7 @@ export function TimelineAppearanceControls() {
           darkness={darkness}
           className="pg-platform-shell__timeline-preview"
         >
-          <CyberpunkTimeline
+          <Timeline
             appearance={appearance}
             detailsMode={appearance.detailsMode}
             items={timelinePreviewItems}

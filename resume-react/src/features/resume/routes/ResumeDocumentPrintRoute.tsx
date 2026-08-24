@@ -1,5 +1,6 @@
 import { Navigate, useParams } from "react-router-dom";
 import ResumePrintView from "../views/ResumePrintView";
+import "../styles/entries/print.entry.css";
 import { useResumePrintViewModel } from "../viewmodels/useResumePrintViewModel";
 
 export default function ResumeDocumentPrintRoute() {

@@ -1,0 +1,82 @@
+@layer components {
+  .pg-resume-look-summary--aside {
+    display: grid;
+    gap: var(--space-4);
+    padding: var(--space-5);
+    background: linear-gradient(150deg, color-mix(in srgb, var(--color-accent) 9%, transparent), transparent 48%), var(--color-surface);
+  }
+
+  .pg-resume-look-summary__aside-header {
+    display: flex;
+    gap: var(--space-2);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pg-resume-look-summary__facts--stacked { display: grid; gap: var(--space-3); }
+
+  .pg-resume-look-summary__facts--stacked > div {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-2);
+    border-bottom: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 70%, transparent);
+  }
+
+  .pg-resume-look-summary__facts--stacked dd { text-align: right; }
+
+  .pg-resume-look-summary__reference {
+    display: grid;
+    gap: 0.55rem;
+    min-height: 20rem;
+    padding: var(--space-4);
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 84%, transparent);
+    border-radius: calc(var(--radius-medium) * 0.85);
+    background: color-mix(in srgb, var(--color-bg) 68%, var(--color-surface));
+  }
+
+  .pg-resume-look-summary__preview-button { width: 100%; justify-content: center; }
+
+  .pg-resume-mini-preview {
+    overflow: hidden;
+    height: clamp(20rem, 42vh, 27rem);
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 80%, transparent);
+    border-radius: var(--radius-small);
+    background: color-mix(in srgb, var(--color-bg) 74%, var(--color-surface));
+    pointer-events: none;
+  }
+
+  .pg-resume-mini-preview__viewport {
+    --resume-mini-preview-scale: 0.28;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+  }
+
+  .pg-resume-mini-preview__canvas {
+    width: calc(100% / var(--resume-mini-preview-scale));
+    min-width: 54rem;
+    transform: scale(var(--resume-mini-preview-scale));
+    transform-origin: top left;
+  }
+
+
+  .pg-resume-look-summary__reference-title {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .pg-resume-look-summary__reference-line,
+  .pg-resume-look-summary__reference-block {
+    display: block;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-text-muted) 26%, transparent);
+  }
+
+  .pg-resume-look-summary__reference-line { width: 88%; height: 0.42rem; }
+  .pg-resume-look-summary__reference-line--strong { width: 58%; height: 0.65rem; background: color-mix(in srgb, var(--color-accent) 48%, transparent); }
+  .pg-resume-look-summary__reference-block { height: 3.4rem; border-radius: var(--radius-small); background: color-mix(in srgb, var(--color-accent) 14%, var(--color-surface)); }
+}

@@ -1,0 +1,32 @@
+export default {
+  extends: ["stylelint-config-standard"],
+  ignoreFiles: ["dist/**", "node_modules/**"],
+  rules: {
+    "declaration-no-important": true,
+    "alpha-value-notation": null,
+    "color-function-alias-notation": null,
+    "color-function-notation": null,
+    "color-hex-length": null,
+    "custom-property-empty-line-before": null,
+    "no-descending-specificity": null,
+    "declaration-block-no-redundant-longhand-properties": null,
+    "declaration-block-single-line-max-declarations": null,
+    "declaration-empty-line-before": null,
+    "import-notation": null,
+    "media-feature-range-notation": null,
+    "property-no-deprecated": null,
+    "rule-empty-line-before": null,
+    "selector-class-pattern": null,
+    "shorthand-property-no-redundant-values": null,
+    "custom-property-pattern": "^[a-z][a-z0-9-]*$",
+    "property-no-vendor-prefix": null,
+    "value-keyword-case": null,
+    "value-no-vendor-prefix": null,
+  },
+  overrides: [
+    {
+      files: ["**/foundation/*.css"],
+      rules: { "declaration-no-important": null },
+    },
+  ],
+};

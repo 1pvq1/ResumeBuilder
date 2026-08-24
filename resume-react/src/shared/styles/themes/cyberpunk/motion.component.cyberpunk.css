@@ -1,0 +1,82 @@
+@layer components {
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="signal-sweep"] .c-timeline__line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="signal-sweep"] .c-timeline__line::after {
+    content: "";
+    position: absolute;
+    inset: -1.8rem -1px auto;
+    height: 1.8rem;
+    background: linear-gradient(180deg, transparent, var(--cp-highlight-strong), transparent);
+    box-shadow: 0 0 14px var(--color-accent);
+    animation: cp-timeline-sweep 2.6s linear infinite;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="node-pulse"] .c-timeline__marker-ring {
+    animation: cp-timeline-node-pulse 1.8s ease-in-out infinite;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="panel-reveal"] .c-timeline__panel {
+    animation: cp-timeline-panel-reveal 3.2s ease-in-out infinite;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="scan-cascade"] .c-timeline__item {
+    animation: cp-timeline-cascade 3s ease-in-out infinite;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="scan-cascade"] .c-timeline__item:nth-child(2) {
+    animation-delay: 180ms;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="scan-cascade"] .c-timeline__item:nth-child(3) {
+    animation-delay: 360ms;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="data-flow"] .c-timeline__line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline[data-cp-timeline-motion="data-flow"] .c-timeline__line::after {
+    content: "";
+    position: absolute;
+    inset: -0.5rem -1px auto;
+    height: 0.5rem;
+    background: var(--color-accent);
+    box-shadow: 0 0 12px var(--color-accent);
+    animation: cp-timeline-flow 1.15s linear infinite;
+  }
+
+  @keyframes cp-timeline-sweep {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(100% + 1.8rem)); }
+  }
+
+  @keyframes cp-timeline-flow {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(100% + 0.5rem)); }
+  }
+
+  @keyframes cp-timeline-node-pulse {
+    0%, 100% { box-shadow: 0 0 0 0.3rem rgba(0, 220, 255, 0.06), 0 0 22px rgba(0, 220, 255, 0.15); }
+    50% { box-shadow: 0 0 0 0.6rem color-mix(in srgb, var(--color-accent) 16%, transparent), 0 0 30px color-mix(in srgb, var(--color-accent) 34%, transparent); }
+  }
+
+  @keyframes cp-timeline-panel-reveal {
+    0%, 100% { clip-path: inset(0); }
+    50% { clip-path: inset(0 0 0 14%); }
+  }
+
+  @keyframes cp-timeline-cascade {
+    0%, 100% { transform: translateY(0); filter: brightness(1); }
+    45%, 65% { transform: translateY(-0.25rem); filter: brightness(1.2); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-timeline__line::after {
+      animation: none;
+    }
+  }
+}

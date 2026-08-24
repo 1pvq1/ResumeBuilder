@@ -1,17 +1,17 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { useAppPreferences } from "../../../../app/preferences/AppPreferencesProvider";
-import { useBlogContentSource } from "../../../../app/BlogContentSourceProvider";
-import type { BlogModule } from "../../application/BlogModule";
+import { useBlogContentSource } from "../providers/BlogContentSourceProvider";
 import type { BlogViewMode } from "../../domain/blogPost";
 import BlogIndexView from "../views/BlogIndexView";
 import { BlogIndexViewModel } from "../viewmodels/BlogIndexViewModel";
 import { canAccessBlogAuthoring } from "../viewmodels/blogAuthoringAccess";
 
-export default function BlogIndexRoute({ module }: { module: BlogModule }) {
+export default function BlogIndexRoute() {
   const [searchParams, setSearchParams] = useSearchParams();
   const { appMode, isEditModeAvailable } = useAppPreferences();
   const contentSource = useBlogContentSource();
+  const { module } = contentSource;
   const viewModel = useMemo(() => new BlogIndexViewModel(module.queries), [module]);
   const state = viewModel.getState(searchParams);
   const canEdit = canAccessBlogAuthoring(appMode, isEditModeAvailable);

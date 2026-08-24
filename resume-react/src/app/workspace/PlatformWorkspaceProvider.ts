@@ -1,4 +1,4 @@
 export {
   PlatformWorkspaceProvider,
-  usePlatformWorkspace,
 } from "@platform/workspace/PlatformWorkspaceProvider";
+export { usePlatformWorkspace } from "@platform/workspace/usePlatformWorkspace";

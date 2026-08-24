@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import CyberpunkAvatarFrame from "../../../../shared/ui/CyberpunkAvatarFrame";
+import AvatarFrame from "../../../../shared/ui/components/AvatarFrame";
 import type { RenderableResume } from "../../mappers/resumeRender.mapper";
 import { formatResumeDisplayName } from "../../resumeIdentity";
 
@@ -15,7 +15,7 @@ export default function ResumeHero({
   return (
     <section className="c-card c-card--hero p-resume-hero">
       <div className="p-resume-hero__header">
-        <CyberpunkAvatarFrame src={resume.about.avatar} alt={displayName} size="88px" />
+        <AvatarFrame src={resume.about.avatar} alt={displayName} size="88px" />
         <div className="o-stack">
           <span className="p-resume-hero__meta">{resume.viewerEyebrow}</span>
           <h1>{displayName}</h1>

@@ -1,5 +1,6 @@
 import { Link, Navigate, useParams } from "react-router-dom";
 import ResumeViewerView from "../views/ResumeViewerView";
+import "../styles/entries/viewer.entry.css";
 import { useResumeTemplateViewerViewModel } from "../viewmodels/useResumeTemplateViewerViewModel";
 
 export default function ResumeTemplateViewerRoute() {

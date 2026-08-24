@@ -35,6 +35,7 @@ import { PreferenceDomSynchronizer } from "./dom/PreferenceDomSynchronizer";
 import { createAppPreferencesStore } from "./store/AppPreferencesStore";
 import { createShellUiStore, type ShellUiState } from "./store/ShellUiStore";
 import type { ObservableStore } from "./store/createObservableStore";
+import { useStoreSelector } from "./store/useStoreSelector";
 
 interface PreferenceStores {
   preferences: ObservableStore<AppPreferences>;
@@ -155,14 +156,20 @@ function usePreferenceStores() {
   return context;
 }
 
-export function usePreferenceSelector<T>(selector: (preferences: AppPreferences) => T) {
+export function usePreferenceSelector<T>(
+  selector: (preferences: AppPreferences) => T,
+  isEqual: (left: T, right: T) => boolean = Object.is,
+) {
   const { preferences } = usePreferenceStores();
-  return useSyncExternalStore(preferences.subscribe, () => selector(preferences.getSnapshot()), () => selector(preferences.getSnapshot()));
+  return useStoreSelector(preferences, selector, isEqual);
 }
 
-export function useShellUi<T>(selector: (shellUi: ShellUiState) => T) {
+export function useShellUi<T>(
+  selector: (shellUi: ShellUiState) => T,
+  isEqual: (left: T, right: T) => boolean = Object.is,
+) {
   const { shellUi } = usePreferenceStores();
-  return useSyncExternalStore(shellUi.subscribe, () => selector(shellUi.getSnapshot()), () => selector(shellUi.getSnapshot()));
+  return useStoreSelector(shellUi, selector, isEqual);
 }
 
 export function usePreferenceActions() {

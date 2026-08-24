@@ -1,0 +1,18 @@
+@layer pages {
+  .p-blog-management-header,
+  .p-blog-editor__header,
+  .p-blog-management-row {
+    align-items: flex-start;
+  }
+
+  .p-blog-management-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .p-blog-management-row h2 {
+    margin: var(--space-2) 0;
+    font-size: 1.1rem;
+  }
+
+}

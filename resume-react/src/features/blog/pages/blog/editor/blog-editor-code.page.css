@@ -1,0 +1,100 @@
+@layer pages {
+  .c-markdown-source-editor,
+  .c-markdown-source-editor .cm-editor {
+    min-width: 0;
+    min-height: 100%;
+    height: 100%;
+  }
+
+  .c-markdown-source-editor .cm-editor {
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.9rem;
+  }
+
+  .c-markdown-source-editor .cm-editor.cm-focused {
+    outline: var(--border-width-2) solid color-mix(in srgb, var(--color-accent) 70%, transparent);
+    outline-offset: -2px;
+  }
+
+  .c-markdown-source-editor[data-validation="invalid"] .cm-editor {
+    box-shadow: inset 0 0 0 var(--border-width-1) color-mix(in srgb, var(--color-danger, #b42318) 30%, transparent);
+  }
+
+  .c-markdown-source-editor .cm-scroller,
+  .c-markdown-source-editor .cm-gutters {
+    font-family: var(--font-mono);
+  }
+
+  .c-markdown-source-editor .cm-scroller {
+    line-height: 1.65;
+    scrollbar-width: thin;
+  }
+
+  .c-markdown-source-editor .cm-content {
+    padding: var(--space-3) 0 var(--space-6);
+    caret-color: var(--color-accent);
+  }
+
+  .c-markdown-source-editor .cm-line {
+    padding-inline: var(--space-3);
+  }
+
+  .c-markdown-source-editor .cm-line span {
+    text-decoration: none;
+  }
+
+  .c-markdown-source-editor .cm-gutters {
+    border-right: var(--border-width-1) solid var(--color-border);
+    background: var(--color-surface-muted);
+    color: var(--color-text-muted);
+  }
+
+  .c-markdown-source-editor .cm-activeLine,
+  .c-markdown-source-editor .cm-activeLineGutter {
+    background: color-mix(in srgb, var(--color-accent-soft) 76%, transparent);
+  }
+
+  .c-markdown-source-editor .cm-selectionBackground,
+  .c-markdown-source-editor .cm-content ::selection {
+    background: color-mix(in srgb, var(--color-accent) 28%, transparent);
+  }
+
+  .c-markdown-source-editor .cm-cursor {
+    border-left-color: var(--color-accent);
+  }
+
+  .c-markdown-source-editor .cm-markdown-punctuation {
+    opacity: 0.18;
+  }
+
+  .c-markdown-source-editor .cm-live-heading {
+    color: var(--color-text);
+    font-family: var(--font-display);
+    font-weight: 800;
+    line-height: 1.35;
+  }
+
+  .c-markdown-source-editor .cm-live-heading-1 {
+    font-size: 1.55rem;
+  }
+
+  .c-markdown-source-editor .cm-live-heading-2 {
+    font-size: 1.3rem;
+  }
+
+  .c-markdown-source-editor .cm-live-heading-3 {
+    font-size: 1.12rem;
+  }
+
+  .c-markdown-source-editor .cm-live-quote {
+    border-left: 3px solid var(--color-accent);
+    background: var(--color-accent-soft);
+    color: var(--color-text-muted);
+    font-style: italic;
+  }
+
+  .c-markdown-source-editor .cm-live-list {
+    padding-left: calc(var(--space-3) + 0.35rem);
+  }
+}

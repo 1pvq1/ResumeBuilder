@@ -2,6 +2,7 @@ import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { listResumeTemplateCards } from "../mappers/resumeTemplate.mapper";
 import ResumeWorkspaceView from "../views/ResumeWorkspaceView";
+import "../styles/entries/workspace.entry.css";
 import { ResumeTemplateCatalogViewModel } from "../viewmodels/ResumeTemplateCatalogViewModel";
 import { useResumeWorkspaceViewModel } from "../viewmodels/useResumeWorkspaceViewModel";
 

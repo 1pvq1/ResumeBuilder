@@ -1,0 +1,4 @@
+@import "../../components/resume-tabs.component.css";
+@import "../../patterns/resume-hero.pattern.css";
+@import "../pages/resume-workspace.page.css";
+@import "../pages/resume-workspace-responsive.page.css";

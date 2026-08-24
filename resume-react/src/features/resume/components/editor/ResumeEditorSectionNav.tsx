@@ -1,7 +1,7 @@
 import { useLocation } from "react-router-dom";
 import type { ResumeEditorRailGroupId } from "../../../../app/preferences/types";
 import { classNames } from "../../../../shared/lib/classNames";
-import CyberpunkGlyph from "../../../../shared/ui/CyberpunkGlyph";
+import Glyph from "../../../../shared/ui/primitives/Glyph";
 import { resumeSectionNav } from "../../config";
 import ResumeIcon, { type ResumeSemanticIconId } from "../viewer/ResumeIcon";
 import {
@@ -99,7 +99,7 @@ export default function ResumeEditorSectionNav({
             ))}
           </div>
           <button type="button" className="c-button c-button--secondary pg-resume-editor__rail-settings-button" onClick={onOpenAppSettings}>
-            <CyberpunkGlyph name="settings" /> Settings
+            <Glyph name="settings" /> Settings
           </button>
         </div>
         <nav className={classNames("pg-resume-editor__rail-groups", isSplit ? "pg-resume-editor__rail-groups--split" : undefined)} aria-label={editorMode === "look" ? "Resume appearance controls" : "Resume editor sections"}>
@@ -114,7 +114,7 @@ export default function ResumeEditorSectionNav({
               <section key={group.id} className="pg-resume-editor__rail-group">
                 <button type="button" className="pg-resume-editor__rail-group-toggle" aria-expanded={expanded} aria-controls={regionId} onClick={() => onToggleGroup(group.id)}>
                   <span>{group.label}</span>
-                  <CyberpunkGlyph name={expanded ? "chevronLeft" : "chevronRight"} />
+                  <Glyph name={expanded ? "chevronLeft" : "chevronRight"} />
                 </button>
                 {expanded ? (
                   <div id={regionId} className="pg-resume-editor__section-nav">
@@ -140,7 +140,7 @@ export default function ResumeEditorSectionNav({
                         <ResumeIcon iconId={iconFor(id)} provider="local" className="pg-resume-editor__section-icon" />
                         <span>{labelFor(id)}</span>
                       </a>
-                    )) : <p className="pg-resume-editor__rail-future"><CyberpunkGlyph name="plus" /> {group.placeholder}</p>}
+                    )) : <p className="pg-resume-editor__rail-future"><Glyph name="plus" /> {group.placeholder}</p>}
                   </div>
                 ) : null}
               </section>

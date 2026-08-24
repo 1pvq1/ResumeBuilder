@@ -1,4 +1,4 @@
-import { useResumeEditorPreviewField } from "../ResumeEditorPreviewContext";
+import { useResumeEditorPreviewField } from "../useResumeEditorPreviewField";
 import ArrayItemToolbar from "./ArrayItemToolbar";
 import { moveItem, removeItem, updateStringList } from "../../../viewmodels/useResumeDocumentEditorViewModel";
 

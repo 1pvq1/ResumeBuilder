@@ -39,13 +39,13 @@
   .c-button--primary {
     background: var(--color-accent);
     border-color: var(--color-accent);
-    color: #ffffff;
+    color: var(--color-on-accent);
   }
 
   .c-button--primary:hover {
     background: var(--color-accent-strong);
     border-color: var(--color-accent-strong);
-    color: #ffffff;
+    color: var(--color-on-accent);
   }
 
   .c-button--secondary {

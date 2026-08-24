@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useResumeEditorPreviewField } from "../ResumeEditorPreviewContext";
+import { useResumeEditorPreviewField } from "../useResumeEditorPreviewField";
 
 function normalizeTagValue(value: string) {
   return value.trim().replace(/\s+/g, " ");

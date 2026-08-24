@@ -4,4 +4,6 @@
 @import "../styles/patterns/resume-editor-form.pattern.css";
 @import "../styles/pages/resume-editor-preview.page.css";
 @import "../styles/components/resume-editor-settings.component.css";
-@import "../styles/pages/resume-responsive.page.css";
+@import "../styles/pages/resume-workspace-responsive.page.css";
+@import "../styles/pages/resume-viewer-responsive.page.css";
+@import "../styles/pages/resume-editor-responsive.page.css";

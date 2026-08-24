@@ -1,31 +1,10 @@
 import type { ReactNode } from "react";
 import type { ResumeIconProvider } from "../../../../content/types";
-import CyberpunkGlyph, { type CyberpunkGlyphName } from "../../../../shared/ui/CyberpunkGlyph";
+import Glyph, { type GlyphName } from "../../../../shared/ui/primitives/Glyph";
+import type { ResumeSemanticIconId } from "./resumeIcon.types";
+export type { ResumeSemanticIconId } from "./resumeIcon.types";
 
-export type ResumeSemanticIconId =
-  | "aboutProfile"
-  | "skills"
-  | "skillTags"
-  | "projects"
-  | "projectTech"
-  | "experience"
-  | "education"
-  | "certificates"
-  | "mail"
-  | "phone"
-  | "link"
-  | "frontend"
-  | "backend"
-  | "mobile"
-  | "database"
-  | "cloud"
-  | "security"
-  | "testing"
-  | "tooling"
-  | "platform"
-  | "genericTag";
-
-const localIconMap: Record<ResumeSemanticIconId, CyberpunkGlyphName> = {
+const localIconMap: Record<ResumeSemanticIconId, GlyphName> = {
   aboutProfile: "user",
   skills: "bolt",
   skillTags: "target",
@@ -123,7 +102,7 @@ export default function ResumeIcon({
   className?: string;
 }) {
   if (provider === "local") {
-    return <CyberpunkGlyph name={localIconMap[iconId]} className={className} />;
+    return <Glyph name={localIconMap[iconId]} className={className} />;
   }
 
   return (
@@ -131,50 +110,4 @@ export default function ResumeIcon({
       {provider === "material" ? materialIconPaths[iconId] : lucideIconPaths[iconId]}
     </InlineGlyph>
   );
-}
-
-export function resolveResumeTagIconId(label: string): ResumeSemanticIconId {
-  const normalized = label.trim().toLowerCase();
-
-  if (!normalized) {
-    return "genericTag";
-  }
-
-  if (/(react|vue|angular|html|css|sass|tailwind|ui|frontend)/.test(normalized)) {
-    return "frontend";
-  }
-
-  if (/(android|ios|swift|kotlin|flutter|react native|mobile)/.test(normalized)) {
-    return "mobile";
-  }
-
-  if (/(postgres|mysql|sqlite|mongo|redis|database|sql)/.test(normalized)) {
-    return "database";
-  }
-
-  if (/(aws|azure|gcp|cloud|serverless)/.test(normalized)) {
-    return "cloud";
-  }
-
-  if (/(security|auth|oauth|jwt|owasp|pentest|penetration|xss|csrf)/.test(normalized)) {
-    return "security";
-  }
-
-  if (/(test|testing|jest|cypress|playwright|qa|quality)/.test(normalized)) {
-    return "testing";
-  }
-
-  if (/(docker|kubernetes|terraform|ci\/cd|github actions|linux|bash|tool|figma)/.test(normalized)) {
-    return "tooling";
-  }
-
-  if (/(platform|microservice|network|api|system)/.test(normalized)) {
-    return "platform";
-  }
-
-  if (/(node|typescript|javascript|python|java|go|php|ruby|backend)/.test(normalized)) {
-    return "backend";
-  }
-
-  return "genericTag";
 }

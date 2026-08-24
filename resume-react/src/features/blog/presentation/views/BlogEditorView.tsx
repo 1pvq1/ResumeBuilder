@@ -1,8 +1,8 @@
-import { useState, type FormEvent } from "react";
+import { useCallback, useState } from "react";
 import type { BlogMarkdownParseResult, BlogPostValidationErrors, BlogTemplate } from "../../domain/blogPost";
-import MarkdownContent from "../../../../shared/ui/MarkdownContent";
 import type { BlogEditorForm } from "../viewmodels/BlogEditorViewModel";
-import BlogMarkdownLiveEditor from "../components/BlogMarkdownLiveEditor";
+import BlogEditorWorkspace from "../components/BlogEditorWorkspace";
+import ParsedMetadataDialog from "../components/ParsedMetadataDialog";
 import "../../pages/blog.page.css";
 
 export default function BlogEditorView({
@@ -10,48 +10,49 @@ export default function BlogEditorView({
   templates,
   selectedTemplateId,
   errors,
-  previewVisible,
   preview,
+  previewUpdating,
+  dirty,
   isNew,
   onMarkdownChange,
   onTemplateChange,
-  onSubmit,
+  onSave,
   onCancel,
-  onTogglePreview,
 }: {
-  form: BlogEditorForm;
-  templates: readonly BlogTemplate[];
-  selectedTemplateId: string;
-  errors: BlogPostValidationErrors;
-  previewVisible: boolean;
-  preview: BlogMarkdownParseResult;
-  isNew: boolean;
-  onMarkdownChange: (markdown: string) => void;
-  onTemplateChange: (templateId: string) => void;
-  onSubmit: (event: FormEvent<HTMLFormElement>) => void;
-  onCancel: () => void;
-  onTogglePreview: () => void;
+  readonly form: BlogEditorForm;
+  readonly templates: readonly BlogTemplate[];
+  readonly selectedTemplateId: string;
+  readonly errors: BlogPostValidationErrors;
+  readonly preview: BlogMarkdownParseResult;
+  readonly previewUpdating: boolean;
+  readonly dirty: boolean;
+  readonly isNew: boolean;
+  readonly onMarkdownChange: (markdown: string) => void;
+  readonly onTemplateChange: (templateId: string) => void;
+  readonly onSave: () => void;
+  readonly onCancel: () => void;
 }) {
   const [metadataOpen, setMetadataOpen] = useState(false);
+  const closeMetadata = useCallback(() => setMetadataOpen(false), []);
+  const selectedTemplate = templates.find((template) => template.id === selectedTemplateId);
 
   return (
-    <div className="o-container pg-blog">
-      <form className="p-blog-editor" onSubmit={onSubmit}>
+    <div className="o-container pg-blog pg-blog--editor">
+      <form className="p-blog-editor" onSubmit={(event) => { event.preventDefault(); onSave(); }}>
         <section className="c-card p-blog-editor__header">
           <div>
             <span className="p-blog-meta">Author workspace</span>
             <h1>{isNew ? "New Blog Post" : "Edit Blog Post"}</h1>
-            <p className="p-blog-meta">Metadata must be YAML frontmatter at the beginning of this Markdown document.</p>
+            <p className="p-blog-meta">Write one Markdown document with YAML frontmatter. The adjacent preview updates as you work.</p>
           </div>
           <div className="p-blog-detail-actions">
-            <button type="button" className="c-button c-button--secondary" onClick={onTogglePreview}>{previewVisible ? "Hide preview" : "Preview"}</button>
             <button type="button" className="c-button c-button--secondary" onClick={() => setMetadataOpen(true)}>View metadata</button>
             <button type="button" className="c-button c-button--ghost" onClick={onCancel}>Cancel</button>
             <button type="submit" className="c-button c-button--primary">Save post</button>
           </div>
         </section>
 
-        <section className="c-card p-blog-editor__fields">
+        <section className="c-card p-blog-editor__context">
           <label>
             Reference template
             <select className="c-field" value={selectedTemplateId} onChange={(event) => onTemplateChange(event.target.value)}>
@@ -59,84 +60,23 @@ export default function BlogEditorView({
               {templates.map((template) => <option key={template.id} value={template.id}>{template.label}</option>)}
             </select>
           </label>
-          {selectedTemplateId ? <p className="p-blog-meta">{templates.find((template) => template.id === selectedTemplateId)?.description}</p> : null}
-          <div className="p-blog-editor__composer">
-            <div>
-              <span className="p-blog-editor__label">Markdown source</span>
-              <p className="p-blog-meta">
-                {previewVisible
-                  ? "Preview mode edits the focused line as Markdown and renders the surrounding lines."
-                  : "Source mode edits the full Markdown document directly."}
-              </p>
-            </div>
-            <BlogMarkdownLiveEditor
-              markdown={form.markdown}
-              livePreviewEnabled={previewVisible}
-              error={errors.markdown}
-              onChange={onMarkdownChange}
-            />
+          <div className="p-blog-editor__context-copy">
+            <span className="p-blog-editor__label">Workspace tips</span>
+            <p className="p-blog-meta">{selectedTemplate?.description ?? "Use the toolbar for common Markdown formatting. Press Ctrl/Command + S to save."}</p>
           </div>
         </section>
 
-        {previewVisible ? (
-          <section className="p-blog-editor__preview-grid">
-            <article className="c-card p-blog-article p-blog-editor__preview-card">
-              <span className="p-blog-meta">Rendered article preview</span>
-              {preview.document ? (
-                <>
-                  <h1>{preview.document.metadata.title}</h1>
-                  <p className="p-blog-meta">{preview.document.metadata.summary}</p>
-                  <MarkdownContent content={preview.document.content} />
-                </>
-              ) : (
-                <p className="p-blog-field-error">{preview.error ?? "Frontmatter is required before rendering the article preview."}</p>
-              )}
-            </article>
-          </section>
-        ) : null}
-      </form>
-      {metadataOpen ? (
-        <ParsedMetadataDialog
+        <BlogEditorWorkspace
+          markdown={form.markdown}
           preview={preview}
-          onClose={() => setMetadataOpen(false)}
+          previewUpdating={previewUpdating}
+          error={errors.markdown}
+          dirty={dirty}
+          onMarkdownChange={onMarkdownChange}
+          onSave={onSave}
         />
-      ) : null}
-    </div>
-  );
-}
-
-function ParsedMetadataDialog({ preview, onClose }: { readonly preview: BlogMarkdownParseResult; readonly onClose: () => void }) {
-  const metadata = preview.document?.metadata;
-
-  return (
-    <div className="p-blog-editor__modal-backdrop" role="presentation" onMouseDown={onClose}>
-      <section
-        className="c-card p-blog-editor__metadata-modal"
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="blog-metadata-dialog-title"
-        onMouseDown={(event) => event.stopPropagation()}
-      >
-        <div className="p-blog-editor__modal-header">
-          <div>
-            <span className="p-blog-meta">Parsed Metadata</span>
-            <h2 id="blog-metadata-dialog-title">Current Markdown frontmatter</h2>
-          </div>
-          <button type="button" className="c-button c-button--ghost" onClick={onClose}>Close</button>
-        </div>
-        {metadata ? (
-          <dl className="p-blog-editor__metadata-list">
-            <div><dt>Title</dt><dd>{metadata.title}</dd></div>
-            <div><dt>Summary</dt><dd>{metadata.summary}</dd></div>
-            <div><dt>Date</dt><dd>{metadata.date}</dd></div>
-            <div><dt>Category</dt><dd>{metadata.categoryId}</dd></div>
-            <div><dt>Tags</dt><dd>{metadata.tags.join(", ") || "None"}</dd></div>
-            <div><dt>Cover image</dt><dd>{metadata.coverImage || "None"}</dd></div>
-          </dl>
-        ) : (
-          <p className="p-blog-field-error">{preview.error ?? "Frontmatter is required."}</p>
-        )}
-      </section>
+      </form>
+      {metadataOpen ? <ParsedMetadataDialog preview={preview} onClose={closeMetadata} /> : null}
     </div>
   );
 }

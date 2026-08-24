@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { AppMode, ThemeId } from "../../content/types";
-import CyberpunkGlyph from "../../shared/ui/CyberpunkGlyph";
+import Glyph from "../../shared/ui/primitives/Glyph";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { themeOptions } from "./config";
 import type { UtilityButtonDisplay } from "./types";
@@ -201,7 +201,7 @@ export function ShellUtilityControls() {
           label: "Icons",
           activeLabel: "Show icon buttons in the lower-left utility rail",
           onClick: setUtilityButtonDisplay,
-          icon: <CyberpunkGlyph name="target" className="pg-platform-shell__segment-glyph" />,
+          icon: <Glyph name="target" className="pg-platform-shell__segment-glyph" />,
         })}
         {renderSegmentButton<UtilityButtonDisplay>({
           value: "labels",
@@ -209,7 +209,7 @@ export function ShellUtilityControls() {
           label: "Labels",
           activeLabel: "Show icon and text labels in the lower-left utility rail",
           onClick: setUtilityButtonDisplay,
-          icon: <CyberpunkGlyph name="info" className="pg-platform-shell__segment-glyph" />,
+          icon: <Glyph name="info" className="pg-platform-shell__segment-glyph" />,
         })}
       </div>
     </div>

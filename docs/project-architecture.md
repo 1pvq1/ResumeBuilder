@@ -1,6 +1,6 @@
 # Project Architecture
 
-This document describes the implemented repository structure and the runtime architecture of the current `ResumeBuilder` platform as of August 16, 2026.
+This document describes the implemented repository structure and runtime architecture of the current platform as of August 23, 2026.
 
 ## Documentation File Structure
 
@@ -9,6 +9,7 @@ This is the documentation layout used for the project:
 ```text
 docs/
 ├─ project-architecture.md
+├─ architecture-modernization-plan.md
 ├─ portfolio-showcase-design-plan.md
 ├─ homepage-concepts/
 │  ├─ README.md
@@ -28,6 +29,7 @@ ResumeBuilder/
 ├─ readme.md
 ├─ docs/
 │  ├─ project-architecture.md
+│  ├─ architecture-modernization-plan.md
 │  ├─ portfolio-showcase-design-plan.md
 │  ├─ homepage-concepts/
 │  └─ cyberpunk-component-atlas/
@@ -104,9 +106,8 @@ To document the project the way senior engineers and designers usually need it, 
 
 ```mermaid
 flowchart TB
-    App["App Entry"] --> Bootstrap["Bootstrap Runtime"]
-    Bootstrap --> Runtime["Platform Runtime"]
-    Bootstrap --> Providers["App Providers"]
+    App["App Entry"] --> Bootstrap["Bootstrap Composition"]
+    Bootstrap --> Providers["Platform Providers"]
     Providers --> Shell["Platform Shell"]
     Shell --> Routes["Lazy Route Tree"]
 
@@ -116,7 +117,7 @@ flowchart TB
         ShowcaseModule["ShowcaseModule"]
     end
 
-    Runtime --> RuntimeModules
+    Routes --> RuntimeModules
 
     subgraph Features["Feature Surfaces"]
         Home["Home"]
@@ -182,16 +183,18 @@ flowchart LR
 
 ## Runtime Provider Composition
 
-The React provider stack is intentionally centralized so feature screens consume narrow contexts instead of constructing services directly.
+Only cross-feature platform providers are eager. Feature content providers and runtimes are mounted by lazy route-family boundaries and publish cached catalog summaries back to the workspace.
 
 ```mermaid
 flowchart TB
     Root["AppProviders"] --> Prefs["AppPreferencesProvider"]
-    Prefs --> BlogProvider["BlogContentSourceProvider"]
-    BlogProvider --> PortfolioProvider["PortfolioContentSourceProvider"]
-    PortfolioProvider --> ShowcaseProvider["ShowcaseContentSourceProvider"]
-    ShowcaseProvider --> WorkspaceProvider["PlatformWorkspaceProvider"]
-    WorkspaceProvider --> Screens["Routes and Screens"]
+    Prefs --> WorkspaceProvider["PlatformWorkspaceProvider"]
+    WorkspaceProvider --> Shell["Platform Shell"]
+    Shell --> LazyRoutes["Lazy Route Boundaries"]
+    LazyRoutes --> FeatureProviders["Feature Runtime + Content Provider"]
+    FeatureProviders --> Screens["Feature Screens"]
+    FeatureProviders --> Catalog["Cached Workspace Catalog"]
+    Catalog --> WorkspaceProvider
 ```
 
 ## App Startup Sequence
@@ -200,22 +203,19 @@ flowchart TB
 sequenceDiagram
     participant Browser
     participant App
-    participant Bootstrap as createPlatformRuntime
     participant Providers as AppProviders
     participant Routes as AppRoutes
     participant Shell as PlatformShell
+    participant Feature as Lazy Feature Boundary
 
     Browser->>App: load root app
-    App->>Bootstrap: construct runtime
-    Bootstrap->>Bootstrap: create BlogModule
-    Bootstrap->>Bootstrap: create PortfolioModule
-    Bootstrap->>Bootstrap: create ShowcaseModule
     App->>Providers: mount provider tree
     Providers->>Providers: hydrate preferences
-    Providers->>Providers: wire content sources
-    Providers->>Providers: compute workspace state
+    Providers->>Providers: hydrate cached workspace state
     App->>Routes: mount lazy routes
     Routes->>Shell: render shared shell
+    Routes->>Feature: load requested route family
+    Feature->>Feature: construct feature runtime and content source
     Shell->>Browser: show selected module view
 ```
 
@@ -432,11 +432,12 @@ The cyberpunk visual work is not only page CSS. It also exists as reusable UI pr
 ```mermaid
 flowchart TB
     Tokens["Theme Tokens"] --> Components["Shared Component CSS"]
-    Components --> Primitives["UI Primitives"]
-    Primitives --> CyberpunkWrappers["Cyberpunk-specific wrappers"]
-    CyberpunkWrappers --> Home["Home visual system"]
-    CyberpunkWrappers --> Lab["Cyberpunk lab"]
-    CyberpunkWrappers --> Docs["Component atlas docs"]
+    Components --> Primitives["Neutral UI Primitives"]
+    Primitives --> ThemeAttributes["Theme data attributes"]
+    ThemeAttributes --> CyberpunkCSS["Cyberpunk family overrides"]
+    CyberpunkCSS --> Home["Home visual system"]
+    CyberpunkCSS --> Lab["Cyberpunk lab"]
+    CyberpunkCSS --> Docs["Component atlas docs"]
 ```
 
 ## Suggested Reading Order
@@ -446,8 +447,8 @@ If you are onboarding a new engineer or designer, this reading order is the most
 1. `readme.md`
 2. `docs/project-architecture.md`
 3. `resume-react/src/app/routing/AppRoutes.tsx`
-4. `resume-react/src/app/bootstrap/createPlatformRuntime.ts`
-5. `resume-react/src/app/bootstrap/AppProviders.tsx`
+4. `resume-react/src/app/bootstrap/AppProviders.tsx`
+5. one route-family runtime such as `resume-react/src/features/blog/application/blogRuntime.ts`
 6. `resume-react/src/app/workspace/contentSync.ts`
 7. one feature module at a time under `resume-react/src/features/*`
 
@@ -458,3 +459,8 @@ If you are onboarding a new engineer or designer, this reading order is the most
 - Keep `features/` responsible for user-facing application behavior.
 - Keep `shared/` free of feature-specific business rules.
 - Keep new docs diagrams aligned with actual route and provider files, not aspirational plans.
+- Track planned architecture and CSS migrations in `docs/architecture-modernization-plan.md`; keep this document focused on implemented structure.
+
+## Modernization Roadmap
+
+The phased architecture, loading, state, UI, and CSS modernization work is recorded in [Architecture Modernization Plan](architecture-modernization-plan.md). That document is the source of truth for migration status, acceptance metrics, and dated follow-up notes.

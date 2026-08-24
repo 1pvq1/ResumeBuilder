@@ -1,0 +1,82 @@
+@layer patterns {
+  .pg-resume-editor__tag-editor {
+    gap: var(--space-3);
+  }
+
+  .pg-resume-editor__tag-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-3);
+    align-items: center;
+  }
+
+  .pg-resume-editor__tag-count {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+
+  .pg-resume-editor__tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+  }
+
+  .pg-resume-editor__tag-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.4rem 0.7rem;
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 76%, transparent);
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--color-accent-soft) 70%, var(--color-surface));
+    color: var(--color-text);
+    font-size: 0.84rem;
+    font-weight: 600;
+  }
+
+  .pg-resume-editor__tag-chip-remove {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-text-muted);
+    font-size: 1rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .pg-resume-editor__tag-chip-actions {
+    display: inline-flex;
+    gap: 0.15rem;
+  }
+
+  .pg-resume-editor__tag-chip-move {
+    width: 1.15rem;
+    height: 1.15rem;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--color-text-muted);
+    font: inherit;
+    font-size: 0.78rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .pg-resume-editor__tag-chip-move:hover:not(:disabled) {
+    background: color-mix(in srgb, var(--color-accent) 16%, transparent);
+    color: var(--color-text);
+  }
+
+  .pg-resume-editor__tag-chip-move:disabled {
+    cursor: not-allowed;
+    opacity: 0.38;
+  }
+
+  .pg-resume-editor__tag-chip-remove:hover {
+    color: var(--color-text);
+  }
+}

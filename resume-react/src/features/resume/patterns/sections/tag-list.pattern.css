@@ -1,0 +1,51 @@
+@layer patterns {
+  .p-resume-tag-list {
+    min-width: 0;
+  }
+
+  .p-resume-tag {
+    position: relative;
+    gap: 0.45rem;
+  }
+
+  .p-resume-tag--icon-only {
+    min-width: 2.3rem;
+    justify-content: center;
+    padding-inline: 0.55rem;
+  }
+
+  .p-resume-tag__icon.c-glyph {
+    width: 1rem;
+    height: 1rem;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: currentColor;
+  }
+
+  .p-resume-tag__brand-icon {
+    width: 1rem;
+    height: 1rem;
+    flex: 0 0 auto;
+    color: currentColor;
+  }
+
+  .p-resume-tag__icon .c-glyph__svg {
+    width: 1rem;
+    height: 1rem;
+    transform: scale(var(--resume-icon-scale, 1));
+  }
+
+  .p-resume-tag__sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+    white-space: nowrap;
+  }
+
+}

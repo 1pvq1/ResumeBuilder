@@ -196,8 +196,7 @@
     border-top-color: rgba(0, 220, 255, 0.14);
   }
 
-  .theme-scope[data-theme="cyberpunk"] .u-accent,
-  .theme-scope[data-theme="cyberpunk"] .p-home-inline-link {
+  .theme-scope[data-theme="cyberpunk"] .u-accent {
     color: #7be8ff;
     text-transform: uppercase;
     letter-spacing: 0.08em;

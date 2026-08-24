@@ -1,7 +1,7 @@
 import { Link, useParams } from "react-router-dom";
 import { useAppPreferences } from "../../app/preferences/AppPreferencesProvider";
-import { usePortfolioContentSource } from "../../app/PortfolioContentSourceProvider";
-import { useShowcaseContentSource } from "../../app/ShowcaseContentSourceProvider";
+import { usePortfolioContentSource } from "@features/portfolio/presentation/providers/PortfolioContentSourceProvider";
+import { useShowcaseContentSource } from "./presentation/providers/ShowcaseContentSourceProvider";
 import TagList from "../../shared/ui/TagList";
 import "./patterns/showcase-story.pattern.css";
 import "./pages/showcase.page.css";

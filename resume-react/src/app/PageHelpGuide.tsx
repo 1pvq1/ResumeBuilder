@@ -1,5 +1,5 @@
 import { useLocation } from "react-router-dom";
-import CyberpunkGlyph from "../shared/ui/CyberpunkGlyph";
+import Glyph from "../shared/ui/primitives/Glyph";
 import { getPlatformModuleByPath } from "./moduleManifest";
 import { getPageHelpContent } from "./pageHelpGuide.config";
 import { usePlatformWorkspace } from "./workspace/PlatformWorkspaceProvider";
@@ -26,7 +26,7 @@ export function PageHelpGuide() {
         aria-label="Page help guide"
         aria-describedby="platform-page-help"
       >
-        <CyberpunkGlyph name="info" className="pg-platform-shell__help-icon" />
+        <Glyph name="info" className="pg-platform-shell__help-icon" />
       </button>
       <aside className="pg-platform-shell__help-tooltip" id="platform-page-help" role="tooltip">
         <strong className="pg-platform-shell__help-title">{content.title}</strong>

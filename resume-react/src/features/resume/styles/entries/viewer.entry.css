@@ -1,0 +1,5 @@
+@import "../../components/resume-anchor.component.css";
+@import "../../patterns/resume-hero.pattern.css";
+@import "../../patterns/resume-section.pattern.css";
+@import "../pages/resume-viewer.page.css";
+@import "../pages/resume-viewer-responsive.page.css";

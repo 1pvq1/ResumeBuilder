@@ -1,11 +1,11 @@
 import { siteProfile } from "../../content/site";
 import TagList from "../../shared/ui/TagList";
-import CyberpunkAvatarFrame from "../../shared/ui/CyberpunkAvatarFrame";
-import CyberpunkField from "../../shared/ui/CyberpunkField";
-import CyberpunkNotice from "../../shared/ui/CyberpunkNotice";
-import CyberpunkProgress from "../../shared/ui/CyberpunkProgress";
-import CyberpunkSlider from "../../shared/ui/CyberpunkSlider";
-import CyberpunkToggle from "../../shared/ui/CyberpunkToggle";
+import AvatarFrame from "../../shared/ui/components/AvatarFrame";
+import Field from "../../shared/ui/primitives/Field";
+import Notice from "../../shared/ui/components/Notice";
+import Progress from "../../shared/ui/components/Progress";
+import Slider from "../../shared/ui/primitives/Slider";
+import Toggle from "../../shared/ui/primitives/Toggle";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { CyberpunkPreviewScope } from "./CyberpunkPreviewScope";
 import { TimelineAppearanceControls } from "./TimelinePreferenceControls";
@@ -173,23 +173,23 @@ function renderPreview(key: keyof CyberpunkPreferences, cyberpunk: CyberpunkPref
         </div>
       );
     case "fieldPresetId":
-      return <CyberpunkField icon="code" placeholder="Initialize node" value="atlas://component" />;
+      return <Field icon="code" placeholder="Initialize node" value="atlas://component" />;
     case "togglePresetId":
       return (
         <div className="pg-platform-shell__preview-row">
-          <CyberpunkToggle checked label="Enabled" />
-          <CyberpunkToggle checked={false} label="Standby" />
+          <Toggle checked label="Enabled" />
+          <Toggle checked={false} label="Standby" />
         </div>
       );
     case "sliderPresetId":
-      return <CyberpunkSlider value={62} />;
+      return <Slider value={62} />;
     case "avatarPresetId":
-      return <CyberpunkAvatarFrame src={siteProfile.avatar} alt={siteProfile.name} size="72px" />;
+      return <AvatarFrame src={siteProfile.avatar} alt={siteProfile.name} size="72px" />;
     case "tagPresetId":
       return <TagList items={["status", "selected", "focus"]} />;
     case "progressPresetId":
       return (
-        <CyberpunkProgress
+        <Progress
           value={68}
           label="System load"
           variant={
@@ -209,7 +209,7 @@ function renderPreview(key: keyof CyberpunkPreferences, cyberpunk: CyberpunkPref
         </article>
       );
     case "feedbackPresetId":
-      return <CyberpunkNotice kind="info" title="Variant Sync" message="Preset changes apply to live surfaces immediately." />;
+      return <Notice kind="info" title="Variant Sync" message="Preset changes apply to live surfaces immediately." />;
     default:
       return null;
   }

@@ -1,8 +1,8 @@
 import { createPortal } from "react-dom";
-import { useEffect, useRef, type CSSProperties } from "react";
+import { Suspense, useEffect, useRef, type CSSProperties } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { isResumeShelllessPath } from "../routeManifest";
-import { useAppPreferences } from "../preferences/AppPreferencesProvider";
+import { usePreferenceActions } from "../preferences/AppPreferencesProvider";
 import { SettingsPanel } from "../preferences/SettingsPanel";
 import { PlatformFooter } from "./PlatformFooter";
 import { PlatformHeader } from "./PlatformHeader";
@@ -13,7 +13,7 @@ export default function PlatformShell() {
   const location = useLocation();
   const headerRef = useRef<HTMLElement | null>(null);
   const headerHeight = usePlatformHeaderHeight(headerRef);
-  const { closeSettingsPanel } = useAppPreferences();
+  const { closeSettingsPanel } = usePreferenceActions();
 
   useEffect(() => {
     closeSettingsPanel();
@@ -26,7 +26,7 @@ export default function PlatformShell() {
   }, [closeSettingsPanel, location.pathname]);
 
   if (isResumeShelllessPath(location.pathname)) {
-    return <Outlet />;
+    return <Suspense fallback={<RouteFallback />}><Outlet /></Suspense>;
   }
 
   const utilityDock = typeof document === "undefined"
@@ -42,12 +42,22 @@ export default function PlatformShell() {
       <PlatformHeader headerRef={headerRef} />
 
       <main className="pg-platform-shell__main">
-        <Outlet />
+        <Suspense fallback={<RouteFallback />}><Outlet /></Suspense>
       </main>
 
       <PlatformFooter />
       {utilityDock}
       <SettingsPanel />
+    </div>
+  );
+}
+
+function RouteFallback() {
+  return (
+    <div className="o-container pg-platform-shell__route-fallback" aria-live="polite">
+      <section className="c-card c-card--soft">
+        <p>Loading view...</p>
+      </section>
     </div>
   );
 }

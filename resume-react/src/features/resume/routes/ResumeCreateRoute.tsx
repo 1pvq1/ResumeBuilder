@@ -1,4 +1,5 @@
 import { useResumeCreateViewModel } from "../viewmodels/useResumeCreateViewModel";
+import "../styles/entries/workspace.entry.css";
 
 export default function ResumeCreateRoute() {
   useResumeCreateViewModel();

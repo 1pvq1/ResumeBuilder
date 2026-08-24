@@ -66,6 +66,7 @@ flowchart LR
 ## Architecture Docs
 
 - [Project architecture and Mermaid diagrams](docs/project-architecture.md)
+- [Architecture and CSS modernization roadmap](docs/architecture-modernization-plan.md)
 - [Portfolio and showcase design plan](docs/portfolio-showcase-design-plan.md)
 - [Homepage concept references](docs/homepage-concepts/README.md)
 - [Cyberpunk UI component atlas](docs/cyberpunk-component-atlas/README.md)

@@ -1,0 +1,27 @@
+@layer components {
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-feedback="toast"] .c-notice {
+    max-width: 26rem;
+    border-radius: 1.5rem;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"][data-cp-feedback="alert"] .c-notice {
+    clip-path: var(--cp-corner-cut);
+    border-radius: 0;
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-notice--success {
+    border-color: color-mix(in srgb, var(--cp-success) 58%, transparent);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-notice--info {
+    border-color: color-mix(in srgb, var(--color-accent) 58%, transparent);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-notice--warning {
+    border-color: color-mix(in srgb, var(--cp-warning) 58%, transparent);
+  }
+
+  :where(.theme-scope, .cp-scope)[data-theme="cyberpunk"] .c-notice--error {
+    border-color: color-mix(in srgb, var(--cp-danger) 58%, transparent);
+  }
+}

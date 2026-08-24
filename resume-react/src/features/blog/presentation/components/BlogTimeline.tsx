@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useAppPreferences } from "../../../../app/preferences/AppPreferencesProvider";
 import { resolveTimelineAppearance } from "../../../../app/preferences/timelineAppearance";
-import CyberpunkTimeline from "../../../../shared/ui/CyberpunkTimeline";
+import Timeline from "../../../../shared/ui/patterns/Timeline";
 import type { BlogCategory, BlogPost } from "../../domain/blogPost";
 
 export default function BlogTimeline({
@@ -28,7 +28,7 @@ export default function BlogTimeline({
       {[...years.entries()].map(([year, yearPosts]) => (
         <section key={year} className="p-blog-timeline__group">
           <h2 className="p-blog-timeline__year">{year}</h2>
-          <CyberpunkTimeline
+          <Timeline
             appearance={appearance}
             detailsMode={appearance.detailsMode}
             items={yearPosts.map((post) => {

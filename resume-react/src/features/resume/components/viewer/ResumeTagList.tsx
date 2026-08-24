@@ -1,7 +1,8 @@
 import type { ResumeDesignSettings, ResumeSectionId } from "../../../../content/types";
 import { classNames } from "../../../../shared/lib/classNames";
 import { resolveResumeSectionAppearance } from "../../resumeDesign";
-import ResumeIcon, { resolveResumeTagIconId } from "./ResumeIcon";
+import ResumeIcon from "./ResumeIcon";
+import { resolveResumeTagIconId } from "./resumeIcon.helpers";
 import { resolveResumeBrandIcon } from "./ResumeBrandIcon";
 
 export default function ResumeTagList({

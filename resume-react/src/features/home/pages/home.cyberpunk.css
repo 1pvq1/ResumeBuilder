@@ -94,4 +94,10 @@
   .theme-scope[data-theme="cyberpunk"] .p-home-contact__lead {
     max-width: 34rem;
   }
+
+  .theme-scope[data-theme="cyberpunk"] .p-home-inline-link {
+    color: #7be8ff;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
 }

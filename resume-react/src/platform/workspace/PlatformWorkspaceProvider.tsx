@@ -1,18 +1,11 @@
-/* eslint-disable react-refresh/only-export-components */
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
-import type { ContentSeedSuggestion, ModuleId, ModuleReadiness, NotificationItem, PortfolioDraft, ResumeDocument, ShowcaseDraft } from "@content/types";
-import { useBlogContentSource } from "@app/BlogContentSourceProvider";
-import { usePortfolioContentSource } from "@app/PortfolioContentSourceProvider";
-import { useShowcaseContentSource } from "@app/ShowcaseContentSourceProvider";
-import type { BlogModule } from "@features/blog/application/BlogModule";
 import { listResumeDocumentDrafts } from "@features/resume/application/resumeDocument.service";
 import { getBrowserResumeDocumentsStorage } from "@features/resume/infrastructure/resumeDocumentsRepository";
 import {
@@ -33,33 +26,16 @@ import {
 } from "@app/workspace/contentSyncStorage";
 import { WORKSPACE_STORAGE_EVENT } from "@app/workspace/storageEvents";
 import { buildModuleReadinessState } from "@app/workspace/moduleReadiness";
+import { PlatformWorkspaceContext, type PlatformWorkspaceContextValue } from "./platformWorkspace.context";
+import { getWorkspaceCatalogSnapshot, subscribeWorkspaceCatalog } from "./workspaceCatalog";
 
-interface PlatformWorkspaceContextValue {
-  resumeDocuments: readonly ResumeDocument[];
-  portfolioDrafts: readonly PortfolioDraft[];
-  showcaseDrafts: readonly ShowcaseDraft[];
-  moduleReadiness: readonly ModuleReadiness[];
-  notifications: readonly NotificationItem[];
-  syncSuggestions: readonly ContentSeedSuggestion[];
-  getModuleReadiness: (moduleId: ModuleId) => ModuleReadiness | null;
-  acceptSuggestion: (suggestionId: string) => void;
-  dismissSuggestion: (suggestionId: string) => void;
-  deferSuggestion: (suggestionId: string) => void;
-}
-
-const PlatformWorkspaceContext = createContext<PlatformWorkspaceContextValue | undefined>(undefined);
-
-export function PlatformWorkspaceProvider({
-  blogModule,
-  children,
-}: {
-  blogModule: BlogModule;
-  children: ReactNode;
-}) {
-  const { state: blogState } = useBlogContentSource();
-  const { state: portfolioState, projects: portfolioProjects } = usePortfolioContentSource();
-  const { state: showcaseState, collections: showcaseCollections, stories: showcaseStories } = useShowcaseContentSource();
-  const [, setRevision] = useState(0);
+export function PlatformWorkspaceProvider({ children }: { children: ReactNode }) {
+  const [revision, setRevision] = useState(0);
+  const catalog = useSyncExternalStore(
+    subscribeWorkspaceCatalog,
+    getWorkspaceCatalogSnapshot,
+    getWorkspaceCatalogSnapshot,
+  );
 
   useEffect(() => {
     if (typeof window === "undefined") {
@@ -71,15 +47,18 @@ export function PlatformWorkspaceProvider({
     return () => window.removeEventListener(WORKSPACE_STORAGE_EVENT, handleWorkspaceChange);
   }, []);
 
-  const resumeStorage = getBrowserResumeDocumentsStorage();
-  const portfolioDraftStorage = getBrowserPortfolioDraftsStorage();
-  const showcaseDraftStorage = getBrowserShowcaseDraftsStorage();
-  const contentSyncStorage = getBrowserContentSyncStorage();
-
-  const resumeDocuments = listResumeDocumentDrafts(resumeStorage);
-  const portfolioDrafts = listPortfolioDrafts(portfolioDraftStorage);
-  const showcaseDrafts = listShowcaseDrafts(showcaseDraftStorage);
-  const blogPosts = blogModule.queries.list();
+  const [resumeStorage] = useState(() => getBrowserResumeDocumentsStorage());
+  const [portfolioDraftStorage] = useState(() => getBrowserPortfolioDraftsStorage());
+  const [showcaseDraftStorage] = useState(() => getBrowserShowcaseDraftsStorage());
+  const [contentSyncStorage] = useState(() => getBrowserContentSyncStorage());
+  const { resumeDocuments, portfolioDrafts, showcaseDrafts } = useMemo(() => {
+    void revision;
+    return {
+      resumeDocuments: listResumeDocumentDrafts(resumeStorage),
+      portfolioDrafts: listPortfolioDrafts(portfolioDraftStorage),
+      showcaseDrafts: listShowcaseDrafts(showcaseDraftStorage),
+    };
+  }, [portfolioDraftStorage, resumeStorage, revision, showcaseDraftStorage]);
   const syncSnapshot = useMemo(
     () => buildContentSyncSnapshot({ resumeDocuments, portfolioDrafts, showcaseDrafts, storage: contentSyncStorage }),
     [contentSyncStorage, portfolioDrafts, resumeDocuments, showcaseDrafts],
@@ -87,28 +66,22 @@ export function PlatformWorkspaceProvider({
   const readinessState = useMemo(
     () => buildModuleReadinessState({
       resumeDocuments,
-      blogPosts,
-      portfolioProjects,
+      blogPosts: catalog.blogPosts,
+      portfolioProjects: catalog.portfolioProjects,
       portfolioDrafts,
-      showcaseCollections,
-      showcaseStories,
+      showcaseCollections: catalog.showcaseCollections,
+      showcaseStories: catalog.showcaseStories,
       showcaseDrafts,
       syncSnapshot,
-      blogState,
-      portfolioState,
-      showcaseState,
+      blogState: catalog.blogState,
+      portfolioState: catalog.portfolioState,
+      showcaseState: catalog.showcaseState,
     }),
     [
-      blogPosts,
-      blogState,
+      catalog,
       portfolioDrafts,
-      portfolioProjects,
-      portfolioState,
       resumeDocuments,
-      showcaseCollections,
       showcaseDrafts,
-      showcaseStories,
-      showcaseState,
       syncSnapshot,
     ],
   );
@@ -235,14 +208,4 @@ export function PlatformWorkspaceProvider({
       {children}
     </PlatformWorkspaceContext.Provider>
   );
-}
-
-export function usePlatformWorkspace() {
-  const context = useContext(PlatformWorkspaceContext);
-
-  if (!context) {
-    throw new Error("usePlatformWorkspace must be used inside PlatformWorkspaceProvider.");
-  }
-
-  return context;
 }

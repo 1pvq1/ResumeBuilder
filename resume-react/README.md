@@ -73,4 +73,5 @@ npm run lint
 
 - [Root overview](../readme.md)
 - [Architecture diagrams](../docs/project-architecture.md)
+- [Architecture and CSS modernization roadmap](../docs/architecture-modernization-plan.md)
 - [Portfolio and showcase product plan](../docs/portfolio-showcase-design-plan.md)

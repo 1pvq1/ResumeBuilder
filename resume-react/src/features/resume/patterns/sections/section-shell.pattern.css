@@ -1,0 +1,36 @@
+@layer patterns {
+  .p-resume-section {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .p-resume-section__title {
+    margin: 0 0 var(--space-3);
+    font-size: 1.25rem;
+  }
+
+  .p-resume-section__subtitle {
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .p-resume-icon-heading {
+    display: inline-flex;
+    gap: 0.7rem;
+    align-items: center;
+  }
+
+  .p-resume-icon-heading__glyph {
+    display: inline-flex;
+    color: var(--color-accent);
+  }
+
+  .p-resume-inline-heading {
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+}

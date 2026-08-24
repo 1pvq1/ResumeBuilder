@@ -93,38 +93,22 @@ export function useResumeEditorWorkspaceCoordinator(
     }
   }, []);
 
-  useEffect(() => {
-    if (!draft) {
-      return;
-    }
-
-    setCollectionIndices((current) => ({
-      projects: clampIndex(current.projects, draft.projects.length),
-      experience: clampIndex(current.experience, draft.experience.length),
-      education: clampIndex(current.education, draft.education.length),
-      certificates: clampIndex(current.certificates, draft.certificates.length),
-    }));
-
-    setActiveSkillGroupIndex((current) => clampIndex(current, draft.skills.length));
-    setActiveSkillItemIndexByGroup((current) => {
-      const next: Record<number, number> = {};
-
-      draft.skills.forEach((group, groupIndex) => {
-        next[groupIndex] = clampIndex(current[groupIndex] ?? 0, group.items.length);
-      });
-
-      return next;
-    });
-
-    setFocusedSectionId((current) => resolveFocusedResumeSectionId(current, draft));
-  }, [draft]);
-
   const layoutMode = useMemo(
     () => deriveResponsiveLayout(viewportWidth, surfaceMode),
     [surfaceMode, viewportWidth],
   );
 
-  const activeSkillItemIndex = activeSkillItemIndexByGroup[activeSkillGroupIndex] ?? 0;
+  const normalizedCollectionIndices: CollectionIndexState = {
+    projects: clampIndex(collectionIndices.projects, draft?.projects.length ?? 0),
+    experience: clampIndex(collectionIndices.experience, draft?.experience.length ?? 0),
+    education: clampIndex(collectionIndices.education, draft?.education.length ?? 0),
+    certificates: clampIndex(collectionIndices.certificates, draft?.certificates.length ?? 0),
+  };
+  const normalizedSkillGroupIndex = clampIndex(activeSkillGroupIndex, draft?.skills.length ?? 0);
+  const activeSkillItemIndex = clampIndex(
+    activeSkillItemIndexByGroup[normalizedSkillGroupIndex] ?? 0,
+    draft?.skills[normalizedSkillGroupIndex]?.items.length ?? 0,
+  );
   const splitDesktopVisible = viewportWidth >= 1024;
   const canShowLookSummaryDock = viewportWidth >= 1440;
   const canUseSplitFocusMode = surfaceMode === "split" && splitDesktopVisible;
@@ -177,13 +161,13 @@ export function useResumeEditorWorkspaceCoordinator(
     activeLookOverrideSectionId,
     setActiveLookOverrideSectionId: (sectionId: ResumeSectionId) => setActiveLookOverrideSectionId(resolveFocusedResumeSectionId(sectionId, draft)),
     selectLookNavigation,
-    collectionIndices,
+    collectionIndices: normalizedCollectionIndices,
     setCollectionIndex: (collectionId: ResumeEditorCollectionId, nextIndex: number) =>
       setCollectionIndices((current) => ({
         ...current,
         [collectionId]: Math.max(0, nextIndex),
       })),
-    activeSkillGroupIndex,
+    activeSkillGroupIndex: normalizedSkillGroupIndex,
     setActiveSkillGroupIndex: (nextIndex: number) => setActiveSkillGroupIndex(Math.max(0, nextIndex)),
     activeSkillItemIndex,
     setActiveSkillItemIndex: (groupIndex: number, nextIndex: number) =>

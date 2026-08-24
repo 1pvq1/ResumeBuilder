@@ -119,7 +119,7 @@
   }
 
   .pg-platform-shell__notification-item[data-severity="warning"] {
-    border-color: color-mix(in srgb, #ffb86b 36%, var(--color-border));
+    border-color: color-mix(in srgb, var(--color-warning) 36%, var(--color-border));
   }
 
   .pg-platform-shell__notification-copy {

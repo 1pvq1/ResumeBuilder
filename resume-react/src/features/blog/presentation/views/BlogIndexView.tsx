@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import type { BlogIndexState } from "../viewmodels/BlogIndexViewModel";
 import type { BlogViewMode } from "../../domain/blogPost";
-import type { BlogContentSourceState } from "../../../../app/BlogContentSourceProvider";
+import type { BlogContentSourceState } from "../providers/BlogContentSourceProvider";
 import BlogFilterBar from "../components/BlogFilterBar";
 import BlogPostCard from "../components/BlogPostCard";
 import BlogTimeline from "../components/BlogTimeline";

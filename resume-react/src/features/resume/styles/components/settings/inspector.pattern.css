@@ -1,0 +1,152 @@
+@layer components {
+  .pg-resume-look-inspector,
+  .pg-resume-look-global-grid,
+  .pg-resume-look-overrides,
+  .pg-resume-look-panel,
+  .pg-resume-look-choice,
+  .pg-resume-look-choice-grid,
+  .pg-resume-look-overrides__controls {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .pg-resume-look-summary--strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3) var(--space-5);
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-3) var(--space-4);
+    border: var(--border-width-1) solid color-mix(in srgb, var(--color-accent) 32%, var(--color-border));
+    border-radius: var(--radius-medium);
+    background: linear-gradient(100deg, color-mix(in srgb, var(--color-accent) 9%, var(--color-surface)), transparent 58%), var(--color-surface);
+  }
+
+  .pg-resume-look-summary__facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
+    margin: 0;
+  }
+
+  .pg-resume-look-summary__facts > div { display: grid; gap: 0.1rem; }
+
+  .pg-resume-look-summary__facts dt,
+  .pg-resume-look-summary__label,
+  .pg-resume-look-choice__label {
+    color: var(--color-text-muted);
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .pg-resume-look-summary__facts dd {
+    margin: 0;
+    color: var(--color-text);
+    font-size: 0.92rem;
+    font-weight: 750;
+  }
+
+  .pg-resume-look-summary__save-state {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    font-weight: 750;
+  }
+
+  .pg-resume-look-summary__save-state::before {
+    width: 0.45rem;
+    height: 0.45rem;
+    border-radius: 50%;
+    background: currentColor;
+    content: "";
+  }
+
+  .pg-resume-look-summary__save-state[data-state="saving"] { color: color-mix(in srgb, var(--color-accent) 74%, var(--color-text-muted)); }
+  .pg-resume-look-summary__save-state[data-state="unsaved"] { color: var(--color-accent); }
+
+  .pg-resume-look-inspector__toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .pg-resume-look-inspector {
+    width: 100%;
+    max-width: none;
+  }
+
+  .pg-resume-look-inspector__tabs,
+  .pg-resume-look-overrides__sections {
+    display: inline-flex;
+    max-width: 100%;
+    gap: 0.35rem;
+    overflow-x: auto;
+    padding: 0.25rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-medium);
+    background: color-mix(in srgb, var(--color-surface) 86%, transparent);
+  }
+
+  .pg-resume-look-inspector__reset { margin-left: auto; }
+
+  .pg-resume-look-global-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    justify-content: start;
+  }
+
+  .pg-resume-look-panel {
+    min-width: 0;
+    padding: var(--space-4);
+    scroll-margin-top: calc(var(--resume-editor-nav-height) + var(--resume-editor-split-toolbar-height) + var(--space-4));
+  }
+
+  .pg-resume-look-panel--wide { grid-column: 1 / -1; }
+
+  .pg-resume-look-panel__header { display: grid; gap: 0.3rem; }
+
+  .pg-resume-look-panel__header > span {
+    color: var(--color-text);
+    font-size: 1.04rem;
+    font-weight: 800;
+  }
+
+  .pg-resume-look-panel__header p,
+  .pg-resume-look-choice__description,
+  .pg-resume-look-overrides__header p {
+    margin: 0;
+    color: var(--color-text-muted);
+    font-size: 0.88rem;
+    line-height: 1.45;
+  }
+
+  .pg-resume-look-panel__subsection {
+    display: grid;
+    gap: var(--space-3);
+    padding-top: var(--space-4);
+    border-top: var(--border-width-1) solid color-mix(in srgb, var(--color-border) 72%, transparent);
+  }
+
+  .pg-resume-look-panel__subsection h3,
+  .pg-resume-look-panel__subsection p {
+    margin: 0;
+  }
+
+  .pg-resume-look-panel__subsection h3 {
+    font-size: 0.94rem;
+  }
+
+  .pg-resume-look-panel__subsection p {
+    margin-top: 0.2rem;
+    color: var(--color-text-muted);
+    font-size: 0.82rem;
+    line-height: 1.45;
+  }
+
+}
