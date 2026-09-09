@@ -1,0 +1,75 @@
+@layer patterns {
+  .pg-resume-design {
+    display: grid;
+    gap: var(--resume-section-gap, var(--space-5));
+    align-content: start;
+    width: min(100%, var(--resume-content-max-width, 72rem));
+    margin-inline: auto;
+    min-width: 0;
+  }
+
+  .pg-resume-design .c-card {
+    padding: var(--resume-card-padding, var(--space-5));
+    border-radius: var(--resume-card-radius, var(--radius-large));
+  }
+
+  .pg-resume-design .c-tag-list {
+    gap: var(--resume-tag-gap, var(--space-2));
+  }
+
+  .pg-resume-design .c-tag {
+    padding: var(--resume-tag-padding-block, 0.3rem) var(--resume-tag-padding-inline, 0.75rem);
+    border-radius: var(--resume-tag-radius, 999px);
+    font-size: var(--resume-tag-font-size, 0.78rem);
+  }
+
+  .pg-resume-design .c-glyph__svg {
+    transform: scale(var(--resume-icon-scale, 1));
+  }
+
+  .pg-resume-design .c-avatar-frame__shell,
+  .pg-resume-design .c-avatar-frame__scan {
+    clip-path: none;
+    border-radius: calc(var(--resume-card-radius, var(--radius-large)) - 6px);
+  }
+
+  .pg-resume-design .c-avatar-frame__image {
+    clip-path: none;
+    border-radius: calc(var(--resume-card-radius, var(--radius-large)) - 12px);
+  }
+
+  .pg-resume-design[data-avatar-shape="hex"] .c-avatar-frame__shell,
+  .pg-resume-design[data-avatar-shape="hex"] .c-avatar-frame__image,
+  .pg-resume-design[data-avatar-shape="hex"] .c-avatar-frame__scan {
+    clip-path: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0% 50%);
+    border-radius: 0;
+  }
+
+  .pg-resume-design[data-avatar-shape="clipped"] .c-avatar-frame__shell,
+  .pg-resume-design[data-avatar-shape="clipped"] .c-avatar-frame__scan {
+    border-radius: 1.8rem 0.9rem 1.8rem 0.9rem;
+  }
+
+  .pg-resume-design[data-avatar-shape="clipped"] .c-avatar-frame__image {
+    border-radius: 1.3rem 0.55rem 1.3rem 0.55rem;
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .pg-resume-design[data-theme]:not([data-theme="cyberpunk"]) .c-card {
+    overflow: visible;
+    border-color: var(--color-border);
+    background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+    box-shadow: var(--shadow-card);
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .pg-resume-design[data-theme]:not([data-theme="cyberpunk"]) .c-card::after {
+    content: none;
+  }
+
+  .theme-scope[data-theme="cyberpunk"] .pg-resume-design[data-theme]:not([data-theme="cyberpunk"]) .c-tag {
+    border-color: var(--color-border);
+    background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+    color: var(--color-text);
+    text-transform: none;
+    letter-spacing: normal;
+  }
+}

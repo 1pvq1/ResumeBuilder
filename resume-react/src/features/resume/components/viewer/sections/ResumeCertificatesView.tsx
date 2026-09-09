@@ -10,7 +10,7 @@ import {
 import { ResumeSectionHeading } from "../ResumeSectionHeading";
 import type { ResumeSectionViewProps } from "../resumeSectionView.types";
 
-function CertificateImage({ src, alt }: { src?: string; alt: string }) {
+function CertificateImage({ src, alt, printMode }: { src?: string; alt: string; printMode: boolean }) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null);
 
   if (!src || failedSrc === src) return null;
@@ -21,7 +21,8 @@ function CertificateImage({ src, alt }: { src?: string; alt: string }) {
         src={src}
         alt={alt}
         className="p-resume-certificate__image"
-        loading="lazy"
+        loading={printMode ? "eager" : "lazy"}
+        decoding={printMode ? "sync" : "async"}
         onError={() => setFailedSrc(src)}
       />
     </figure>
@@ -48,7 +49,7 @@ export function ResumeCertificatesView({ resume, printMode, highlightedPreviewTa
               className={classNames("o-stack", "p-resume-certificate", itemClassName)}
               {...getPreviewTargetAttributes(`certificates.${certificateIndex}.card`, highlightedPreviewTargetId)}
             >
-              <CertificateImage src={certificate.img} alt={certificate.name || "Certificate"} />
+              <CertificateImage src={certificate.img} alt={certificate.name || "Certificate"} printMode={printMode} />
               <div className="o-stack">
                 <h3 {...getPreviewTargetAttributes(`certificates.${certificateIndex}.heading`, highlightedPreviewTargetId)}>{certificate.name}</h3>
                 <p className="p-resume-hero__meta" {...getPreviewTargetAttributes(`certificates.${certificateIndex}.meta`, highlightedPreviewTargetId)}>

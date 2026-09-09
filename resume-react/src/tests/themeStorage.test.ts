@@ -79,6 +79,8 @@ test("preferences storage persists and restores the consolidated object", () => 
       showcaseContentManifestPath: "/showcase-content/manifest.json",
       resumeEditor: {
         splitPaneRatio: 63,
+        previewLayout: "default",
+        previewZoom: "fit-width",
         entryLayout: "stacked",
         expandedRailGroupIds: DEFAULT_APP_PREFERENCES.resumeEditor.expandedRailGroupIds,
       },
@@ -148,6 +150,8 @@ test("preferences storage persists and restores the consolidated object", () => 
     showcaseContentManifestPath: "/showcase-content/manifest.json",
     resumeEditor: {
       splitPaneRatio: 63,
+      previewLayout: "default",
+      previewZoom: "fit-width",
       entryLayout: "stacked",
       expandedRailGroupIds: DEFAULT_APP_PREFERENCES.resumeEditor.expandedRailGroupIds,
     },
@@ -215,6 +219,8 @@ test("preferences storage persists and restores the consolidated object", () => 
     showcaseContentManifestPath: "/showcase-content/manifest.json",
     resumeEditor: {
       splitPaneRatio: 63,
+      previewLayout: "default",
+      previewZoom: "fit-width",
       entryLayout: "stacked",
       expandedRailGroupIds: DEFAULT_APP_PREFERENCES.resumeEditor.expandedRailGroupIds,
     },
@@ -343,6 +349,8 @@ test("invalid shared preferences normalize back to defaults", () => {
   assert.equal(preferences.screenLayoutMode, DEFAULT_APP_PREFERENCES.screenLayoutMode);
   assert.deepEqual(preferences.resumeEditor, {
     splitPaneRatio: 68,
+    previewLayout: "default",
+    previewZoom: "fit-width",
     entryLayout: DEFAULT_APP_PREFERENCES.resumeEditor.entryLayout,
     expandedRailGroupIds: DEFAULT_APP_PREFERENCES.resumeEditor.expandedRailGroupIds,
   });

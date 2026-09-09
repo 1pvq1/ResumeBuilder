@@ -22,6 +22,8 @@ import { useResumeEditorWorkspaceCoordinator } from "../viewmodels/useResumeEdit
 import type { ResumeDesignSettings } from "../../../content/types";
 import type { ResumeEditorRailGroupId } from "../../../app/preferences/types";
 import ResumeMiniPreview from "../components/editor/look/ResumeMiniPreview";
+import ResumePaperWorkspace from "../paper/ResumePaperWorkspace";
+import ResumePaperZoom from "../paper/ResumePaperZoom";
 
 export default function ResumeDocumentEditorView({
   draft,
@@ -58,7 +60,9 @@ export default function ResumeDocumentEditorView({
 }) {
   const { openSettingsPanel, resumeEditor, setResumeEditorPreference } = useAppPreferences();
   const workspace = useResumeEditorWorkspaceCoordinator(draft, surfaceMode);
-  const isSplitSectionFocus = surfaceMode === "split" && editorMode === "data" && workspace.splitDisplayMode === "section-focus" && workspace.canUseSplitFocusMode;
+  const isA4 = resumeEditor.previewLayout === "a4";
+  const effectiveSplitDisplayMode = isA4 ? "full" : workspace.splitDisplayMode;
+  const isSplitSectionFocus = surfaceMode === "split" && editorMode === "data" && effectiveSplitDisplayMode === "section-focus" && workspace.canUseSplitFocusMode;
   const showLookDock = editorMode === "look" && surfaceMode === "form" && workspace.canShowLookSummaryDock;
 
   function setRailGroupExpanded(groupId: ResumeEditorRailGroupId, expanded: boolean) {
@@ -172,12 +176,21 @@ export default function ResumeDocumentEditorView({
         surfaceMode={surfaceMode}
         layoutMode={workspace.layoutMode}
         splitDesktopVisible={workspace.splitDesktopVisible}
-        splitDisplayMode={workspace.splitDisplayMode}
+        splitDisplayMode={effectiveSplitDisplayMode}
         focusedSectionId={workspace.focusedSectionId}
         focusedSectionLabel={workspace.focusedSectionId.charAt(0).toUpperCase() + workspace.focusedSectionId.slice(1)}
         saveState={saveState}
         setSurfaceMode={setSurfaceMode}
-        setSplitDisplayMode={(mode: ResumeEditorSplitDisplayMode) => workspace.setSplitDisplayMode(mode)}
+        setSplitDisplayMode={(mode: ResumeEditorSplitDisplayMode) => {
+          if (mode === "section-focus") setResumeEditorPreference("previewLayout", "default");
+          workspace.setSplitDisplayMode(mode);
+        }}
+        onOpenA4Preview={() => { setResumeEditorPreference("previewLayout", "a4"); setSurfaceMode("preview"); }}
+        previewToolbar={<div className="resume-editor-paper-controls" role="group" aria-label="Preview layout">
+          <span>Preview layout</span>
+          {(["default", "a4"] as const).map((layout) => <button key={layout} type="button" className={`c-button c-button--${resumeEditor.previewLayout === layout ? "primary" : "secondary"}`} aria-pressed={resumeEditor.previewLayout === layout} onClick={() => setResumeEditorPreference("previewLayout", layout)}>{layout === "a4" ? "A4" : "Default"}</button>)}
+          {isA4 ? <ResumePaperZoom value={resumeEditor.previewZoom} onChange={(zoom) => setResumeEditorPreference("previewZoom", zoom)} /> : null}
+        </div>}
         splitPaneRatio={resumeEditor.splitPaneRatio}
         entryLayout={resumeEditor.entryLayout}
         setSplitPaneRatio={(splitPaneRatio) => setResumeEditorPreference("splitPaneRatio", splitPaneRatio)}
@@ -189,7 +202,7 @@ export default function ResumeDocumentEditorView({
           <ResumeEditorSectionNav
             surfaceMode={surfaceMode}
             editorMode={editorMode}
-            splitDisplayMode={workspace.splitDisplayMode}
+            splitDisplayMode={effectiveSplitDisplayMode}
             focusedSectionId={workspace.focusedSectionId}
             setEditorMode={setEditorMode}
             onDataSectionSelect={(sectionId) => {
@@ -231,7 +244,7 @@ export default function ResumeDocumentEditorView({
           />
         ) : null}
         previewContent={
-          <ResumeThemeScope design={previewResume.design}>
+          isA4 ? <ResumePaperWorkspace resume={previewResume} zoom={resumeEditor.previewZoom} onZoomChange={(zoom) => setResumeEditorPreference("previewZoom", zoom)} highlightedTarget={workspace.activePreviewTargetId} /> : <ResumeThemeScope design={previewResume.design}>
             <ResumeSections
               resume={previewResume}
               focusedSectionId={isSplitSectionFocus ? workspace.focusedSectionId : undefined}

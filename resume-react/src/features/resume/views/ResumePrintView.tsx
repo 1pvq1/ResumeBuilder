@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
-import ResumeSections from "../components/viewer/ResumeSections";
-import ResumeThemeScope from "../components/viewer/ResumeThemeScope";
+import { useEffect } from "react";
+import { useAppPreferences } from "../../../app/preferences/AppPreferencesProvider";
+import ResumePaperWorkspace from "../paper/ResumePaperWorkspace";
 import type { RenderableResume } from "../mappers/resumeRender.mapper";
 
 export default function ResumePrintView({
@@ -10,19 +10,19 @@ export default function ResumePrintView({
   backHref: string;
   resume: RenderableResume;
 }) {
-  return (
-    <div className="o-container">
-      <div className="pg-resume__print-controls u-hide-print">
-        <Link to={backHref} className="c-button c-button--secondary">
-          Back to interactive view
-        </Link>
-      </div>
+  const { resumeEditor, setResumeEditorPreference } = useAppPreferences();
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = `${resume.printTitle} - Resume`;
 
-      <article className="pg-resume-print print-page">
-        <ResumeThemeScope design={resume.design}>
-          <ResumeSections resume={resume} printMode />
-        </ResumeThemeScope>
-      </article>
-    </div>
+    return () => {
+      document.title = previousTitle;
+    };
+  }, [resume.printTitle]);
+
+  return (
+    <main className="pg-resume-print-shell" aria-label={`${resume.printTitle} print preview`}>
+      <ResumePaperWorkspace resume={resume} backHref={backHref} zoom={resumeEditor.previewZoom} onZoomChange={(zoom) => setResumeEditorPreference("previewZoom", zoom)} />
+    </main>
   );
 }

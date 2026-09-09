@@ -4,11 +4,6 @@
       background: #ffffff;
     }
 
-    .theme-scope {
-      background: #ffffff !important;
-      color: #111111 !important;
-    }
-
     .u-hide-print {
       display: none !important;
     }
@@ -21,7 +16,6 @@
     }
 
     .print-card {
-      break-inside: avoid;
       box-shadow: none !important;
     }
   }

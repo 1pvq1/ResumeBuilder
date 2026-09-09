@@ -12,7 +12,7 @@ export default function ResumeEditorShell({
   resumeId, title, targetRole, surfaceMode, layoutMode, splitDesktopVisible, splitDisplayMode, focusedSectionId,
   focusedSectionLabel, saveState, setSurfaceMode, setSplitDisplayMode, splitPaneRatio, entryLayout,
   setSplitPaneRatio, resetSplitPaneRatio, setEntryLayout, onDuplicate, onDelete, formRail, formContent, previewContent,
-  lookSummary,
+  lookSummary, previewToolbar, onOpenA4Preview,
 }: {
   resumeId: string; title: string; targetRole: string; surfaceMode: SurfaceMode; layoutMode: ResumeEditorResponsiveLayout;
   splitDesktopVisible: boolean; splitDisplayMode: ResumeEditorSplitDisplayMode; focusedSectionId: ResumeSectionId;
@@ -22,6 +22,8 @@ export default function ResumeEditorShell({
   setEntryLayout: (layout: ResumeEditorEntryLayout) => void; onDuplicate: () => void; onDelete: () => void;
   formRail: ReactNode; formContent: ReactNode; previewContent: ReactNode;
   lookSummary?: ReactNode;
+  previewToolbar?: ReactNode;
+  onOpenA4Preview?: () => void;
 }) {
   const isSplit = surfaceMode === "split";
   const showSplitDesktopControls = isSplit && splitDesktopVisible;
@@ -43,7 +45,7 @@ export default function ResumeEditorShell({
 
   return (
     <div className="pg-resume-editor" data-surface={surfaceMode} data-layout={layoutMode} data-entry-layout={entryLayout} data-split-desktop={showSplitDesktopControls ? "true" : "false"} data-look-summary={lookSummary && surfaceMode === "form" ? "true" : undefined} data-focused-section={isSectionFocus ? focusedSectionId : undefined} style={isSplit ? ({ "--resume-split-form-width": `${normalizedPaneRatio}fr`, "--resume-split-preview-width": `${100 - normalizedPaneRatio}fr` } as CSSProperties) : undefined}>
-      <ResumeEditorTopbar resumeId={resumeId} title={title} targetRole={targetRole} saveState={saveState} surfaceMode={surfaceMode} setSurfaceMode={setSurfaceMode} onDuplicate={onDuplicate} onDelete={onDelete} />
+      <ResumeEditorTopbar resumeId={resumeId} title={title} targetRole={targetRole} saveState={saveState} surfaceMode={surfaceMode} setSurfaceMode={setSurfaceMode} onDuplicate={onDuplicate} onDelete={onDelete} onOpenA4Preview={onOpenA4Preview} />
       {showSplitDesktopControls ? <ResumeEditorSplitToolbar focusedSectionLabel={focusedSectionLabel} isSectionFocus={isSectionFocus} splitDisplayMode={splitDisplayMode} setSplitDisplayMode={setSplitDisplayMode} entryLayout={entryLayout} setEntryLayout={setEntryLayout} resetSplitPaneRatio={resetSplitPaneRatio} /> : null}
       <div className={classNames("o-container", "pg-resume-editor__frame", "pg-resume-editor__content", `pg-resume-editor__content--${surfaceMode}`)}>
         {surfaceMode !== "preview" ? formRail : null}
@@ -51,7 +53,7 @@ export default function ResumeEditorShell({
         {surfaceMode !== "preview" ? <div className="pg-resume-editor__form"><div id="resume-editor-form-viewport" ref={formViewportRef} className={classNames("pg-resume-editor__form-viewport", showSplitDesktopControls ? "pg-resume-editor__form-viewport--split" : undefined)}>{formContent}</div></div> : null}
         {showSplitDesktopControls ? <button type="button" className="pg-resume-editor__split-divider" aria-label="Resize split view" onPointerDown={handleSplitDividerPointerDown}><span className="pg-resume-editor__split-divider-handle" /></button> : null}
         {surfaceMode === "form" && lookSummary ? <aside className="pg-resume-editor__look-summary">{lookSummary}</aside> : null}
-        {surfaceMode !== "form" ? <aside className={classNames("pg-resume-editor__preview", isSplit ? "pg-resume-editor__preview--split" : undefined)}><div className={classNames("pg-resume-editor__preview-shell", isSplit ? "pg-resume-editor__preview-shell--split" : undefined)}><div className={classNames("pg-resume-editor__preview-header", isSplit ? "pg-resume-editor__preview-header--split" : undefined)}><div className="pg-resume-editor__preview-heading"><span className="pg-resume-index__eyebrow">Live Preview</span>{isSplit ? null : <p className="p-resume-hero__meta">Use preview mode for a full-width review.</p>}</div></div><div ref={previewViewportRef} className={classNames("pg-resume-editor__preview-surface", showSplitDesktopControls ? "pg-resume-editor__preview-surface--split" : undefined)}>{previewContent}</div></div></aside> : null}
+        {surfaceMode !== "form" ? <aside className={classNames("pg-resume-editor__preview", isSplit ? "pg-resume-editor__preview--split" : undefined)}><div className={classNames("pg-resume-editor__preview-shell", isSplit ? "pg-resume-editor__preview-shell--split" : undefined)}><div className={classNames("pg-resume-editor__preview-header", isSplit ? "pg-resume-editor__preview-header--split" : undefined)}><div className="pg-resume-editor__preview-heading"><span className="pg-resume-index__eyebrow">Live Preview</span>{isSplit ? null : <p className="p-resume-hero__meta">Use preview mode for a full-width review.</p>}</div>{previewToolbar}</div><div ref={previewViewportRef} className={classNames("pg-resume-editor__preview-surface", showSplitDesktopControls ? "pg-resume-editor__preview-surface--split" : undefined)}>{previewContent}</div></div></aside> : null}
       </div>
     </div>
   );

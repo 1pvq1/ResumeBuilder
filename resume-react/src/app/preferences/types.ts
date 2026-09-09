@@ -49,6 +49,8 @@ export type CyberpunkTimelineDetailsMode = TimelineDetailsMode;
 export type { TimelineAppearance, TimelineModuleId };
 export type CyberpunkFeedbackPresetId = "banner" | "toast" | "alert";
 export type ResumeEditorEntryLayout = "adaptive" | "stacked";
+export type ResumePreviewLayout = "default" | "a4";
+export type ResumePreviewZoom = "fit-width" | "fit-page" | "50" | "75" | "100" | "125";
 export type ResumeEditorRailGroupId = "data-sections" | "data-tools" | "look-appearance" | "look-overrides";
 
 export interface CyberpunkPreferences {
@@ -89,6 +91,8 @@ export interface HomePreferences {
 }
 
 export interface ResumeEditorPreferences {
+  previewLayout: ResumePreviewLayout;
+  previewZoom: ResumePreviewZoom;
   splitPaneRatio: number;
   entryLayout: ResumeEditorEntryLayout;
   expandedRailGroupIds: ResumeEditorRailGroupId[];

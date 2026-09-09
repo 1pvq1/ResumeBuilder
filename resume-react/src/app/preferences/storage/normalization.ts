@@ -127,6 +127,8 @@ export function normalizeResumeEditorPreferences(value: unknown): ResumeEditorPr
 
   return {
     splitPaneRatio: normalizeResumeEditorSplitPaneRatio(candidate.splitPaneRatio),
+    previewLayout: candidate.previewLayout === "a4" ? "a4" : "default",
+    previewZoom: isOneOf(candidate.previewZoom, ["fit-width", "fit-page", "50", "75", "100", "125"] as const) ? candidate.previewZoom : "fit-width",
     entryLayout: normalizeResumeEditorEntryLayout(candidate.entryLayout),
     expandedRailGroupIds: normalizeResumeEditorRailGroupIds(candidate.expandedRailGroupIds),
   };

@@ -1,0 +1,108 @@
+/* Paper geometry is shared by screen and print; only the surrounding canvas scales. */
+.pg-resume-design:has(> .resume-paper-workspace) { width: 100%; max-width: none; min-height: 0; }
+.resume-paper-workspace { min-width: 0; color: var(--color-text); background: var(--color-bg-muted); }
+.resume-paper-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; padding: 12px 16px; background: var(--color-surface); border-bottom: 1px solid var(--color-border); }
+.resume-paper-controls { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.resume-paper-toolbar .c-button { font-size: 12px; padding: 8px 10px; }
+.resume-paper-zoom { display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.resume-paper-zoom select { min-width: 100px; padding: 7px; color: var(--color-text); background: var(--color-surface); border: 1px solid var(--color-border); }
+.resume-paper-help { margin: 0; padding: 8px 16px; color: var(--color-text-muted); font-size: 12px; }
+.resume-paper-browser { display: grid; grid-template-columns: minmax(0, 1fr); min-height: 0; }
+.resume-paper-browser[data-thumbnails="true"] { grid-template-columns: 154px minmax(0, 1fr); }
+.resume-paper-viewport { height: 75dvh; min-height: 260px; overflow: auto; overscroll-behavior: contain; overflow-anchor: none; scrollbar-gutter: stable; }
+.resume-paper-pages { display: flex; flex-direction: column; align-items: center; gap: 24px; padding: 16px; min-width: max-content; }
+.resume-paper-pages[data-view="grid"] { display: grid; grid-template-columns: repeat(auto-fit, var(--paper-display-width)); justify-content: center; align-items: start; min-width: 0; }
+.resume-paper-page { width: var(--paper-display-width); position: relative; flex: none; scroll-margin-top: 16px; }
+.resume-paper-page__canvas { width: var(--paper-display-width); height: var(--paper-display-height); box-shadow: 0 3px 18px #0003; }
+.resume-paper-page__canvas > .resume-paper-sheet { transform: scale(var(--paper-scale)); transform-origin: top left; }
+
+/* Global theme transitions must not animate measured or scaled paper geometry. */
+.resume-paper-page, .resume-paper-page__canvas, .resume-paper-sheet, .resume-paper-measurement * { transition: none; }
+.resume-paper-page__number { display: block; text-align: center; font-size: 12px; padding: 8px; color: var(--color-text-muted); }
+.resume-paper-sheet { box-sizing: border-box; width: 210mm; height: 297mm; padding: 9mm 8mm 10mm; background: var(--color-bg); color: var(--color-text); font-size: 16px; line-height: 1.6; text-align: left; }
+.resume-paper-flow { display: grid; align-content: start; gap: var(--resume-section-gap, 20px); width: 194mm; min-width: 0; }
+.resume-paper-flow > * { min-width: 0; margin-block: 0; }
+.resume-paper-flow .p-resume-section { display: grid; align-content: start; overflow: visible; }
+.resume-paper-flow .p-resume-about__layout { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr); align-items: start; }
+.resume-paper-flow .p-resume-about__identity { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; }
+.resume-paper-flow .p-resume-about__name { font-size: 28px; }
+.resume-paper-flow .p-resume-about__expertise-tag--featured { font-size: 13px; }
+.resume-paper-flow .p-resume-about__details { margin-top: 0; }
+.resume-paper-flow .p-resume-contact-panel__value { font-size: 13px; padding-left: 0; overflow-wrap: anywhere; }
+.resume-paper-flow .p-resume-about__expertise-header { flex-direction: row; flex-wrap: wrap; }
+.resume-paper-flow .p-resume-about__expertise-featured .c-tag-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.resume-paper-flow .p-resume-collection__items,
+.resume-paper-flow .p-resume-collection__adaptive-top,
+.resume-paper-flow .p-resume-collection__adaptive-support,
+.resume-paper-flow .p-resume-collection__adaptive-remainder { display: grid; align-items: start; }
+.resume-paper-flow .p-resume-collection--vertical > .p-resume-collection__items { grid-template-columns: minmax(0, 1fr); }
+.resume-paper-flow .p-resume-collection--horizontal > .p-resume-collection__items,
+.resume-paper-flow .p-resume-collection--grid > .p-resume-collection__items,
+.resume-paper-flow .p-resume-collection__adaptive-remainder { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.resume-paper-flow .p-resume-collection__adaptive-top { grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr); }
+.resume-paper-flow .p-resume-certificate__media { display: grid; place-items: center; justify-self: start; margin: 0; max-height: 75mm; max-width: 100%; width: fit-content; box-sizing: border-box; }
+.resume-paper-flow .p-resume-certificate__image { display: block; width: auto; max-width: 100%; height: auto; max-height: min(var(--resume-certificate-image-max-height, 16rem), 75mm); object-fit: var(--resume-certificate-image-fit, contain); }
+.pg-resume-design[data-certificate-image-aspect="landscape"] .resume-paper-flow .p-resume-certificate__media { width: min(100%, calc(min(var(--resume-certificate-image-max-height, 16rem), 75mm) * 16 / 9)); }
+.pg-resume-design[data-certificate-image-aspect="document"] .resume-paper-flow .p-resume-certificate__media { width: min(100%, calc(min(var(--resume-certificate-image-max-height, 16rem), 75mm) * 4 / 3)); }
+.pg-resume-design[data-certificate-image-aspect="landscape"] .resume-paper-flow .p-resume-certificate__image,
+.pg-resume-design[data-certificate-image-aspect="document"] .resume-paper-flow .p-resume-certificate__image { width: 100%; height: 100%; }
+.resume-paper-flow .pg-resume-print__section-nav { display: flex; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 0; border: 0; }
+.resume-paper-flow .c-resume-anchor-nav__link { flex: 1 1 auto; text-align: center; padding: 8px 7px; font-size: 12px; white-space: nowrap; }
+.resume-paper-flow [data-paper-empty="true"] { visibility: hidden; padding: 0; border: 0; margin: 0; height: 0; min-height: 0; }
+.resume-paper-flow [data-paper-continuation="true"] { margin-top: 0; }
+.resume-paper-measurement { position: fixed; left: -20000px; top: 0; width: 194mm; visibility: hidden; pointer-events: none; font-size: 16px; line-height: 1.6; }
+.resume-paper-grid-target { position: absolute; inset: 0 0 30px; width: 100%; background: transparent; border: 0; cursor: pointer; }
+.resume-paper-grid-target:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 3px; }
+.resume-paper-thumbnails { display: flex; flex-direction: column; gap: 16px; align-items: center; padding: 16px 8px; overflow: auto; max-height: 75dvh; border-right: 1px solid var(--color-border); }
+.resume-paper-thumbnail { display: grid; gap: 6px; padding: 5px; color: var(--color-text); background: transparent; border: 1px solid var(--color-border); font-size: 12px; cursor: pointer; }
+.resume-paper-thumbnail[aria-current="page"] { outline: 2px solid var(--color-accent); }
+.resume-paper-thumbnail__image { display: block; width: 119px; height: 169px; pointer-events: none; }
+.resume-paper-thumbnail__image .resume-paper-sheet { transform: scale(0.15); transform-origin: top left; }
+.resume-paper-workspace[data-print-workspace="true"] { display: flex; flex-direction: column; height: 100dvh; }
+.resume-paper-workspace[data-print-workspace="true"] .resume-paper-browser { flex: 1; overflow: hidden; }
+.resume-paper-workspace[data-print-workspace="true"] .resume-paper-viewport { height: 100%; }
+.resume-paper-workspace[data-print-workspace="true"] .resume-paper-thumbnails { max-height: none; }
+.pg-resume-editor__preview-surface:has(.resume-paper-workspace) { padding: 0; overflow: hidden; }
+.pg-resume-editor__preview-shell--split:has(.resume-paper-workspace) { height: calc(100dvh - var(--resume-editor-nav-height) - var(--resume-editor-split-toolbar-height) - var(--space-6)); box-sizing: border-box; grid-template-rows: auto minmax(0, 1fr); }
+.pg-resume-editor__preview-surface--split:has(.resume-paper-workspace) { height: 100%; min-height: 0; }
+.pg-resume-editor__preview-surface--split .resume-paper-workspace { display: flex; flex-direction: column; height: 100%; }
+.pg-resume-editor__preview-surface--split > .pg-resume-design:has(.resume-paper-workspace) { display: block; height: 100%; }
+.pg-resume-editor__preview-surface--split .resume-paper-browser { flex: 1; overflow: hidden; }
+.pg-resume-editor__preview-surface--split .resume-paper-viewport { height: 100%; min-height: 0; }
+.resume-editor-paper-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.resume-editor-paper-controls .c-button { font-size: 12px; padding: 6px 10px; }
+
+@media (max-width: 700px) {
+  .resume-paper-browser[data-thumbnails="true"] { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); }
+  .resume-paper-thumbnails { flex-direction: row; max-height: 205px; }
+  .resume-paper-toolbar { padding: 8px; gap: 8px; }
+}
+
+/* stylelint-disable declaration-no-important -- Print must override inline editor geometry and themed interaction effects. */
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  html:has(.resume-paper-workspace), body:has(.resume-paper-workspace),
+  body:has(.resume-paper-workspace) #root { margin: 0 !important; padding: 0 !important; min-height: 0; height: auto; background: transparent; }
+  body:has(.resume-paper-workspace) .theme-scope { display: block; min-height: 0; height: auto; padding: 0; margin: 0; }
+  body:has(.resume-paper-workspace) .theme-scope::after { display: none; }
+  .pg-resume-editor:has(.resume-paper-workspace) { padding: 0; min-height: 0; }
+  .pg-resume-editor:has(.resume-paper-workspace) > :not(.pg-resume-editor__content),
+  .pg-resume-editor:has(.resume-paper-workspace) .pg-resume-editor__content > :not(.pg-resume-editor__preview),
+  .pg-resume-editor:has(.resume-paper-workspace) .pg-resume-editor__preview-header { display: none !important; }
+  .pg-resume-editor:has(.resume-paper-workspace) .pg-resume-editor__content,
+  .pg-resume-editor:has(.resume-paper-workspace) .pg-resume-editor__preview,
+  .pg-resume-editor:has(.resume-paper-workspace) .pg-resume-editor__preview-shell,
+  .pg-resume-editor:has(.resume-paper-workspace) .pg-resume-editor__preview-surface { display: block !important; position: static; width: auto; max-width: none; height: auto; max-height: none; overflow: visible; margin: 0; padding: 0; border: 0; }
+  .resume-paper-workspace, .resume-paper-browser, .resume-paper-viewport, .resume-paper-pages { display: block !important; height: auto !important; overflow: visible !important; padding: 0 !important; margin: 0 !important; min-width: 0 !important; }
+  .resume-paper-measurement, .resume-paper-toolbar, .resume-paper-help, .resume-paper-thumbnails, .resume-paper-page__number, .resume-paper-grid-target { display: none !important; }
+  .resume-paper-page { width: 210mm; height: 297mm; margin: 0; break-after: page; break-inside: avoid; }
+  .resume-paper-page:last-child { break-after: auto; }
+  .resume-paper-page__canvas { width: 210mm; height: 297mm; box-shadow: none; }
+  .resume-paper-page__canvas > .resume-paper-sheet { transform: none; }
+  .resume-paper-sheet, .resume-paper-sheet * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  .resume-paper-sheet { box-shadow: none; }
+  .resume-paper-flow [data-preview-highlighted] { outline: none !important; animation: none !important; box-shadow: none !important; }
+  .resume-paper-flow * { animation: none !important; transition: none !important; }
+  .resume-paper-flow [data-preview-highlighted]::after { display: none !important; }
+}
+/* stylelint-enable declaration-no-important */

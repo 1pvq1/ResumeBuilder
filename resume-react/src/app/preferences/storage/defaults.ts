@@ -37,6 +37,8 @@ export const DEFAULT_HOME_PREFERENCES: HomePreferences = {
 };
 
 export const DEFAULT_RESUME_EDITOR_PREFERENCES: ResumeEditorPreferences = {
+  previewLayout: "default",
+  previewZoom: "fit-width",
   splitPaneRatio: 56,
   entryLayout: "adaptive",
   expandedRailGroupIds: ["data-sections", "look-appearance", "look-overrides"],
