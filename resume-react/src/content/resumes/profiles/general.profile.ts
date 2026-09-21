@@ -94,7 +94,7 @@ export const generalProfile: IResume = {
   ],
   experience: [
     {
-      company: "Shanxi Bochuang Trade Co., Ltd. (Intern)",
+      company: "xxx Co., Ltd. (Intern)",
       role: "Software Testing & Development Assistant",
       time: "2024.07 – 2024.09",
       summary: "Participated in early-stage prototype reviews, wrote functional test scripts, and coordinated front-end integration.",
@@ -105,7 +105,7 @@ export const generalProfile: IResume = {
       ]
     },
     {
-      company: "Yunying Technology Team (Campus)",
+      company: "xxx Technology Team (Campus)",
       role: "IT Operations & Tech Lead",
       time: "2023.09 – 2025.06",
       summary: "Responsible for internal system operations, server environment configuration, and collaboration tooling.",

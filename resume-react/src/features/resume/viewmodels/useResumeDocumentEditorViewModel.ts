@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ResumeDocument, ResumeSectionAppearanceOverride, ResumeSectionId } from "../../../content/types";
 import { deleteResumeDocument, duplicateResumeDocument, loadResumeDocument, saveResumeDocument } from "../application/resumeDocument.service";
 import { getBrowserResumeDocumentsStorage } from "../infrastructure/resumeDocumentsRepository";
@@ -82,6 +82,7 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
   const storage = getBrowserResumeDocumentsStorage();
   const initialDocument = resumeId ? loadResumeDocument(resumeId, storage) : null;
   const [draft, setDraft] = useState<ResumeDocument | null>(() => initialDocument);
+  const saveGenerationRef = useRef(0);
   const [surfaceMode, setSurfaceMode] = useState<SurfaceMode>(defaultResumeEditorSurfaceMode);
   const [editorMode, setEditorMode] = useState<EditorMode>(defaultResumeEditorMode);
   const [savePhase, setSavePhase] = useState<"idle" | "saving">("idle");
@@ -103,7 +104,9 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
       return;
     }
 
+    const generation = saveGenerationRef.current;
     const timeoutId = window.setTimeout(() => {
+      if (generation !== saveGenerationRef.current) return;
       setSavePhase("saving");
       const savedDocument = saveResumeDocument(draft.id, draft, storage);
 
@@ -120,6 +123,18 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
 
     return () => window.clearTimeout(timeoutId);
   }, [currentSnapshot, draft, lastSavedSnapshot, storage]);
+
+  function flushDraft() {
+    saveGenerationRef.current += 1;
+    const current = draft;
+    if (!current) return;
+    const saved = saveResumeDocument(current.id, current, storage);
+    if (saved) {
+      setDraft(saved);
+      setLastSavedSnapshot(JSON.stringify(saved));
+      setSavePhase("idle");
+    }
+  }
 
   function updateDraft(update: (current: ResumeDocument) => ResumeDocument) {
     setDraft((current) => (current ? update(current) : current));
@@ -213,6 +228,7 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
       resetSectionAppearance,
       handleDuplicate,
       handleDelete,
+      flushDraft,
     } as const;
   }
 
@@ -234,5 +250,6 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
     resetSectionAppearance,
     handleDuplicate,
     handleDelete,
+    flushDraft,
   } as const;
 }

@@ -1,0 +1,57 @@
+.resume-language { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+.resume-language__buttons { display: inline-flex; flex-wrap: wrap; gap: 0.25rem; }
+.resume-language__status { max-width: 30rem; font-size: 0.8rem; }
+
+.resume-language--compact { position: relative; flex-wrap: nowrap; }
+.resume-language--compact .resume-language__buttons { flex-wrap: nowrap; }
+.resume-language--compact .c-button {
+  position: relative;
+  display: inline-grid;
+  overflow: visible;
+  width: 2.7rem;
+  min-width: 2.7rem;
+  height: 2.7rem;
+  padding: 0;
+  place-items: center;
+  font-size: 0.82rem;
+}
+.resume-language--compact .c-button svg { font-size: 1.15rem; }
+.resume-language--compact .c-button[data-tooltip]::after {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 50%;
+  z-index: 20;
+  width: max-content;
+  max-width: 12rem;
+  padding: 0.4rem 0.6rem;
+  border: var(--border-width-1) solid var(--color-border-strong);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+  color: var(--color-text);
+  content: attr(data-tooltip);
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0;
+  pointer-events: none;
+  text-align: center;
+  transform: translate(-50%, -0.2rem);
+  transition: opacity var(--motion-fast) ease, transform var(--motion-fast) ease;
+  white-space: normal;
+}
+.resume-language--compact .c-button[data-tooltip]:is(:hover, :focus-visible)::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.resume-language--compact .resume-language__status {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  right: 0;
+  z-index: 22;
+  min-width: 12rem;
+  max-width: min(22rem, 80vw);
+  padding: 0.5rem 0.7rem;
+  border: var(--border-width-1) solid var(--color-border);
+  border-radius: var(--radius-small);
+  background: var(--color-surface);
+}

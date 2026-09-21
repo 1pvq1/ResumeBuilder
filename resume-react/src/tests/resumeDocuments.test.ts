@@ -77,7 +77,7 @@ test("creating and listing resumes persists them in local storage", () => {
     documents?: Array<{ id?: string }>;
   };
 
-  assert.equal(payload.version, 6);
+  assert.equal(payload.version, 7);
   assert.equal(created.design.cardPadding, "normal");
   assert.equal(created.design.tagIconProvider, "local");
   assert.equal(created.design.sectionAppearanceOverrides.about?.tagIconProvider, "brand");
@@ -132,6 +132,8 @@ test("updating, duplicating, and deleting a resume document round-trip correctly
   const duplicate = duplicateResumeDocumentRecord(created.id, storage);
   assert.ok(duplicate);
   assert.notEqual(duplicate?.id, created.id);
+  assert.equal(duplicate?.translationGroupId, duplicate?.id);
+  assert.deepEqual(duplicate?.translationBaseline, {});
   assert.match(duplicate?.title ?? "", /Copy$/);
   assert.equal(listResumeDocumentRecords(storage).length, 2);
 

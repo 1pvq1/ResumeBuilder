@@ -48,9 +48,13 @@ export function createDefaultSectionVisibility(): ResumeSectionVisibility {
 
 export function createBlankResumeDocument(title = "Untitled Resume"): ResumeDocument {
   const now = new Date().toISOString();
+  const id = createResumeDocumentId();
 
   return {
-    id: createResumeDocumentId(),
+    id,
+    locale: "en",
+    translationGroupId: id,
+    translationBaseline: {},
     title,
     sourceTemplateId: null,
     createdAt: now,
@@ -96,6 +100,8 @@ export function createResumeDocumentFromTemplate(templateId: ResumeTemplateId, t
 
   return normalizeResumeDocument({
     id: createResumeDocumentId(),
+    locale: "en",
+    translationBaseline: {},
     title: title ?? `${profile.label} Copy`,
     sourceTemplateId: profile.id,
     createdAt: now,

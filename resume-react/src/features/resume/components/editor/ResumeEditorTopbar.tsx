@@ -1,12 +1,60 @@
-import { Link } from "react-router-dom";
+import type { ReactNode } from "react";
+import { LuArrowLeft, LuColumns2, LuCopy, LuFileText, LuHouse, LuPrinter, LuTrash2, LuEye, LuFileSearch } from "react-icons/lu";
 import { classNames } from "../../../../shared/lib/classNames";
 import type { SaveState, SurfaceMode } from "../../resume.constants";
 import { resumeSurfaceModes } from "../../resume.constants";
+import { ResumeEditorIconAction } from "./ResumeEditorIconAction";
 
-export function ResumeEditorTopbar({ resumeId, title, targetRole, saveState, surfaceMode, setSurfaceMode, onDuplicate, onDelete, onOpenA4Preview }: { resumeId: string; title: string; targetRole: string; saveState: SaveState; surfaceMode: SurfaceMode; setSurfaceMode: (mode: SurfaceMode) => void; onDuplicate: () => void; onDelete: () => void; onOpenA4Preview?: () => void }) {
-  return <header className="pg-resume-editor__topbar"><div className={classNames("o-container", "pg-resume-editor__frame", "pg-resume-editor__topbar-inner", surfaceMode === "split" ? "pg-resume-editor__topbar-inner--split" : undefined)}>
-    <div className="pg-resume-editor__topbar-group pg-resume-editor__topbar-group--nav"><Link to="/resume" className="c-button c-button--secondary">Workspace</Link><Link to={`/resume/my/${resumeId}`} className="c-button c-button--secondary">Back to Preview</Link></div>
-    <div className="pg-resume-editor__context"><span className="pg-resume-index__eyebrow">Editing Resume</span><div className="pg-resume-editor__context-row"><h1 className="pg-resume-editor__title">{title || "Untitled resume"}</h1>{targetRole ? <span className="pg-resume-editor__target-role">{targetRole}</span> : null}</div><span className="pg-resume-editor__status" data-state={saveState} aria-live="polite">{saveState === "saved" ? "Saved" : saveState === "saving" ? "Saving..." : "Unsaved changes"}</span>{surfaceMode === "form" && onOpenA4Preview ? <button type="button" className="c-button c-button--secondary" onClick={onOpenA4Preview}>Open A4 preview</button> : null}</div>
-    <div className="pg-resume-editor__topbar-group pg-resume-editor__topbar-group--actions"><div className="pg-resume-editor__surface-toggle" role="tablist" aria-label="Editor surfaces">{resumeSurfaceModes.map((mode) => <button key={mode} type="button" className={classNames("c-button", surfaceMode === mode ? "c-button--primary" : "c-button--secondary", "pg-resume-editor__surface-button")} onClick={() => setSurfaceMode(mode)}>{mode === "form" ? "Form" : mode === "split" ? "Split" : "Preview"}</button>)}</div><div className="pg-resume-editor__utility-actions"><Link to={`/resume/my/${resumeId}/print`} className="c-button c-button--secondary">Print</Link><button type="button" className="c-button c-button--secondary" onClick={onDuplicate}>Duplicate</button><button type="button" className="c-button c-button--ghost pg-resume-editor__delete-button" onClick={onDelete}>Delete</button></div></div>
-  </div></header>;
+const surfaceIcons = { form: LuFileText, split: LuColumns2, preview: LuEye };
+const surfaceLabels = { form: "Form", split: "Split", preview: "Preview" };
+
+interface ResumeEditorTopbarProps {
+  resumeId: string;
+  title: string;
+  targetRole: string;
+  saveState: SaveState;
+  surfaceMode: SurfaceMode;
+  setSurfaceMode: (mode: SurfaceMode) => void;
+  onDuplicate: () => void;
+  onDelete: () => void;
+  onOpenA4Preview?: () => void;
+  languageControls?: ReactNode;
+}
+
+export function ResumeEditorTopbar({
+  resumeId, title, targetRole, saveState, surfaceMode, setSurfaceMode,
+  onDuplicate, onDelete, onOpenA4Preview, languageControls,
+}: ResumeEditorTopbarProps) {
+  return (
+    <header className="pg-resume-editor__topbar">
+      <div className={classNames("o-container", "pg-resume-editor__frame", "pg-resume-editor__topbar-inner", surfaceMode === "split" ? "pg-resume-editor__topbar-inner--split" : undefined)}>
+        <div className="pg-resume-editor__topbar-group pg-resume-editor__topbar-group--nav">
+          <ResumeEditorIconAction to="/resume" icon={LuHouse} label="Workspace" />
+          <ResumeEditorIconAction to={`/resume/my/${resumeId}`} icon={LuArrowLeft} label="Back to Preview" />
+        </div>
+        <div className="pg-resume-editor__context">
+          <span className="pg-resume-index__eyebrow">Editing Resume</span>
+          <div className="pg-resume-editor__context-row">
+            <h1 className="pg-resume-editor__title">{title || "Untitled resume"}</h1>
+            {targetRole ? <span className="pg-resume-editor__target-role">{targetRole}</span> : null}
+          </div>
+          <span className="pg-resume-editor__status" data-state={saveState} aria-live="polite">
+            {saveState === "saved" ? "Saved" : saveState === "saving" ? "Saving..." : "Unsaved changes"}
+          </span>
+        </div>
+        <div className="pg-resume-editor__topbar-group pg-resume-editor__topbar-group--actions">
+          {languageControls}
+          <div className="pg-resume-editor__surface-toggle" role="group" aria-label="Editor surfaces">
+            {resumeSurfaceModes.map((mode) => <ResumeEditorIconAction key={mode} icon={surfaceIcons[mode]} label={surfaceLabels[mode]} active={surfaceMode === mode} onClick={() => setSurfaceMode(mode)} />)}
+          </div>
+          <div className="pg-resume-editor__utility-actions">
+            {surfaceMode === "form" && onOpenA4Preview ? <ResumeEditorIconAction icon={LuFileSearch} label="Open A4 preview" onClick={onOpenA4Preview} /> : null}
+            <ResumeEditorIconAction to={`/resume/my/${resumeId}/print`} icon={LuPrinter} label="Print" />
+            <ResumeEditorIconAction icon={LuCopy} label="Duplicate" onClick={onDuplicate} />
+            <ResumeEditorIconAction icon={LuTrash2} label="Delete" destructive onClick={onDelete} />
+          </div>
+        </div>
+      </div>
+    </header>
+  );
 }

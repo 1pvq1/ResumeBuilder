@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import type { ResumePreviewZoom } from "../../../app/preferences/types";
 import type { RenderableResume } from "../mappers/resumeRender.mapper";
@@ -11,9 +11,9 @@ import { RESUME_PAPER, resolvePaperZoom, type ResumePrintViewMode } from "./resu
 import { useResumePagination } from "./useResumePagination";
 import "./resume-paper.page.css";
 
-export default function ResumePaperWorkspace({ resume, backHref, zoom, onZoomChange, highlightedTarget }: {
+export default function ResumePaperWorkspace({ resume, backHref, zoom, onZoomChange, highlightedTarget, toolbarActions }: {
   resume: RenderableResume; backHref?: string; zoom: ResumePreviewZoom;
-  onZoomChange: (zoom: ResumePreviewZoom) => void; highlightedTarget?: string | null;
+  onZoomChange: (zoom: ResumePreviewZoom) => void; highlightedTarget?: string | null; toolbarActions?: ReactNode;
 }) {
   const { sourceRef, measuringRef, pages, ready, error } = useResumePagination(resume);
   const [view, setView] = useState<ResumePrintViewMode>("pages");
@@ -85,6 +85,7 @@ export default function ResumePaperWorkspace({ resume, backHref, zoom, onZoomCha
     <div className="resume-paper-workspace" data-print-workspace={backHref ? "true" : undefined} data-ready={ready}>
       <div className="resume-paper-toolbar u-hide-print" role="region" aria-label="A4 document controls">
         {backHref ? <Link className="c-button c-button--secondary" to={backHref}>Back</Link> : null}
+        {toolbarActions}
         <div className="resume-paper-controls" aria-label="Page view">
           {(["pages", "grid"] as const).map((mode) => <button key={mode} type="button" className={`c-button c-button--${view === mode ? "primary" : "secondary"}`} aria-pressed={view === mode} onClick={() => setView(mode)}>{mode === "pages" ? "Pages" : "Grid"}</button>)}
         </div>

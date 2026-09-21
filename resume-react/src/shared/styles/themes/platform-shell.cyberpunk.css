@@ -9,6 +9,14 @@
   }
 
   .theme-scope[data-theme="cyberpunk"].pg-platform-shell__modal-layer .pg-platform-shell__settings-panel-inner {
+    --color-bg: #060a12;
+    --color-surface: #0d1625;
+    --color-surface-strong: #122033;
+    --color-text: #eaf7ff;
+    --color-text-muted: #8caec6;
+    --color-border: #23344f;
+    --color-border-strong: #3b6491;
+
     border-color: color-mix(in srgb, var(--color-border-strong) 72%, transparent);
     color: #eaf7ff;
     background: #0d182a;

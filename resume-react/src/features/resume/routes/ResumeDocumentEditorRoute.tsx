@@ -2,6 +2,7 @@ import { Navigate, useNavigate, useParams } from "react-router-dom";
 import ResumeDocumentEditorView from "../views/ResumeDocumentEditorView";
 import { useResumeDocumentEditorViewModel } from "../viewmodels/useResumeDocumentEditorViewModel";
 import "../styles/entries/editor.entry.css";
+import ResumeLanguageSwitcher from "../components/translation/ResumeLanguageSwitcher";
 
 export default function ResumeDocumentEditorRoute() {
   const { resumeId } = useParams();
@@ -44,6 +45,7 @@ function ResumeDocumentEditorSession({ resumeId }: { resumeId?: string }) {
       onToggleSection={model.toggleSection}
       onDuplicate={model.handleDuplicate}
       onDelete={model.handleDelete}
+      languageControls={<ResumeLanguageSwitcher source={{ kind: "document", document: model.draft }} surface="editor" beforeLeave={model.flushDraft} />}
     />
   );
 }

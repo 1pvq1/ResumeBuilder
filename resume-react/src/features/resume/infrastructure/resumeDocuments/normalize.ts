@@ -2,6 +2,7 @@ import { builtInResumeTemplateIds } from "../../../../content/resumes";
 import type {
   ResumeDesignSettings,
   ResumeDocument,
+  ResumeTranslationSection,
   ResumeSectionId,
   ResumeSectionVisibility,
   ResumeTemplateId,
@@ -45,6 +46,9 @@ export function normalizeResumeDocument(candidate: unknown): ResumeDocument | nu
 
   return {
     id,
+    locale: document.locale === "zh" ? "zh" : "en",
+    translationGroupId: normalizeRequiredString(document.translationGroupId) ?? id,
+    translationBaseline: normalizeTranslationBaseline(document.translationBaseline),
     title: normalizeRequiredString(document.title) ?? "Untitled Resume",
     sourceTemplateId: normalizeTemplateId(document.sourceTemplateId),
     createdAt: normalizeRequiredString(document.createdAt) ?? now,
@@ -61,6 +65,16 @@ export function normalizeResumeDocument(candidate: unknown): ResumeDocument | nu
     education: normalizeEducation(document.education),
     footer: normalizeFooter(document.footer),
   };
+}
+
+const translationSections: ResumeTranslationSection[] = ["overview", "about", "skills", "projects", "experience", "education", "certificates", "footer"];
+
+function normalizeTranslationBaseline(value: unknown): ResumeDocument["translationBaseline"] {
+  if (!value || typeof value !== "object") return {};
+  const input = value as Record<string, unknown>;
+  return Object.fromEntries(translationSections
+    .filter((section) => typeof input[section] === "string")
+    .map((section) => [section, input[section] as string])) as ResumeDocument["translationBaseline"];
 }
 
 export function normalizeDesign(value: unknown): ResumeDesignSettings {

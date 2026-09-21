@@ -88,6 +88,7 @@ test("edit mode exposes homepage content and layout controls", async ({ page }) 
 
 test("settings keeps mode-gated options visible but unavailable", async ({ page }) => {
   await page.goto("/");
+  await page.getByLabel("Theme").selectOption("cyberpunk");
   await page.getByRole("button", { name: "Open settings" }).click();
   const settingsPanel = page.getByLabel("Settings", { exact: true });
 
@@ -101,6 +102,7 @@ test("settings keeps mode-gated options visible but unavailable", async ({ page 
 
   await page.locator(".pg-platform-shell__settings-nav").getByRole("button", { name: "Content" }).click();
   await expect(settingsPanel.getByRole("heading", { name: "Blog" })).toBeVisible();
+  await expect(settingsPanel.locator(".pg-platform-shell__settings-panel-inner")).toHaveCSS("--color-surface", "#0d1625");
   const manifestInputs = settingsPanel.getByLabel("Manifest path");
   await expect(manifestInputs).toHaveCount(3);
   await expect(manifestInputs.first()).toBeDisabled();

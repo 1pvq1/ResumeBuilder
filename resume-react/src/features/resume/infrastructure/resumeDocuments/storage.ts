@@ -8,10 +8,12 @@ import type {
   PreviousStoredResumeDocumentsPayload,
   ResumeDocumentsStorage,
   StoredResumeDocumentsPayload,
+  V6StoredResumeDocumentsPayload,
   VeryOldestStoredResumeDocumentsPayload,
 } from "./types";
 
-export const RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v6";
+export const RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v7";
+export const V6_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v6";
 export const PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v5";
 export const LEGACY_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v4";
 export const EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY = "resume-documents:v3";
@@ -32,25 +34,27 @@ export function readStoredResumeDocuments(storage?: ResumeDocumentsStorage): Res
   }
 
   const serialized = storage.getItem(RESUME_DOCUMENTS_STORAGE_KEY);
-  const previousSerialized = serialized ? null : storage.getItem(PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY);
-  const legacySerialized = serialized || previousSerialized ? null : storage.getItem(LEGACY_RESUME_DOCUMENTS_STORAGE_KEY);
-  const earliestSerialized = serialized || previousSerialized || legacySerialized
+  const v6Serialized = serialized ? null : storage.getItem(V6_RESUME_DOCUMENTS_STORAGE_KEY);
+  const previousSerialized = serialized || v6Serialized ? null : storage.getItem(PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY);
+  const legacySerialized = serialized || v6Serialized || previousSerialized ? null : storage.getItem(LEGACY_RESUME_DOCUMENTS_STORAGE_KEY);
+  const earliestSerialized = serialized || v6Serialized || previousSerialized || legacySerialized
     ? null
     : storage.getItem(EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY);
-  const oldestSerialized = serialized || previousSerialized || legacySerialized || earliestSerialized
+  const oldestSerialized = serialized || v6Serialized || previousSerialized || legacySerialized || earliestSerialized
     ? null
     : storage.getItem(OLDEST_RESUME_DOCUMENTS_STORAGE_KEY);
-  const veryOldestSerialized = serialized || previousSerialized || legacySerialized || earliestSerialized || oldestSerialized
+  const veryOldestSerialized = serialized || v6Serialized || previousSerialized || legacySerialized || earliestSerialized || oldestSerialized
     ? null
     : storage.getItem(VERY_OLDEST_RESUME_DOCUMENTS_STORAGE_KEY);
 
-  if (!serialized && !previousSerialized && !legacySerialized && !earliestSerialized && !oldestSerialized && !veryOldestSerialized) {
+  if (!serialized && !v6Serialized && !previousSerialized && !legacySerialized && !earliestSerialized && !oldestSerialized && !veryOldestSerialized) {
     return [];
   }
 
   try {
-    const parsed = JSON.parse(serialized ?? previousSerialized ?? legacySerialized ?? earliestSerialized ?? oldestSerialized ?? veryOldestSerialized ?? "null") as
+    const parsed = JSON.parse(serialized ?? v6Serialized ?? previousSerialized ?? legacySerialized ?? earliestSerialized ?? oldestSerialized ?? veryOldestSerialized ?? "null") as
       | Partial<StoredResumeDocumentsPayload>
+      | Partial<V6StoredResumeDocumentsPayload>
       | Partial<PreviousStoredResumeDocumentsPayload>
       | Partial<LegacyStoredResumeDocumentsPayload>
       | Partial<EarliestStoredResumeDocumentsPayload>
@@ -58,7 +62,7 @@ export function readStoredResumeDocuments(storage?: ResumeDocumentsStorage): Res
       | Partial<VeryOldestStoredResumeDocumentsPayload>
       | null;
 
-    if (!parsed || (parsed.version !== 6 && parsed.version !== 5 && parsed.version !== 4 && parsed.version !== 3 && parsed.version !== 2 && parsed.version !== 1) || !Array.isArray(parsed.documents)) {
+    if (!parsed || (parsed.version !== 7 && parsed.version !== 6 && parsed.version !== 5 && parsed.version !== 4 && parsed.version !== 3 && parsed.version !== 2 && parsed.version !== 1) || !Array.isArray(parsed.documents)) {
       return [];
     }
 
@@ -76,11 +80,12 @@ export function writeStoredResumeDocuments(documents: ResumeDocument[], storage?
   }
 
   const payload: StoredResumeDocumentsPayload = {
-    version: 6,
+    version: 7,
     documents,
   };
 
   storage.setItem(RESUME_DOCUMENTS_STORAGE_KEY, JSON.stringify(payload));
+  storage.removeItem?.(V6_RESUME_DOCUMENTS_STORAGE_KEY);
   storage.removeItem?.(PREVIOUS_RESUME_DOCUMENTS_STORAGE_KEY);
   storage.removeItem?.(LEGACY_RESUME_DOCUMENTS_STORAGE_KEY);
   storage.removeItem?.(EARLIEST_RESUME_DOCUMENTS_STORAGE_KEY);

@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, type ReactNode } from "react";
 import { useAppPreferences } from "../../../app/preferences/AppPreferencesProvider";
 import ResumePaperWorkspace from "../paper/ResumePaperWorkspace";
 import type { RenderableResume } from "../mappers/resumeRender.mapper";
@@ -6,9 +6,11 @@ import type { RenderableResume } from "../mappers/resumeRender.mapper";
 export default function ResumePrintView({
   backHref,
   resume,
+  toolbarActions,
 }: {
   backHref: string;
   resume: RenderableResume;
+  toolbarActions?: ReactNode;
 }) {
   const { resumeEditor, setResumeEditorPreference } = useAppPreferences();
   useEffect(() => {
@@ -22,7 +24,7 @@ export default function ResumePrintView({
 
   return (
     <main className="pg-resume-print-shell" aria-label={`${resume.printTitle} print preview`}>
-      <ResumePaperWorkspace resume={resume} backHref={backHref} zoom={resumeEditor.previewZoom} onZoomChange={(zoom) => setResumeEditorPreference("previewZoom", zoom)} />
+      <ResumePaperWorkspace resume={resume} backHref={backHref} zoom={resumeEditor.previewZoom} onZoomChange={(zoom) => setResumeEditorPreference("previewZoom", zoom)} toolbarActions={toolbarActions} />
     </main>
   );
 }

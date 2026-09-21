@@ -152,7 +152,7 @@ export const devProfile: IResume = {
   ],
   experience: [
     {
-      company: "Shanxi Bochuang Trade Co., Ltd. (Intern)",
+      company: " Co., Ltd. (Intern)",
       role: "Full-Stack Developer",
       time: "2024.07 – 2024.09",
       summary: "Participated in upgrading and refactoring the back-office management system and writing internal development automation scripts.",
@@ -163,7 +163,7 @@ export const devProfile: IResume = {
       ]
     },
     {
-      company: "Yunying Technology Team (Campus)",
+      company: " Technology Team (Campus)",
       role: "Core Software Development Member",
       time: "2023.09 – 2025.06",
       summary: "Participated in architecture design and module development for multiple IT projects within the campus tech team.",

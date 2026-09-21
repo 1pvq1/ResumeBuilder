@@ -10,8 +10,8 @@
 
   .pg-resume-editor__topbar-inner {
     display: grid;
-    grid-template-columns: auto minmax(0, 1fr) auto;
-    gap: var(--space-4) var(--space-5);
+    grid-template-columns: auto minmax(12rem, 1fr) auto;
+    gap: var(--space-3);
     align-items: center;
     min-height: var(--resume-editor-nav-height);
     padding-block: var(--resume-editor-topbar-padding);
@@ -19,8 +19,7 @@
 
   .pg-resume-editor__topbar-group {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: 0.4rem;
     align-items: center;
   }
 
@@ -35,40 +34,98 @@
   .pg-resume-editor__context {
     min-width: 0;
     display: grid;
-    gap: 0.35rem;
+    gap: 0.15rem;
   }
 
   .pg-resume-editor__context-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    align-items: baseline;
+    min-width: 0;
   }
 
   .pg-resume-editor__title {
+    overflow: hidden;
     margin: 0;
     font-size: clamp(1.1rem, 0.9rem + 0.6vw, 1.55rem);
     line-height: 1.05;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .pg-resume-editor__target-role {
+    display: block;
+    overflow: hidden;
     color: var(--color-text-muted);
-    font-size: 0.95rem;
-    font-weight: 700;
+    font-size: 0.78rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 
   .pg-resume-editor__surface-toggle {
     display: inline-flex;
-    gap: var(--space-2);
-    flex-wrap: wrap;
-    padding: 0.25rem;
+    gap: 0.2rem;
+    padding: 0.2rem;
     border: var(--border-width-1) solid var(--color-border);
     border-radius: var(--radius-medium);
     background: color-mix(in srgb, var(--color-surface) 88%, transparent);
   }
 
-  .pg-resume-editor__surface-button {
-    min-width: 5rem;
+  .pg-resume-editor__tool-hint {
+    position: relative;
+    display: inline-flex;
+    flex: 0 0 auto;
+  }
+
+  .pg-resume-editor__icon-button {
+    display: inline-grid;
+    width: 2.7rem;
+    min-width: 2.7rem;
+    height: 2.7rem;
+    padding: 0;
+    place-items: center;
+    font-size: 1.15rem;
+  }
+
+  .pg-resume-editor__icon-button--danger {
+    color: var(--color-text-muted);
+  }
+
+  .pg-resume-editor__tool-hint::after {
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 50%;
+    z-index: 20;
+    width: max-content;
+    max-width: 12rem;
+    padding: 0.4rem 0.6rem;
+    border: var(--border-width-1) solid var(--color-border-strong);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    box-shadow: 0 0.35rem 1rem color-mix(in srgb, var(--color-bg) 45%, transparent);
+    color: var(--color-text);
+    content: attr(data-tooltip);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+    opacity: 0;
+    pointer-events: none;
+    text-align: center;
+    transform: translate(-50%, -0.2rem);
+    transition: opacity var(--motion-fast) ease, transform var(--motion-fast) ease;
+    white-space: normal;
+  }
+
+  .pg-resume-editor__tool-hint:is(:hover, :focus-within)::after {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .pg-resume-editor__utility-actions .pg-resume-editor__tool-hint:last-child::after {
+    right: 0;
+    left: auto;
+    transform: translate(0, -0.2rem);
+  }
+
+  .pg-resume-editor__utility-actions .pg-resume-editor__tool-hint:last-child:is(:hover, :focus-within)::after {
+    transform: translate(0, 0);
   }
 
   .pg-resume-editor__status {
@@ -99,13 +156,7 @@
 
   .pg-resume-editor__utility-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-2);
+    gap: 0.4rem;
     justify-content: flex-end;
   }
-
-  .pg-resume-editor__delete-button {
-    color: var(--color-text-muted);
-  }
-
 }

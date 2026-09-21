@@ -1,4 +1,5 @@
 import { useLocation } from "react-router-dom";
+import { LuFileText, LuPaintbrush, LuSettings2 } from "react-icons/lu";
 import type { ResumeEditorRailGroupId } from "../../../../app/preferences/types";
 import { classNames } from "../../../../shared/lib/classNames";
 import Glyph from "../../../../shared/ui/primitives/Glyph";
@@ -85,6 +86,8 @@ export default function ResumeEditorSectionNav({
                 aria-selected={editorMode === mode}
                 aria-controls={mode === "look" ? "resume-editor-look-surface" : "resume-editor-data-surface"}
                 className={classNames("c-button", editorMode === mode ? "c-button--primary" : "c-button--secondary", "pg-resume-editor__mode-button")}
+                aria-label={mode === "data" ? "Data" : "Look"}
+                data-tooltip={mode === "data" ? "Edit content" : "Edit appearance"}
                 onClick={() => setEditorMode(mode)}
                 onKeyDown={(event) => {
                   if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
@@ -94,12 +97,12 @@ export default function ResumeEditorSectionNav({
                   window.requestAnimationFrame(() => document.getElementById(`resume-editor-mode-${nextMode}`)?.focus());
                 }}
               >
-                {mode === "data" ? "Data" : "Look"}
+                {mode === "data" ? <LuFileText aria-hidden="true" /> : <LuPaintbrush aria-hidden="true" />}
               </button>
             ))}
           </div>
-          <button type="button" className="c-button c-button--secondary pg-resume-editor__rail-settings-button" onClick={onOpenAppSettings}>
-            <Glyph name="settings" /> Settings
+          <button type="button" className="c-button c-button--secondary pg-resume-editor__rail-settings-button" aria-label="Settings" data-tooltip="Settings" onClick={onOpenAppSettings}>
+            <LuSettings2 aria-hidden="true" />
           </button>
         </div>
         <nav className={classNames("pg-resume-editor__rail-groups", isSplit ? "pg-resume-editor__rail-groups--split" : undefined)} aria-label={editorMode === "look" ? "Resume appearance controls" : "Resume editor sections"}>
@@ -124,10 +127,11 @@ export default function ResumeEditorSectionNav({
                         type="button"
                         className={classNames("pg-resume-editor__section-link", isSplit ? "pg-resume-editor__section-link--split" : undefined, activeId === id ? "pg-resume-editor__section-link--active" : undefined)}
                         aria-current={activeId === id ? "location" : undefined}
+                        aria-label={labelFor(id)}
+                        data-tooltip={labelFor(id)}
                         onClick={() => onLookNavigationSelect(id as ResumeLookNavigationId)}
                       >
                         <ResumeIcon iconId={iconFor(id)} provider="local" className="pg-resume-editor__section-icon" />
-                        <span>{labelFor(id)}</span>
                       </button>
                     ) : (
                       <a
@@ -135,10 +139,11 @@ export default function ResumeEditorSectionNav({
                         href={`#${id}`}
                         className={classNames("pg-resume-editor__section-link", isSplit ? "pg-resume-editor__section-link--split" : undefined, activeId === id ? "pg-resume-editor__section-link--active" : undefined)}
                         aria-current={activeId === id ? "location" : undefined}
+                        aria-label={labelFor(id)}
+                        data-tooltip={labelFor(id)}
                         onClick={() => id !== "editor-overview" && onDataSectionSelect(id.replace("editor-", "") as ResumeSectionId)}
                       >
                         <ResumeIcon iconId={iconFor(id)} provider="local" className="pg-resume-editor__section-icon" />
-                        <span>{labelFor(id)}</span>
                       </a>
                     )) : <p className="pg-resume-editor__rail-future"><Glyph name="plus" /> {group.placeholder}</p>}
                   </div>

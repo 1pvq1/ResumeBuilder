@@ -41,6 +41,7 @@ export default function ResumeDocumentEditorView({
   onToggleSection,
   onDuplicate,
   onDelete,
+  languageControls,
 }: {
   draft: ResumeDocument;
   previewResume: RenderableResume;
@@ -57,6 +58,7 @@ export default function ResumeDocumentEditorView({
   onToggleSection: (sectionId: keyof ResumeDocument["sectionVisibility"]) => void;
   onDuplicate: () => void;
   onDelete: () => void;
+  languageControls?: ReactNode;
 }) {
   const { openSettingsPanel, resumeEditor, setResumeEditorPreference } = useAppPreferences();
   const workspace = useResumeEditorWorkspaceCoordinator(draft, surfaceMode);
@@ -198,6 +200,7 @@ export default function ResumeDocumentEditorView({
         setEntryLayout={(entryLayout) => setResumeEditorPreference("entryLayout", entryLayout)}
         onDuplicate={onDuplicate}
         onDelete={onDelete}
+        languageControls={languageControls}
         formRail={
           <ResumeEditorSectionNav
             surfaceMode={surfaceMode}

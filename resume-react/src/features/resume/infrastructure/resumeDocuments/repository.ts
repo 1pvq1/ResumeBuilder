@@ -35,6 +35,8 @@ export function listResumeDocumentRecords(storage?: ResumeDocumentsStorage): Res
       createdAt: document.createdAt,
       updatedAt: document.updatedAt,
       status: document.status,
+      locale: document.locale,
+      translationGroupId: document.translationGroupId,
       aboutName: document.about.name,
       targetRole: document.targetRole,
     }));
@@ -103,6 +105,8 @@ export function duplicateResumeDocumentRecord(id: ResumeDocumentId, storage?: Re
   const duplicateDocument = normalizeResumeDocument({
     ...currentDocument,
     id: createResumeDocumentId(),
+    translationGroupId: "",
+    translationBaseline: {},
     title: `${currentDocument.title} Copy`,
     createdAt: now,
     updatedAt: now,
@@ -111,6 +115,8 @@ export function duplicateResumeDocumentRecord(id: ResumeDocumentId, storage?: Re
   if (!duplicateDocument) {
     return null;
   }
+
+  duplicateDocument.translationGroupId = duplicateDocument.id;
 
   const documents = readStoredResumeDocuments(storage);
   writeStoredResumeDocuments([duplicateDocument, ...documents], storage);

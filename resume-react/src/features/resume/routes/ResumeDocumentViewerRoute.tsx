@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import ResumeViewerView from "../views/ResumeViewerView";
 import "../styles/entries/viewer.entry.css";
 import { useResumeDocumentViewerViewModel } from "../viewmodels/useResumeDocumentViewerViewModel";
+import ResumeLanguageSwitcher from "../components/translation/ResumeLanguageSwitcher";
 
 export default function ResumeDocumentViewerRoute() {
   const { resumeId } = useParams();
@@ -24,6 +25,7 @@ export default function ResumeDocumentViewerRoute() {
       resume={resume}
       topbarActions={
         <>
+          <ResumeLanguageSwitcher source={{ kind: "document", document }} surface="viewer" />
           <Link to={`/resume/my/${document.id}/edit`} className="c-button c-button--primary">
             Edit Resume
           </Link>

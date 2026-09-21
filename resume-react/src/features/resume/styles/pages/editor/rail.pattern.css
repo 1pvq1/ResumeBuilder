@@ -1,6 +1,8 @@
 @layer pages {
   .pg-resume-editor__rail {
+    z-index: 2;
     align-self: start;
+    overflow: visible;
   }
 
   .pg-resume-editor__rail .o-stack {
@@ -25,18 +27,28 @@
   }
 
   .pg-resume-editor__rail-controls {
-    display: grid;
-    gap: var(--space-3);
-  }
-
-  .pg-resume-editor__mode-switch {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    display: flex;
     gap: var(--space-2);
   }
 
-  .pg-resume-editor__mode-button {
-    min-width: 0;
+  .pg-resume-editor__mode-switch {
+    display: flex;
+    gap: 0.25rem;
+    padding: 0.2rem;
+    border: var(--border-width-1) solid var(--color-border);
+    border-radius: var(--radius-medium);
+  }
+
+  .pg-resume-editor__mode-button,
+  .pg-resume-editor__rail-settings-button {
+    position: relative;
+    display: inline-grid;
+    width: 2.5rem;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0;
+    place-items: center;
+    font-size: 1.1rem;
   }
 
   .pg-resume-editor__rail-label {
@@ -48,8 +60,7 @@
   }
 
   .pg-resume-editor__rail-settings-button {
-    width: 100%;
-    justify-content: center;
+    margin-left: auto;
   }
 
   .pg-resume-editor__rail-groups {
@@ -104,7 +115,8 @@
 
   .pg-resume-editor__section-nav {
     display: grid;
-    gap: var(--space-2);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.4rem;
   }
 
   .pg-resume-editor__section-nav--split {
@@ -112,16 +124,16 @@
   }
 
   .pg-resume-editor__section-link {
-    display: flex;
-    align-items: center;
+    position: relative;
+    display: grid;
     min-height: 2.75rem;
-    padding: 0.75rem 0.9rem;
+    padding: 0.5rem;
     border: var(--border-width-1) solid var(--color-border);
     border-radius: var(--radius-small);
     color: var(--color-text-muted);
     background: color-mix(in srgb, var(--color-surface) 88%, transparent);
     font: inherit;
-    text-align: left;
+    place-items: center;
     cursor: pointer;
     transition:
       color var(--motion-fast) ease,
@@ -132,7 +144,7 @@
 
   .pg-resume-editor__section-link--split {
     min-height: 2.4rem;
-    padding: 0.65rem 0.75rem;
+    padding: 0.45rem;
     background: color-mix(in srgb, var(--color-surface) 78%, transparent);
   }
 
@@ -150,6 +162,38 @@
 
   .pg-resume-editor__section-icon {
     flex: 0 0 auto;
+  }
+
+  .pg-resume-editor__mode-button[data-tooltip]::after,
+  .pg-resume-editor__rail-settings-button[data-tooltip]::after,
+  .pg-resume-editor__section-link[data-tooltip]::after {
+    position: absolute;
+    top: 50%;
+    left: calc(100% + 0.5rem);
+    z-index: 25;
+    width: max-content;
+    max-width: 12rem;
+    padding: 0.4rem 0.6rem;
+    border: var(--border-width-1) solid var(--color-border-strong);
+    border-radius: var(--radius-small);
+    background: var(--color-surface);
+    color: var(--color-text);
+    content: attr(data-tooltip);
+    font-size: 0.72rem;
+    font-weight: 700;
+    line-height: 1.2;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-0.2rem, -50%);
+    transition: opacity var(--motion-fast) ease, transform var(--motion-fast) ease;
+    white-space: normal;
+  }
+
+  .pg-resume-editor__mode-button[data-tooltip]:is(:hover, :focus-visible)::after,
+  .pg-resume-editor__rail-settings-button[data-tooltip]:is(:hover, :focus-visible)::after,
+  .pg-resume-editor__section-link[data-tooltip]:is(:hover, :focus-visible)::after {
+    opacity: 1;
+    transform: translate(0, -50%);
   }
 
 }

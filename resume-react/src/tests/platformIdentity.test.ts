@@ -16,6 +16,9 @@ const basePreferences: PlatformIdentityPreferences = {
 const resumeDrafts: ResumeDocument[] = [
   {
     id: "draft-general",
+    locale: "en",
+    translationGroupId: "draft-general",
+    translationBaseline: {},
     title: "Primary Draft",
     sourceTemplateId: "general",
     createdAt: "2026-01-01T00:00:00.000Z",

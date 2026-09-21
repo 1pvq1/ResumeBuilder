@@ -3,14 +3,18 @@
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "engines": { "node": ">=22.22.0" },
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev:server": "node --experimental-strip-types server/index.ts",
+    "start": "node --experimental-strip-types server/index.ts",
+    "check:server": "tsc -p tsconfig.server.json",
+    "build": "tsc -b && tsc -p tsconfig.server.json && vite build",
     "lint": "eslint .",
     "lint:styles": "stylelint \"src/**/*.css\"",
     "audit:css": "node ./scripts/audit-css.mjs",
     "preview": "vite preview",
-    "test": "tsc -p tsconfig.test.json && node -e \"require('node:fs').writeFileSync('node_modules/.tmp/test-dist/package.json', '{\\\"type\\\":\\\"commonjs\\\"}')\" && node ./scripts/run-compiled-tests.cjs"
+    "test": "tsc -p tsconfig.test.json && node -e \"require('node:fs').writeFileSync('node_modules/.tmp/test-dist/package.json', '{\\\"type\\\":\\\"commonjs\\\"}')\" && node ./scripts/run-compiled-tests.cjs && node --test --experimental-strip-types server/*.test.mjs"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.0",

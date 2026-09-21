@@ -12,7 +12,7 @@ export default function ResumeEditorShell({
   resumeId, title, targetRole, surfaceMode, layoutMode, splitDesktopVisible, splitDisplayMode, focusedSectionId,
   focusedSectionLabel, saveState, setSurfaceMode, setSplitDisplayMode, splitPaneRatio, entryLayout,
   setSplitPaneRatio, resetSplitPaneRatio, setEntryLayout, onDuplicate, onDelete, formRail, formContent, previewContent,
-  lookSummary, previewToolbar, onOpenA4Preview,
+  lookSummary, previewToolbar, onOpenA4Preview, languageControls,
 }: {
   resumeId: string; title: string; targetRole: string; surfaceMode: SurfaceMode; layoutMode: ResumeEditorResponsiveLayout;
   splitDesktopVisible: boolean; splitDisplayMode: ResumeEditorSplitDisplayMode; focusedSectionId: ResumeSectionId;
@@ -24,6 +24,7 @@ export default function ResumeEditorShell({
   lookSummary?: ReactNode;
   previewToolbar?: ReactNode;
   onOpenA4Preview?: () => void;
+  languageControls?: ReactNode;
 }) {
   const isSplit = surfaceMode === "split";
   const showSplitDesktopControls = isSplit && splitDesktopVisible;
@@ -45,7 +46,7 @@ export default function ResumeEditorShell({
 
   return (
     <div className="pg-resume-editor" data-surface={surfaceMode} data-layout={layoutMode} data-entry-layout={entryLayout} data-split-desktop={showSplitDesktopControls ? "true" : "false"} data-look-summary={lookSummary && surfaceMode === "form" ? "true" : undefined} data-focused-section={isSectionFocus ? focusedSectionId : undefined} style={isSplit ? ({ "--resume-split-form-width": `${normalizedPaneRatio}fr`, "--resume-split-preview-width": `${100 - normalizedPaneRatio}fr` } as CSSProperties) : undefined}>
-      <ResumeEditorTopbar resumeId={resumeId} title={title} targetRole={targetRole} saveState={saveState} surfaceMode={surfaceMode} setSurfaceMode={setSurfaceMode} onDuplicate={onDuplicate} onDelete={onDelete} onOpenA4Preview={onOpenA4Preview} />
+      <ResumeEditorTopbar resumeId={resumeId} title={title} targetRole={targetRole} saveState={saveState} surfaceMode={surfaceMode} setSurfaceMode={setSurfaceMode} onDuplicate={onDuplicate} onDelete={onDelete} onOpenA4Preview={onOpenA4Preview} languageControls={languageControls} />
       {showSplitDesktopControls ? <ResumeEditorSplitToolbar focusedSectionLabel={focusedSectionLabel} isSectionFocus={isSectionFocus} splitDisplayMode={splitDisplayMode} setSplitDisplayMode={setSplitDisplayMode} entryLayout={entryLayout} setEntryLayout={setEntryLayout} resetSplitPaneRatio={resetSplitPaneRatio} /> : null}
       <div className={classNames("o-container", "pg-resume-editor__frame", "pg-resume-editor__content", `pg-resume-editor__content--${surfaceMode}`)}>
         {surfaceMode !== "preview" ? formRail : null}

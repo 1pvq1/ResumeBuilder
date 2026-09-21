@@ -7,6 +7,11 @@ export interface ResumeDocumentsStorage {
 }
 
 export interface StoredResumeDocumentsPayload {
+  version: 7;
+  documents: ResumeDocument[];
+}
+
+export interface V6StoredResumeDocumentsPayload {
   version: 6;
   documents: ResumeDocument[];
 }

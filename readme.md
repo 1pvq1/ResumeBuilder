@@ -105,6 +105,12 @@ npm install
 npm run visual:test
 ```
 
+### Resume translation
+
+The resume language control creates linked English and Chinese drafts. Automatic translation needs Node 22.22 or newer and a Chat Completions-compatible provider. Set `TRANSLATION_API_URL` to the full chat completions endpoint, plus `TRANSLATION_MODEL` and `TRANSLATION_API_KEY` on the server. The key is never sent to the browser.
+
+For local development, run `npm run dev:server` and `npm run dev` from `resume-react/` in separate terminals; Vite proxies `/api` to the Node server. For production, run `npm run build` and `npm start`. Set `HOST` and `PORT` for the deployment host as needed. The translation action reports an unavailable-service error until provider variables are configured. The server limits translation requests to 30 per client IP per minute.
+
 ## Notes
 
 - The old `resume-react/README.md` Vite template has been replaced with an app-specific guide.

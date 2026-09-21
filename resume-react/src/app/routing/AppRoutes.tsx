@@ -10,6 +10,7 @@ const ResumeDocumentEditorRoute = lazy(() => import("@features/resume/routes/Res
 const ResumeDocumentPrintRoute = lazy(() => import("@features/resume/routes/ResumeDocumentPrintRoute"));
 const ResumeTemplateViewerRoute = lazy(() => import("@features/resume/routes/ResumeTemplateViewerRoute"));
 const ResumeTemplatePrintRoute = lazy(() => import("@features/resume/routes/ResumeTemplatePrintRoute"));
+const ResumeFeatureBoundary = lazy(() => import("@features/resume/routes/ResumeFeatureBoundary"));
 const BlogIndexRoute = lazy(() => import("@features/blog/presentation/routes/BlogIndexRoute"));
 const BlogPostRoute = lazy(() => import("@features/blog/presentation/routes/BlogPostRoute"));
 const BlogManagementRoute = lazy(() => import("@features/blog/presentation/routes/BlogManagementRoute"));
@@ -28,6 +29,7 @@ export default function AppRoutes() {
     <Routes>
       <Route element={<PlatformShell />}>
           <Route path="/" element={<HomeRoute />} />
+          <Route element={<ResumeFeatureBoundary />}>
           <Route path="/resume" element={<ResumeWorkspaceRoute />} />
           <Route path="/resume/new" element={<ResumeCreateRoute />} />
           <Route path="/resume/my/:resumeId" element={<ResumeDocumentViewerRoute />} />
@@ -35,6 +37,7 @@ export default function AppRoutes() {
           <Route path="/resume/my/:resumeId/print" element={<ResumeDocumentPrintRoute />} />
           <Route path="/resume/:profileId" element={<ResumeTemplateViewerRoute />} />
           <Route path="/resume/:profileId/print" element={<ResumeTemplatePrintRoute />} />
+          </Route>
           <Route element={<BlogFeatureBoundary />}>
             <Route path="/blog" element={<BlogIndexRoute />} />
             <Route path="/blog/manage" element={<BlogManagementRoute />} />

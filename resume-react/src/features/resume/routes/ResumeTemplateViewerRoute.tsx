@@ -2,6 +2,7 @@ import { Link, Navigate, useParams } from "react-router-dom";
 import ResumeViewerView from "../views/ResumeViewerView";
 import "../styles/entries/viewer.entry.css";
 import { useResumeTemplateViewerViewModel } from "../viewmodels/useResumeTemplateViewerViewModel";
+import ResumeLanguageSwitcher from "../components/translation/ResumeLanguageSwitcher";
 
 export default function ResumeTemplateViewerRoute() {
   const { profileId } = useParams();
@@ -24,6 +25,7 @@ export default function ResumeTemplateViewerRoute() {
       resume={resume}
       topbarActions={
         <>
+          <ResumeLanguageSwitcher source={{ kind: "template", templateId: profile.id }} surface="viewer" />
           <Link to={`/resume/new?template=${profile.id}`} className="c-button c-button--primary">
             Use This Template
           </Link>

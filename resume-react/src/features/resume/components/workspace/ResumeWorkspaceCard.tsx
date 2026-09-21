@@ -28,6 +28,7 @@ export default function ResumeWorkspaceCard({
         <h3>{document.title}</h3>
         <p className="p-resume-hero__meta">{document.targetRole || "No target role yet"}</p>
         <div className="pg-resume-document-card__meta">
+          <span>{document.locale === "zh" ? "中文" : "English"} version</span>
           <span>{document.aboutName || "Unnamed profile"}</span>
           <span>Updated {formatTimestamp(document.updatedAt)}</span>
           <span>{document.sourceTemplateId ? `From ${document.sourceTemplateId}` : "Blank draft"}</span>

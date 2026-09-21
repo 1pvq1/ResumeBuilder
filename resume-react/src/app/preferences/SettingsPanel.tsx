@@ -1,13 +1,16 @@
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { createPortal } from "react-dom";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppearanceControls, AppModeControls } from "./PreferenceControls";
-import { ContentSourcesControls } from "./ContentSourcesControls";
 import { HomeSettingsControls } from "./HomeSettingsControls";
 import { settingsSections } from "./config";
 import { getThemeScopeProps } from "./themeScope";
 import { MotionPresetControls } from "./SystemPreferenceControls";
 import { TimelineMotionControls } from "./TimelinePreferenceControls";
+
+const ContentSourcesSettings = lazy(() =>
+  import("./ContentSourcesSettings").then((module) => ({ default: module.ContentSourcesSettings })),
+);
 
 export function SettingsPanel() {
   const {
@@ -104,7 +107,11 @@ export function SettingsPanel() {
               {activeSection.id === "mode" ? <AppModeControls idPrefix="settings" /> : null}
               {activeSection.id === "appearance" ? <AppearanceControls idPrefix="settings" surface="panel" /> : null}
               {activeSection.id === "home" ? <HomeSettingsControls /> : null}
-              {activeSection.id === "content" ? <ContentSourcesControls /> : null}
+              {activeSection.id === "content" ? (
+                <Suspense fallback={<p className="pg-platform-shell__settings-helper">Loading content settings...</p>}>
+                  <ContentSourcesSettings />
+                </Suspense>
+              ) : null}
               {activeSection.id === "motion" ? (
                 <>
                   <MotionPresetControls idPrefix="settings" />

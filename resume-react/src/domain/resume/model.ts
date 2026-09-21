@@ -6,6 +6,8 @@ export type ResumeProfileId = ResumeTemplateId;
 export type ResumeTemplateCategoryId = "broad" | "mobile" | "applications" | "systems" | "security";
 export type ResumeDocumentId = string;
 export type ResumeDocumentStatus = "draft";
+export type ResumeLocale = "en" | "zh";
+export type ResumeTranslationSection = "overview" | "about" | "skills" | "projects" | "experience" | "education" | "certificates" | "footer";
 export type ResumeSectionId = "about" | "skills" | "projects" | "experience" | "education" | "certificates";
 export type ResumeCollectionSectionId = Exclude<ResumeSectionId, "about">;
 export type ResumeTemplateViewMode = "grid" | "list";
@@ -83,6 +85,6 @@ export interface ResumeDesignSettings {
   sectionContentLayouts: ResumeSectionContentLayouts;
 }
 
-export interface ResumeDocumentMeta { id: ResumeDocumentId; title: string; sourceTemplateId: ResumeTemplateId | null; createdAt: string; updatedAt: string; status: ResumeDocumentStatus; }
-export interface ResumeDocument extends ResumeDocumentMeta { targetRole: string; sectionVisibility: ResumeSectionVisibility; design: ResumeDesignSettings; about: IAbout; skills: ISkillGroup[]; certificates: ICertificate[]; projects: IProject[]; experience: IExperience[]; education: IEducation[]; footer: IFooter; }
+export interface ResumeDocumentMeta { id: ResumeDocumentId; title: string; sourceTemplateId: ResumeTemplateId | null; createdAt: string; updatedAt: string; status: ResumeDocumentStatus; locale: ResumeLocale; translationGroupId: string; }
+export interface ResumeDocument extends ResumeDocumentMeta { translationBaseline: Partial<Record<ResumeTranslationSection, string>>; targetRole: string; sectionVisibility: ResumeSectionVisibility; design: ResumeDesignSettings; about: IAbout; skills: ISkillGroup[]; certificates: ICertificate[]; projects: IProject[]; experience: IExperience[]; education: IEducation[]; footer: IFooter; }
 export interface ResumeDocumentSummary extends ResumeDocumentMeta { aboutName: string; targetRole: string; }
