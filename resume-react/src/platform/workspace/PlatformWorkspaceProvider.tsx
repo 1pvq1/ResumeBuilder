@@ -28,9 +28,12 @@ import { WORKSPACE_STORAGE_EVENT } from "@app/workspace/storageEvents";
 import { buildModuleReadinessState } from "@app/workspace/moduleReadiness";
 import { PlatformWorkspaceContext, type PlatformWorkspaceContextValue } from "./platformWorkspace.context";
 import { getWorkspaceCatalogSnapshot, subscribeWorkspaceCatalog } from "./workspaceCatalog";
+import { StagedContentStorage } from "@app/storage/StagedContentStorage";
+import { getSharedContentClient, getSharedContentStorage } from "@app/storage/SharedContentClient";
 
 export function PlatformWorkspaceProvider({ children }: { children: ReactNode }) {
   const [revision, setRevision] = useState(0);
+  const [storageError, setStorageError] = useState<string | null>(null);
   const catalog = useSyncExternalStore(
     subscribeWorkspaceCatalog,
     getWorkspaceCatalogSnapshot,
@@ -90,7 +93,7 @@ export function PlatformWorkspaceProvider({ children }: { children: ReactNode })
     syncSnapshot.suggestions.find((suggestion) => suggestion.id === suggestionId) ?? null
   ), [syncSnapshot.suggestions]);
 
-  const acceptSuggestion = useCallback((suggestionId: string) => {
+  const acceptSuggestion = useCallback(async (suggestionId: string) => {
     const suggestion = resolveSuggestion(suggestionId);
     if (!suggestion) {
       return;
@@ -98,6 +101,7 @@ export function PlatformWorkspaceProvider({ children }: { children: ReactNode })
 
     const now = new Date().toISOString();
     let linkedRecordId = suggestion.linkedRecordId ?? null;
+    const staged = new StagedContentStorage(getSharedContentStorage() ?? window.localStorage);
 
     if (suggestion.targetType === "portfolio-project") {
       const existingLinkedDraft = suggestion.linkedRecordId
@@ -115,7 +119,7 @@ export function PlatformWorkspaceProvider({ children }: { children: ReactNode })
         return;
       }
 
-      linkedRecordId = savePortfolioDraft(nextDraft, portfolioDraftStorage)?.id ?? nextDraft.id;
+      linkedRecordId = savePortfolioDraft(nextDraft, staged)?.id ?? nextDraft.id;
     }
 
     if (suggestion.targetType === "showcase-story") {
@@ -134,14 +138,14 @@ export function PlatformWorkspaceProvider({ children }: { children: ReactNode })
         return;
       }
 
-      linkedRecordId = saveShowcaseDraft(nextDraft, showcaseDraftStorage)?.id ?? nextDraft.id;
+      linkedRecordId = saveShowcaseDraft(nextDraft, staged)?.id ?? nextDraft.id;
     }
 
     if (!linkedRecordId) {
       return;
     }
 
-    upsertContentLink(createContentLink({ suggestion, targetRecordId: linkedRecordId, createdAt: now }), contentSyncStorage);
+    upsertContentLink(createContentLink({ suggestion, targetRecordId: linkedRecordId, createdAt: now }), staged);
     saveSuggestionDecision(
       {
         suggestionId: suggestion.id,
@@ -150,25 +154,27 @@ export function PlatformWorkspaceProvider({ children }: { children: ReactNode })
         linkedRecordId,
         updatedAt: now,
       },
-      contentSyncStorage,
+      staged,
     );
-    setRevision((current) => current + 1);
+    try {
+      await getSharedContentClient()?.transaction(staged.values());
+      setStorageError(null);
+      setRevision((current) => current + 1);
+    } catch (error) { setStorageError((error as Error).message); }
   }, [
-    contentSyncStorage,
-    portfolioDraftStorage,
     portfolioDrafts,
     resolveSuggestion,
     resumeDocuments,
-    showcaseDraftStorage,
     showcaseDrafts,
   ]);
 
-  const savePassiveSuggestionDecision = useCallback((suggestionId: string, disposition: "dismissed" | "deferred") => {
+  const savePassiveSuggestionDecision = useCallback(async (suggestionId: string, disposition: "dismissed" | "deferred") => {
     const suggestion = resolveSuggestion(suggestionId);
     if (!suggestion) {
       return;
     }
 
+    const staged = new StagedContentStorage(getSharedContentStorage() ?? window.localStorage);
     saveSuggestionDecision(
       {
         suggestionId: suggestion.id,
@@ -176,17 +182,21 @@ export function PlatformWorkspaceProvider({ children }: { children: ReactNode })
         disposition,
         updatedAt: new Date().toISOString(),
       },
-      contentSyncStorage,
+      staged,
     );
-    setRevision((current) => current + 1);
-  }, [contentSyncStorage, resolveSuggestion]);
+    try {
+      await getSharedContentClient()?.transaction(staged.values());
+      setStorageError(null);
+      setRevision((current) => current + 1);
+    } catch (error) { setStorageError((error as Error).message); }
+  }, [resolveSuggestion]);
 
   const value = useMemo<PlatformWorkspaceContextValue>(() => ({
     resumeDocuments,
     portfolioDrafts,
     showcaseDrafts,
     moduleReadiness: readinessState.readiness,
-    notifications: readinessState.notifications,
+    notifications: storageError ? [{ id: "shared-storage-error", moduleId: "resume", category: "system", title: "Shared storage error", detail: storageError, route: "/resume", severity: "warning" }, ...readinessState.notifications] : readinessState.notifications,
     syncSuggestions: syncSnapshot.suggestions,
     getModuleReadiness: (moduleId) => readinessState.readiness.find((entry) => entry.moduleId === moduleId) ?? null,
     acceptSuggestion,
@@ -197,6 +207,7 @@ export function PlatformWorkspaceProvider({ children }: { children: ReactNode })
     portfolioDrafts,
     readinessState.notifications,
     readinessState.readiness,
+    storageError,
     resumeDocuments,
     savePassiveSuggestionDecision,
     showcaseDrafts,

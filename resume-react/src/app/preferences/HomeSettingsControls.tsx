@@ -208,7 +208,7 @@ export function HomeSettingsControls() {
         <header className="pg-platform-shell__settings-subsection">
           <h5 className="pg-platform-shell__variant-group-title">Homepage Content</h5>
           <p className="pg-platform-shell__settings-helper">
-            {canEditContent ? "Edit local homepage copy overrides for this browser." : "Switch to Edit mode to change homepage copy."}
+            {canEditContent ? "Edit homepage copy shared by browsers using this local server." : "Switch to Edit mode to change homepage copy."}
           </p>
         </header>
         <div className="pg-platform-shell__home-content-grid" data-disabled={!canEditContent} aria-disabled={!canEditContent}>

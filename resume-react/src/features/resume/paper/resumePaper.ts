@@ -12,6 +12,9 @@ export interface ResumePaperPage {
 
 export type ResumePrintViewMode = "pages" | "grid";
 
+const PAPER_DESTINATION_CLASS = "resume-paper-destination";
+const PAPER_ANCHOR_HOST_CLASS = "resume-paper-anchor-host";
+
 export function resolvePaperZoom(zoom: ResumePreviewZoom, width: number, height: number) {
   const paperWidth = RESUME_PAPER.width * RESUME_PAPER.pixelsPerMm;
   const paperHeight = RESUME_PAPER.height * RESUME_PAPER.pixelsPerMm;
@@ -32,7 +35,18 @@ export function clonePaperContent(nodes: HTMLElement[], decorative = false) {
     const clone = node.cloneNode(true) as HTMLElement;
     for (const element of [clone, ...clone.querySelectorAll<HTMLElement>("*")]) {
       element.removeAttribute("data-preview-highlighted");
-      if (!decorative && element.dataset.paperAnchor) element.id = element.dataset.paperAnchor;
+      if (!decorative && element.dataset.paperAnchor) {
+        const anchor = element.dataset.paperAnchor;
+        element.removeAttribute("id");
+        element.classList.add(PAPER_ANCHOR_HOST_CLASS);
+        const destination = document.createElement("a");
+        destination.id = anchor;
+        destination.name = anchor;
+        destination.className = PAPER_DESTINATION_CLASS;
+        destination.setAttribute("aria-hidden", "true");
+        destination.tabIndex = -1;
+        element.prepend(destination);
+      }
       if (decorative) {
         element.removeAttribute("id");
         element.removeAttribute("href");

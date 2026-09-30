@@ -17,13 +17,14 @@ interface ResumeEditorTopbarProps {
   setSurfaceMode: (mode: SurfaceMode) => void;
   onDuplicate: () => void;
   onDelete: () => void;
+  onPrint: () => void;
   onOpenA4Preview?: () => void;
   languageControls?: ReactNode;
 }
 
 export function ResumeEditorTopbar({
   resumeId, title, targetRole, saveState, surfaceMode, setSurfaceMode,
-  onDuplicate, onDelete, onOpenA4Preview, languageControls,
+  onDuplicate, onDelete, onPrint, onOpenA4Preview, languageControls,
 }: ResumeEditorTopbarProps) {
   return (
     <header className="pg-resume-editor__topbar">
@@ -49,7 +50,7 @@ export function ResumeEditorTopbar({
           </div>
           <div className="pg-resume-editor__utility-actions">
             {surfaceMode === "form" && onOpenA4Preview ? <ResumeEditorIconAction icon={LuFileSearch} label="Open A4 preview" onClick={onOpenA4Preview} /> : null}
-            <ResumeEditorIconAction to={`/resume/my/${resumeId}/print`} icon={LuPrinter} label="Print" />
+            <ResumeEditorIconAction icon={LuPrinter} label="Print" onClick={onPrint} />
             <ResumeEditorIconAction icon={LuCopy} label="Duplicate" onClick={onDuplicate} />
             <ResumeEditorIconAction icon={LuTrash2} label="Delete" destructive onClick={onDelete} />
           </div>

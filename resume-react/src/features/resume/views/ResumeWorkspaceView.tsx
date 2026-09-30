@@ -38,7 +38,7 @@ export default function ResumeWorkspaceView({
           <span className="pg-resume-index__eyebrow">Resume Workspace</span>
           <h1>Create, edit, and preview resumes</h1>
           <p className="p-resume-hero__meta">
-            Start from a blank document or clone one of the built-in templates. Your drafts stay in browser-local storage on this device.
+            Start from a blank document or clone one of the built-in templates. Your drafts are saved in the shared project store and appear in every browser using this local server.
           </p>
           <div className="pg-resume-card-actions">
             <Link to="/resume/new" className="c-button c-button--primary">

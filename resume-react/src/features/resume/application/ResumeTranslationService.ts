@@ -15,6 +15,7 @@ export class ResumeTranslationService {
   private readonly now: () => string;
   private readonly createId: () => string;
   private readonly createFromTemplate: (id: ResumeTemplateId) => ResumeDocument;
+  private readonly afterCommit: () => Promise<void>;
 
   constructor(
     documents: ResumeDocumentsRepository,
@@ -22,12 +23,14 @@ export class ResumeTranslationService {
     now: () => string,
     createId: () => string,
     createFromTemplate: (id: ResumeTemplateId) => ResumeDocument,
+    afterCommit: () => Promise<void> = async () => undefined,
   ) {
     this.documents = documents;
     this.translator = translator;
     this.now = now;
     this.createId = createId;
     this.createFromTemplate = createFromTemplate;
+    this.afterCommit = afterCommit;
   }
 
   async translateTemplate(templateId: ResumeTemplateId, signal?: AbortSignal): Promise<ResumeTranslationResult> {
@@ -38,6 +41,7 @@ export class ResumeTranslationService {
     const translated = await this.requestTranslation(source, "zh", signal);
     const result = this.createTarget(source, translated, "zh");
     this.documents.commit((documents) => ({ documents: [result.document, source, ...documents], result: undefined }));
+    await this.afterCommit();
     return result;
   }
 
@@ -48,7 +52,7 @@ export class ResumeTranslationService {
     const sourceSnapshot = JSON.stringify(source);
     const translated = await this.requestTranslation(source, targetLocale, signal);
 
-    return this.documents.commit((documents) => {
+    const result = this.documents.commit((documents) => {
       const latestSource = documents.find((document) => document.id === sourceId);
       if (!latestSource || JSON.stringify(latestSource) !== sourceSnapshot) {
         throw new Error("The source resume changed during translation. Please try again.");
@@ -62,6 +66,8 @@ export class ResumeTranslationService {
         result,
       };
     });
+    await this.afterCommit();
+    return result;
   }
 
   private async requestTranslation(source: ResumeDocument, targetLocale: ResumeLocale, signal?: AbortSignal): Promise<ResumeDocument> {

@@ -7,10 +7,12 @@ export default function ResumePrintView({
   backHref,
   resume,
   toolbarActions,
+  downloadAction,
 }: {
   backHref: string;
   resume: RenderableResume;
   toolbarActions?: ReactNode;
+  downloadAction?: ReactNode;
 }) {
   const { resumeEditor, setResumeEditorPreference } = useAppPreferences();
   useEffect(() => {
@@ -24,7 +26,7 @@ export default function ResumePrintView({
 
   return (
     <main className="pg-resume-print-shell" aria-label={`${resume.printTitle} print preview`}>
-      <ResumePaperWorkspace resume={resume} backHref={backHref} zoom={resumeEditor.previewZoom} onZoomChange={(zoom) => setResumeEditorPreference("previewZoom", zoom)} toolbarActions={toolbarActions} />
+      <ResumePaperWorkspace resume={resume} backHref={backHref} zoom={resumeEditor.previewZoom} onZoomChange={(zoom) => setResumeEditorPreference("previewZoom", zoom)} toolbarActions={toolbarActions} downloadAction={downloadAction} />
     </main>
   );
 }

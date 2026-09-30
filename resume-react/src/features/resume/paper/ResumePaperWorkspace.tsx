@@ -11,22 +11,41 @@ import { RESUME_PAPER, resolvePaperZoom, type ResumePrintViewMode } from "./resu
 import { useResumePagination } from "./useResumePagination";
 import "./resume-paper.page.css";
 
-export default function ResumePaperWorkspace({ resume, backHref, zoom, onZoomChange, highlightedTarget, toolbarActions }: {
+export default function ResumePaperWorkspace({ resume, backHref, zoom, onZoomChange, highlightedTarget, toolbarActions, downloadAction }: {
   resume: RenderableResume; backHref?: string; zoom: ResumePreviewZoom;
-  onZoomChange: (zoom: ResumePreviewZoom) => void; highlightedTarget?: string | null; toolbarActions?: ReactNode;
+  onZoomChange: (zoom: ResumePreviewZoom) => void; highlightedTarget?: string | null; toolbarActions?: ReactNode; downloadAction?: ReactNode;
 }) {
   const { sourceRef, measuringRef, pages, ready, error } = useResumePagination(resume);
   const [view, setView] = useState<ResumePrintViewMode>("pages");
   const [thumbnails, setThumbnails] = useState(false);
   const [activePage, setActivePage] = useState(0);
+  const [destinationsReady, setDestinationsReady] = useState(false);
   const [size, setSize] = useState({ width: 800, height: 900 });
   const viewportRef = useRef<HTMLDivElement>(null);
+  const pagesRef = useRef<HTMLDivElement>(null);
   const pageRefs = useRef<(HTMLElement | null)[]>([]);
   const previousLocation = useRef("");
   const pendingPage = useRef<number | null>(null);
   const paperWidth = RESUME_PAPER.width * RESUME_PAPER.pixelsPerMm;
   const paperHeight = RESUME_PAPER.height * RESUME_PAPER.pixelsPerMm;
   const scale = view === "grid" ? Math.max(0.1, Math.min(0.38, (size.width - 32) / paperWidth)) : resolvePaperZoom(zoom, size.width - 32, size.height - 56);
+  const printReady = ready && destinationsReady;
+
+  useLayoutEffect(() => {
+    const frame = requestAnimationFrame(() => {
+      const host = pagesRef.current;
+      if (!ready || !host) {
+        setDestinationsReady(false);
+        return;
+      }
+      const links = Array.from(host.querySelectorAll<HTMLAnchorElement>(".pg-resume-print__section-nav a[href^='#']"));
+      setDestinationsReady(links.every((link) => {
+        const id = link.getAttribute("href")?.slice(1);
+        return id ? host.querySelector(`#${CSS.escape(id)}.resume-paper-destination`) !== null : false;
+      }));
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [pages, ready]);
 
   useLayoutEffect(() => {
     const viewport = viewportRef.current;
@@ -82,7 +101,7 @@ export default function ResumePaperWorkspace({ resume, backHref, zoom, onZoomCha
   }, [pages, view]);
 
   return <ResumeThemeScope design={resume.design}>
-    <div className="resume-paper-workspace" data-print-workspace={backHref ? "true" : undefined} data-ready={ready}>
+    <div className="resume-paper-workspace" data-print-workspace={backHref ? "true" : undefined} data-ready={ready} data-pdf-ready={printReady}>
       <div className="resume-paper-toolbar u-hide-print" role="region" aria-label="A4 document controls">
         {backHref ? <Link className="c-button c-button--secondary" to={backHref}>Back</Link> : null}
         {toolbarActions}
@@ -93,12 +112,13 @@ export default function ResumePaperWorkspace({ resume, backHref, zoom, onZoomCha
         {backHref ? <ResumePaperZoom value={zoom} onChange={onZoomChange} /> : null}
         <div className="resume-paper-controls">
           <button type="button" className="c-button c-button--secondary" aria-label="Previous page" disabled={!ready || activePage === 0} onClick={() => goToPage(activePage - 1)}>Previous</button>
-          <span aria-live="polite">{ready ? `Page ${activePage + 1} of ${pages.length}` : error ? "Pages unavailable" : "Preparing pages..."}</span>
+          <span aria-live="polite">{printReady ? `Page ${activePage + 1} of ${pages.length}` : error ? "Pages unavailable" : ready ? "Preparing PDF links..." : "Preparing pages..."}</span>
           <button type="button" className="c-button c-button--secondary" aria-label="Next page" disabled={!ready || activePage >= pages.length - 1} onClick={() => goToPage(activePage + 1)}>Next</button>
         </div>
-        {backHref ? <button type="button" className="c-button c-button--primary" disabled={!ready} onClick={() => { if (ready) window.print(); }}>Print / Save PDF</button> : null}
+        {downloadAction}
+        {backHref ? <button type="button" className="c-button c-button--secondary" disabled={!printReady} onClick={() => { if (printReady) window.print(); }}>Print</button> : null}
       </div>
-      {backHref ? <p className="resume-paper-help u-hide-print">A4 portrait · 100% scale · No margins · Headers/footers off · Backgrounds on</p> : null}
+      {backHref ? <p className="resume-paper-help u-hide-print">Use Download PDF for working section links. Print uses your browser’s system dialog.</p> : null}
       {error ? <p className="resume-paper-help u-hide-print" role="alert">{error}</p> : null}
       <div className="resume-paper-browser" data-thumbnails={thumbnails}>
         {thumbnails ? <nav className="resume-paper-thumbnails u-hide-print" aria-label="Page thumbnails">
@@ -108,7 +128,7 @@ export default function ResumePaperWorkspace({ resume, backHref, zoom, onZoomCha
           </button>)}
         </nav> : null}
         <div className="resume-paper-viewport" ref={viewportRef}>
-          <div className="resume-paper-pages" data-view={view} style={{ "--paper-scale": scale, "--paper-display-width": `${paperWidth * scale}px`, "--paper-display-height": `${paperHeight * scale}px` } as CSSProperties}>
+          <div ref={pagesRef} className="resume-paper-pages" data-view={view} style={{ "--paper-scale": scale, "--paper-display-width": `${paperWidth * scale}px`, "--paper-display-height": `${paperHeight * scale}px` } as CSSProperties}>
             {pages.map((page, index) => <section key={index} className="resume-paper-page" data-page-index={index} ref={(element) => { pageRefs.current[index] = element; }} aria-label={`Page ${index + 1}`}>
               <div className="resume-paper-page__canvas"><ResumePaperPage page={page} highlightedTarget={highlightedTarget} /></div>
               {view === "grid" ? <button type="button" className="resume-paper-grid-target u-hide-print" aria-label={`Read page ${index + 1}`} onClick={() => goToPage(index)} /> : null}

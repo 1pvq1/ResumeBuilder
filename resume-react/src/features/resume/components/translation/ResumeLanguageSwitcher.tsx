@@ -15,7 +15,7 @@ function documentHref(id: string, surface: Surface) {
 export default function ResumeLanguageSwitcher({ source, surface, beforeLeave }: {
   source: Source;
   surface: Surface;
-  beforeLeave?: () => void;
+  beforeLeave?: () => void | Promise<void>;
 }) {
   const module = useResumeModule();
   const navigate = useNavigate();
@@ -40,7 +40,7 @@ export default function ResumeLanguageSwitcher({ source, surface, beforeLeave }:
     const controller = new AbortController();
     requestRef.current = controller;
     try {
-      beforeLeave?.();
+      await beforeLeave?.();
       const result = source.kind === "template"
         ? await module.translation.translateTemplate(source.templateId, controller.signal)
         : await module.translation.translateDocument(source.document.id, targetLocale, controller.signal);
@@ -58,10 +58,10 @@ export default function ResumeLanguageSwitcher({ source, surface, beforeLeave }:
     }
   }
 
-  function switchToSibling() {
+  async function switchToSibling() {
     if (!sibling) return;
     try {
-      beforeLeave?.();
+      await beforeLeave?.();
       navigate(documentHref(sibling.id, surface));
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : "Could not save the current resume.");
@@ -74,7 +74,7 @@ export default function ResumeLanguageSwitcher({ source, surface, beforeLeave }:
   return <div className={compact ? "resume-language resume-language--compact" : "resume-language"} aria-label="Resume language">
     <div className="resume-language__buttons" role="group" aria-label="Resume language versions">
       <span className="c-button c-button--primary resume-language__current" aria-current="true" aria-label={`Current language: ${locale === "en" ? "English" : "Chinese"}`} data-tooltip={`Current language: ${locale === "en" ? "English" : "Chinese"}`}>{compact ? locale === "en" ? "EN" : "中" : locale === "en" ? "English" : "中文"}</span>
-      {sibling ? <button type="button" className="c-button c-button--secondary" aria-label={targetLocale === "en" ? "English" : "中文"} data-tooltip={compact ? `Switch to ${targetName}` : undefined} disabled={busy} onClick={switchToSibling}>{compact ? targetLocale === "en" ? "EN" : "中" : targetLocale === "en" ? "English" : "中文"}</button> : null}
+      {sibling ? <button type="button" className="c-button c-button--secondary" aria-label={targetLocale === "en" ? "English" : "中文"} data-tooltip={compact ? `Switch to ${targetName}` : undefined} disabled={busy} onClick={() => void switchToSibling()}>{compact ? targetLocale === "en" ? "EN" : "中" : targetLocale === "en" ? "English" : "中文"}</button> : null}
       {!sibling ? <button type="button" className="c-button c-button--secondary" aria-label={`Translate to ${targetName}`} data-tooltip={compact ? `Translate to ${targetName}` : undefined} disabled={busy} onClick={translate}>{compact ? <LuLanguages aria-hidden="true" /> : busy ? "Translating…" : `Translate to ${targetName}`}</button> : null}
     </div>
     {canRefresh ? <button type="button" className="c-button c-button--ghost" aria-label={`Refresh ${targetName}`} data-tooltip={compact ? `Refresh ${targetName}` : undefined} disabled={busy} onClick={translate}>{compact ? <LuRefreshCw aria-hidden="true" /> : busy ? "Refreshing…" : `Refresh ${targetName}`}</button> : null}

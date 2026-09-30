@@ -8,6 +8,7 @@ import { createDefaultResumeDocumentDesignSettings } from "../resumeDesign";
 import { defaultResumeEditorMode, defaultResumeEditorSurfaceMode } from "../resume.constants";
 import { missingResumeNotice } from "./useResumeDocumentViewerViewModel";
 import type { ResumeDesignSettings } from "../../../content/types";
+import { getSharedContentClient } from "../../../app/storage/SharedContentClient";
 
 export type DraftUpdater = (update: (current: ResumeDocument) => ResumeDocument) => void;
 
@@ -94,6 +95,20 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
   const missing = !initialDocument;
 
   useEffect(() => {
+    const reload = () => {
+      if (!resumeId) return;
+      const latest = loadResumeDocument(resumeId, storage);
+      if (!latest) return;
+      saveGenerationRef.current += 1;
+      setDraft(latest);
+      setLastSavedSnapshot(JSON.stringify(latest));
+      setSavePhase("idle");
+    };
+    window.addEventListener("shared-content-handoff", reload);
+    return () => window.removeEventListener("shared-content-handoff", reload);
+  }, [resumeId, storage]);
+
+  useEffect(() => {
     if (!draft || !lastSavedSnapshot) {
       return;
     }
@@ -105,7 +120,7 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
     }
 
     const generation = saveGenerationRef.current;
-    const timeoutId = window.setTimeout(() => {
+    const timeoutId = window.setTimeout(async () => {
       if (generation !== saveGenerationRef.current) return;
       setSavePhase("saving");
       const savedDocument = saveResumeDocument(draft.id, draft, storage);
@@ -115,21 +130,26 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
         return;
       }
 
-      const savedSnapshot = JSON.stringify(savedDocument);
-      setDraft(savedDocument);
-      setLastSavedSnapshot(savedSnapshot);
-      setSavePhase("idle");
+      try {
+        await getSharedContentClient()?.flush("resume-documents:v7");
+        if (generation !== saveGenerationRef.current) return;
+        const savedSnapshot = JSON.stringify(savedDocument);
+        setDraft(savedDocument);
+        setLastSavedSnapshot(savedSnapshot);
+      } catch { /* The draft remains unsaved and may be retried. */ }
+      finally { setSavePhase("idle"); }
     }, 320);
 
     return () => window.clearTimeout(timeoutId);
   }, [currentSnapshot, draft, lastSavedSnapshot, storage]);
 
-  function flushDraft() {
+  async function flushDraft() {
     saveGenerationRef.current += 1;
     const current = draft;
     if (!current) return;
     const saved = saveResumeDocument(current.id, current, storage);
     if (saved) {
+      await getSharedContentClient()?.flush("resume-documents:v7");
       setDraft(saved);
       setLastSavedSnapshot(JSON.stringify(saved));
       setSavePhase("idle");
@@ -182,7 +202,7 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
     }));
   }
 
-  function handleDuplicate() {
+  async function handleDuplicate() {
     if (!draft) {
       return;
     }
@@ -193,10 +213,11 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
       return;
     }
 
-    navigate(`/resume/my/${duplicate.id}/edit`);
+    try { await getSharedContentClient()?.flush("resume-documents:v7"); navigate(`/resume/my/${duplicate.id}/edit`); }
+    catch { setSavePhase("idle"); }
   }
 
-  function handleDelete() {
+  async function handleDelete() {
     if (!draft) {
       return;
     }
@@ -206,7 +227,10 @@ export function useResumeDocumentEditorViewModel(resumeId: string | undefined, n
     }
 
     deleteResumeDocument(draft.id, storage);
-    navigate("/resume", { replace: true, state: { resumeNotice: "Resume draft deleted." } });
+    try {
+      await getSharedContentClient()?.flush("resume-documents:v7");
+      navigate("/resume", { replace: true, state: { resumeNotice: "Resume draft deleted." } });
+    } catch { setSavePhase("idle"); }
   }
 
   if (missing) {

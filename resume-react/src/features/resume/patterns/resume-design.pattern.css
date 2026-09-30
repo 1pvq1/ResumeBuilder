@@ -13,6 +13,15 @@
     border-radius: var(--resume-card-radius, var(--radius-large));
   }
 
+  /* Cyberpunk cards stay dark even when the surrounding app uses light mode. */
+  .pg-resume-design[data-theme="cyberpunk"][data-mode="light"] .c-card {
+    --color-text: #eaf7ff;
+    --color-text-muted: #a9c4d8;
+    --color-accent: #67eaff;
+
+    color: var(--color-text);
+  }
+
   .pg-resume-design .c-tag-list {
     gap: var(--resume-tag-gap, var(--space-2));
   }

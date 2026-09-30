@@ -1,4 +1,5 @@
 import type { AppPreferences } from "../types";
+import { getSharedContentStorage } from "../../storage/SharedContentClient";
 import { clampDarkness, coerceAppMode, getModeForDarkness } from "./behavior";
 import { DEFAULT_APP_PREFERENCES, DEFAULT_CYBERPUNK_PREFERENCES } from "./defaults";
 import {
@@ -57,7 +58,7 @@ export function readAppPreferences(
     const parsed = parseStoredPreferences(serialized, allowEditMode);
 
     if (parsed) {
-      return parsed;
+      return mergeSharedContent(parsed);
     }
   }
 
@@ -67,17 +68,18 @@ export function readAppPreferences(
     const parsed = parseStoredPreferences(legacySerialized, allowEditMode);
 
     if (parsed) {
-      return parsed;
+      return mergeSharedContent(parsed);
     }
   }
 
-  return readLegacyPreferences(storage, allowEditMode);
+  return mergeSharedContent(readLegacyPreferences(storage, allowEditMode));
 }
 
 export function writeAppPreferences(preferences: AppPreferences, storage?: PreferencesStorage) {
   if (!storage) {
     return;
   }
+  const sharedStorage = getSharedContentStorage();
 
   storage.setItem(
     APP_PREFERENCES_STORAGE_KEY,
@@ -86,7 +88,14 @@ export function writeAppPreferences(preferences: AppPreferences, storage?: Prefe
       mode: normalizeColorMode(preferences.mode),
       darkness: clampDarkness(preferences.darkness),
       appMode: preferences.appMode,
-      identity: normalizePlatformIdentityPreferences(preferences.identity),
+      ...(sharedStorage ? {} : {
+        identity: normalizePlatformIdentityPreferences(preferences.identity),
+        home: normalizeHomePreferences(preferences.home),
+        blogContentManifestPath: normalizeBlogContentManifestPath(preferences.blogContentManifestPath),
+        portfolioContentManifestPath: normalizeContentManifestPath(preferences.portfolioContentManifestPath),
+        showcaseContentManifestPath: normalizeContentManifestPath(preferences.showcaseContentManifestPath),
+      }),
+      ...(sharedStorage ? { home: { ...normalizeHomePreferences(preferences.home), content: DEFAULT_APP_PREFERENCES.home.content } } : {}),
       utilityButtonDisplay: normalizeUtilityButtonDisplay(preferences.utilityButtonDisplay),
       appearanceDensity: normalizeAppearanceDensity(preferences.appearanceDensity),
       surfaceStyle: normalizeSurfaceStyle(preferences.surfaceStyle),
@@ -98,19 +107,43 @@ export function writeAppPreferences(preferences: AppPreferences, storage?: Prefe
       feedbackMotion: normalizeFeedbackMotion(preferences.feedbackMotion),
       featuredNavPairStyle: normalizeFeaturedNavPairStyle(preferences.featuredNavPairStyle),
       screenLayoutMode: normalizeScreenLayoutMode(preferences.screenLayoutMode),
-      home: normalizeHomePreferences(preferences.home),
-      blogContentManifestPath: normalizeBlogContentManifestPath(preferences.blogContentManifestPath),
-      portfolioContentManifestPath: normalizeContentManifestPath(preferences.portfolioContentManifestPath),
-      showcaseContentManifestPath: normalizeContentManifestPath(preferences.showcaseContentManifestPath),
       resumeEditor: normalizeResumeEditorPreferences(preferences.resumeEditor),
       cyberpunk: normalizeCyberpunkPreferences(preferences.cyberpunk),
     }),
   );
 
-  storage.removeItem?.(LEGACY_APP_PREFERENCES_STORAGE_KEY);
-  storage.removeItem?.(LEGACY_THEME_STORAGE_KEYS.themeId);
-  storage.removeItem?.(LEGACY_THEME_STORAGE_KEYS.mode);
-  storage.removeItem?.(LEGACY_THEME_STORAGE_KEYS.darkness);
+  const sharedContent = JSON.stringify({
+    version: 1,
+    identity: normalizePlatformIdentityPreferences(preferences.identity),
+    homeContent: normalizeHomePreferences(preferences.home).content,
+    blogContentManifestPath: normalizeBlogContentManifestPath(preferences.blogContentManifestPath),
+    portfolioContentManifestPath: normalizeContentManifestPath(preferences.portfolioContentManifestPath),
+    showcaseContentManifestPath: normalizeContentManifestPath(preferences.showcaseContentManifestPath),
+  });
+  if (sharedStorage && sharedStorage.getItem("platform-content-preferences:v1") !== sharedContent) sharedStorage.setItem("platform-content-preferences:v1", sharedContent);
+
+  if (!sharedStorage) {
+    storage.removeItem?.(LEGACY_APP_PREFERENCES_STORAGE_KEY);
+    storage.removeItem?.(LEGACY_THEME_STORAGE_KEYS.themeId);
+    storage.removeItem?.(LEGACY_THEME_STORAGE_KEYS.mode);
+    storage.removeItem?.(LEGACY_THEME_STORAGE_KEYS.darkness);
+  }
+}
+
+export function mergeSharedContent(preferences: AppPreferences): AppPreferences {
+  const serialized = getSharedContentStorage()?.getItem("platform-content-preferences:v1");
+  if (!serialized) return preferences;
+  try {
+    const content = JSON.parse(serialized) as Partial<AppPreferences> & { homeContent?: AppPreferences["home"]["content"] };
+    return {
+      ...preferences,
+      identity: normalizePlatformIdentityPreferences(content.identity),
+      home: { ...preferences.home, content: normalizeHomePreferences({ ...preferences.home, content: content.homeContent ?? content.home?.content }).content },
+      blogContentManifestPath: normalizeBlogContentManifestPath(content.blogContentManifestPath),
+      portfolioContentManifestPath: normalizeContentManifestPath(content.portfolioContentManifestPath),
+      showcaseContentManifestPath: normalizeContentManifestPath(content.showcaseContentManifestPath),
+    };
+  } catch { return preferences; }
 }
 
 function parseStoredPreferences(serialized: string, allowEditMode: boolean): AppPreferences | null {

@@ -1,7 +1,8 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { deleteResumeDocument, duplicateResumeDocument, listResumeDocuments } from "../application/resumeDocument.service";
 import { getBrowserResumeDocumentsStorage } from "../infrastructure/resumeDocumentsRepository";
+import { getSharedContentClient } from "../../../app/storage/SharedContentClient";
 
 export function readResumeWorkspaceNotice(locationState: unknown) {
   if (!locationState || typeof locationState !== "object") {
@@ -18,35 +19,46 @@ export function useResumeWorkspaceViewModel() {
   const navigate = useNavigate();
   const storage = getBrowserResumeDocumentsStorage();
   const [documents, setDocuments] = useState(() => listResumeDocuments(storage));
+  const [storageError, setStorageError] = useState<string | null>(null);
   const notice = useMemo(() => readResumeWorkspaceNotice(location.state), [location.state]);
 
   function refreshDocuments() {
     setDocuments(listResumeDocuments(storage));
   }
 
-  function handleDelete(documentId: string) {
+  useEffect(() => {
+    const refresh = () => setDocuments(listResumeDocuments(storage));
+    window.addEventListener("storage", refresh);
+    return () => window.removeEventListener("storage", refresh);
+  }, [storage]);
+
+  async function handleDelete(documentId: string) {
     if (typeof window !== "undefined" && !window.confirm("Delete this resume draft?")) {
       return;
     }
 
     deleteResumeDocument(documentId, storage);
-    refreshDocuments();
+    try { await getSharedContentClient()?.flush("resume-documents:v7"); refreshDocuments(); }
+    catch (error) { setStorageError((error as Error).message); }
   }
 
-  function handleDuplicate(documentId: string) {
+  async function handleDuplicate(documentId: string) {
     const duplicate = duplicateResumeDocument(documentId, storage);
 
     if (!duplicate) {
       return;
     }
 
-    refreshDocuments();
-    navigate(`/resume/my/${duplicate.id}/edit`);
+    try {
+      await getSharedContentClient()?.flush("resume-documents:v7");
+      refreshDocuments();
+      navigate(`/resume/my/${duplicate.id}/edit`);
+    } catch (error) { setStorageError((error as Error).message); }
   }
 
   return {
     documents,
-    notice,
+    notice: storageError ?? notice,
     handleDelete,
     handleDuplicate,
   };

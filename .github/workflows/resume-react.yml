@@ -1,0 +1,31 @@
+name: Resume React
+
+on:
+  push:
+    paths:
+      - "resume-react/**"
+      - ".github/workflows/resume-react.yml"
+  pull_request:
+    paths:
+      - "resume-react/**"
+      - ".github/workflows/resume-react.yml"
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: resume-react
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22.22.0"
+          cache: npm
+          cache-dependency-path: resume-react/package-lock.json
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm test
+      - run: npm run build
+      - run: npm run lint
+      - run: npm run lint:styles

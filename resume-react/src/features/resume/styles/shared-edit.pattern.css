@@ -1,0 +1,5 @@
+.resume-shared-edit-session { position: relative; min-height: 100vh; }
+.resume-shared-edit-session__controls { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; padding: .5rem 1rem; background: var(--surface, #101722); }
+.resume-shared-edit-session__controls .c-button { font-size: .8rem; padding: .35rem .65rem; }
+.resume-shared-edit-session__controls [role="alert"] { color: #f5a8a8; }
+.resume-shared-edit-session__overlay { position: fixed; z-index: 1000; inset: 0; display: grid; place-items: center; padding: 2rem; text-align: center; background: rgb(7 13 22 / 85%); color: #fff; font-size: 1.2rem; line-height: 1.5; }

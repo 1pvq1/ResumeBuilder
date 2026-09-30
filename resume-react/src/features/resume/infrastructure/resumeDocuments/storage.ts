@@ -1,4 +1,5 @@
 import { dispatchWorkspaceStorageEvent } from "../../../../app/workspace/storageEvents";
+import { getSharedContentStorage } from "../../../../app/storage/SharedContentClient";
 import type { ResumeDocument } from "../../../../content/types";
 import { normalizeResumeDocument } from "./normalize";
 import type {
@@ -25,7 +26,7 @@ export function getBrowserResumeDocumentsStorage(): ResumeDocumentsStorage | und
     return undefined;
   }
 
-  return window.localStorage;
+  return getSharedContentStorage() ?? window.localStorage;
 }
 
 export function readStoredResumeDocuments(storage?: ResumeDocumentsStorage): ResumeDocument[] {

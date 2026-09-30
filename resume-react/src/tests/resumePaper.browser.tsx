@@ -78,6 +78,8 @@ document.querySelector("#run")!.addEventListener("click", () => {
       const max = (RESUME_PAPER.height - RESUME_PAPER.top - RESUME_PAPER.bottom) * RESUME_PAPER.pixelsPerMm;
       for (const page of pages) {
         const flow = element("div", "", "resume-paper-flow"); flow.append(...clonePaperContent(page.content)); fixture.append(flow);
+        const destination = flow.querySelector<HTMLAnchorElement>("#test-section.resume-paper-destination");
+        if (page.content.some((node) => node.dataset.paperAnchor === "test-section") && destination?.name !== "test-section") throw new Error("Named PDF destination missing");
         if (flow.getBoundingClientRect().height > max + 1) throw new Error(`Overflow: ${flow.getBoundingClientRect().height} > ${max}`);
         if (flow.lastElementChild?.lastElementChild?.matches("h2,h3")) throw new Error("Orphan heading");
         flow.remove();

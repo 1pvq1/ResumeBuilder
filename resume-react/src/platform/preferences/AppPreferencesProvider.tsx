@@ -33,6 +33,7 @@ import { resetTimelineAppearanceOverride, setTimelineAppearanceValue } from "@ap
 import { getThemeScopeProps } from "@app/preferences/themeScope";
 import { PreferenceDomSynchronizer } from "./dom/PreferenceDomSynchronizer";
 import { createAppPreferencesStore } from "./store/AppPreferencesStore";
+import { mergeSharedContent } from "@app/preferences/storage/persistence";
 import { createShellUiStore, type ShellUiState } from "./store/ShellUiStore";
 import type { ObservableStore } from "./store/createObservableStore";
 import { useStoreSelector } from "./store/useStoreSelector";
@@ -98,6 +99,15 @@ export function AppPreferencesProvider({ children, storage, allowEditMode = impo
       return appMode === current.appMode ? current : { ...current, appMode };
     });
   }, [allowEditMode, stores]);
+
+  useEffect(() => {
+    const refresh = (event: Event) => {
+      if ((event as CustomEvent<string | null>).detail !== "platform-content-preferences:v1") return;
+      stores.preferences.setSnapshot((current) => mergeSharedContent(current));
+    };
+    window.addEventListener("shared-content-record", refresh);
+    return () => window.removeEventListener("shared-content-record", refresh);
+  }, [stores]);
 
   const actions = useMemo<AppPreferenceActions>(() => {
     const updatePreferences = (updater: (current: AppPreferences) => AppPreferences) => stores.preferences.setSnapshot(updater);

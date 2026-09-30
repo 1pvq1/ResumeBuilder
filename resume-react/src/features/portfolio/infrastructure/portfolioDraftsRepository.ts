@@ -1,5 +1,6 @@
 import type { PortfolioDraft } from "../../../content/types";
 import { dispatchWorkspaceStorageEvent } from "../../../app/workspace/storageEvents";
+import { getSharedContentStorage } from "../../../app/storage/SharedContentClient";
 
 export interface PortfolioDraftsStorage {
   getItem(key: string): string | null;
@@ -19,7 +20,7 @@ export function getBrowserPortfolioDraftsStorage(): PortfolioDraftsStorage | und
     return undefined;
   }
 
-  return window.localStorage;
+  return getSharedContentStorage() ?? window.localStorage;
 }
 
 export function listPortfolioDrafts(storage?: PortfolioDraftsStorage) {

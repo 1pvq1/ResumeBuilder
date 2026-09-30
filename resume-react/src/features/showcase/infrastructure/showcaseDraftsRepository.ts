@@ -1,5 +1,6 @@
 import type { ShowcaseDraft } from "../../../content/types";
 import { dispatchWorkspaceStorageEvent } from "../../../app/workspace/storageEvents";
+import { getSharedContentStorage } from "../../../app/storage/SharedContentClient";
 
 export interface ShowcaseDraftsStorage {
   getItem(key: string): string | null;
@@ -19,7 +20,7 @@ export function getBrowserShowcaseDraftsStorage(): ShowcaseDraftsStorage | undef
     return undefined;
   }
 
-  return window.localStorage;
+  return getSharedContentStorage() ?? window.localStorage;
 }
 
 export function listShowcaseDrafts(storage?: ShowcaseDraftsStorage) {

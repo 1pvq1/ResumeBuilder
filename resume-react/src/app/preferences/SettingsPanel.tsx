@@ -7,6 +7,7 @@ import { settingsSections } from "./config";
 import { getThemeScopeProps } from "./themeScope";
 import { MotionPresetControls } from "./SystemPreferenceControls";
 import { TimelineMotionControls } from "./TimelinePreferenceControls";
+import { SharedStorageSettings } from "./SharedStorageSettings";
 
 const ContentSourcesSettings = lazy(() =>
   import("./ContentSourcesSettings").then((module) => ({ default: module.ContentSourcesSettings })),
@@ -110,6 +111,7 @@ export function SettingsPanel() {
               {activeSection.id === "content" ? (
                 <Suspense fallback={<p className="pg-platform-shell__settings-helper">Loading content settings...</p>}>
                   <ContentSourcesSettings />
+                  <SharedStorageSettings />
                 </Suspense>
               ) : null}
               {activeSection.id === "motion" ? (

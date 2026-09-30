@@ -6,6 +6,9 @@ import type { BlogPostValidationErrors } from "../../domain/blogPost";
 import BlogEditorView from "../views/BlogEditorView";
 import { BlogEditorViewModel, type BlogEditorForm } from "../viewmodels/BlogEditorViewModel";
 import { canAccessBlogAuthoring } from "../viewmodels/blogAuthoringAccess";
+import { browserName, useEditLease } from "../../../../app/storage/useEditLease";
+import { getSharedContentClient } from "../../../../app/storage/SharedContentClient";
+import "../../../resume/styles/shared-edit.pattern.css";
 
 export default function BlogEditorRoute({ isNew }: { isNew: boolean }) {
   const { postId } = useParams();
@@ -21,6 +24,20 @@ export default function BlogEditorRoute({ isNew }: { isNew: boolean }) {
   const deferredMarkdown = useDeferredValue(form.markdown);
   const preview = useMemo(() => viewModel.preview(deferredMarkdown), [deferredMarkdown, viewModel]);
   const canEdit = canAccessBlogAuthoring(appMode, isEditModeAvailable);
+  const editLease = useEditLease(`blog:${postId ?? "new"}`, async () => {
+    if (isDirty) {
+      const result = viewModel.save(isNew ? undefined : postId, form);
+      if (!result.post) throw new Error("Save this blog post before handing it to another browser.");
+      setIsDirty(false);
+    }
+    await getSharedContentClient()?.flush("blog-posts:v2");
+  }, () => window.location.reload());
+
+  useEffect(() => {
+    const reload = () => { setForm(viewModel.toForm(viewModel.load(isNew ? undefined : postId))); setIsDirty(false); };
+    window.addEventListener("shared-content-handoff", reload);
+    return () => window.removeEventListener("shared-content-handoff", reload);
+  }, [viewModel, isNew, postId]);
 
   useEffect(() => {
     if (!isDirty) return;
@@ -67,12 +84,14 @@ export default function BlogEditorRoute({ isNew }: { isNew: boolean }) {
     setErrors({});
   }
 
-  function save() {
+  async function save() {
     const result = viewModel.save(isNew ? undefined : postId, form);
     if (!result.post) {
       setErrors(result.errors);
       return;
     }
+    try { await getSharedContentClient()?.flush("blog-posts:v2"); }
+    catch (error) { setErrors({ markdown: (error as Error).message }); return; }
     setIsDirty(false);
     navigate(`/blog/${result.post.slug}`);
   }
@@ -82,7 +101,12 @@ export default function BlogEditorRoute({ isNew }: { isNew: boolean }) {
     navigate("/blog/manage");
   }
 
-  return <BlogEditorView
+  return <div className="resume-shared-edit-session">
+    <div className="resume-shared-edit-session__controls" role="group" aria-label="Open this editor in another browser">
+      {isNew ? <span>Save this post to open it in another browser.</span> : editLease.browsers.map((browser) => <button key={browser.id} type="button" className="c-button c-button--secondary" disabled={!editLease.canEdit || editLease.busy} onClick={() => void editLease.openInBrowser(browser.id)}>Open in {browser.name}</button>)}
+      {editLease.error ? <span role="alert">{editLease.error}</span> : null}
+    </div>
+    <div inert={!editLease.canEdit}><BlogEditorView
     form={form}
     templates={viewModel.listTemplates()}
     selectedTemplateId={selectedTemplateId}
@@ -93,7 +117,9 @@ export default function BlogEditorRoute({ isNew }: { isNew: boolean }) {
     isNew={isNew}
     onMarkdownChange={change}
     onTemplateChange={selectTemplate}
-    onSave={save}
+    onSave={() => void save()}
     onCancel={cancel}
-  />;
+  /></div>
+    {!editLease.canEdit && editLease.otherBrowser ? <div className="resume-shared-edit-session__overlay" role="status"><span>The content being edited is currently open in {editLease.otherBrowser}. To avoid conflicts, {browserName()} is now in read-only mode.{editLease.error ? <><br />{editLease.error}</> : null}</span></div> : null}
+  </div>;
 }

@@ -1,5 +1,6 @@
 import type { ContentLink, SuggestionDisposition, SourceFingerprint } from "../../content/types";
 import { dispatchWorkspaceStorageEvent } from "./storageEvents";
+import { getSharedContentStorage } from "../storage/SharedContentClient";
 
 export interface ContentSyncStorage {
   getItem(key: string): string | null;
@@ -28,7 +29,7 @@ export function getBrowserContentSyncStorage(): ContentSyncStorage | undefined {
     return undefined;
   }
 
-  return window.localStorage;
+  return getSharedContentStorage() ?? window.localStorage;
 }
 
 export function readContentSyncState(storage?: ContentSyncStorage) {
