@@ -1,3 +1,4 @@
+import { getAppUiStrings } from "../i18n/appStrings";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import {
   appearanceDensityOptions,
@@ -6,12 +7,14 @@ import {
   feedbackMotionOptions,
   featuredNavPairStyleOptions,
   interactionStyleOptions,
+  languageOptions,
   motionProfileOptions,
   screenLayoutModeOptions,
   surfaceStyleOptions,
   transitionStyleOptions,
 } from "./config";
 import type {
+  AppLocale,
   AppearanceDensityId,
   CornerStyleId,
   ElevationStyleId,
@@ -72,79 +75,89 @@ export function AppearancePresetControls({ idPrefix }: { idPrefix: string }) {
     elevationStyle,
     featuredNavPairStyle,
     interactionStyle,
+    locale,
     screenLayoutMode,
     setAppearanceDensity,
     setCornerStyle,
     setElevationStyle,
     setFeaturedNavPairStyle,
     setInteractionStyle,
+    setLocale,
     setScreenLayoutMode,
     setSurfaceStyle,
     surfaceStyle,
   } = useAppPreferences();
 
+  const strings = getAppUiStrings(locale);
+
   return (
     <section className="pg-platform-shell__variant-group">
       <header className="pg-platform-shell__settings-subsection">
-        <h5 className="pg-platform-shell__variant-group-title">Interface System</h5>
-        <p className="pg-platform-shell__settings-helper">
-          Curated presets tune density, surface layering, corners, elevation, and interaction rhythm across all themes.
-        </p>
+        <h5 className="pg-platform-shell__variant-group-title">{strings.interfaceSystem}</h5>
+        <p className="pg-platform-shell__settings-helper">{strings.interfaceSystemSummary}</p>
       </header>
       <div className="pg-platform-shell__system-layout">
         <div className="pg-platform-shell__system-controls">
+          <PreferenceSelect<AppLocale>
+            id={`${idPrefix}-app-locale`}
+            label={strings.language}
+            description={strings.languageDescription}
+            options={languageOptions}
+            value={locale}
+            onChange={setLocale}
+          />
           <PreferenceSelect<AppearanceDensityId>
             id={`${idPrefix}-appearance-density`}
-            label="Density"
-            description="Adjust global spacing from compact work mode through presentation scale."
+            label={strings.density}
+            description={strings.densityDescription}
             options={appearanceDensityOptions}
             value={appearanceDensity}
             onChange={setAppearanceDensity}
           />
           <PreferenceSelect<SurfaceStyleId>
             id={`${idPrefix}-surface-style`}
-            label="Surface"
-            description="Choose clean, layered, glass, or editorial composition for shared panels."
+            label={strings.surface}
+            description={strings.surfaceDescription}
             options={surfaceStyleOptions}
             value={surfaceStyle}
             onChange={setSurfaceStyle}
           />
           <PreferenceSelect<ScreenLayoutModeId>
             id={`${idPrefix}-screen-layout-mode`}
-            label="Screen layout"
-            description="Coordinate portrait, landscape, or adaptive desktop composition across modules."
+            label={strings.screenLayout}
+            description={strings.screenLayoutDescription}
             options={screenLayoutModeOptions}
             value={screenLayoutMode}
             onChange={setScreenLayoutMode}
           />
           <PreferenceSelect<CornerStyleId>
             id={`${idPrefix}-corner-style`}
-            label="Corners"
-            description="Coordinate component geometry from sharp edges to rounded presentation shells."
+            label={strings.corners}
+            description={strings.cornersDescription}
             options={cornerStyleOptions}
             value={cornerStyle}
             onChange={setCornerStyle}
           />
           <PreferenceSelect<ElevationStyleId>
             id={`${idPrefix}-elevation-style`}
-            label="Elevation"
-            description="Control whether surfaces sit flat, raised, floating, or ambient."
+            label={strings.elevation}
+            description={strings.elevationDescription}
             options={elevationStyleOptions}
             value={elevationStyle}
             onChange={setElevationStyle}
           />
           <PreferenceSelect<InteractionStyleId>
             id={`${idPrefix}-interaction-style`}
-            label="Interaction"
-            description="Tune hover and focus feedback from quiet to expressive."
+            label={strings.interaction}
+            description={strings.interactionDescription}
             options={interactionStyleOptions}
             value={interactionStyle}
             onChange={setInteractionStyle}
           />
           <PreferenceSelect<FeaturedNavPairStyleId>
             id={`${idPrefix}-featured-nav-pair-style`}
-            label="Featured Nav Pair"
-            description="Style the grouped Portfolio and Showcase shell while keeping each destination independently interactive."
+            label={strings.featuredNavPair}
+            description={strings.featuredNavPairDescription}
             options={featuredNavPairStyleOptions}
             value={featuredNavPairStyle}
             onChange={setFeaturedNavPairStyle}
@@ -158,7 +171,7 @@ export function AppearancePresetControls({ idPrefix }: { idPrefix: string }) {
           data-ui-elevation={elevationStyle}
           data-ui-interaction={interactionStyle}
           data-ui-layout={screenLayoutMode}
-          aria-label="Interface preset preview"
+          aria-label={strings.interfaceSystem}
         >
           <span className="pg-platform-shell__style-preview-topbar" aria-hidden="true" />
           <div className="pg-platform-shell__style-preview-grid" aria-hidden="true">
@@ -175,43 +188,43 @@ export function AppearancePresetControls({ idPrefix }: { idPrefix: string }) {
 export function MotionPresetControls({ idPrefix }: { idPrefix: string }) {
   const {
     feedbackMotion,
+    locale,
     motionProfile,
     setFeedbackMotion,
     setMotionProfile,
     setTransitionStyle,
     transitionStyle,
   } = useAppPreferences();
+  const strings = getAppUiStrings(locale);
 
   return (
     <section className="pg-platform-shell__variant-group">
       <header className="pg-platform-shell__settings-subsection">
-        <h5 className="pg-platform-shell__variant-group-title">System Motion</h5>
-        <p className="pg-platform-shell__settings-helper">
-          Set global motion intensity, transition shape, and feedback behavior independently from timeline choreography.
-        </p>
+        <h5 className="pg-platform-shell__variant-group-title">{strings.systemMotion}</h5>
+        <p className="pg-platform-shell__settings-helper">{strings.systemMotionSummary}</p>
       </header>
       <div className="pg-platform-shell__system-layout">
         <div className="pg-platform-shell__system-controls">
           <PreferenceSelect<MotionProfileId>
             id={`${idPrefix}-motion-profile`}
-            label="Motion profile"
-            description="Bound the intensity of shared interface movement."
+            label={strings.motionProfile}
+            description={strings.motionProfileDescription}
             options={motionProfileOptions}
             value={motionProfile}
             onChange={setMotionProfile}
           />
           <PreferenceSelect<TransitionStyleId>
             id={`${idPrefix}-transition-style`}
-            label="Transition"
-            description="Choose the default shape used by panel and control state changes."
+            label={strings.transition}
+            description={strings.transitionDescription}
             options={transitionStyleOptions}
             value={transitionStyle}
             onChange={setTransitionStyle}
           />
           <PreferenceSelect<FeedbackMotionId>
             id={`${idPrefix}-feedback-motion`}
-            label="Feedback motion"
-            description="Select how important interactive feedback announces itself."
+            label={strings.feedbackMotion}
+            description={strings.feedbackMotionDescription}
             options={feedbackMotionOptions}
             value={feedbackMotion}
             onChange={setFeedbackMotion}
@@ -222,7 +235,7 @@ export function MotionPresetControls({ idPrefix }: { idPrefix: string }) {
           data-ui-motion={motionProfile}
           data-ui-transition={transitionStyle}
           data-ui-feedback-motion={feedbackMotion}
-          aria-label="System motion preview"
+          aria-label={strings.systemMotion}
         >
           <span className="pg-platform-shell__system-motion-stage" aria-hidden="true">
             <span className="pg-platform-shell__system-motion-frame pg-platform-shell__system-motion-frame--base" />

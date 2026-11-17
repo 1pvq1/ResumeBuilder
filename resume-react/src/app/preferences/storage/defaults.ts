@@ -53,6 +53,7 @@ export const DEFAULT_PLATFORM_IDENTITY_PREFERENCES: PlatformIdentityPreferences 
 };
 
 export const DEFAULT_APP_PREFERENCES: AppPreferences = {
+  locale: "en",
   themeId: "minimal",
   mode: "light",
   darkness: 0,

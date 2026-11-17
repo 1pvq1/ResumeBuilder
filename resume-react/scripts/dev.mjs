@@ -16,7 +16,7 @@ const viteOrigin = `http://localhost:${vitePort}`;
 
 const processes = [
   spawn(process.execPath, ["--experimental-strip-types", "server/index.ts"], { stdio: "inherit", env: { ...process.env, APPROVED_LOCAL_ORIGINS: `${viteOrigin},http://127.0.0.1:${vitePort}`, PDF_RENDER_BASE_URL: viteOrigin } }),
-  spawn("node_modules/.bin/vite", ["--host", "localhost", "--port", String(vitePort), "--strictPort"], { stdio: "inherit" }),
+  spawn(process.execPath, ["node_modules/vite/bin/vite.js", "--host", "localhost", "--port", String(vitePort), "--strictPort"], { stdio: "inherit" }),
 ];
 
 function stop() { for (const child of processes) if (child.exitCode === null) child.kill("SIGTERM"); }

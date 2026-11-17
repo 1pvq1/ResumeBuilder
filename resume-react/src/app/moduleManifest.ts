@@ -1,3 +1,5 @@
+import type { AppLocale } from "./preferences/types";
+import { getAppUiStrings } from "./i18n/appStrings";
 import type { ModuleId } from "../content/types";
 
 export interface PlatformModuleDefinition {
@@ -62,6 +64,20 @@ export function getPlatformModule(moduleId: ModuleId) {
 
 export function getPlatformModuleByPath(pathname: string) {
   return platformModules.find((module) => module.match(pathname)) ?? platformModuleById.home;
+}
+
+export function getPlatformNavItems(locale: AppLocale = "en") {
+  const strings = getAppUiStrings(locale);
+  return platformModules
+    .filter((module) => module.group === "primary")
+    .map((module) => ({ to: module.route, label: strings.moduleLabels[module.id] ?? module.label }));
+}
+
+export function getFeaturedNavItems(locale: AppLocale = "en") {
+  const strings = getAppUiStrings(locale);
+  return platformModules
+    .filter((module) => module.group === "featured")
+    .map((module) => ({ to: module.route, label: strings.moduleLabels[module.id] ?? module.label }));
 }
 
 export const primaryNavItems = platformModules

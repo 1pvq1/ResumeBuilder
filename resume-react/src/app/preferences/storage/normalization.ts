@@ -1,6 +1,6 @@
 import type { AppMode, ColorMode, ThemeId } from "../../../content/types";
 import type { PlatformIdentityPreferences } from "../../identity/types";
-import type { AppPreferences, CyberpunkPreferences, HomePreferences, ResumeEditorPreferences } from "../types";
+import type { AppLocale, AppPreferences, CyberpunkPreferences, HomePreferences, ResumeEditorPreferences } from "../types";
 import type { TimelineAppearance, TimelineModuleId } from "../types";
 import {
   DEFAULT_APP_PREFERENCES,
@@ -21,6 +21,10 @@ export function normalizeThemeId(themeId: unknown): ThemeId {
   }
 
   return DEFAULT_APP_PREFERENCES.themeId;
+}
+
+export function normalizeAppLocale(locale: unknown): AppLocale {
+  return isOneOf(locale, ["en", "zh", "fr", "ru"] as const) ? locale : DEFAULT_APP_PREFERENCES.locale;
 }
 
 export function normalizeColorMode(mode: unknown): ColorMode {

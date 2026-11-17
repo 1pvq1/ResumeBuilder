@@ -21,6 +21,7 @@ import {
   homeVisualPresetOptions,
   homeWritingDisplayOptions,
   interactionStyleOptions,
+  languageOptions,
   motionProfileOptions,
   screenLayoutModeOptions,
   settingsSections,
@@ -40,6 +41,13 @@ test("settings registry exposes the expected stable section ids", () => {
 test("theme options keep minimal as the default shared theme", () => {
   assert.equal(themeOptions[0]?.id, "minimal");
   assert.equal(themeOptions.length, 4);
+});
+
+test("language options expose the supported interface locales", () => {
+  assert.deepEqual(languageOptions.map((option) => option.id), ["en", "zh", "fr", "ru"]);
+  assert.equal(languageOptions[1]?.label, "中文");
+  assert.equal(languageOptions[2]?.label, "Français");
+  assert.equal(languageOptions[3]?.label, "Русский");
 });
 
 test("cyberpunk preference registries keep the baseline preset first", () => {

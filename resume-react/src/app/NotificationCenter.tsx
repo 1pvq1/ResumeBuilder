@@ -1,5 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
+import { getAppUiStrings } from "./i18n/appStrings";
+import { useAppPreferences } from "./preferences/AppPreferencesProvider";
 import Glyph from "../shared/ui/primitives/Glyph";
 import { getPlatformModuleByPath } from "./moduleManifest";
 import { usePlatformWorkspace } from "./workspace/PlatformWorkspaceProvider";
@@ -7,6 +9,8 @@ import { usePlatformWorkspace } from "./workspace/PlatformWorkspaceProvider";
 export function NotificationCenter() {
   const [isOpen, setIsOpen] = useState(false);
   const { pathname } = useLocation();
+  const { locale } = useAppPreferences();
+  const strings = getAppUiStrings(locale);
   const currentModule = getPlatformModuleByPath(pathname);
   const {
     notifications,
@@ -21,13 +25,20 @@ export function NotificationCenter() {
     [notifications],
   );
 
+  const statusText = currentModuleReadiness
+    ? strings.moduleReadinessStatus
+        .replace("{label}", currentModuleReadiness.label)
+        .replace("{authoringReadiness}", currentModuleReadiness.authoringReadiness)
+        .replace("{publishingReadiness}", currentModuleReadiness.publishingReadiness)
+    : strings.moduleReadinessAvailable;
+
   return (
     <div className="pg-platform-shell__notification-center">
       <button
         type="button"
         className="c-button c-button--ghost pg-platform-shell__notification-button"
         aria-expanded={isOpen}
-        aria-label="Platform notifications"
+        aria-label={strings.notificationsButtonLabel}
         onClick={() => setIsOpen((current) => !current)}
       >
         <Glyph name="target" className="pg-platform-shell__help-icon" />
@@ -37,32 +48,22 @@ export function NotificationCenter() {
       </button>
 
       {isOpen ? (
-        <aside className="pg-platform-shell__notification-panel" role="dialog" aria-label="Platform notifications">
+        <aside className="pg-platform-shell__notification-panel" role="dialog" aria-label={strings.notificationsPanelLabel}>
           <div className="pg-platform-shell__notification-header">
             <div>
-              <strong>Platform status</strong>
-              <p className="pg-platform-shell__notification-copy">
-                {currentModuleReadiness
-                  ? `${currentModuleReadiness.label}: authoring ${currentModuleReadiness.authoringReadiness}, publishing ${currentModuleReadiness.publishingReadiness}.`
-                  : "Module readiness is available across the platform."}
-              </p>
+              <strong>{strings.platformStatus}</strong>
+              <p className="pg-platform-shell__notification-copy">{statusText}</p>
             </div>
-            <button
-              type="button"
-              className="c-button c-button--ghost"
-              onClick={() => setIsOpen(false)}
-            >
-              Close
+            <button type="button" className="c-button c-button--ghost" onClick={() => setIsOpen(false)}>
+              {strings.close}
             </button>
           </div>
 
           <div className="pg-platform-shell__notification-list">
             {notifications.length === 0 ? (
               <section className="c-card c-card--soft pg-platform-shell__notification-item">
-                <strong>Everything is quiet</strong>
-                <p className="pg-platform-shell__notification-copy">
-                  No sync prompts or module readiness alerts are active right now.
-                </p>
+                <strong>{strings.allQuietTitle}</strong>
+                <p className="pg-platform-shell__notification-copy">{strings.allQuietDescription}</p>
               </section>
             ) : (
               notifications.map((item) => (
@@ -78,7 +79,7 @@ export function NotificationCenter() {
                   <p className="pg-platform-shell__notification-copy">{item.detail}</p>
                   <div className="pg-platform-shell__notification-actions">
                     <Link to={item.route} className="c-button c-button--secondary" onClick={() => setIsOpen(false)}>
-                      Open
+                      {strings.open}
                     </Link>
                     {item.relatedSuggestionId ? (
                       <>
@@ -87,21 +88,21 @@ export function NotificationCenter() {
                           className="c-button c-button--primary"
                           onClick={() => acceptSuggestion(item.relatedSuggestionId!)}
                         >
-                          Accept
+                          {strings.accept}
                         </button>
                         <button
                           type="button"
                           className="c-button c-button--ghost"
                           onClick={() => deferSuggestion(item.relatedSuggestionId!)}
                         >
-                          Later
+                          {strings.later}
                         </button>
                         <button
                           type="button"
                           className="c-button c-button--ghost"
                           onClick={() => dismissSuggestion(item.relatedSuggestionId!)}
                         >
-                          Dismiss
+                          {strings.dismiss}
                         </button>
                       </>
                     ) : null}

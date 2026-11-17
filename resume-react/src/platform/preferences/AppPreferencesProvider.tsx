@@ -11,6 +11,7 @@ import {
   type PreferencesStorage,
 } from "@app/preferences/storage";
 import type {
+  AppLocale,
   AppPreferences,
   AppearanceDensityId,
   CornerStyleId,
@@ -45,6 +46,7 @@ interface PreferenceStores {
 }
 
 interface AppPreferenceActions {
+  setLocale: (locale: AppLocale) => void;
   setThemeId: (themeId: ThemeId) => void;
   setMode: (mode: ColorMode) => void;
   setDarkness: (darkness: number) => void;
@@ -114,6 +116,7 @@ export function AppPreferencesProvider({ children, storage, allowEditMode = impo
     const updateShell = (updater: (current: ShellUiState) => ShellUiState) => stores.shellUi.setSnapshot(updater);
 
     return {
+      setLocale: (locale) => updatePreferences((current) => ({ ...current, locale })),
       setThemeId: (themeId) => updatePreferences((current) => ({ ...current, themeId })),
       setMode: (mode) => updatePreferences((current) => ({ ...current, mode, darkness: getDarknessForModeSwitch(current.darkness, mode) })),
       setDarkness: (darkness) => updatePreferences((current) => ({ ...current, darkness: clampDarkness(darkness) })),
@@ -149,6 +152,15 @@ export function AppPreferencesProvider({ children, storage, allowEditMode = impo
   }, [allowEditMode, stores]);
 
   const preferences = useSyncExternalStore(stores.preferences.subscribe, stores.preferences.getSnapshot, stores.preferences.getSnapshot);
+
+  useEffect(() => {
+    if (typeof document === "undefined") {
+      return;
+    }
+
+    document.documentElement.lang = preferences.locale;
+    document.documentElement.setAttribute("data-app-locale", preferences.locale);
+  }, [preferences.locale]);
 
   return (
     <AppPreferencesContext.Provider value={stores}>

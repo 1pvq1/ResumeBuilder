@@ -36,10 +36,21 @@ test("preferences storage falls back to defaults when empty", () => {
   assert.deepEqual(readAppPreferences(createMemoryStorage()), DEFAULT_APP_PREFERENCES);
 });
 
+test("preferences storage restores the supported French and Russian locales", () => {
+  for (const locale of ["fr", "ru"] as const) {
+    const storage = createMemoryStorage({
+      [APP_PREFERENCES_STORAGE_KEY]: JSON.stringify({ locale }),
+    });
+
+    assert.equal(readAppPreferences(storage).locale, locale);
+  }
+});
+
 test("preferences storage persists and restores the consolidated object", () => {
   const storage = createMemoryStorage();
   writeAppPreferences(
     {
+      locale: "zh",
       themeId: "cyberpunk",
       mode: "dark",
       darkness: 82,
@@ -111,6 +122,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     storage,
   );
   assert.deepEqual(readAppPreferences(storage), {
+    locale: "zh",
     themeId: "cyberpunk",
     mode: "dark",
     darkness: 82,
@@ -180,6 +192,7 @@ test("preferences storage persists and restores the consolidated object", () => 
     },
   });
   assert.deepEqual(JSON.parse(storage.snapshot()[APP_PREFERENCES_STORAGE_KEY] ?? "{}"), {
+    locale: "zh",
     themeId: "cyberpunk",
     mode: "dark",
     darkness: 82,
@@ -261,6 +274,7 @@ test("preferences storage migrates the v1 consolidated object into v2 with defau
   });
 
   assert.deepEqual(readAppPreferences(storage), {
+    locale: DEFAULT_APP_PREFERENCES.locale,
     themeId: "cyberpunk",
     mode: "dark",
     darkness: 70,
@@ -440,6 +454,7 @@ test("theme scope exposes shared ui preference attributes", () => {
 test("preferences storage migrates legacy theme keys into the new shape", () => {
   const storage = createMemoryStorage({ "platform-theme": "material", "platform-color-mode": "dark" });
   assert.deepEqual(readAppPreferences(storage), {
+    locale: DEFAULT_APP_PREFERENCES.locale,
     themeId: "material",
     mode: "dark",
     darkness: 72,
@@ -472,6 +487,7 @@ test("stored mode stays authoritative when darkness is low", () => {
     "platform-theme-darkness": "12",
   });
   assert.deepEqual(readAppPreferences(storage), {
+    locale: DEFAULT_APP_PREFERENCES.locale,
     themeId: "cyberpunk",
     mode: "dark",
     darkness: 12,

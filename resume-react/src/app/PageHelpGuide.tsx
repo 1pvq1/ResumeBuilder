@@ -1,4 +1,6 @@
 import { useLocation } from "react-router-dom";
+import { getAppUiStrings } from "./i18n/appStrings";
+import { useAppPreferences } from "./preferences/AppPreferencesProvider";
 import Glyph from "../shared/ui/primitives/Glyph";
 import { getPlatformModuleByPath } from "./moduleManifest";
 import { getPageHelpContent } from "./pageHelpGuide.config";
@@ -6,13 +8,18 @@ import { usePlatformWorkspace } from "./workspace/PlatformWorkspaceProvider";
 
 export function PageHelpGuide() {
   const { pathname } = useLocation();
+  const { locale } = useAppPreferences();
+  const strings = getAppUiStrings(locale);
   const { getModuleReadiness } = usePlatformWorkspace();
-  const content = getPageHelpContent(pathname);
+  const content = getPageHelpContent(pathname, locale);
   const currentModule = getPlatformModuleByPath(pathname);
   const readiness = getModuleReadiness(currentModule.id);
   const contextualTips = readiness
     ? [
-        `Authoring readiness: ${readiness.authoringReadiness}. Publishing readiness: ${readiness.publishingReadiness}.`,
+        strings.moduleReadinessStatus
+          .replace("{label}", readiness.label)
+          .replace("{authoringReadiness}", readiness.authoringReadiness)
+          .replace("{publishingReadiness}", readiness.publishingReadiness),
         readiness.issues[0]?.detail ?? "",
       ].filter(Boolean)
     : [];
@@ -23,7 +30,7 @@ export function PageHelpGuide() {
       <button
         type="button"
         className="c-button c-button--ghost pg-platform-shell__help-button"
-        aria-label="Page help guide"
+        aria-label={strings.pageHelpGuide}
         aria-describedby="platform-page-help"
       >
         <Glyph name="info" className="pg-platform-shell__help-icon" />

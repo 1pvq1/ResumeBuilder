@@ -13,6 +13,7 @@ import type {
 } from "../../shared/ui/timeline.types";
 
 export type SettingsSectionId = "mode" | "appearance" | "home" | "content" | "motion";
+export type AppLocale = "en" | "zh" | "fr" | "ru";
 export type UtilityButtonDisplay = "icons" | "labels";
 export type AppearanceDensityId = "compact" | "balanced" | "spacious" | "presentation";
 export type SurfaceStyleId = "clean" | "layered" | "glass" | "editorial";
@@ -99,6 +100,7 @@ export interface ResumeEditorPreferences {
 }
 
 export interface AppPreferences {
+  locale: AppLocale;
   themeId: ThemeId;
   mode: ColorMode;
   darkness: number;

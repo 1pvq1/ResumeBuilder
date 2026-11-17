@@ -1,5 +1,6 @@
 import { lazy, Suspense, useEffect } from "react";
 import { createPortal } from "react-dom";
+import { getAppUiStrings } from "../i18n/appStrings";
 import { useAppPreferences } from "./AppPreferencesProvider";
 import { AppearanceControls, AppModeControls } from "./PreferenceControls";
 import { HomeSettingsControls } from "./HomeSettingsControls";
@@ -18,9 +19,13 @@ export function SettingsPanel() {
     activeSettingsSection,
     closeSettingsPanel,
     isSettingsPanelOpen,
+    locale,
     setActiveSettingsSection,
     ...preferences
   } = useAppPreferences();
+  const strings = getAppUiStrings(locale);
+  const localizedSectionTitles = strings.settingsSections;
+  const localizedSectionSummaries = strings.settingsSectionSummaries;
 
   useEffect(() => {
     if (!isSettingsPanelOpen) {
@@ -53,7 +58,7 @@ export function SettingsPanel() {
   return createPortal(
     <div
       className="theme-scope pg-platform-shell__modal-layer"
-      {...getThemeScopeProps(preferences)}
+      {...getThemeScopeProps({ ...preferences, locale })}
     >
       <button
         type="button"
@@ -71,16 +76,16 @@ export function SettingsPanel() {
         <div className="pg-platform-shell__settings-panel-inner">
           <header className="pg-platform-shell__settings-header">
             <div>
-              <p className="pg-platform-shell__settings-eyebrow">App preferences</p>
+              <p className="pg-platform-shell__settings-eyebrow">{strings.appPreferences}</p>
               <h2 className="pg-platform-shell__settings-title" id="platform-settings-title">
-                Settings
+                {strings.settings}
               </h2>
               <p className="pg-platform-shell__settings-summary" id="platform-settings-summary">
-                Global platform controls live here. The header stays available as a shortcut surface.
+                {strings.settingsSummary}
               </p>
             </div>
             <button type="button" className="c-button c-button--ghost" onClick={closeSettingsPanel}>
-              Close
+              {strings.close}
             </button>
           </header>
 
@@ -93,23 +98,23 @@ export function SettingsPanel() {
                   className={`c-button ${section.id === activeSection.id ? "c-button--primary" : "c-button--secondary"} pg-platform-shell__settings-nav-button`}
                   onClick={() => setActiveSettingsSection(section.id)}
                 >
-                  {section.title}
+                  {localizedSectionTitles[section.id] ?? section.title}
                 </button>
               ))}
             </nav>
 
             <section className="pg-platform-shell__settings-section">
               <header className="pg-platform-shell__settings-section-header">
-                <p className="pg-platform-shell__settings-eyebrow">Section</p>
-                <h3 className="pg-platform-shell__settings-section-title">{activeSection.title}</h3>
-                <p className="pg-platform-shell__settings-summary">{activeSection.summary}</p>
+                <p className="pg-platform-shell__settings-eyebrow">{strings.section}</p>
+                <h3 className="pg-platform-shell__settings-section-title">{localizedSectionTitles[activeSection.id] ?? activeSection.title}</h3>
+                <p className="pg-platform-shell__settings-summary">{localizedSectionSummaries[activeSection.id] ?? activeSection.summary}</p>
               </header>
 
               {activeSection.id === "mode" ? <AppModeControls idPrefix="settings" /> : null}
               {activeSection.id === "appearance" ? <AppearanceControls idPrefix="settings" surface="panel" /> : null}
               {activeSection.id === "home" ? <HomeSettingsControls /> : null}
               {activeSection.id === "content" ? (
-                <Suspense fallback={<p className="pg-platform-shell__settings-helper">Loading content settings...</p>}>
+                <Suspense fallback={<p className="pg-platform-shell__settings-helper">{strings.loadingContentSettings}</p>}>
                   <ContentSourcesSettings />
                   <SharedStorageSettings />
                 </Suspense>

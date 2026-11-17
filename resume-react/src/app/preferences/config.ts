@@ -1,3 +1,4 @@
+import { APP_UI_STRINGS } from "../i18n/appStrings";
 import type { ThemeId } from "../../content/types";
 import type {
   CyberpunkAccentSchemeId,
@@ -18,6 +19,7 @@ import type {
   CyberpunkTimelineMotionId,
   CyberpunkTimelineDetailsMode,
   CyberpunkTogglePresetId,
+  AppLocale,
   AppearanceDensityId,
   CornerStyleId,
   ElevationStyleId,
@@ -43,6 +45,13 @@ export const themeOptions: Array<{ id: ThemeId; label: string }> = [
   { id: "cyberpunk", label: "Cyberpunk" },
   { id: "fluent", label: "Fluent" },
   { id: "material", label: "Material" },
+];
+
+export const languageOptions: PreferenceOption<AppLocale>[] = [
+  { id: "en", label: APP_UI_STRINGS.en.interfaceLocaleLabels.en },
+  { id: "zh", label: APP_UI_STRINGS.en.interfaceLocaleLabels.zh },
+  { id: "fr", label: APP_UI_STRINGS.en.interfaceLocaleLabels.fr },
+  { id: "ru", label: APP_UI_STRINGS.en.interfaceLocaleLabels.ru },
 ];
 
 export const appearanceDensityOptions: PreferenceOption<AppearanceDensityId>[] = [

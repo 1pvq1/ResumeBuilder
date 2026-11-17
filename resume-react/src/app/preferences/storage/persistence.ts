@@ -8,6 +8,7 @@ import {
   LEGACY_THEME_STORAGE_KEYS,
 } from "./keys";
 import {
+  normalizeAppLocale,
   normalizeAppMode,
   normalizeAppearanceDensity,
   normalizeBlogContentManifestPath,
@@ -84,6 +85,7 @@ export function writeAppPreferences(preferences: AppPreferences, storage?: Prefe
   storage.setItem(
     APP_PREFERENCES_STORAGE_KEY,
     JSON.stringify({
+      locale: normalizeAppLocale(preferences.locale),
       themeId: normalizeThemeId(preferences.themeId),
       mode: normalizeColorMode(preferences.mode),
       darkness: clampDarkness(preferences.darkness),
@@ -155,6 +157,7 @@ function parseStoredPreferences(serialized: string, allowEditMode: boolean): App
     }
 
     return {
+      locale: normalizeAppLocale(parsed.locale),
       themeId: normalizeThemeId(parsed.themeId),
       mode: normalizeColorMode(parsed.mode),
       darkness: clampDarkness(typeof parsed.darkness === "number" ? parsed.darkness : DEFAULT_APP_PREFERENCES.darkness),
@@ -192,6 +195,7 @@ function readLegacyPreferences(storage: PreferencesStorage, allowEditMode: boole
   const darkness = Number.isFinite(parsedDarkness) ? clampDarkness(parsedDarkness) : fallbackDarkness;
 
   return {
+    locale: DEFAULT_APP_PREFERENCES.locale,
     themeId: normalizeThemeId(storedThemeId),
     mode: storedMode === "dark" || storedMode === "light" ? storedMode : getModeForDarkness(darkness),
     darkness,
