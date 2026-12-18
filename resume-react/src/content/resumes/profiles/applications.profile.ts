@@ -4,18 +4,18 @@ export const applicationsProfile: IResume = {
   id: "applications",
   name: "Applications Engineer",
   about: {
-    name: "Lin An (Applications Role)",
-    englishGivenName: "Lin",
+    name: "Priya Shah (Applications Role)",
+    englishGivenName: "Priya",
     englishMiddleName: "",
-    englishFamilyName: "An",
+    englishFamilyName: "Shah",
     englishPreferredName: "",
     englishNameStyle: "international",
     title: "Applications Engineer | Product-Focused Full-Stack Developer",
     description:
       "Applications engineer focused on business software delivery, workflow design, and pragmatic full-stack execution. Comfortable owning product-facing features end to end, from interface implementation and API contracts to deployment support and day-two operations.",
     email: "apps@example.com",
-    github: "https://github.com/linan-apps",
-    phone: "+86 138-2222-2203",
+    github: "https://github.com/sample-applications",
+    phone: "+91 987 654 3210",
     avatar: "/assets/icons/avatar.png",
   },
   skills: [
@@ -70,7 +70,7 @@ export const applicationsProfile: IResume = {
       title: "Operations Workflow Portal",
       time: "2025",
       tech: "React + TypeScript + FastAPI + PostgreSQL",
-      repoUrl: "https://github.com/linan-apps/operations-workflow-portal",
+      repoUrl: "https://github.com/sample-applications/operations-workflow-portal",
       summary: "Built a browser-based workflow portal for approvals, ticket routing, and progress tracking across internal teams.",
       contribution: [
         "Shaped a reusable form and status component system that reduced duplication across approval screens.",
@@ -82,7 +82,7 @@ export const applicationsProfile: IResume = {
       title: "Customer Success Toolkit",
       time: "2024",
       tech: "React + Node.js + PostgreSQL",
-      repoUrl: "https://github.com/linan-apps/customer-success-toolkit",
+      repoUrl: "https://github.com/sample-applications/customer-success-toolkit",
       summary: "Created an internal application for customer onboarding checklists, risk flags, and handoff notes.",
       contribution: [
         "Delivered list, detail, and summary workflows optimized for fast browsing by account managers.",
@@ -126,6 +126,6 @@ export const applicationsProfile: IResume = {
     },
   ],
   footer: {
-    description: "© 2026 Lin An · Applications Resume",
+    description: "© 2026 Priya Shah · Applications Resume",
   },
 };

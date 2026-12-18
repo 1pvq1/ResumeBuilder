@@ -44,7 +44,7 @@ test("resume section navigation contains the expected local anchors", () => {
 });
 
 test("resume content lookup returns profile-specific data", () => {
-  assert.match(getResumeProfile("general")?.about.name ?? "", /Lin An/);
+  assert.match(getResumeProfile("general")?.about.name ?? "", /Alex Morgan/);
   assert.match(getResumeProfile("security")?.about.title ?? "", /Security/i);
   assert.match(getResumeProfile("dev")?.about.title ?? "", /Engineer|Developer/i);
   assert.match(getResumeProfile("android")?.about.title ?? "", /Android/i);
@@ -57,9 +57,9 @@ test("resume identity formatter supports regional English name styles with fallb
   const profile = getResumeProfile("android");
 
   assert.ok(profile);
-  assert.equal(formatResumeDisplayName(getResumeProfile("general")!.about), "Lin An");
-  assert.equal(formatResumeDisplayName(getResumeProfile("security")!.about), "An Lin");
-  assert.equal(formatResumeDisplayName(profile.about), "Aiden An");
+  assert.equal(formatResumeDisplayName(getResumeProfile("general")!.about), "Alex Morgan");
+  assert.equal(formatResumeDisplayName(getResumeProfile("security")!.about), "Yusuf Amina");
+  assert.equal(formatResumeDisplayName(profile.about), "Mateo Garcia");
   assert.equal(
     formatResumeDisplayName({
       ...profile.about,

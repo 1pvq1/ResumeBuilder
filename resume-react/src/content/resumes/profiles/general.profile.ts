@@ -4,17 +4,17 @@ export const generalProfile: IResume = {
   id: "general",
   name: "General Edition",
   about: {
-    name: "Lin An",
-    englishGivenName: "Lin",
+    name: "Alex Morgan",
+    englishGivenName: "Alex",
     englishMiddleName: "",
-    englishFamilyName: "An",
+    englishFamilyName: "Morgan",
     englishPreferredName: "",
     englishNameStyle: "international",
     title: "Software Developer | IT Systems Analyst",
     description: "Solid computer science foundation with cross-platform development experience and collaborative project skills. Eager to explore new technologies, detail-oriented and reliable, with strong communication skills. Open to hybrid and remote-friendly work arrangements.",
-    email: "linan@example.com",
-    github: "https://github.com/linan-general",
-    phone: "+86 138-2222-2222",
+    email: "alex.morgan@example.com",
+    github: "https://github.com/alex-morgan-general",
+    phone: "+1 202 555 0101",
     avatar: "/assets/icons/avatar.png"
   },
   skills: [
@@ -129,6 +129,6 @@ export const generalProfile: IResume = {
     }
   ],
   footer: {
-    description: "© 2026 Lin An · v2 · General Resume"
+    description: "© 2026 Alex Morgan · v2 · General Resume"
   }
 };

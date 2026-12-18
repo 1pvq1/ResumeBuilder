@@ -4,17 +4,17 @@ export const devProfile: IResume = {
   id: "dev",
   name: "Developer Edition",
   about: {
-    name: "Lin An (Developer Role)",
-    englishGivenName: "Lin",
+    name: "Wei Chen (Developer Role)",
+    englishGivenName: "Wei",
     englishMiddleName: "",
-    englishFamilyName: "An",
+    englishFamilyName: "Chen",
     englishPreferredName: "",
     englishNameStyle: "north-america",
     title: "Cross-Platform Software Engineer | AI Application Developer",
     description: "Solid software engineering foundation focused on cross-platform development (Compose Multiplatform / .NET MAUI) and LLM application chain engineering. Proficient in architecture design and performance optimization, with a strong emphasis on code quality and system security. Open to hybrid work mode.",
     email: "developer@example.com",
-    github: "https://github.com/dev-architect",
-    phone: "+86 138-1111-1111",
+    github: "https://github.com/sample-developer",
+    phone: "+86 138 111 1111",
     avatar: "/assets/icons/avatar.png"
   },
   skills: [
@@ -187,6 +187,6 @@ export const devProfile: IResume = {
     }
   ],
   footer: {
-    description: "© 2026 Lin An · v2 · Developer Resume"
+    description: "© 2026 Wei Chen · v2 · Developer Resume"
   }
 };

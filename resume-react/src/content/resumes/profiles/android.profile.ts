@@ -4,18 +4,18 @@ export const androidProfile: IResume = {
   id: "android",
   name: "Android Specialist",
   about: {
-    name: "Lin An (Android Role)",
-    englishGivenName: "Lin",
+    name: "Mateo Garcia (Android Role)",
+    englishGivenName: "Mateo",
     englishMiddleName: "",
-    englishFamilyName: "An",
-    englishPreferredName: "Aiden",
+    englishFamilyName: "Garcia",
+    englishPreferredName: "",
     englishNameStyle: "hong-kong",
     title: "Android Engineer | Kotlin & Jetpack Compose Developer",
     description:
       "Android-focused engineer with strong Kotlin fundamentals, Jetpack component experience, and a practical approach to performance tuning, offline-first design, and release quality. Comfortable collaborating with design, backend, and QA teams to ship dependable mobile features.",
     email: "android@example.com",
-    github: "https://github.com/linan-android",
-    phone: "+86 138-2222-2201",
+    github: "https://github.com/sample-android",
+    phone: "+34 612 345 678",
     avatar: "/assets/icons/avatar.png",
   },
   skills: [
@@ -71,7 +71,7 @@ export const androidProfile: IResume = {
       title: "Field Service Android Suite",
       time: "2025",
       tech: "Kotlin + Jetpack Compose + Room + WorkManager",
-      repoUrl: "https://github.com/linan-android/field-service-suite",
+      repoUrl: "https://github.com/sample-android/field-service-suite",
       summary: "Built an Android application for field teams to complete offline inspection, media capture, and checklist workflows.",
       contribution: [
         "Designed an offline-first data layer with queued sync and conflict-safe local updates for poor-network job sites.",
@@ -83,7 +83,7 @@ export const androidProfile: IResume = {
       title: "Telemetry App Performance Console",
       time: "2024",
       tech: "Kotlin + Compose + Firebase + Macrobenchmark",
-      repoUrl: "https://github.com/linan-android/mobile-telemetry-console",
+      repoUrl: "https://github.com/sample-android/mobile-telemetry-console",
       summary: "Created an internal Android observability console focused on startup, crash, and frame-drop diagnostics.",
       contribution: [
         "Added release-channel dashboards for crash clusters, cold-start trends, and device-segment stability.",
@@ -127,6 +127,6 @@ export const androidProfile: IResume = {
     },
   ],
   footer: {
-    description: "© 2026 Lin An · Android Resume",
+    description: "© 2026 Mateo Garcia · Android Resume",
   },
 };

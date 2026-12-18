@@ -4,18 +4,18 @@ export const systemsProfile: IResume = {
   id: "systems",
   name: "Systems Engineer",
   about: {
-    name: "Lin An (Systems Role)",
-    englishGivenName: "Lin",
+    name: "Kenji Sato (Systems Role)",
+    englishGivenName: "Kenji",
     englishMiddleName: "",
-    englishFamilyName: "An",
+    englishFamilyName: "Sato",
     englishPreferredName: "",
     englishNameStyle: "east-asia",
     title: "Systems Engineer | Automation, Observability, and Reliability",
     description:
       "Systems-oriented engineer focused on environment reliability, service automation, deployment discipline, and production troubleshooting. Strong interest in simplifying operations through scripting, instrumentation, and repeatable platform workflows.",
     email: "systems@example.com",
-    github: "https://github.com/linan-systems",
-    phone: "+86 138-2222-2204",
+    github: "https://github.com/sample-systems",
+    phone: "+81 901 234 5678",
     avatar: "/assets/icons/avatar.png",
   },
   skills: [
@@ -70,7 +70,7 @@ export const systemsProfile: IResume = {
       title: "Service Reliability Dashboard",
       time: "2025",
       tech: "Python + Prometheus + Grafana + Docker",
-      repoUrl: "https://github.com/linan-systems/reliability-dashboard",
+      repoUrl: "https://github.com/sample-systems/reliability-dashboard",
       summary: "Built an operational dashboard for service uptime, queue health, and host resource visibility.",
       contribution: [
         "Created collection scripts and dashboard panels tailored to deployment, batch, and API support workflows.",
@@ -81,7 +81,7 @@ export const systemsProfile: IResume = {
       title: "Environment Bootstrap Toolkit",
       time: "2024",
       tech: "Shell + Python + Docker Compose",
-      repoUrl: "https://github.com/linan-systems/environment-bootstrap-toolkit",
+      repoUrl: "https://github.com/sample-systems/environment-bootstrap-toolkit",
       summary: "Developed a repeatable toolkit for local and staging environment setup across multiple internal services.",
       contribution: [
         "Standardized service startup, secrets templates, and environment validation steps for onboarding and support.",
@@ -125,6 +125,6 @@ export const systemsProfile: IResume = {
     },
   ],
   footer: {
-    description: "© 2026 Lin An · Systems Resume",
+    description: "© 2026 Kenji Sato · Systems Resume",
   },
 };

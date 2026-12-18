@@ -4,17 +4,17 @@ export const securityProfile: IResume = {
   id: "security",
   name: "Security Edition",
   about: {
-    name: "Lin An (Security Role)",
-    englishGivenName: "Lin",
+    name: "Amina Yusuf (Security Role)",
+    englishGivenName: "Amina",
     englishMiddleName: "",
-    englishFamilyName: "An",
+    englishFamilyName: "Yusuf",
     englishPreferredName: "",
     englishNameStyle: "east-asia",
     title: "Security Researcher | Penetration Testing Engineer",
     description: "Solid security theory foundation, extensive hands-on experience, and security tool development skills. Passionate about technology research; able to independently conduct security audits, penetration testing, and vulnerability analysis. Open to hybrid work mode.",
     email: "security@example.com",
-    github: "https://github.com/security-expert",
-    phone: "+86 138-0000-0000",
+    github: "https://github.com/sample-security",
+    phone: "+44 770 090 0123",
     avatar: "/assets/icons/avatar.png"
   },
   skills: [
@@ -170,6 +170,6 @@ export const securityProfile: IResume = {
     }
   ],
   footer: {
-    description: "© 2026 Lin An · v2 · Security Resume"
+    description: "© 2026 Amina Yusuf · v2 · Security Resume"
   }
 };

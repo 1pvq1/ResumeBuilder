@@ -4,18 +4,18 @@ export const iosProfile: IResume = {
   id: "ios",
   name: "iOS Specialist",
   about: {
-    name: "Lin An (iOS Role)",
-    englishGivenName: "Lin",
+    name: "Sofia Rossi (iOS Role)",
+    englishGivenName: "Sofia",
     englishMiddleName: "",
-    englishFamilyName: "An",
-    englishPreferredName: "Ian",
+    englishFamilyName: "Rossi",
+    englishPreferredName: "",
     englishNameStyle: "hong-kong",
     title: "iOS Engineer | SwiftUI Product Developer",
     description:
       "iOS engineer experienced in SwiftUI application delivery, API integration, accessibility-aware interface work, and release discipline. Focused on shipping polished product flows with maintainable architecture, clear ownership boundaries, and reliable observability.",
     email: "ios@example.com",
-    github: "https://github.com/linan-ios",
-    phone: "+86 138-2222-2202",
+    github: "https://github.com/sample-ios",
+    phone: "+39 333 123 4567",
     avatar: "/assets/icons/avatar.png",
   },
   skills: [
@@ -71,7 +71,7 @@ export const iosProfile: IResume = {
       title: "Team Briefing iOS Client",
       time: "2025",
       tech: "SwiftUI + Combine + Core Data",
-      repoUrl: "https://github.com/linan-ios/team-briefing-client",
+      repoUrl: "https://github.com/sample-ios/team-briefing-client",
       summary: "Developed an iOS briefing app for internal teams to track daily updates, critical notices, and on-call tasks.",
       contribution: [
         "Built feed, acknowledgment, and checklist flows with optimistic updates and local persistence.",
@@ -83,7 +83,7 @@ export const iosProfile: IResume = {
       title: "Customer Visit Companion",
       time: "2024",
       tech: "SwiftUI + URLSession + WidgetKit",
-      repoUrl: "https://github.com/linan-ios/customer-visit-companion",
+      repoUrl: "https://github.com/sample-ios/customer-visit-companion",
       summary: "Created a lightweight iPhone productivity app for meeting prep, follow-up notes, and quick task summaries.",
       contribution: [
         "Integrated summary widgets and reminder notifications for next-step visibility after customer visits.",
@@ -127,6 +127,6 @@ export const iosProfile: IResume = {
     },
   ],
   footer: {
-    description: "© 2026 Lin An · iOS Resume",
+    description: "© 2026 Sofia Rossi · iOS Resume",
   },
 };
